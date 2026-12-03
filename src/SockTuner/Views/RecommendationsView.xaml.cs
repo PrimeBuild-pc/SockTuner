@@ -122,7 +122,9 @@ public partial class RecommendationsView : UserControl
             if (includeChosenProfile && UseCaseComboBox.SelectedItem is UseCaseProfile profile && adapterId is { } id)
             {
                 actions.Insert(0, UseCaseProfiles.PlanFor(
-                    profile, id, capabilities, globals, wireless: adapter?.InterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Wireless80211));
+                    profile, id, capabilities, globals,
+                    wireless: adapter?.InterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Wireless80211,
+                    localizeText: true));
             }
 
             // Each checkbox corresponds to one change; a group never silently selects other settings.
