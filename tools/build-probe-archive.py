@@ -20,7 +20,16 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCHIVE = os.path.join(ROOT, "alpha-tester-output")
 REPORTS = os.path.join(ARCHIVE, "reports")
-VENDOR_BY_PCI = {"8086": "Intel", "10EC": "Realtek", "14C3": "MediaTek", "1969": "Qualcomm-Atheros"}
+VENDOR_BY_PCI = {
+    "10EC": "Realtek",
+    "11AB": "Marvell",
+    "14C3": "MediaTek",
+    "14E4": "Broadcom",
+    "168C": "Qualcomm-Atheros",
+    "1969": "Qualcomm-Atheros",
+    "1D6A": "Marvell",
+    "8086": "Intel",
+}
 VIRTUAL_VENDORS = ("Hyper-V", "TAP-Windows", "Microsoft")
 CLASSIFICATION_FIELDS = ("areas", "risk", "tradeOff", "rejected", "areasDisplay", "riskBadge", "evidence")
 
