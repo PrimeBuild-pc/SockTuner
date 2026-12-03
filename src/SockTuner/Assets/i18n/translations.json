@@ -3354,6 +3354,11 @@
   "ru": "Строк политик QoS: {0}. Только просмотр; ни одна политика не создаётся и не меняется.",
   "zh-Hans": "共 {0} 行 QoS 策略。仅供查看；不会创建或更改任何策略。"
  },
+ "Windows leaves some Automatic template values empty. Select a named TCP template to see the settings Windows reports for it.": {
+  "es": "Windows deja vacíos algunos valores de la plantilla Automatic. Selecciona una plantilla TCP con nombre para ver la configuración que indica Windows.",
+  "ru": "Windows оставляет некоторые значения шаблона Automatic пустыми. Выберите именованный шаблон TCP, чтобы увидеть его параметры, предоставленные Windows.",
+  "zh-Hans": "Windows 会将 Automatic 模板的某些值留空。选择一个命名的 TCP 模板，即可查看 Windows 报告的设置。"
+ },
  "{0} TCP template row(s). Read-only values include local/group-policy sources and raw export fields.": {
   "es": "{0} fila(s) de plantillas TCP. Los valores de solo lectura incluyen los orígenes local/directiva de grupo y los campos de exportación en bruto.",
   "ru": "Строк шаблонов TCP: {0}. Значения только для чтения включают источники «локально/групповая политика» и исходные поля экспорта.",

@@ -58,6 +58,22 @@ public sealed class CapabilityArchiveTests
     }
 
     [Fact]
+    public void Rtl8168CollectorBufferLimitsAllowOnlyTheReportedRange()
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(
+            Path.Combine(ArchivePath(), "Realtek-GbE-1168.31.50.603.json")));
+        var driver = document.RootElement.GetProperty("driver").Deserialize<DriverInfo>(JsonOptions)!;
+        var capabilities = document.RootElement.GetProperty("capabilities")
+            .Deserialize<AdapterSettingCapability[]>(JsonOptions)!;
+        var receiveBuffers = Assert.Single(capabilities, item => item.Keyword == "*ReceiveBuffers");
+
+        Assert.Null(NicHardwareCompatibility.Restriction(receiveBuffers, driver));
+        receiveBuffers.Validate("512");
+        Assert.Throws<ArgumentOutOfRangeException>(() => receiveBuffers.Validate("513"));
+        Assert.NotNull(NicHardwareCompatibility.Restriction(receiveBuffers, driver with { Version = "1168.31.50.604" }));
+    }
+
+    [Fact]
     public void RawReportsAreProbeSnapshotsWithPersonalNetworkFieldsRedacted()
     {
         foreach (var path in Directory.GetFiles(Path.Combine(ArchivePath(), "reports"), "socktuner-probe-*.json"))

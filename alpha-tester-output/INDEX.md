@@ -20,6 +20,7 @@ default) that the tuning surface uses. Older probe reports may have only
 | Intel | Intel(R) Dual Band Wireless-AC 3168 | 19.51.38.2 | 19 | 19 | 10.0.26200.0 |
 | Intel | Intel(R) Ethernet Controller I226-V | 2.1.5.7 | 21 | 21 | 10.0.26200.0 |
 | MediaTek | MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz Wireless LAN Card | 3.6.0.1425 | 17 | 17 | 10.0.26300.0 |
+| MediaTek | MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card | 3.6.0.1425 | 0 | 17 | 10.0.26300 |
 | MediaTek | MediaTek Wi-Fi 7 MT7925 Wireless LAN Card | 5.7.0.4669 | 20 | — (not reported) | 10.0.26200.0 |
 | Realtek | Realtek 8852BE Wireless LAN WiFi 6 PCI-E NIC | 6001.15.157.0 | 11 | 11 | 10.0.26200.0 |
 | Realtek | Realtek 8852CE WiFi 6E PCI-E NIC | 6001.16.172.0 | 13 | — (not reported) | 10.0.26200.0 |
@@ -31,6 +32,7 @@ default) that the tuning surface uses. Older probe reports may have only
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.21.903.2024 | 30 | — (not reported) | 10.0.26200.0 |
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.31.50.603 | 30 | 30 | 10.0.26200.0 |
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 10.79.50.1003 | 33 | 33 | 10.0.26200.0 |
+| Realtek | Realtek PCIe GbE Family Controller | 1168.31.50.603 | 0 | 29 | 10.0.26300 |
 
 ## Virtual and filter adapters
 
@@ -43,7 +45,7 @@ Kept for completeness; these are not tuning targets.
 
 ## Coverage
 
-- 15 physical adapter model(s) across 4 vendor(s): ASIX, Intel, MediaTek, Realtek.
+- 17 physical adapter model(s) across 4 vendor(s): ASIX, Intel, MediaTek, Realtek.
 - 96 distinct NDIS keywords observed.
 
 ### Gaps worth filling
@@ -51,7 +53,7 @@ Kept for completeness; these are not tuning targets.
 Hardware with no report yet, roughly in order of how common it is among the target users:
 
 - Intel I219 and I225 (I226 is covered; I225 has known errata worth capturing)
-- Realtek RTL8111 (RTL8125 is covered)
+- Realtek RTL8111 (RTL8168 and RTL8125 are covered)
 - Killer / Qualcomm Atheros E2500 and E3100, common on gaming boards
 - Broadcom, and Aquantia/Marvell 2.5–10GbE
 - Intel AX200 / AX210 / BE200 Wi-Fi (AC 3168 is covered)
