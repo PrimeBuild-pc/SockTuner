@@ -1,4 +1,219 @@
 {
+ "Streaming and upload": {
+  "es": "Streaming y subida",
+  "ru": "Стриминг и отдача",
+  "zh-Hans": "直播与上传"
+ },
+ "Calls and remote work": {
+  "es": "Llamadas y teletrabajo",
+  "ru": "Звонки и удалённая работа",
+  "zh-Hans": "通话与远程办公"
+ },
+ "Driver-advertised power controls": {
+  "es": "Controles de energía anunciados por el controlador",
+  "ru": "Настройки питания, предоставленные драйвером",
+  "zh-Hans": "驱动程序提供的电源控制"
+ },
+ "Driver-advertised power controls, preserving wake-on-LAN. Interrupt moderation and offloads are left as they are; measure first and use the aggressive preset for an explicit experiment.": {
+  "es": "Usa los controles de energía anunciados por el controlador y conserva Wake-on-LAN. Deja intactas la moderación de interrupciones y las descargas de procesamiento. Mide primero y usa el ajuste agresivo si quieres experimentar.",
+  "ru": "Использует настройки питания драйвера и сохраняет Wake-on-LAN. Модерация прерываний и разгрузка остаются без изменений. Сначала проведите замеры и используйте агрессивный профиль для отдельного эксперимента.",
+  "zh-Hans": "使用驱动程序提供的电源控制，并保留 Wake-on-LAN。不更改中断调节和卸载设置。请先测量，再使用激进预设进行单独的实验。"
+ },
+ "Experimental latency trial: not fully tested on this hardware. Costs CPU, some peak throughput and idle power; measure before and after and roll back a regression. None of it moves the base RTT set by distance and route. Changes only things Windows or the driver reads: interrupt batching, receive coalescing, every adapter power-saving feature the driver advertises, the multimedia scheduler's network throttle. Wake-on-LAN is preserved. Deliberately untouched, because they do nothing useful on current Windows: TCP auto-tuning, timestamps, ECN, the 'reservable bandwidth' limit, Tcp1323Opts and GlobalMaxTcpWindowSize.": {
+  "es": "Prueba experimental de latencia, aún sin validar por completo en este hardware. Puede aumentar la carga de CPU y el consumo en reposo y reducir el rendimiento máximo. Mide antes y después y revierte si empeora. El RTT base depende de la distancia y la ruta. Cambia la agrupación de interrupciones y de segmentos recibidos, las funciones de ahorro que anuncia el adaptador y el límite de red del programador multimedia. Conserva Wake-on-LAN. No cambia el ajuste automático de TCP, las marcas de tiempo, ECN, el límite de ancho de banda reservable, Tcp1323Opts ni GlobalMaxTcpWindowSize.",
+  "ru": "Эксперимент по снижению задержки, не полностью проверенный на этом оборудовании. Может увеличить нагрузку ЦП и расход энергии в простое и снизить пиковую пропускную способность. Сравните замеры до и после и откатите ухудшения. Базовый RTT определяется расстоянием и маршрутом. Меняются пакетная обработка прерываний, объединение входящих сегментов, заявленные драйвером функции энергосбережения и ограничение сети планировщиком мультимедиа. Wake-on-LAN сохраняется. Автонастройка TCP, метки времени, ECN, предел резервируемой полосы, Tcp1323Opts и GlobalMaxTcpWindowSize не меняются.",
+  "zh-Hans": "实验性延迟测试，尚未在此硬件上充分验证。可能增加 CPU 开销和空闲功耗，并降低峰值吞吐量。请比较更改前后的测量结果，若性能下降则回滚。距离和路由决定的基础 RTT 不受影响。此预设更改中断批处理、接收段合并、驱动程序提供的节能功能和多媒体调度程序的网络限流。保留 Wake-on-LAN。不会更改 TCP 自动调节、时间戳、ECN、可保留带宽上限、Tcp1323Opts 或 GlobalMaxTcpWindowSize。"
+ },
+ "Sustained upload capacity first. Ping matters less than a queue that does not collapse, so the offloads that latency tuning switches off are deliberately left on.": {
+  "es": "Prioriza la capacidad de subida sostenida. Mantener estable la cola es más importante que el ping, así que las descargas de procesamiento que se desactivan al ajustar la latencia se dejan activadas.",
+  "ru": "Приоритет — устойчивая скорость отдачи. Стабильная очередь важнее пинга, поэтому функции разгрузки, отключаемые при настройке задержки, остаются включёнными.",
+  "zh-Hans": "优先考虑持续上传能力。队列稳定比低延迟更重要，因此保留延迟优化通常关闭的卸载功能。"
+ },
+ "Consistency first. A steady 40 ms beats an average of 20 ms that spikes, so this profile removes the idle power transitions (Ethernet and Wi-Fi) and leaves interrupt moderation adaptive.": {
+  "es": "Prioriza la estabilidad. Es preferible una latencia constante de 40 ms a una media de 20 ms con picos. Este perfil elimina las transiciones de ahorro en reposo de Ethernet y Wi-Fi y mantiene adaptativa la moderación de interrupciones.",
+  "ru": "Приоритет — стабильность. Постоянные 40 мс лучше средних 20 мс со скачками. Профиль устраняет переключения питания в простое для Ethernet и Wi-Fi и оставляет адаптивную модерацию прерываний.",
+  "zh-Hans": "优先考虑稳定性。稳定的 40 毫秒延迟比时有尖峰、平均 20 毫秒的延迟更好，因此此预设关闭以太网和 Wi-Fi 的空闲电源状态切换，并保留自适应中断调节。"
+ },
+ "Only supported power controls are proposed. Wake-on-LAN and legacy PnPCapabilities are preserved.": {
+  "es": "Solo se proponen controles de energía compatibles. Se conservan Wake-on-LAN y el ajuste heredado PnPCapabilities.",
+  "ru": "Предлагаются только поддерживаемые настройки питания. Wake-on-LAN и прежний параметр PnPCapabilities сохраняются.",
+  "zh-Hans": "仅建议受支持的电源控制。保留 Wake-on-LAN 和旧版 PnPCapabilities。"
+ },
+ "Energy-efficient Ethernet adds wake-up latency to the first packet after idle and destabilises the link on some switches.": {
+  "es": "Ethernet de eficiencia energética añade un retardo de activación al primer paquete tras el reposo y puede desestabilizar el enlace con algunos conmutadores.",
+  "ru": "Энергоэффективный Ethernet задерживает первый пакет после простоя и на некоторых коммутаторах нарушает стабильность соединения.",
+  "zh-Hans": "节能以太网会使空闲后的第一个数据包产生唤醒延迟，并可能导致某些交换机上的链路不稳定。"
+ },
+ "A suspended adapter must wake before it can send, which shows up as a spike on the first packet after a pause.": {
+  "es": "Un adaptador suspendido debe reactivarse antes de enviar y esto causa un pico de latencia en el primer paquete tras una pausa.",
+  "ru": "Приостановленный адаптер должен выйти из сна перед отправкой, поэтому задержка первого пакета после паузы возрастает.",
+  "zh-Hans": "挂起的适配器必须先唤醒才能发送，因此暂停后的第一个数据包会出现延迟尖峰。"
+ },
+ "On NetAdapterCx, restrict idle power-down to when the user is absent. Wake settings are preserved.": {
+  "es": "En NetAdapterCx, limita el ahorro en reposo a cuando el usuario esté ausente. Se conservan los ajustes de reactivación.",
+  "ru": "В NetAdapterCx энергосбережение в простое разрешено только в отсутствие пользователя. Настройки пробуждения сохраняются.",
+  "zh-Hans": "在 NetAdapterCx 上，仅在用户离开时允许空闲省电。保留唤醒设置。"
+ },
+ "Green Ethernet powers the PHY down on short or idle links and re-negotiates when traffic returns.": {
+  "es": "Green Ethernet apaga la capa física en enlaces cortos o inactivos y vuelve a negociar cuando se reanuda el tráfico.",
+  "ru": "Green Ethernet отключает PHY на коротких или простаивающих линиях и заново согласует связь при возобновлении трафика.",
+  "zh-Hans": "绿色以太网会在短距离或空闲链路上关闭 PHY，并在流量恢复时重新协商。"
+ },
+ "The driver's idle power-saving mode adds latency when traffic resumes.": {
+  "es": "El modo de ahorro en reposo del controlador añade latencia cuando se reanuda el tráfico.",
+  "ru": "Режим энергосбережения драйвера в простое увеличивает задержку при возобновлении трафика.",
+  "zh-Hans": "驱动程序的空闲节能模式会在流量恢复时增加延迟。"
+ },
+ "Realtek's extended EEE modes add the same wake-up delay as standard EEE.": {
+  "es": "Los modos EEE ampliados de Realtek añaden el mismo retardo de activación que EEE estándar.",
+  "ru": "Расширенные режимы EEE Realtek добавляют ту же задержку пробуждения, что и стандартный EEE.",
+  "zh-Hans": "Realtek 的扩展 EEE 模式会产生与标准 EEE 相同的唤醒延迟。"
+ },
+ "Gigabit Lite lowers the link rate to save power and renegotiates under load.": {
+  "es": "Gigabit Lite reduce la velocidad del enlace para ahorrar energía y vuelve a negociarla bajo carga.",
+  "ru": "Gigabit Lite снижает скорость линии для экономии энергии и заново согласует её под нагрузкой.",
+  "zh-Hans": "Gigabit Lite 会降低链路速率以节能，并在有负载时重新协商。"
+ },
+ "Wi-Fi power save lets the radio doze between beacons, so a packet can wait for the next wake-up.": {
+  "es": "El ahorro de energía de Wi-Fi permite que la radio duerma entre balizas, por lo que un paquete puede esperar hasta la siguiente reactivación.",
+  "ru": "Энергосбережение Wi-Fi позволяет радиомодулю засыпать между маяками, поэтому пакет может ждать следующего пробуждения.",
+  "zh-Hans": "Wi-Fi 节能可让无线电在信标之间休眠，因此数据包可能要等待下一次唤醒。"
+ },
+ "U-APSD batches downstream frames for a sleeping radio; off, the access point sends them as they arrive.": {
+  "es": "U-APSD agrupa las tramas descendentes mientras la radio duerme. Al desactivarlo, el punto de acceso las envía conforme llegan.",
+  "ru": "U-APSD накапливает входящие кадры, пока радиомодуль спит. При отключении точка доступа отправляет их сразу после получения.",
+  "zh-Hans": "U-APSD 为休眠的无线电集中缓存下行帧。关闭后，接入点会在收到帧时发送。"
+ },
+ "Automatic NIC power saving lowers the link state between bursts and pays for it on the next packet.": {
+  "es": "El ahorro automático del adaptador reduce el estado de energía del enlace entre ráfagas y retrasa el siguiente paquete.",
+  "ru": "Автоматическое энергосбережение адаптера снижает энергопотребление линии между всплесками трафика и задерживает следующий пакет.",
+  "zh-Hans": "网卡自动节能在流量间歇降低链路功耗，并使下一个数据包产生延迟。"
+ },
+ "Dynamic power gating switches parts of the controller off while idle; they must power back up first.": {
+  "es": "El control dinámico de alimentación apaga partes del controlador en reposo y estas deben volver a encenderse antes de usarse.",
+  "ru": "Динамическое отключение питания обесточивает части контроллера в простое, и сначала их нужно включить снова.",
+  "zh-Hans": "动态电源门控会在空闲时关闭控制器的一部分，使用前必须先重新供电。"
+ },
+ "Power gating while the link is up adds the same wake-up delay to the first packet after idle.": {
+  "es": "El control de alimentación con el enlace activo añade el mismo retardo de reactivación al primer paquete tras el reposo.",
+  "ru": "Отключение питания при активной линии добавляет такую же задержку пробуждения к первому пакету после простоя.",
+  "zh-Hans": "链路处于连接状态时使用电源门控，会给空闲后的第一个数据包带来同样的唤醒延迟。"
+ },
+ "Automatic power-save mode slows the controller when traffic is light.": {
+  "es": "El modo de ahorro automático ralentiza el controlador cuando hay poco tráfico.",
+  "ru": "Автоматический режим энергосбережения замедляет контроллер при малом трафике.",
+  "zh-Hans": "流量较少时，自动节能模式会降低控制器的运行速度。"
+ },
+ "Dropping the link speed on power-down makes the adapter renegotiate when it wakes.": {
+  "es": "Reducir la velocidad del enlace al entrar en reposo obliga al adaptador a renegociarla al reactivarse.",
+  "ru": "Снижение скорости линии при переходе в режим энергосбережения вынуждает адаптер заново согласовать её при пробуждении.",
+  "zh-Hans": "进入低功耗状态时降低链路速率，会使适配器在唤醒时重新协商速率。"
+ },
+ "Spatial-multiplexing power save drops to one receive chain when idle and needs time to wake the others.": {
+  "es": "El ahorro de energía de multiplexación espacial usa una sola cadena de recepción en reposo y tarda en reactivar las demás.",
+  "ru": "Энергосбережение пространственного мультиплексирования оставляет одну цепь приёма в простое, а остальные включаются с задержкой.",
+  "zh-Hans": "空间复用节能在空闲时只保留一条接收链路，唤醒其他链路需要时间。"
+ },
+ "Coalescing interrupts holds received packets back to batch them; off, each arrives as it lands.": {
+  "es": "Agrupar interrupciones retrasa los paquetes recibidos para procesarlos por lotes. Al desactivarlo se entregan conforme llegan.",
+  "ru": "Объединение прерываний задерживает полученные пакеты для пакетной обработки. При отключении пакеты передаются по мере поступления.",
+  "zh-Hans": "中断合并会暂缓收到的数据包，以便批量处理。关闭后，数据包到达时立即交付。"
+ },
+ "Receive segment coalescing adds receive-side delay to raise throughput.": {
+  "es": "La agrupación de segmentos recibidos añade latencia en la recepción para aumentar el rendimiento.",
+  "ru": "Объединение входящих сегментов увеличивает задержку приёма ради большей пропускной способности.",
+  "zh-Hans": "接收段合并通过增加接收端延迟来提高吞吐量。"
+ },
+ "Experimental: disable large-send offload and measure CPU, throughput and latency before keeping it.": {
+  "es": "Experimental: desactiva la descarga de envío de grandes segmentos y mide el uso de CPU, el rendimiento y la latencia antes de mantener el cambio.",
+  "ru": "Эксперимент: отключите разгрузку сегментации при отправке и измерьте нагрузку ЦП, пропускную способность и задержку, прежде чем сохранять изменение.",
+  "zh-Hans": "实验：禁用大型发送卸载，并在保留更改前测量 CPU 开销、吞吐量和延迟。"
+ },
+ "Synez template, not validated on this hardware: prevent vendor automatic gigabit power saving.": {
+  "es": "Plantilla Synez sin validar en este hardware: impide el ahorro de energía automático del modo Gigabit del fabricante.",
+  "ru": "Шаблон Synez, не проверенный на этом оборудовании: отключает автоматическое энергосбережение гигабитного режима от производителя.",
+  "zh-Hans": "Synez 模板，未经此硬件验证：阻止厂商提供的千兆自动节能。"
+ },
+ "Synez template, not validated on this hardware: disable the vendor ultra-low-power mode.": {
+  "es": "Plantilla Synez sin validar en este hardware: desactiva el modo de consumo ultrabajo del fabricante.",
+  "ru": "Шаблон Synez, не проверенный на этом оборудовании: отключает режим сверхнизкого энергопотребления производителя.",
+  "zh-Hans": "Synez 模板，未经此硬件验证：禁用厂商提供的超低功耗模式。"
+ },
+ "Synez template, not validated on this hardware: disable the vendor idle power-saving mode.": {
+  "es": "Plantilla Synez sin validar en este hardware: desactiva el modo de ahorro en reposo del fabricante.",
+  "ru": "Шаблон Synez, не проверенный на этом оборудовании: отключает режим энергосбережения производителя в простое.",
+  "zh-Hans": "Synez 模板，未经此硬件验证：禁用厂商提供的空闲节能模式。"
+ },
+ "Pause frames stop the sender rather than dropping one packet, which stalls everything behind it.": {
+  "es": "Las tramas de pausa detienen al emisor en vez de descartar un paquete, lo que retrasa todo el tráfico posterior.",
+  "ru": "Кадры паузы останавливают отправителя вместо потери одного пакета, задерживая весь последующий трафик.",
+  "zh-Hans": "暂停帧会停止发送端，而不是丢弃一个数据包，因此后续流量都会被阻塞。"
+ },
+ "At the lowest setting the radio stays on the access point it already has instead of scanning for a better one; a scan is a gap in data flow, and mid-match is the worst time for one.": {
+  "es": "En el nivel mínimo, la radio sigue conectada al punto de acceso actual en lugar de buscar otro mejor. El escaneo interrumpe el flujo de datos, algo especialmente molesto durante una partida.",
+  "ru": "При минимальном уровне радиомодуль остаётся на текущей точке доступа и не ищет более подходящую. Во время поиска передача данных прерывается, что особенно заметно в матче.",
+  "zh-Hans": "在最低设置下，无线电会保持连接到当前接入点，不扫描更好的接入点。扫描会使数据流短暂中断，在比赛中尤其明显。"
+ },
+ "The Windows-level switch for receive coalescing, so it holds even when the driver exposes no keyword.": {
+  "es": "Control de Windows para la agrupación de recepción, que funciona aunque el controlador no exponga esa palabra clave.",
+  "ru": "Переключатель объединения приёма на уровне Windows действует, даже если драйвер не предоставляет ключевое слово.",
+  "zh-Hans": "Windows 级别的接收合并开关，即使驱动程序未提供对应关键字也有效。"
+ },
+ "Coalescing raises sustained throughput and lowers CPU use on long transfers.": {
+  "es": "La agrupación aumenta el rendimiento sostenido y reduce el uso de CPU en transferencias largas.",
+  "ru": "Объединение повышает устойчивую пропускную способность и снижает нагрузку ЦП при длительной передаче.",
+  "zh-Hans": "合并功能会提高持续吞吐量，并减少长时间传输时的 CPU 使用率。"
+ },
+ "Large-send offload moves segmentation to the adapter on sustained uploads.": {
+  "es": "La descarga de envío de grandes segmentos delega la segmentación al adaptador durante subidas prolongadas.",
+  "ru": "При длительной отдаче разгрузка сегментации при отправке переносит её на адаптер.",
+  "zh-Hans": "长时间上传时，大型发送卸载会将分段操作交给适配器。"
+ },
+ "Pause frames turn one congested moment into a stall for every stream.": {
+  "es": "Las tramas de pausa convierten un instante de congestión en una interrupción para todos los flujos.",
+  "ru": "Кадры паузы превращают короткий затор в остановку всех потоков.",
+  "zh-Hans": "暂停帧会使短暂拥塞阻塞所有数据流。"
+ },
+ "{0}: not advertised by this driver": {
+  "es": "{0}: este controlador no anuncia el ajuste",
+  "ru": "{0}: драйвер не предоставляет параметр",
+  "zh-Hans": "{0}：此驱动程序未公布该设置"
+ },
+ "{0}: driver does not offer the value {1}": {
+  "es": "{0}: el controlador no ofrece el valor {1}",
+  "ru": "{0}: драйвер не предлагает значение {1}",
+  "zh-Hans": "{0}：驱动程序未提供值 {1}"
+ },
+ "{0}: driver labels {1} as \"{2}\", which is not a wording this profile trusts": {
+  "es": "{0}: el controlador etiqueta {1} como «{2}» y el perfil no reconoce esa descripción",
+  "ru": "{0}: драйвер помечает {1} как «{2}», и профиль не распознаёт это описание",
+  "zh-Hans": "{0}：驱动程序将 {1} 标为“{2}”，此预设无法确认该标签的含义"
+ },
+ "{0}: not offered by this Windows build": {
+  "es": "{0}: no disponible en esta compilación de Windows",
+  "ru": "{0}: параметр отсутствует в этой сборке Windows",
+  "zh-Hans": "{0}：此 Windows 版本未提供该设置"
+ },
+ "Apply the {0} profile": {
+  "es": "Aplicar el perfil {0}",
+  "ru": "Применить профиль «{0}»",
+  "zh-Hans": "应用“{0}”预设"
+ },
+ "Nothing to change: this adapter already matches the profile, or advertises none of the properties it uses.": {
+  "es": "No hay cambios: este adaptador ya coincide con el perfil o no anuncia ninguna de las propiedades que utiliza.",
+  "ru": "Изменений нет: адаптер уже соответствует профилю или не предоставляет используемые им параметры.",
+  "zh-Hans": "无需更改：此适配器已符合预设，或未公布预设使用的任何属性。"
+ },
+ "Skipped — {0}.": {
+  "es": "Omitido: {0}.",
+  "ru": "Пропущено: {0}.",
+  "zh-Hans": "已跳过：{0}。"
+ },
+ "Re-run the same diagnostic profile against the same endpoint under the same load condition and compare the two runs. A profile that does not show up in the comparison did nothing worth keeping.": {
+  "es": "Repite el mismo diagnóstico con el mismo destino y la misma carga y compara ambas mediciones. Si no se observa una mejora, no merece la pena conservar el perfil.",
+  "ru": "Повторите тот же профиль диагностики для того же узла при той же нагрузке и сравните результаты. Если улучшения нет, сохранять профиль нет смысла.",
+  "zh-Hans": "使用同一诊断配置，在相同负载下对相同终点重新测量，再比较两次运行结果。如果未观察到改善，就没有必要保留该预设。"
+ },
  "UDP quality": {
   "es": "Calidad UDP",
   "ru": "Качество UDP",

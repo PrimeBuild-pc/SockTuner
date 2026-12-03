@@ -187,9 +187,11 @@ public partial class TuningPlanView : UserControl
 
     private void UseCase_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        // The first sentence says what the preset is for; the full trade-off is in the plan's own columns.
-        if (UseCaseComboBox.SelectedItem is UseCaseProfile profile)
-            UseCaseDescriptionText.Text = Loc.T(profile.Weights[..(profile.Weights.IndexOf(". ", StringComparison.Ordinal) + 1)]);
+        if (UseCaseComboBox.SelectedItem is not UseCaseProfile profile) return;
+        var description = Loc.T(profile.Weights);
+        var end = description.IndexOf(". ", StringComparison.Ordinal);
+        if (end < 0) end = description.IndexOf('。');
+        UseCaseDescriptionText.Text = end < 0 ? description : description[..(end + 1)];
     }
 
     /// <summary>
@@ -219,7 +221,7 @@ public partial class TuningPlanView : UserControl
             }
 
             var accepted = Propose(action.Changes);
-            SetStatus(Loc.F($"{accepted} change(s) from {profile.DisplayName} are in the plan. Review the preview, then press Apply.")
+            SetStatus(Loc.F($"{accepted} change(s) from {profile.LocalizedDisplayName} are in the plan. Review the preview, then press Apply.")
                 + (SelectedAdapterIsUnverified ? " " + Loc.T("Generic preset: this adapter is not verified.") : string.Empty));
             await PreviewAsync();
         }

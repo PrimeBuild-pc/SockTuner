@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using SockTuner.Models;
 using SockTuner.Services.Diagnosis;
@@ -40,6 +41,7 @@ public sealed record UseCaseProfile(
     IReadOnlyList<GlobalTarget>? Global = null,
     bool Experimental = false)
 {
+    public string LocalizedDisplayName => Loc.T(DisplayName);
     public IReadOnlyList<GlobalTarget> GlobalTargets => Global ?? [];
 }
 
@@ -168,8 +170,13 @@ public static class UseCaseProfiles
         Guid adapterId,
         IReadOnlyList<AdapterSettingCapability> capabilities,
         IReadOnlyList<GlobalSettingCapability>? globals = null,
-        bool wireless = false)
+        bool wireless = false,
+        bool localizeText = false)
     {
+        string Text(string value) => localizeText ? Loc.T(value) : value;
+        string Format(FormattableString value) =>
+            string.Format(CultureInfo.CurrentCulture, Text(value.Format), value.GetArguments());
+
         var changes = new List<ChangeRequest>();
         var source = profile.Experimental ? ChangeSource.ExperimentalProfile : ChangeSource.Profile;
         var applied = new List<string>();
@@ -187,13 +194,13 @@ public static class UseCaseProfiles
             if (capability is null)
             {
                 // A vendor keyword is expected to be absent on most drivers; only a standard one is worth reporting.
-                if (target.DisplayMustMatch is null) skipped.Add($"{target.Keyword}: not advertised by this driver");
+                if (target.DisplayMustMatch is null) skipped.Add(Format($"{target.Keyword}: not advertised by this driver"));
                 continue;
             }
 
             if (target.DisplayMustMatch is null && !capability.IsStandardKeyword)
             {
-                skipped.Add($"{target.Keyword}: not advertised by this driver");
+                skipped.Add(Format($"{target.Keyword}: not advertised by this driver"));
                 continue;
             }
 
@@ -202,14 +209,14 @@ public static class UseCaseProfiles
             var choice = capability.Choices.FirstOrDefault(item => string.Equals(item.RegistryValue, target.Value, StringComparison.Ordinal));
             if (choice is null)
             {
-                skipped.Add($"{target.Keyword}: driver does not offer the value {target.Value}");
+                skipped.Add(Format($"{target.Keyword}: driver does not offer the value {target.Value}"));
                 continue;
             }
 
             if (target.DisplayMustMatch is { } wording
                 && !Regex.IsMatch(choice.DisplayValue.Trim(), wording, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
             {
-                skipped.Add($"{target.Keyword}: driver labels {target.Value} as \"{choice.DisplayValue}\", which is not a wording this profile trusts");
+                skipped.Add(Format($"{target.Keyword}: driver labels {target.Value} as \"{choice.DisplayValue}\", which is not a wording this profile trusts"));
                 continue;
             }
 
@@ -217,7 +224,7 @@ public static class UseCaseProfiles
             if (!already.Add(capability.Keyword)) continue;
 
             changes.Add(new ChangeRequest(capability.SettingId, adapterId.ToString(), target.Value, source));
-            applied.Add($"{capability.DisplayName} → {choice.DisplayValue}: {target.Reason}");
+            applied.Add($"{capability.DisplayName} → {choice.DisplayValue}: {Text(target.Reason)}");
         }
 
         foreach (var target in profile.GlobalTargets)
@@ -227,13 +234,13 @@ public static class UseCaseProfiles
                 && string.Equals(item.Property, target.Property, StringComparison.OrdinalIgnoreCase));
             if (global is null || !global.Choices.Any(item => string.Equals(item.RegistryValue, target.Value, StringComparison.Ordinal)))
             {
-                skipped.Add($"{target.Property}: not offered by this Windows build");
+                skipped.Add(Format($"{target.Property}: not offered by this Windows build"));
                 continue;
             }
 
             if (string.Equals(global.CurrentValue, target.Value, StringComparison.Ordinal)) continue;
             changes.Add(new ChangeRequest(global.SettingId, global.InstanceKey, target.Value, source));
-            applied.Add($"{global.DisplayName} → {global.DisplayFor(target.Value)}: {target.Reason}");
+            applied.Add($"{global.DisplayName} → {global.DisplayFor(target.Value)}: {Text(target.Reason)}");
         }
 
         foreach (var change in profile.System) applied.Add($"{change.SettingId} → {change.ProposedValue}");
@@ -241,17 +248,17 @@ public static class UseCaseProfiles
 
         return new RemediationAction(
             $"profile.{profile.Id}",
-            $"Apply the {profile.DisplayName} profile",
+            Format($"Apply the {Text(profile.DisplayName)} profile"),
             NetworkSegment.LocalNicDriver,
             // The values are a judgement about what this machine is for, so the profile is never
             // applied without the user choosing it.
             ResponsibilityAssigner.Assign(NetworkSegment.LocalNicDriver, LocalControl.RequiresChoice),
             changes,
             applied.Count == 0
-                ? "Nothing to change: this adapter already matches the profile, or advertises none of the properties it uses."
+                ? Text("Nothing to change: this adapter already matches the profile, or advertises none of the properties it uses.")
                 : string.Join(" ", applied),
-            profile.Weights + (skipped.Count == 0 ? string.Empty : " Skipped — " + string.Join("; ", skipped) + "."),
-            "Re-run the same diagnostic profile against the same endpoint under the same load condition and compare the "
-                + "two runs. A profile that does not show up in the comparison did nothing worth keeping.");
+            Text(profile.Weights) + (skipped.Count == 0 ? string.Empty : " " + Format($"Skipped — {string.Join("; ", skipped)}.")),
+            Text("Re-run the same diagnostic profile against the same endpoint under the same load condition and compare the "
+                + "two runs. A profile that does not show up in the comparison did nothing worth keeping."));
     }
 }
