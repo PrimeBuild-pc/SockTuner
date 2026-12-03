@@ -353,6 +353,11 @@ public partial class MainWindow : Window
         TcpSettingSummaryText.Text = snapshot.TcpSettingInventoryError is null
             ? Loc.F($"{snapshot.TcpSettings?.Count ?? 0} TCP template row(s). Read-only values include local/group-policy sources and raw export fields.")
             : Loc.F($"TCP setting inventory partial: {snapshot.TcpSettingInventoryError}");
+        if (snapshot.TcpSettings?.Any(template => template.SettingName.Equals("Automatic", StringComparison.OrdinalIgnoreCase)
+                && template.CongestionProvider is null && template.AutoTuningLevelLocal is null) == true)
+        {
+            TcpSettingSummaryText.Text += " " + Loc.T("Windows leaves some Automatic template values empty. Select a named TCP template to see the settings Windows reports for it.");
+        }
         QosPoliciesGrid.ItemsSource = snapshot.QosPolicies ?? [];
         QosPolicySummaryText.Text = snapshot.QosPolicyInventoryError is null
             ? Loc.F($"{snapshot.QosPolicies?.Count ?? 0} QoS policy row(s). Inspection only; no policy is created or changed.")

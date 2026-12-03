@@ -186,8 +186,9 @@ writes. The list is regenerated from the [capability archive](alpha-tester-outpu
 | ASIX | AX88179 USB 3.0 Gigabit Ethernet | 1.18.19.1128 |
 | Intel | Ethernet Controller I226-V | 2.1.5.7 |
 | Intel | Dual Band Wireless-AC 3168 | 19.51.38.2 |
-| MediaTek | Wi-Fi 6E MT7922 (RZ616) | 3.6.0.1425 |
+| MediaTek | Wi-Fi 6E MT7922 (including RZ616) | 3.6.0.1425 |
 | MediaTek | Wi-Fi 7 MT7925 | 5.7.0.4669 |
+| Realtek | PCIe GbE Family Controller (RTL8168) | 1168.31.50.603 |
 | Realtek | PCIe 2.5GbE Family Controller (RTL8125) | 10.79.50.1003, 1125.20.729.2024, 1125.21.903.2024, 1125.27.50.919, 1125.31.50.603 |
 | Realtek | Gaming 2.5GbE Family Controller | 1125.20.729.2024, 1125.28.20.1224 |
 | Realtek | 8852BE Wi-Fi 6 | 6001.15.157.0 |
