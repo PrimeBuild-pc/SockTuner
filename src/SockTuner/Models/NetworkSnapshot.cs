@@ -325,12 +325,26 @@ public sealed record TcpSettingInfo(
     byte? ScalingHeuristics,
     byte? Timestamps)
 {
-    public string AutoTuningDisplay =>
+    /// <summary>
+    /// Windows returns the Automatic template with every field empty: it only selects Internet or
+    /// Datacenter per connection, and those rows carry the values (seen on builds 26200 and 26300).
+    /// </summary>
+    public bool NoValuesReported =>
+        AutomaticUseCustom is null && AutoTuningLevelEffective is null && AutoTuningLevelGroupPolicy is null
+        && AutoTuningLevelLocal is null && CongestionProvider is null && CwndRestart is null && DelayedAckFrequency is null
+        && DelayedAckTimeout is null && DynamicPortRangeStartPort is null && DynamicPortRangeNumberOfPorts is null
+        && EcnCapability is null && ForceWindowScaling is null && InitialCongestionWindow is null && InitialRto is null
+        && MaxSynRetransmissions is null && MemoryPressureProtection is null && MinRto is null
+        && NonSackRttResiliency is null && ScalingHeuristics is null && Timestamps is null;
+
+    public const string NotReported = "Not reported by Windows";
+
+    public string AutoTuningDisplay => NoValuesReported ? NotReported :
         $"{FormatAutoTuning(AutoTuningLevelLocal)} ({FormatAutoTuningSource(AutoTuningLevelEffective)}; policy {FormatAutoTuningPolicy(AutoTuningLevelGroupPolicy)})";
-    public string CongestionDisplay => FormatCongestionProvider(CongestionProvider);
-    public string AutomaticUseCustomDisplay => FormatSwitch(AutomaticUseCustom);
-    public string EcnDisplay => FormatSwitch(EcnCapability);
-    public string TimestampsDisplay => Timestamps switch
+    public string CongestionDisplay => NoValuesReported ? NotReported : FormatCongestionProvider(CongestionProvider);
+    public string AutomaticUseCustomDisplay => NoValuesReported ? NotReported : FormatSwitch(AutomaticUseCustom);
+    public string EcnDisplay => NoValuesReported ? NotReported : FormatSwitch(EcnCapability);
+    public string TimestampsDisplay => NoValuesReported ? NotReported : Timestamps switch
     {
         null => "Unavailable",
         0 => "Disabled",
@@ -338,15 +352,15 @@ public sealed record TcpSettingInfo(
         2 => "Allowed",
         _ => $"Value {Timestamps}"
     };
-    public string DynamicPortRangeDisplay => (DynamicPortRangeStartPort, DynamicPortRangeNumberOfPorts) switch
+    public string DynamicPortRangeDisplay => NoValuesReported ? NotReported : (DynamicPortRangeStartPort, DynamicPortRangeNumberOfPorts) switch
     {
         ({ } start, { } count) when count > 0 => $"{start}–{start + count - 1} ({count} ports)",
         ({ } start, 0) => $"No ports (start {start})",
         _ => "Unavailable"
     };
-    public string TimingDisplay =>
+    public string TimingDisplay => NoValuesReported ? NotReported :
         $"Initial RTO {FormatMilliseconds(InitialRto)}; minimum RTO {FormatMilliseconds(MinRto)}; delayed ACK timeout {FormatMilliseconds(DelayedAckTimeout)}; frequency {FormatNumber(DelayedAckFrequency)}";
-    public string OtherFlagsDisplay =>
+    public string OtherFlagsDisplay => NoValuesReported ? NotReported :
         $"Window scaling {FormatSwitch(ForceWindowScaling)}; heuristics {FormatSwitch(ScalingHeuristics)}; memory pressure {FormatMemoryPressure(MemoryPressureProtection)}; non-SACK RTT {FormatSwitch(NonSackRttResiliency)}; cwnd restart {FormatSwitch(CwndRestart)}";
 
     public static string FormatAutoTuning(byte? value) => value switch

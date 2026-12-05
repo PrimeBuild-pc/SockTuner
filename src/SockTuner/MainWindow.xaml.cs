@@ -352,6 +352,9 @@ public partial class MainWindow : Window
         TcpSettingsGrid.ItemsSource = snapshot.TcpSettings ?? [];
         TcpSettingSummaryText.Text = snapshot.TcpSettingInventoryError is null
             ? Loc.F($"{snapshot.TcpSettings?.Count ?? 0} TCP template row(s). Read-only values include local/group-policy sources and raw export fields.")
+                + (snapshot.TcpSettings?.Where(setting => setting.NoValuesReported).Select(setting => setting.SettingName).ToArray() is { Length: > 0 } empty
+                    ? " " + Loc.F($"Windows reports no values for {string.Join(", ", empty)}: it only chooses Internet or Datacenter for each connection, and those rows show the values in use.")
+                    : "")
             : Loc.F($"TCP setting inventory partial: {snapshot.TcpSettingInventoryError}");
         QosPoliciesGrid.ItemsSource = snapshot.QosPolicies ?? [];
         QosPolicySummaryText.Text = snapshot.QosPolicyInventoryError is null
