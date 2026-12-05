@@ -168,7 +168,8 @@ def build(extra_sources, write=True):
                     "osVersion": system.get("version"),
                     "sourceReport": archive_name,
                 },
-                "adapter": {k: v for k, v in adapter.items() if k != "ndisProperties"},
+                "adapter": {k: ([without_gating(c) for c in v] if k == "capabilities" else v)
+                            for k, v in adapter.items() if k != "ndisProperties"},
                 "ndisProperties": ndis,
                 "capabilities": caps,
             }
