@@ -25,6 +25,7 @@ default) that the tuning surface uses. Older probe reports may have only
 | Realtek | Realtek 8852CE WiFi 6E PCI-E NIC | 6001.16.172.0 | 13 | — (not reported) | 10.0.26200.0 |
 | Realtek | Realtek 8922AE WiFi 7 PCI-E NIC | 6102.24.146.0 | 12 | 12 | 10.0.26200.0 |
 | Realtek | Realtek Gaming 2.5GbE Family Controller | 1125.20.729.2024 | 28 | — (not reported) | 10.0.26200.0 |
+| Realtek | Realtek Gaming 2.5GbE Family Controller | 10.73.815.2024 | 31 | 31 | 10.0.26200.0 |
 | Realtek | Realtek Gaming 2.5GbE Family Controller | 1125.28.20.1224 | 28 | — (not reported) | 10.0.26200.0 |
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.27.50.919 | 30 | 30 | 10.0.26300.0 |
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.20.729.2024 | 30 | 30 | 10.0.26200.0 |
@@ -43,7 +44,7 @@ Kept for completeness; these are not tuning targets.
 
 ## Coverage
 
-- 15 physical adapter model(s) across 4 vendor(s): ASIX, Intel, MediaTek, Realtek.
+- 16 physical adapter model(s) across 4 vendor(s): ASIX, Intel, MediaTek, Realtek.
 - 96 distinct NDIS keywords observed.
 
 ### Gaps worth filling

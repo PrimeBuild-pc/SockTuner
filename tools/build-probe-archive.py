@@ -23,6 +23,26 @@ REPORTS = os.path.join(ARCHIVE, "reports")
 VENDOR_BY_PCI = {"8086": "Intel", "10EC": "Realtek", "14C3": "MediaTek", "1969": "Qualcomm-Atheros"}
 VIRTUAL_VENDORS = ("Hyper-V", "TAP-Windows", "Microsoft")
 CLASSIFICATION_FIELDS = ("areas", "risk", "tradeOff", "rejected", "areasDisplay", "riskBadge", "evidence")
+# Write gating that the reporting app derived from its own verified-adapter list and live inventory
+# (WindowsAdapterCapabilityInventory). The app recomputes it, so archiving it would only record that the
+# model was not verified yet in the release that made the report.
+GATING_FIELDS = ("writeRestriction", "canWrite", "unverifiedHardwareTemplate")
+TEMPLATE_NOTE = (" Experimental template: not fully tested on this hardware/driver. Live values are validated;"
+                 " measure before/after and use rollback if worse.")
+
+
+def without_gating(capability):
+    """The driver constraints and catalog classification of a capability, without the reporter's gating."""
+    if not any(field in capability for field in GATING_FIELDS):
+        return capability
+    clean = {k: v for k, v in capability.items() if k not in GATING_FIELDS}
+    if clean.get("tradeOff", "").endswith(TEMPLATE_NOTE):
+        clean["tradeOff"] = clean["tradeOff"][:-len(TEMPLATE_NOTE)]
+    # Same rule as AdapterSettingCapability.Evidence once nothing restricts the write.
+    clean["evidence"] = ("Blocked" if clean.get("rejected")
+                         else "DriverAdvertised" if clean.get("isStandardKeyword") else "Experimental")
+    return clean
+
 
 
 def vendor_of(desc, component_id):
@@ -123,7 +143,7 @@ def build(extra_sources, write=True):
             reported_capabilities = adapter.get("capabilities") or caps_by_desc.get(adapter["description"], [])
             for capability in reported_capabilities:
                 if capability["keyword"] not in seen_keywords:
-                    caps.append(capability)
+                    caps.append(without_gating(capability))
                     seen_keywords.add(capability["keyword"])
             if not ndis and not caps:
                 continue
