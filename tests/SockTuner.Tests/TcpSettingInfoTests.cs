@@ -31,6 +31,29 @@ public sealed class TcpSettingInfoTests
     }
 
     [Fact]
+    public void AutomaticTemplateWithNoValuesSaysWindowsDoesNotReportThem()
+    {
+        // Get-NetTCPSetting -SettingName Automatic on build 26200 returns every field empty.
+        var automatic = Setting() with { SettingName = "Automatic" };
+
+        Assert.True(automatic.NoValuesReported);
+        Assert.All(
+            new[] { automatic.AutoTuningDisplay, automatic.CongestionDisplay, automatic.EcnDisplay, automatic.TimestampsDisplay,
+                automatic.DynamicPortRangeDisplay, automatic.TimingDisplay, automatic.OtherFlagsDisplay, automatic.AutomaticUseCustomDisplay },
+            text => Assert.Equal(TcpSettingInfo.NotReported, text));
+    }
+
+    [Fact]
+    public void OneReportedValueKeepsTheNormalDisplays()
+    {
+        var internet = Setting() with { SettingName = "Internet", CongestionProvider = 5 };
+
+        Assert.False(internet.NoValuesReported);
+        Assert.Equal("CUBIC", internet.CongestionDisplay);
+        Assert.Equal("Unavailable", internet.EcnDisplay);
+    }
+
+    [Fact]
     public void Displays_IncludePolicySourcePortsAndTiming()
     {
         var setting = Setting() with
