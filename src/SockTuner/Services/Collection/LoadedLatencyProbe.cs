@@ -62,8 +62,9 @@ public sealed class LoadedLatencyProbe
         {
             await Task.Delay(warmUp, cancellationToken);
             var loaded = await _latency(profile, cancellationToken);
+            var coveredSamples = !load.IsCompleted;
             await stopLoad.CancelAsync();
-            return new LoadedLatencyResult(direction, idle, loaded, await load);
+            return new LoadedLatencyResult(direction, idle, loaded, await load) { LoadCoveredSamples = coveredSamples };
         }
         finally
         {

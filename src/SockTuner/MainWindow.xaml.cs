@@ -96,7 +96,12 @@ public partial class MainWindow : Window
         TuningPlan.ReportAdapterRequested += (_, _) => Preferences.CreateCompatibilityReport();
         Preferences.StatusChanged += (_, text) => StatusText.Text = text;
         Throughput.StatusChanged += (_, text) => StatusText.Text = text;
-        Throughput.BusyChanged += (_, busy) => SetBusy(busy);
+        Throughput.BusyChanged += (_, busy) =>
+        {
+            _throughputRunning = busy;
+            SetBusy(busy);
+            UpdateMeasurementWriteGuards();
+        };
         Throughput.CurrentGame = () => DiagnosticGameComboBox.SelectedItem as GameProfile;
         Throughput.RecommendationsRequested += async (_, _) =>
         {
@@ -420,6 +425,8 @@ public partial class MainWindow : Window
         _lastReport = null;
         SetDiagnosticBusy(true);
         ClearDiagnosticResults("Running…");
+        MatchStateText.Text = Loc.F($"Measuring {target}…");
+        GuidedLocationText.Text = Loc.T("Checking the network path…");
         DiagnosticRunSummaryText.Text = Loc.F($"{profile.DisplayName}: resolving {target}, then collecting {profile.SampleCount} concurrent samples per endpoint…");
         DashboardNetworkSummaryText.Text = Loc.F($"Live measurement of {target}; charts update only while this diagnostic runs.");
         ShowDashboardLatency(ProbeStatistics.Calculate("Game endpoint", target, []), live: true);
@@ -539,6 +546,8 @@ public partial class MainWindow : Window
             }
 
             _lastReport = report;
+            ShowMatchResult(report);
+            ShowGuidedDiagnosis(report);
             FindingsGrid.ItemsSource = report.Findings;
             DiagnosisSummaryText.Text = AutomaticDiagnosisSummary.Build(report);
             if (report.Interface!.AdapterId is null) DiagnosisInterfaceText.Text = report.Interface.Detail;
@@ -558,6 +567,8 @@ public partial class MainWindow : Window
         catch (OperationCanceledException)
         {
             ClearDiagnosticResults("Canceled");
+            MatchStateText.Text = Loc.T("Measurement cancelled.");
+            GuidedLocationText.Text = MatchStateText.Text;
             DiagnosticRunSummaryText.Text = Loc.F($"Diagnosis for {target} canceled. Partial samples were discarded.");
             DashboardNetworkSummaryText.Text = Loc.T("Diagnosis canceled; partial chart samples were discarded.");
             ShowDashboardLatency(ProbeStatistics.Calculate("Game endpoint", target, []), live: false);
@@ -567,6 +578,8 @@ public partial class MainWindow : Window
         catch (Exception exception)
         {
             ClearDiagnosticResults("Failed");
+            MatchStateText.Text = Loc.T("Measurement failed.");
+            GuidedLocationText.Text = MatchStateText.Text;
             DiagnosticRunSummaryText.Text = Loc.F($"Diagnosis for {target} failed: {exception.Message}");
             DashboardNetworkSummaryText.Text = Loc.F($"Network quality measurement failed: {exception.Message}");
             ShowDashboardLatency(ProbeStatistics.Calculate("Game endpoint", target, []), live: false);
@@ -614,18 +627,26 @@ public partial class MainWindow : Window
 
     private void UpdateMeasurementWriteGuards()
     {
-        var measuring = _diagnosticRunning || _udpQualityRunning;
+        var measuring = _diagnosticRunning || _udpQualityRunning || _throughputRunning;
         TuningPlan.IsEnabled = Recommendations.IsEnabled = DnsResolvers.IsEnabled = Interfaces.IsEnabled
             = InterruptAffinity.IsEnabled = HostDiagnostics.IsEnabled = !measuring;
         QuickCheckButton.IsEnabled = QuickPresetButton.IsEnabled = QuickRestartButton.IsEnabled
             = RunDiagnosticButton.IsEnabled = !measuring;
         UndoLastChangeButton.IsEnabled = !measuring && TuningPlan.CanUndoLastChange;
         ReRunDiagnosticButton.IsEnabled = !measuring && _baselineBeforeApply is not null;
-        UdpQuality.IsEnabled = !_diagnosticRunning;
+        UdpQuality.IsEnabled = !_diagnosticRunning && !_throughputRunning;
+        Throughput.IsEnabled = !_diagnosticRunning && !_udpQualityRunning;
+        FindMatchButton.IsEnabled = ImportMatchButton.IsEnabled = !measuring;
+        MatchCandidates.IsEnabled = !measuring;
+        OpenLagRecommendationsButton.IsEnabled = !measuring && _lastReport is not null;
+        GuidedCompareButton.IsEnabled = ReRunDiagnosticButton.IsEnabled;
     }
 
     private void ClearDiagnosticResults(string value)
     {
+        MatchMetricsText.Text = string.Empty;
+        GuidedNextText.Text = string.Empty;
+        _guidedAssessment = null;
         DiagnosisSummaryText.Text = value;
         DiagnosisInterfaceText.Text = value;
         _lastCheckAt = null;
@@ -704,6 +725,7 @@ public partial class MainWindow : Window
             lines.AddRange(assessment.Contradicting.Select(item => "• " + item));
         }
 
+        _guidedAssessment = assessment;
         BottleneckResultText.Text = string.Join(Environment.NewLine, lines);
 
         var topology = TopologyAnalyzer.Analyze(new TopologyInput(
@@ -811,7 +833,7 @@ public partial class MainWindow : Window
         }
 
         _baselineBeforeApply = report;
-        ReRunDiagnosticButton.IsEnabled = true;
+        GuidedCompareButton.IsEnabled = ReRunDiagnosticButton.IsEnabled = true;
         ClearBaselineButton.IsEnabled = true;
         VerificationGrid.ItemsSource = null;
         VerificationHeadlineText.Text = Loc.T("Baseline captured");
@@ -824,7 +846,7 @@ public partial class MainWindow : Window
     private void ClearBaseline_Click(object sender, RoutedEventArgs e)
     {
         _baselineBeforeApply = null;
-        ReRunDiagnosticButton.IsEnabled = false;
+        GuidedCompareButton.IsEnabled = ReRunDiagnosticButton.IsEnabled = false;
         ClearBaselineButton.IsEnabled = false;
         VerificationGrid.ItemsSource = null;
         VerificationHeadlineText.Text = Loc.T("No baseline yet.");
@@ -929,6 +951,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void ImportGameReport_Click(object sender, RoutedEventArgs e)
     {
+        if (!RunDiagnosticButton.IsEnabled) return;
         var dialog = new OpenFileDialog
         {
             Title = Loc.T("Import a capture report"),
@@ -978,8 +1001,10 @@ public partial class MainWindow : Window
     {
         if (_importedReport?.DiagnosticTarget is not { } target) return;
 
+        if (System.Net.IPAddress.TryParse(_importedReport.RemoteAddress, out var address)) target = address.ToString();
         DiagnosticTargetText.Text = target;
-        if (!string.IsNullOrWhiteSpace(_importedReport.RemotePort)) DiagnosticPortText.Text = _importedReport.RemotePort;
+        DiagnosticPortText.Text = string.Empty;
+        ShowMatchTarget(target, _importedReport.RemotePort, _importedReport.RegionHint);
         Throughput.UseLatencyTarget(target);
         var tick = SelectImportedTickRate(_importedReport);
         StatusText.Text = Loc.F($"Diagnosis target set to {target} from the imported report.{tick} Nothing has been measured yet.");

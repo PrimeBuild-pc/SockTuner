@@ -370,11 +370,35 @@
                     <StackPanel>
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
+                                <TextBlock Text="Match server" FontSize="24" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="MatchStateText" Text="No match server detected. Join a match and find a connection, import a capture, or enter a known endpoint below."
+                                           AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock x:Name="MatchRegionText" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                <TextBlock x:Name="MatchMetricsText" TextWrapping="Wrap" FontSize="16" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                                <WrapPanel Margin="0,12,0,0">
+                                    <Button x:Name="FindMatchButton" Content="Find connections" Click="FindMatchConnections_Click" Margin="0,0,8,6"/>
+                                    <Button x:Name="ImportMatchButton" Content="Import capture…" Click="ImportMatch_Click" Margin="0,0,8,6"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="MatchSearchText" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap"/>
+                                <Expander x:Name="MatchCandidates" Header="Connection details" Margin="0,6,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Windows lists established TCP connections by process. Select the match endpoint if you recognize it. For UDP, import a game capture."
+                                                   TextWrapping="Wrap" Margin="0,8,0,6"/>
+                                        <ComboBox x:Name="MatchConnections" AutomationProperties.Name="Detected TCP connections"/>
+                                        <Button Content="Use selected connection" Click="UseMatchConnection_Click" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                                    </StackPanel>
+                                </Expander>
+                                <TextBlock Text="RTT, jitter and loss come from ICMP probes. A server may ignore these probes while the game still works."
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <StackPanel>
                                 <WrapPanel>
                                 <StackPanel Width="260" Margin="0,0,12,12">
                                     <TextBlock Text="ENDPOINT" Style="{StaticResource FieldLabelText}"/>
                                     <TextBox x:Name="DiagnosticTargetText" Margin="0,6,0,0" Style="{StaticResource PlaceholderBox}"
-                                             Tag="Host name or IP"
+                                             TextChanged="DiagnosticTarget_Changed" Tag="Host name or IP"
                                              ToolTip="The game server or regional endpoint to measure. A host name or an IP address."
                                              AutomationProperties.Name="Game or regional endpoint"/>
                                 </StackPanel>
@@ -427,6 +451,20 @@
 
                         <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                             <StackPanel>
+                                <TextBlock Text="Find and verify the cause of lag" FontSize="20" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="GuidedLocationText" Text="Run the complete check to see where latency or loss first appears."
+                                           AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock x:Name="GuidedNextText" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <WrapPanel Margin="0,10,0,0">
+                                    <Button x:Name="OpenLagRecommendationsButton" Content="Review recommendations" Click="OpenLagRecommendations_Click"
+                                            IsEnabled="False" Margin="0,0,8,6"/>
+                                    <Button Content="Check latency under load" Click="OpenLagLoad_Click" Margin="0,0,8,6"/>
+                                    <Button x:Name="GuidedCompareButton" Content="Verify applied change" Click="OpenLagComparison_Click" IsEnabled="False" Margin="0,0,8,6"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <StackPanel>
                                 <TextBlock Text="Playable?" FontSize="20" FontWeight="SemiBold"/>
                                 <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,12"
                                                 ToolTip="The same measurement means different things to different games. A server updating 128 times a second cannot place an input that arrives 10 ms out of position, while one updating 20 times a second will not notice it — so the jitter limits here are derived from the selected tick rate rather than chosen, and the verdict is the worst of the three numbers, never their average."/>
@@ -450,12 +488,12 @@
                             </StackPanel>
                         </Border>
 
-                        <Expander Header="More tools: compare, import, monitor" Margin="0,12,0,0" HorizontalAlignment="Stretch"
+                        <Expander x:Name="MoreDiagnosticTools" Header="More tools: compare, import, monitor" Margin="0,12,0,0" HorizontalAlignment="Stretch"
                                   AutomationProperties.Name="More diagnostic tools">
                             <StackPanel>
                         <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                             <StackPanel>
-                                <Grid>
+                                <Grid x:Name="VerificationActions">
                                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel>
                                         <TextBlock Text="Did the change help?" FontSize="18" FontWeight="SemiBold"/>

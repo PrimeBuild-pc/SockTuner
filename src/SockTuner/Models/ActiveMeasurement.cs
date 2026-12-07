@@ -62,6 +62,13 @@ public sealed record LoadedLatencyResult(
     ProbeStatistics Loaded,
     ThroughputResult Load)
 {
+    public bool LoadCoveredSamples { get; init; } = true;
+
+    // The test stops its transfer by design once the loaded samples are collected.
+    public string LoadSummary => (LoadCoveredSamples && Load.BitsPerSecond > 0
+        ? Load with { Completed = true }
+        : Load).Summary;
+
     /// <summary>
     /// Median rather than average: a handful of very large samples would otherwise decide the grade
     /// on their own, and the queue depth is what the typical packet actually meets.
@@ -77,7 +84,7 @@ public sealed record LoadedLatencyResult(
     public double LossIncreasePercent => Loaded.LossPercent - Idle.LossPercent;
 
     public string Summary => LatencyIncreaseMs is { } increase
-        ? $"{Direction}: idle {Idle.MedianMs:0.0} ms → loaded {Loaded.MedianMs:0.0} ms (+{increase:0.0} ms) at {Load.Summary}"
+        ? $"{Direction}: idle {Idle.MedianMs:0.0} ms → loaded {Loaded.MedianMs:0.0} ms ({increase:+0.0;-0.0;0.0} ms) at {LoadSummary}"
         : $"{Direction}: not measurable ({Idle.Summary} / {Loaded.Summary})";
 }
 

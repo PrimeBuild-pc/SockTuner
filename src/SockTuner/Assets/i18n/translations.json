@@ -4765,5 +4765,340 @@
   "es": "Windows no devuelve valores para {0}: solo elige Internet o Datacenter para cada conexión, y esas filas muestran los valores en uso.",
   "ru": "Windows не сообщает значений для {0}: он лишь выбирает Internet или Datacenter для каждого подключения, а действующие значения показаны в этих строках.",
   "zh-Hans": "Windows 未报告 {0} 的任何值：它只为每个连接选择 Internet 或 Datacenter，这两行显示实际使用的值。"
+ },
+ "Match server": {
+  "es": "Servidor de partida",
+  "ru": "Сервер матча",
+  "zh-Hans": "对局服务器"
+ },
+ "No match server detected. Join a match and find a connection, import a capture, or enter a known endpoint below.": {
+  "es": "No se detectó ningún servidor de partida. Entra en una partida y busca una conexión, importa una captura o escribe un destino conocido abajo.",
+  "ru": "Сервер матча не обнаружен. Войдите в матч и найдите соединение, импортируйте захват или укажите известный адрес ниже.",
+  "zh-Hans": "未检测到对局服务器。请加入对局并查找连接、导入抓包，或在下方输入已知端点。"
+ },
+ "Find connections": {
+  "es": "Buscar conexiones",
+  "ru": "Найти соединения",
+  "zh-Hans": "查找连接"
+ },
+ "Import capture…": {
+  "es": "Importar captura…",
+  "ru": "Импортировать захват…",
+  "zh-Hans": "导入抓包…"
+ },
+ "Connection details": {
+  "es": "Detalles de la conexión",
+  "ru": "Сведения о соединении",
+  "zh-Hans": "连接详情"
+ },
+ "Windows lists established TCP connections by process. Select the match endpoint if you recognize it. For UDP, import a game capture.": {
+  "es": "Windows enumera las conexiones TCP establecidas por proceso. Selecciona el destino de la partida si lo reconoces. Para UDP, importa una captura del juego.",
+  "ru": "Windows показывает установленные TCP-соединения по процессам. Выберите адрес матча, если он вам известен. Для UDP импортируйте захват игры.",
+  "zh-Hans": "Windows 按进程列出已建立的 TCP 连接。若能辨认对局端点，请选择它。对于 UDP，请导入游戏抓包。"
+ },
+ "Detected TCP connections": {
+  "es": "Conexiones TCP detectadas",
+  "ru": "Обнаруженные TCP-соединения",
+  "zh-Hans": "检测到的 TCP 连接"
+ },
+ "Use selected connection": {
+  "es": "Usar la conexión seleccionada",
+  "ru": "Использовать выбранное соединение",
+  "zh-Hans": "使用所选连接"
+ },
+ "RTT, jitter and loss come from ICMP probes. A server may ignore these probes while the game still works.": {
+  "es": "El RTT, la variación y la pérdida proceden de sondas ICMP. El servidor puede ignorar las sondas y seguir aceptando partidas.",
+  "ru": "RTT, джиттер и потери измеряются пробами ICMP. Сервер может игнорировать пробы, даже если игра работает.",
+  "zh-Hans": "RTT、抖动和丢包来自 ICMP 探测。服务器可能忽略这些探测，但游戏仍能正常运行。"
+ },
+ "Find and verify the cause of lag": {
+  "es": "Localizar y comprobar la causa del lag",
+  "ru": "Найти и проверить причину задержек",
+  "zh-Hans": "定位并验证卡顿原因"
+ },
+ "Run the complete check to see where latency or loss first appears.": {
+  "es": "Ejecuta la comprobación completa para ver dónde aparece primero la latencia o la pérdida.",
+  "ru": "Запустите полную проверку, чтобы выяснить, где впервые появляются задержка или потери.",
+  "zh-Hans": "运行完整检查，查看延迟或丢包最先出现在哪里。"
+ },
+ "Review recommendations": {
+  "es": "Revisar recomendaciones",
+  "ru": "Просмотреть рекомендации",
+  "zh-Hans": "查看建议"
+ },
+ "Check latency under load": {
+  "es": "Comprobar la latencia con carga",
+  "ru": "Проверить задержку под нагрузкой",
+  "zh-Hans": "检查负载下的延迟"
+ },
+ "Verify applied change": {
+  "es": "Verificar el cambio aplicado",
+  "ru": "Проверить применённое изменение",
+  "zh-Hans": "验证已应用的更改"
+ },
+ "The Windows connection inventory is incomplete.": {
+  "es": "El inventario de conexiones de Windows está incompleto.",
+  "ru": "Список соединений Windows неполон.",
+  "zh-Hans": "Windows 连接列表不完整。"
+ },
+ "No remote TCP connections detected.": {
+  "es": "No se detectaron conexiones TCP remotas.",
+  "ru": "Удалённые TCP-соединения не обнаружены.",
+  "zh-Hans": "未检测到远程 TCP 连接。"
+ },
+ "Select the connection used by the match.": {
+  "es": "Selecciona la conexión que usa la partida.",
+  "ru": "Выберите соединение, используемое матчем.",
+  "zh-Hans": "选择对局使用的连接。"
+ },
+ "No match server was found in the capture.": {
+  "es": "La captura no contiene un servidor de partida.",
+  "ru": "В захвате не найден сервер матча.",
+  "zh-Hans": "抓包中未找到对局服务器。"
+ },
+ "Target entered: {0}. Measure to check reachability.": {
+  "es": "Destino introducido: {0}. Mide para comprobar si es accesible.",
+  "ru": "Указан адрес {0}. Запустите измерение, чтобы проверить доступность.",
+  "zh-Hans": "已输入目标 {0}。请运行测量以检查可达性。"
+ },
+ "Selected connection: {0}": {
+  "es": "Conexión seleccionada: {0}",
+  "ru": "Выбранное соединение: {0}",
+  "zh-Hans": "所选连接：{0}"
+ },
+ "Estimated region (from capture): {0}": {
+  "es": "Región estimada (de la captura): {0}",
+  "ru": "Предполагаемый регион (из захвата): {0}",
+  "zh-Hans": "估算地区（来自抓包）：{0}"
+ },
+ "Estimated region unavailable.": {
+  "es": "Región estimada no disponible.",
+  "ru": "Предполагаемый регион неизвестен.",
+  "zh-Hans": "无法估算地区。"
+ },
+ "No active network detected.": {
+  "es": "No se detectó ninguna red activa.",
+  "ru": "Активная сеть не обнаружена.",
+  "zh-Hans": "未检测到活动网络。"
+ },
+ "Could not resolve {0}.": {
+  "es": "No se pudo resolver {0}.",
+  "ru": "Не удалось разрешить адрес {0}.",
+  "zh-Hans": "无法解析 {0}。"
+ },
+ "No ICMP reply from {0}.": {
+  "es": "Sin respuesta ICMP de {0}.",
+  "ru": "Нет ответа ICMP от {0}.",
+  "zh-Hans": "{0} 未响应 ICMP。"
+ },
+ "Measured endpoint: {0}": {
+  "es": "Destino medido: {0}",
+  "ru": "Измеренный адрес: {0}",
+  "zh-Hans": "已测量端点：{0}"
+ },
+ "Median RTT {0} · Jitter {1} · Probe loss {2:0.#}%": {
+  "es": "RTT mediano {0} · Variación {1} · Pérdida de sondas {2:0.#} %",
+  "ru": "Медиана RTT {0} · Джиттер {1} · Потери проб {2:0.#} %",
+  "zh-Hans": "RTT 中位数 {0} · 抖动 {1} · 探测丢包率 {2:0.#}%"
+ },
+ "{0:0.0} ms": {
+  "es": "{0:0.0} ms",
+  "ru": "{0:0.0} мс",
+  "zh-Hans": "{0:0.0} 毫秒"
+ },
+ "Unavailable": {
+  "es": "No disponible",
+  "ru": "Недоступно",
+  "zh-Hans": "不可用"
+ },
+ "Measuring {0}…": {
+  "es": "Midiendo {0}…",
+  "ru": "Измерение {0}…",
+  "zh-Hans": "正在测量 {0}…"
+ },
+ "Checking the network path…": {
+  "es": "Comprobando la ruta de red…",
+  "ru": "Проверка сетевого маршрута…",
+  "zh-Hans": "正在检查网络路径…"
+ },
+ "This run did not isolate a location for the lag.": {
+  "es": "Esta prueba no pudo localizar el origen del lag.",
+  "ru": "Проверка не позволила локализовать источник задержек.",
+  "zh-Hans": "本次检查未能定位卡顿位置。"
+ },
+ "Likely location: {0}": {
+  "es": "Ubicación probable: {0}",
+  "ru": "Вероятное место: {0}",
+  "zh-Hans": "可能位置：{0}"
+ },
+ "This PC or network adapter": {
+  "es": "Este PC o su adaptador de red",
+  "ru": "Этот компьютер или сетевой адаптер",
+  "zh-Hans": "此电脑或网络适配器"
+ },
+ "A driver on this PC": {
+  "es": "Un controlador de este PC",
+  "ru": "Драйвер на этом компьютере",
+  "zh-Hans": "此电脑上的驱动程序"
+ },
+ "Local network": {
+  "es": "Red local",
+  "ru": "Локальная сеть",
+  "zh-Hans": "本地网络"
+ },
+ "Router or access link": {
+  "es": "Router o enlace de acceso",
+  "ru": "Маршрутизатор или линия доступа",
+  "zh-Hans": "路由器或接入链路"
+ },
+ "Provider network": {
+  "es": "Red del proveedor",
+  "ru": "Сеть провайдера",
+  "zh-Hans": "运营商网络"
+ },
+ "Upstream network path": {
+  "es": "Tramo ascendente de la red",
+  "ru": "Маршрут во внешней сети",
+  "zh-Hans": "上游网络路径"
+ },
+ "Remote endpoint or region": {
+  "es": "Destino remoto o región",
+  "ru": "Удалённый адрес или регион",
+  "zh-Hans": "远程端点或地区"
+ },
+ "Review the recommendations. After a local change, repeat the check to measure its effect. Use Tuning plan to roll back.": {
+  "es": "Revisa las recomendaciones. Si haces un cambio local, repite la prueba para medir su efecto. Usa el plan de ajustes para revertirlo.",
+  "ru": "Проверьте рекомендации. После локального изменения повторите измерение, чтобы оценить эффект. Для отмены используйте план настройки.",
+  "zh-Hans": "查看建议。本地更改后重复检查以测量效果。使用调优方案回滚。"
+ },
+ "Compare another endpoint or network and repeat at the same time of day before escalating.": {
+  "es": "Compara con otro destino o red y repite a la misma hora antes de comunicar el problema.",
+  "ru": "Сравните с другим адресом или сетью и повторите проверку в то же время суток, прежде чем сообщать о проблеме.",
+  "zh-Hans": "上报问题前，请与另一个端点或网络对比，并在同一时段重复检查。"
+ },
+ "Check the endpoint and try another reachable target to distinguish an offline network from ICMP silence.": {
+  "es": "Comprueba el destino y prueba con otro accesible para distinguir una red sin conexión de la falta de respuesta ICMP.",
+  "ru": "Проверьте адрес и попробуйте другой доступный узел, чтобы отличить сбой сети от отсутствия ответа ICMP.",
+  "zh-Hans": "检查端点并试用另一个可达目标，以区分网络离线和 ICMP 无响应。"
+ },
+ "If lag appears during downloads or uploads, check latency under load.": {
+  "es": "Si el lag aparece durante descargas o subidas, comprueba la latencia con carga.",
+  "ru": "Если задержки возникают при загрузке или отдаче, измерьте задержку под нагрузкой.",
+  "zh-Hans": "如果下载或上传时出现卡顿，请检查负载下的延迟。"
+ },
+ "Verify router SQM": {
+  "es": "Verificar SQM del router",
+  "ru": "Проверить SQM маршрутизатора",
+  "zh-Hans": "验证路由器 SQM"
+ },
+ "Measure before changing the router. Save the result, check the router’s Smart Queue Management setting, then repeat with the same network and traffic.": {
+  "es": "Mide antes de cambiar el router. Guarda el resultado, revisa la gestión inteligente de colas (SQM) y repite en la misma red con el mismo tráfico.",
+  "ru": "Проведите измерение до изменения настроек. Сохраните результат, проверьте параметры SQM и повторите тест в той же сети с тем же трафиком.",
+  "zh-Hans": "更改路由器前先测量。保存结果，检查路由器的智能队列管理（SQM）设置，然后在相同网络和流量条件下重测。"
+ },
+ "Save SQM baseline": {
+  "es": "Guardar referencia SQM",
+  "ru": "Сохранить исходное измерение SQM",
+  "zh-Hans": "保存 SQM 基线"
+ },
+ "Repeat and compare SQM": {
+  "es": "Repetir y comparar SQM",
+  "ru": "Повторить измерение и сравнить SQM",
+  "zh-Hans": "重测并比较 SQM"
+ },
+ "Detailed router settings": {
+  "es": "Configuración detallada del router",
+  "ru": "Подробные настройки маршрутизатора",
+  "zh-Hans": "路由器详细设置"
+ },
+ "Enter an HTTP or HTTPS throughput URL.": {
+  "es": "Introduce una URL HTTP o HTTPS para la transferencia.",
+  "ru": "Укажите URL для передачи данных по HTTP или HTTPS.",
+  "zh-Hans": "请输入用于吞吐量测试的 HTTP 或 HTTPS URL。"
+ },
+ "The latency target did not resolve.": {
+  "es": "No se pudo resolver el destino de latencia.",
+  "ru": "Не удалось разрешить адрес для измерения задержки.",
+  "zh-Hans": "无法解析延迟测试目标。"
+ },
+ "P95 idle {0:0.0} ms · P95 under load {1:0.0} ms": {
+  "es": "P95 en reposo {0:0.0} ms · P95 con carga {1:0.0} ms",
+  "ru": "P95 без нагрузки {0:0.0} мс · P95 под нагрузкой {1:0.0} мс",
+  "zh-Hans": "空闲 P95 {0:0.0} 毫秒 · 负载下 P95 {1:0.0} 毫秒"
+ },
+ "The idle and loaded phases could not be compared.": {
+  "es": "No se pudieron comparar las fases en reposo y con carga.",
+  "ru": "Не удалось сравнить результаты без нагрузки и под нагрузкой.",
+  "zh-Hans": "无法比较空闲和负载阶段。"
+ },
+ "Repeat on the same connection with a quiet baseline, a responsive latency target and a sustained transfer.": {
+  "es": "Repite en la misma conexión, con poco tráfico de fondo, un destino que responda y una transferencia sostenida.",
+  "ru": "Повторите в той же сети с низким фоновым трафиком, отвечающим узлом и непрерывной передачей.",
+  "zh-Hans": "请在同一连接上重试，保持低背景流量，选择会响应的延迟目标和可持续的传输。"
+ },
+ "Baseline saved. After changing SQM, repeat in the same direction with the same network and background traffic.": {
+  "es": "Referencia guardada. Después de cambiar SQM, repite en la misma dirección, red y condiciones de tráfico de fondo.",
+  "ru": "Исходное измерение сохранено. После изменения SQM повторите тест в том же направлении, в той же сети и с тем же фоновым трафиком.",
+  "zh-Hans": "基线已保存。更改 SQM 后，请在同一网络和背景流量条件下按相同方向重测。"
+ },
+ "Keep the same network, router uplink, Wi-Fi position and background traffic. Repeat the transfer now?": {
+  "es": "Mantén la misma red, conexión WAN, ubicación Wi-Fi y tráfico de fondo. ¿Quieres repetir la transferencia ahora?",
+  "ru": "Сохраните ту же сеть, внешнее подключение маршрутизатора, положение в зоне Wi-Fi и фоновый трафик. Повторить передачу сейчас?",
+  "zh-Hans": "请保持相同的网络、路由器上行链路、Wi-Fi 测试位置和背景流量。现在重复传输吗？"
+ },
+ "Repeat under the same conditions": {
+  "es": "Repetir en las mismas condiciones",
+  "ru": "Повтор в тех же условиях",
+  "zh-Hans": "在相同条件下重测"
+ },
+ "Try the other direction if lag persists. Save this result if you want to test a router change.": {
+  "es": "Si el lag persiste, prueba en la otra dirección. Guarda este resultado si vas a probar un cambio en el router.",
+  "ru": "Если задержки сохраняются, проверьте другое направление. Сохраните этот результат, если хотите проверить изменение настроек маршрутизатора.",
+  "zh-Hans": "如果卡顿持续，请测试另一方向。若要验证路由器更改，请保存此结果。"
+ },
+ "Check for Smart Queue Management on the router that handles the bottleneck. Save the baseline, record the old router settings and change one setting at a time.": {
+  "es": "Busca la gestión inteligente de colas en el router del cuello de botella. Guarda la referencia y la configuración anterior, y cambia un ajuste cada vez.",
+  "ru": "Проверьте наличие SQM на маршрутизаторе в точке перегрузки. Сохраните исходный результат и старые настройки, затем меняйте по одному параметру.",
+  "zh-Hans": "检查瓶颈所在的路由器是否支持智能队列管理。保存基线并记录原设置，每次仅更改一项。"
+ },
+ "On routers that offer CAKE, use {0} as a starting limit for the measured direction.": {
+  "es": "Si el router admite CAKE, usa {0} como límite inicial para la dirección medida.",
+  "ru": "Если маршрутизатор поддерживает CAKE, используйте {0} как начальный предел в измеренном направлении.",
+  "zh-Hans": "如果路由器支持 CAKE，请将 {0} 作为该测试方向的初始限速。"
+ },
+ "With OpenWrt, select CAKE and piece_of_cake.qos on the WAN interface. Configure overhead for your access technology.": {
+  "es": "En OpenWrt, selecciona CAKE y piece_of_cake.qos en la interfaz WAN. Configura la sobrecarga según la tecnología de acceso.",
+  "ru": "В OpenWrt выберите CAKE и piece_of_cake.qos для интерфейса WAN. Укажите накладные расходы своей технологии доступа.",
+  "zh-Hans": "在 OpenWrt 上，请为 WAN 接口选择 CAKE 和 piece_of_cake.qos，并根据接入技术配置开销。"
+ },
+ "Repeat the test. If p95 under load stays high, lower the limit in small steps and check the throughput each time.": {
+  "es": "Repite la prueba. Si el p95 con carga sigue alto, baja el límite poco a poco y comprueba el caudal cada vez.",
+  "ru": "Повторите тест. Если P95 под нагрузкой остаётся высоким, снижайте лимит небольшими шагами и каждый раз проверяйте пропускную способность.",
+  "zh-Hans": "请重测。如果负载下的 P95 仍然偏高，请小幅降低限速，并在每次调整后检查吞吐量。"
+ },
+ "Comparison unavailable. Both runs need usable samples, the same network route and a sustained transfer.": {
+  "es": "Comparación no disponible. Las dos pruebas necesitan muestras válidas, la misma ruta de red y una transferencia sostenida.",
+  "ru": "Сравнение недоступно. Для обоих измерений нужны пригодные выборки, тот же сетевой маршрут и непрерывная передача.",
+  "zh-Hans": "无法比较。两次测量都需要可用样本、相同网络路由和持续传输。"
+ },
+ "P95 idle: {0:0.0} → {1:0.0} ms ({2:+0.0;-0.0;0.0} ms).": {
+  "es": "P95 en reposo: {0:0.0} → {1:0.0} ms ({2:+0.0;-0.0;0.0} ms).",
+  "ru": "P95 без нагрузки: {0:0.0} → {1:0.0} мс ({2:+0.0;-0.0;0.0} мс).",
+  "zh-Hans": "空闲 P95：{0:0.0} → {1:0.0} 毫秒（{2:+0.0;-0.0;0.0} 毫秒）。"
+ },
+ "P95 under load: {0:0.0} → {1:0.0} ms ({2:+0.0;-0.0;0.0} ms).": {
+  "es": "P95 con carga: {0:0.0} → {1:0.0} ms ({2:+0.0;-0.0;0.0} ms).",
+  "ru": "P95 под нагрузкой: {0:0.0} → {1:0.0} мс ({2:+0.0;-0.0;0.0} мс).",
+  "zh-Hans": "负载下 P95：{0:0.0} → {1:0.0} 毫秒（{2:+0.0;-0.0;0.0} 毫秒）。"
+ },
+ "Throughput: {0} → {1}.": {
+  "es": "Caudal: {0} → {1}.",
+  "ru": "Пропускная способность: {0} → {1}.",
+  "zh-Hans": "吞吐量：{0} → {1}。"
+ },
+ "Repeat before keeping the change. Check whether loaded latency fell and whether the throughput trade-off is acceptable.": {
+  "es": "Repite antes de conservar el cambio. Comprueba si bajó la latencia con carga y si el caudal resultante es aceptable.",
+  "ru": "Перед сохранением изменения повторите тест. Проверьте, снизилась ли задержка под нагрузкой и устраивает ли вас пропускная способность.",
+  "zh-Hans": "保留更改前请再次测试，确认负载下延迟是否下降，以及吞吐量变化是否可以接受。"
  }
 }

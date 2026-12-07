@@ -97,12 +97,12 @@ public static class LoadedLatencyAnalyzer
                 ["The latency target has to answer during both phases; a target that blocks ICMP cannot be graded."]);
         }
 
-        if (result.Load.BitsPerSecond <= 0)
+        if (result.Load.BitsPerSecond <= 0 || !result.LoadCoveredSamples)
         {
             return Inconclusive(
-                "The load never established, so nothing was placed under load",
+                "The transfer did not sustain load through the measurement",
                 [result.Load.Summary],
-                ["Without a transfer, the second measurement is a second idle measurement."]);
+                ["Use a transfer endpoint that can sustain load throughout the second phase."]);
         }
 
         var grade = Grade(increase);
@@ -122,11 +122,6 @@ public static class LoadedLatencyAnalyzer
         }
 
         var contradicting = new List<string>();
-        if (!result.Load.Completed)
-        {
-            contradicting.Add("The transfer was stopped before its full window, so the link may not have been fully loaded.");
-        }
-
         if (grade is BufferbloatGrade.APlus or BufferbloatGrade.A)
         {
             return new BottleneckAssessment(
@@ -153,6 +148,11 @@ public static class LoadedLatencyAnalyzer
             supporting.ToArray(),
             contradicting.ToArray());
     }
+
+    public static bool CanComparePhases(LoadedLatencyResult result) =>
+        result.LoadCoveredSamples && result.Load.BitsPerSecond > 0
+        && result.Idle.Received >= 10 && result.Loaded.Received >= 10
+        && result.Idle.P95Ms.HasValue && result.Loaded.P95Ms.HasValue;
 
     public static string Display(BufferbloatGrade grade) => grade == BufferbloatGrade.APlus ? "A+" : grade.ToString();
 
