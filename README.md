@@ -23,8 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Download the latest beta" src="https://img.shields.io/badge/Download-latest%20beta%20for%20Windows-2ea44f?style=for-the-badge&amp;logo=windows&amp;logoColor=white" height="44"></a><br>
-  <sub>Opens the releases page. The newest beta is at the top: download <code>SockTuner-&lt;version&gt;-win-x64.zip</code> under <b>Assets</b>.</sub>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Download the latest beta" src="https://img.shields.io/badge/Download-latest%20beta%20for%20Windows-2ea44f?style=plastic&amp;logo=windows&amp;logoColor=white" height="36"></a>
 </p>
 
 <p align="center">
