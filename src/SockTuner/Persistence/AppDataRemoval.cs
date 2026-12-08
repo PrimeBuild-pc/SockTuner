@@ -13,7 +13,7 @@ public static class AppDataRemoval
 {
     /// <summary>Files the release archive ships next to SockTuner.exe; nothing else there is ours.</summary>
     internal static readonly string[] PackageFiles =
-        ["SockTuner.exe", "RELEASE-NOTES.md", "CHANGELOG.md", "LICENSE", @"UdpResponder\SockTuner.UdpResponder.exe", @"UdpResponder\README.md"];
+        ["SockTuner.exe", "RELEASE-NOTES.md", "CHANGELOG.md", "LICENSE", "UNSIGNED-BUILD.txt", @"UdpResponder\SockTuner.UdpResponder.exe", @"UdpResponder\README.md"];
 
     internal static string PublisherDirectory { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PrimeBuild");
