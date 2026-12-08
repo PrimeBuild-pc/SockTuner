@@ -4,7 +4,11 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
         <StackPanel>
             <Border Style="{StaticResource Card}">
-                <WrapPanel>
+                <StackPanel>
+                    <TextBlock Text="Verify router SQM" FontSize="24" FontWeight="SemiBold"/>
+                    <TextBlock Text="Measure before changing the router. Save the result, check the router’s Smart Queue Management setting, then repeat with the same network and traffic."
+                               TextWrapping="Wrap" Margin="0,6,0,10"/>
+                    <WrapPanel>
                     <StackPanel Width="250" Margin="0,0,12,12">
                         <TextBlock Text="THROUGHPUT ENDPOINT" Style="{StaticResource FieldLabelText}"/>
                         <TextBox x:Name="ThroughputEndpointText" Margin="0,6,0,0" Style="{StaticResource PlaceholderBox}"
@@ -35,7 +39,17 @@
                             VerticalAlignment="Bottom" Margin="0,0,8,12" Style="{StaticResource PrimaryButton}"/>
                     <Button x:Name="CancelThroughputButton" Content="Cancel" ContentTemplate="{StaticResource IconContent}" Tag="&#xE711;" Click="CancelThroughput_Click"
                             VerticalAlignment="Bottom" Margin="0,0,0,12" IsEnabled="False"/>
-                </WrapPanel>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button x:Name="SaveSqmBaselineButton" Content="Save SQM baseline" Click="SaveSqmBaseline_Click" IsEnabled="False" Margin="0,0,8,6"/>
+                        <Button x:Name="RepeatSqmButton" Content="Repeat and compare SQM" Click="RepeatSqm_Click" IsEnabled="False" Margin="0,0,8,6"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="SqmGuidanceText" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    <TextBlock x:Name="SqmComparisonText" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    <Expander x:Name="SqmDetails" Header="Detailed router settings" Visibility="Collapsed" Margin="0,6,0,0">
+                        <TextBlock x:Name="SqmInstructionsText" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    </Expander>
+                </StackPanel>
             </Border>
 
             <ContentControl Style="{StaticResource InfoBar}" Margin="0,12,0,0"

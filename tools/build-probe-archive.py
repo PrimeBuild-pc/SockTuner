@@ -20,7 +20,16 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCHIVE = os.path.join(ROOT, "alpha-tester-output")
 REPORTS = os.path.join(ARCHIVE, "reports")
-VENDOR_BY_PCI = {"8086": "Intel", "10EC": "Realtek", "14C3": "MediaTek", "1969": "Qualcomm-Atheros"}
+VENDOR_BY_PCI = {
+    "10EC": "Realtek",
+    "11AB": "Marvell",
+    "14C3": "MediaTek",
+    "14E4": "Broadcom",
+    "168C": "Qualcomm-Atheros",
+    "1969": "Qualcomm-Atheros",
+    "1D6A": "Marvell",
+    "8086": "Intel",
+}
 VIRTUAL_VENDORS = ("Hyper-V", "TAP-Windows", "Microsoft")
 CLASSIFICATION_FIELDS = ("areas", "risk", "tradeOff", "rejected", "areasDisplay", "riskBadge", "evidence")
 # Write gating that the reporting app derived from its own verified-adapter list and live inventory
@@ -104,14 +113,24 @@ def load_archive_entries():
 
 
 def preserve_characterisations(entries, previous_entries):
-    """Keep reviewed catalog metadata when an older raw report still says 'uncharacterised'."""
+    """Reuse reviewed keyword metadata for reports without classifications."""
+    catalog = {
+        capability["keyword"].casefold(): capability
+        for entry in previous_entries.values() if not entry["isVirtual"]
+        for capability in entry["capabilities"]
+        if "tradeOff" in capability and "not yet characterised" not in capability["tradeOff"]
+    }
     for key, entry in entries.items():
         previous = previous_entries.get(key, {})
         old_caps = {item["keyword"].casefold(): item for item in previous.get("capabilities", [])}
         for capability in entry["capabilities"]:
-            if "not yet characterised" not in capability.get("tradeOff", ""):
+            keyword = capability["keyword"].casefold()
+            if "tradeOff" not in capability:
+                old = catalog.get(keyword)
+            elif "not yet characterised" in capability["tradeOff"]:
+                old = old_caps.get(keyword)
+            else:
                 continue
-            old = old_caps.get(capability["keyword"].casefold())
             if not old or "not yet characterised" in old.get("tradeOff", ""):
                 continue
             for field in CLASSIFICATION_FIELDS:
@@ -143,6 +162,10 @@ def build(extra_sources, write=True):
             reported_capabilities = adapter.get("capabilities") or caps_by_desc.get(adapter["description"], [])
             for capability in reported_capabilities:
                 if capability["keyword"] not in seen_keywords:
+                    choices = capability["choices"]
+                    if (report.get("toolVersion") == "collector-script-1.0" and len(choices) == 1
+                            and choices[0]["registryValue"] == choices[0]["displayValue"] == ""):
+                        capability = {**capability, "choices": []}
                     caps.append(without_gating(capability))
                     seen_keywords.add(capability["keyword"])
             if not ndis and not caps:
@@ -254,7 +277,7 @@ def render_index(entries):
         "Hardware with no report yet, roughly in order of how common it is among the target users:",
         "",
         "- Intel I219 and I225 (I226 is covered; I225 has known errata worth capturing)",
-        "- Realtek RTL8111 (RTL8125 is covered)",
+        "- Realtek RTL8111 (RTL8168 and RTL8125 are covered)",
         "- Killer / Qualcomm Atheros E2500 and E3100, common on gaming boards",
         "- Broadcom, and Aquantia/Marvell 2.5–10GbE",
         "- Intel AX200 / AX210 / BE200 Wi-Fi (AC 3168 is covered)",

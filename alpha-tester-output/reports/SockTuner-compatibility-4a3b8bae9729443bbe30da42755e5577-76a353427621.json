@@ -1,0 +1,1383 @@
+{
+    "schemaVersion":  1,
+    "reportType":  "socktuner.compatibility",
+    "toolVersion":  "collector-script-1.0",
+    "redacted":  true,
+    "privacy":  {
+                    "persistentDeviceIdentifiers":  false,
+                    "networkAddresses":  false,
+                    "exactTimestamps":  false,
+                    "userPaths":  false,
+                    "currentSettingValues":  false
+                },
+    "system":  {
+                   "operatingSystem":  "Microsoft Windows 11 Pro",
+                   "version":  "10.0.26300"
+               },
+    "adapters":  [
+                     {
+                         "id":  "00000000-0000-0000-0000-000000000001",
+                         "name":  "Adapter 1",
+                         "description":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                         "interfaceType":  "Wireless80211",
+                         "driver":  {
+                                        "provider":  "MediaTek, Inc.",
+                                        "version":  "3.6.0.1425",
+                                        "date":  "6-8-2026",
+                                        "componentId":  "PCI\\VEN_14C3\u0026DEV_7922",
+                                        "ndisVersion":  "6.70",
+                                        "characteristics":  132
+                                    },
+                         "ndisProperties":  [
+
+                                            ],
+                         "capabilities":  [
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "AMSDURx",
+                                                  "displayName":  "AMSDU Rx",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "AMSDUTx",
+                                                  "displayName":  "AMSDU Tx",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "BandSelection",
+                                                  "displayName":  "Band Selection",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. All Band",
+                                                                      "display":  "1. All Band (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. 2.4G Only",
+                                                                      "display":  "2. 2.4G Only (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "3. 5G Only",
+                                                                      "display":  "3. 5G Only (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "4. 6G Only",
+                                                                      "display":  "4. 6G Only (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "BWSelection24G",
+                                                  "displayName":  "2.4GHz channel bandwidth",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Auto",
+                                                                      "display":  "1. Auto (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. 20MHz only",
+                                                                      "display":  "2. 20MHz only (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "BWSelection5G",
+                                                  "displayName":  "5GHz channel bandwidth",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Auto",
+                                                                      "display":  "1. Auto (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. 20MHz only",
+                                                                      "display":  "2. 20MHz only (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "BWSelection6G",
+                                                  "displayName":  "6GHz channel bandwidth",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Auto",
+                                                                      "display":  "1. Auto (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. 20MHz only",
+                                                                      "display":  "2. 20MHz only (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "CurrPhyMode",
+                                                  "displayName":  "802.11ax/ac/n/abg",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. 802.11ax",
+                                                                      "display":  "1. 802.11ax (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. 802.11ac",
+                                                                      "display":  "2. 802.11ac (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "3. 802.11n",
+                                                                      "display":  "3. 802.11n (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "4. 802.11a/b/g",
+                                                                      "display":  "4. 802.11a/b/g (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "DisableARPOffload",
+                                                  "displayName":  "ARP Offload for WOWLAN",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "DisableGTKRekey",
+                                                  "displayName":  "GTK Rekey for WOWLAN",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "DisableWakeOnMagic",
+                                                  "displayName":  "Magic Packet per riattivazione",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "DisableWakeOnPattern",
+                                                  "displayName":  "Corrispondenza motivo per riattivazione",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "LowPowerEnable",
+                                                  "displayName":  "Power Saving",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Auto",
+                                                                      "display":  "Auto (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "PreferredBand",
+                                                  "displayName":  "Banda preferita",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Nessuna preferenza",
+                                                                      "display":  "1. Nessuna preferenza (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. Preferenza a banda a 2,4 GHz",
+                                                                      "display":  "2. Preferenza a banda a 2,4 GHz (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "3. Banda a 5 GHz",
+                                                                      "display":  "3. Banda a 5 GHz (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "4. Banda a 6 GHz",
+                                                                      "display":  "4. Banda a 6 GHz (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "RoamIndicateTh",
+                                                  "displayName":  "Efficacia roaming",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Disattivata",
+                                                                      "display":  "1. Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. Minimo",
+                                                                      "display":  "2. Minimo (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "3. Medio-basso",
+                                                                      "display":  "3. Medio-basso (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "4. Medio",
+                                                                      "display":  "4. Medio (3)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "4",
+                                                                      "displayValue":  "5. Medio-alto",
+                                                                      "display":  "5. Medio-alto (4)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "5",
+                                                                      "displayValue":  "6. Massimo",
+                                                                      "display":  "6. Massimo (5)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "TxPowerLevel",
+                                                  "displayName":  "Transmit Power Level",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Massimo",
+                                                                      "display":  "1. Massimo (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. Medio",
+                                                                      "display":  "2. Medio (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "3. Minimo",
+                                                                      "display":  "3. Minimo (2)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "UAPSDSupport",
+                                                  "displayName":  "U-APSD Support",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card",
+                                                  "keyword":  "WfdGOOperatingChannel",
+                                                  "displayName":  "Miracast prefer band",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Auto",
+                                                                      "display":  "Auto (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "11",
+                                                                      "displayValue":  "2.4G",
+                                                                      "display":  "2.4G (11)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "36",
+                                                                      "displayValue":  "5G",
+                                                                      "display":  "5G (36)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              }
+                                          ]
+                     },
+                     {
+                         "id":  "00000000-0000-0000-0000-000000000002",
+                         "name":  "Adapter 2",
+                         "description":  "Realtek PCIe GbE Family Controller",
+                         "interfaceType":  "Ethernet",
+                         "driver":  {
+                                        "provider":  "Realtek",
+                                        "version":  "1168.31.50.603",
+                                        "date":  "6-3-2026",
+                                        "componentId":  "PCI\\VEN_10EC\u0026DEV_8168\u0026REV_15",
+                                        "ndisVersion":  "6.89",
+                                        "characteristics":  4
+                                    },
+                         "ndisProperties":  [
+
+                                            ],
+                         "capabilities":  [
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*EEE",
+                                                  "displayName":  "Ethernet a risparmio energetico",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*FlowControl",
+                                                  "displayName":  "Controllo flusso",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx \u0026 Tx Abilitata",
+                                                                      "display":  "Rx \u0026 Tx Abilitata (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*InterruptModeration",
+                                                  "displayName":  "Interrupt Moderation",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabled",
+                                                                      "display":  "Disabled (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Enabled",
+                                                                      "display":  "Enabled (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*IPChecksumOffloadIPv4",
+                                                  "displayName":  "IPv4 Checksum Offload",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx Abilitata",
+                                                                      "display":  "Tx Abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx Abilitata",
+                                                                      "display":  "Rx Abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx \u0026 Tx Abilitata",
+                                                                      "display":  "Rx \u0026 Tx Abilitata (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*JumboPacket",
+                                                  "displayName":  "Jumbo Frame",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1514",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1514",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (1514)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "4088",
+                                                                      "displayValue":  "4088 Bytes",
+                                                                      "display":  "4088 Bytes (4088)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "9014",
+                                                                      "displayValue":  "9014 Bytes",
+                                                                      "display":  "9014 Bytes (9014)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*LsoV2IPv4",
+                                                  "displayName":  "Large Send Offload v2 (IPv4)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*LsoV2IPv6",
+                                                  "displayName":  "Large Send Offload v2 (IPv6)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*PMARPOffload",
+                                                  "displayName":  "Offload ARP",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*PMNSOffload",
+                                                  "displayName":  "Offload NS",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*PriorityVlanTag",
+                                                  "displayName":  "Priorità e VLAN",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Priorità e VLAN disabilitata",
+                                                                      "display":  "Priorità e VLAN disabilitata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Priorità abilitata",
+                                                                      "display":  "Priorità abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "VLAN abilitata",
+                                                                      "display":  "VLAN abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Priorità e VLAN abilitata",
+                                                                      "display":  "Priorità e VLAN abilitata (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*ReceiveBuffers",
+                                                  "displayName":  "Ricevi buffer",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "512",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  32,
+                                                  "maximum":  512,
+                                                  "step":  8,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*RscIPv4",
+                                                  "displayName":  "Recv Segment Coalescing (IPv4)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*RscIPv6",
+                                                  "displayName":  "Recv Segment Coalescing (IPv6)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*SpeedDuplex",
+                                                  "displayName":  "Velocità e duplex",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Auto Negotiation",
+                                                                      "display":  "Auto Negotiation (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "10 Mbps Half Duplex",
+                                                                      "display":  "10 Mbps Half Duplex (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "10 Mbps Full Duplex",
+                                                                      "display":  "10 Mbps Full Duplex (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "100 Mbps Half Duplex",
+                                                                      "display":  "100 Mbps Half Duplex (3)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "4",
+                                                                      "displayValue":  "100 Mbps Full Duplex",
+                                                                      "display":  "100 Mbps Full Duplex (4)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "6",
+                                                                      "displayValue":  "1.0 Gbps Full Duplex",
+                                                                      "display":  "1.0 Gbps Full Duplex (6)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*TCPChecksumOffloadIPv4",
+                                                  "displayName":  "TCP Checksum Offload (IPv4)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx Abilitata",
+                                                                      "display":  "Tx Abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx Abilitata",
+                                                                      "display":  "Rx Abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx \u0026 Tx Abilitata",
+                                                                      "display":  "Rx \u0026 Tx Abilitata (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*TCPChecksumOffloadIPv6",
+                                                  "displayName":  "TCP Checksum Offload (IPv6)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx Abilitata",
+                                                                      "display":  "Tx Abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx Abilitata",
+                                                                      "display":  "Rx Abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx \u0026 Tx Abilitata",
+                                                                      "display":  "Rx \u0026 Tx Abilitata (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*TransmitBuffers",
+                                                  "displayName":  "Trasmetti buffer",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "128",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  32,
+                                                  "maximum":  128,
+                                                  "step":  8,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*UDPChecksumOffloadIPv4",
+                                                  "displayName":  "UDP Checksum Offload (IPv4)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx Abilitata",
+                                                                      "display":  "Tx Abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx Abilitata",
+                                                                      "display":  "Rx Abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx \u0026 Tx Abilitata",
+                                                                      "display":  "Rx \u0026 Tx Abilitata (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*UDPChecksumOffloadIPv6",
+                                                  "displayName":  "UDP Checksum Offload (IPv6)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx Abilitata",
+                                                                      "display":  "Tx Abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx Abilitata",
+                                                                      "display":  "Rx Abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx \u0026 Tx Abilitata",
+                                                                      "display":  "Rx \u0026 Tx Abilitata (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*WakeOnMagicPacket",
+                                                  "displayName":  "Magic Packet per riattivazione",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "*WakeOnPattern",
+                                                  "displayName":  "Corrispondenza motivo per riattivazione",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "AdvancedEEE",
+                                                  "displayName":  "Advanced EEE",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "EnableGreenEthernet",
+                                                  "displayName":  "Green Ethernet",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "GigaLite",
+                                                  "displayName":  "Gigabit Lite",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "NetworkAddress",
+                                                  "displayName":  "Indirizzo di rete",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  true
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "PowerSavingMode",
+                                                  "displayName":  "Power Saving Mode",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "RegVlanid",
+                                                  "displayName":  "VLAN ID",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  0,
+                                                  "maximum":  4094,
+                                                  "step":  1,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "S5WakeOnLan",
+                                                  "displayName":  "Shutdown Wake-On-Lan",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disabilitato",
+                                                                      "display":  "Disabilitato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Abilitato",
+                                                                      "display":  "Abilitato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Realtek PCIe GbE Family Controller",
+                                                  "keyword":  "WolShutdownLinkSpeed",
+                                                  "displayName":  "WOL \u0026 Shutdown velocità collegamento",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Prima 10 Mbps",
+                                                                      "display":  "Prima 10 Mbps (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Prima 100 Mbps",
+                                                                      "display":  "Prima 100 Mbps (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Non rallentamento",
+                                                                      "display":  "Non rallentamento (2)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              }
+                                          ]
+                     }
+                 ]
+}

@@ -1,7 +1,9 @@
 using System.IO;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using SockTuner.Models;
 using SockTuner.Services;
+using SockTuner.Services.Remediation;
 
 namespace SockTuner.Tests;
 
@@ -12,7 +14,7 @@ namespace SockTuner.Tests;
 /// </summary>
 public class LocalizationTests
 {
-    private static readonly string[] Languages = ["es", "ru", "zh-Hans"];
+    private static readonly string[] Languages = ["es", "it", "ru", "zh-Hans"];
 
     /// <summary>Acronyms, product names and units that read the same in every language.</summary>
     private static readonly HashSet<string> Untranslated =
@@ -83,6 +85,46 @@ public class LocalizationTests
         Assert.All(strings, text => Assert.True(table.ContainsKey(text), text));
     }
 
+    [Theory]
+    [InlineData("es")]
+    [InlineData("it")]
+    [InlineData("ru")]
+    [InlineData("zh-Hans")]
+    public void UseCaseProfilesTranslateThePreviewWithoutChangingThePlan(string language)
+    {
+        Loc.Use(language);
+        try
+        {
+            foreach (var preset in UseCaseProfiles.All)
+            {
+                Assert.NotEqual(preset.DisplayName, preset.LocalizedDisplayName);
+                Assert.NotEqual(preset.Weights, Loc.T(preset.Weights));
+                Assert.All(preset.Nic.Select(target => target.Reason)
+                    .Concat(preset.GlobalTargets.Select(target => target.Reason)),
+                    reason => Assert.NotEqual(reason, Loc.T(reason)));
+            }
+
+            var profile = UseCaseProfiles.Get("gaming-balanced");
+            var adapter = Guid.NewGuid();
+            AdapterSettingCapability capability = new(
+                adapter, "Ethernet", "Test adapter", "*EEE", "Energy-Efficient Ethernet", "1", "1",
+                [new("0", "Disabled"), new("1", "Enabled")], null, null, null,
+                AdapterSettingCapability.RegistrySz, false, TuningArea.Power, default, "");
+            var english = UseCaseProfiles.PlanFor(profile, adapter, [capability]);
+            var localized = UseCaseProfiles.PlanFor(profile, adapter, [capability], localizeText: true);
+
+            Assert.Single(localized.Changes);
+            Assert.Equal(english.Changes.ToArray(), localized.Changes.ToArray());
+            Assert.Equal(string.Format(Loc.T("Apply the {0} profile"), profile.LocalizedDisplayName), localized.Title);
+            Assert.Contains(Loc.T(profile.Nic.Single(target => target.Keyword == "*EEE").Reason), localized.ExpectedEffect);
+            Assert.Contains(string.Format(Loc.T("{0}: not advertised by this driver"), "*SelectiveSuspend"), localized.TradeOff);
+        }
+        finally
+        {
+            Loc.Use("en");
+        }
+    }
+
     [Fact]
     public void EveryEntryCoversEveryLanguage()
     {
@@ -115,6 +157,7 @@ public class LocalizationTests
     }
 
     [Theory]
+    [InlineData("it-IT", "it")]
     [InlineData("ru", "ru")]
     [InlineData("ru-RU", "ru")]
     [InlineData("zh-CN", "zh-Hans")]

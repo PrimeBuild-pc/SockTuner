@@ -44,7 +44,26 @@ public sealed class LoadedLatencyTests
 
         Assert.Equal(new[] { false, true }, loadWasRunning);
         Assert.Equal(178, result.LatencyIncreaseMs);
+        Assert.True(result.LoadCoveredSamples);
+        Assert.DoesNotContain("stopped early", result.LoadSummary, StringComparison.Ordinal);
         Assert.False(running);
+    }
+
+    [Fact]
+    public async Task AFinishedTransferWithBytesCannotSupportAP95ComparisonOrSqmAdvice()
+    {
+        var probe = new LoadedLatencyProbe(
+            (_, _) => Task.FromResult(Stats(190, count: 10)),
+            (direction, _, _) => Task.FromResult(new ThroughputResult(
+                "http://fake", direction, 1, 50_000_000, TimeSpan.FromSeconds(1), true)));
+
+        var result = await probe.RunAsync(TransferDirection.Download, Profile, TimeSpan.Zero, CancellationToken.None);
+
+        Assert.False(result.LoadCoveredSamples);
+        Assert.False(LoadedLatencyAnalyzer.CanComparePhases(result));
+        Assert.True(LoadedLatencyAnalyzer.CanComparePhases(result with { LoadCoveredSamples = true }));
+        Assert.False(LoadedLatencyAnalyzer.CanComparePhases(result with { LoadCoveredSamples = true, Idle = Stats(10) }));
+        Assert.Empty(Services.Remediation.RouterGuidance.For(new(Download: result with { Idle = Stats(10, count: 10) })));
     }
 
     [Fact]
@@ -128,7 +147,7 @@ public sealed class LoadedLatencyTests
 
         Assert.Equal(NetworkSegment.Unknown, assessment.Segment);
         Assert.Equal(DiagnosticConfidence.Low, assessment.Confidence);
-        Assert.Contains("never established", assessment.Title, StringComparison.Ordinal);
+        Assert.Contains("did not sustain load", assessment.Title, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -189,8 +208,8 @@ public sealed class LoadedLatencyTests
         Stats(loaded),
         new ThroughputResult("http://fake", TransferDirection.Download, 4, 60_000_000, TimeSpan.FromSeconds(10), true));
 
-    private static ProbeStatistics Stats(double milliseconds, string label = "Loaded latency") =>
-        ProbeStatistics.Calculate(label, "1.1.1.1", Enumerable.Range(0, 5)
+    private static ProbeStatistics Stats(double milliseconds, string label = "Loaded latency", int count = 5) =>
+        ProbeStatistics.Calculate(label, "1.1.1.1", Enumerable.Range(0, count)
             .Select(index => new ProbeSample(DateTimeOffset.Now.AddSeconds(index), milliseconds))
             .ToArray());
 }

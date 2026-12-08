@@ -18,6 +18,16 @@ class CompatibilityReportIngestionTests(unittest.TestCase):
         self.assertEqual("ASIX", archive.vendor_of(
             "ASIX AX88179 USB 3.0 to Gigabit Ethernet Adapter", "USB\\VID_0B95&PID_1790"))
 
+    def test_pci_network_vendors_are_detected_without_a_brand_in_the_description(self):
+        for component_id, vendor in (
+            (r"PCI\VEN_14E4&DEV_165F", "Broadcom"),
+            (r"PCI\VEN_1D6A&DEV_07B1", "Marvell"),
+            (r"PCI\VEN_11AB&DEV_4364", "Marvell"),
+            (r"PCI\VEN_168C&DEV_003E", "Qualcomm-Atheros"),
+        ):
+            with self.subTest(component_id=component_id):
+                self.assertEqual(vendor, archive.vendor_of("PCIe Network Controller", component_id))
+
     def test_same_default_filename_from_two_sources_gets_distinct_stable_archive_names(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

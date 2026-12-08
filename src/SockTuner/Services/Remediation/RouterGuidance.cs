@@ -95,7 +95,7 @@ public static class RouterGuidance
             .Select(result => result!)
             .Where(result => result.LatencyIncreaseMs is { } increase
                 && LoadedLatencyAnalyzer.Grade(increase) >= BufferbloatGrade.C
-                && result.Load.BitsPerSecond > 0)
+                && result.Load.BitsPerSecond > 0 && result.LoadCoveredSamples)
             .ToArray();
         if (directions.Length == 0)
         {

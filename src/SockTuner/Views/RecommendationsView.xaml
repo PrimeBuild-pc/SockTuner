@@ -19,7 +19,7 @@
                         <TextBlock Text="Optional manual profile" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="11"/>
                         <ComboBox x:Name="UseCaseComboBox" Margin="0,6,0,0" AutomationProperties.Name="Use-case profile">
                             <ComboBox.ItemTemplate>
-                                <DataTemplate><TextBlock Text="{Binding DisplayName}"/></DataTemplate>
+                                <DataTemplate><TextBlock Text="{Binding LocalizedDisplayName}"/></DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                     </StackPanel>
