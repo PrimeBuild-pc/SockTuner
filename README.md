@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Download the latest beta" src="https://img.shields.io/badge/Download-latest%20beta%20for%20Windows-2ea44f?style=plastic&amp;logo=windows&amp;logoColor=white" height="36"></a>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Download the latest beta" src="https://img.shields.io/badge/Download-latest%20beta%20for%20Windows-2ea44f?style=plastic&amp;logo=windows&amp;logoColor=white" height="56"></a>
 </p>
 
 <p align="center">
