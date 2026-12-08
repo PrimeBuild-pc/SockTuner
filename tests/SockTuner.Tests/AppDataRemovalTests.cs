@@ -24,6 +24,8 @@ public sealed class AppDataRemovalTests : IDisposable
         Write(temp, "socktuner-dpcisr-1.etl");
         Write(temp, @"socktuner-dir\x.tmp");
         Write(temp, "other-app.tmp");
+        Write(temp, Path.Combine(".net", "SockTuner", "abc", "SockTuner.dll"));
+        Write(temp, Path.Combine(".net", "SockTuner.UdpResponder", "def", "native.dll"));
         foreach (var file in AppDataRemoval.PackageFiles)
         {
             Write(program, file);

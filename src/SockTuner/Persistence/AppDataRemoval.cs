@@ -20,7 +20,7 @@ public static class AppDataRemoval
 
     /// <summary>
     /// The script that waits for <paramref name="processId"/> to exit, then deletes the data folder,
-    /// SockTuner's temporary files and, when given, the package files in <paramref name="programDirectory"/>.
+    /// SockTuner's temporary files, the single-file extraction folders and, when given, the package files in <paramref name="programDirectory"/>.
     /// The shared PrimeBuild folder and the program folder are removed only if they end up empty.
     /// </summary>
     internal static string BuildScript(int processId, string publisherDirectory, string tempDirectory, string? programDirectory)
@@ -32,6 +32,14 @@ public static class AppDataRemoval
             .AppendLine($"Remove-Item -LiteralPath {Quote(data)} -Recurse -Force")
             .AppendLine($"Get-ChildItem -LiteralPath {Quote(tempDirectory)} -Filter 'socktuner-*' -Force | Remove-Item -Recurse -Force")
             .AppendLine(RemoveIfEmpty(publisherDirectory));
+        // The single-file exes unpack their assemblies under %TEMP%\.net\<app name> on every start.
+        var bundles = Path.Combine(tempDirectory, ".net");
+        foreach (var app in new[] { "SockTuner", "SockTuner.UdpResponder" })
+        {
+            script.AppendLine($"Remove-Item -LiteralPath {Quote(Path.Combine(bundles, app))} -Recurse -Force");
+        }
+
+        script.AppendLine(RemoveIfEmpty(bundles));
         if (programDirectory is not null)
         {
             foreach (var file in PackageFiles)
