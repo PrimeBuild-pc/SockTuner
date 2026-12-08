@@ -14,7 +14,7 @@ namespace SockTuner.Tests;
 /// </summary>
 public class LocalizationTests
 {
-    private static readonly string[] Languages = ["es", "ru", "zh-Hans"];
+    private static readonly string[] Languages = ["es", "it", "ru", "zh-Hans"];
 
     /// <summary>Acronyms, product names and units that read the same in every language.</summary>
     private static readonly HashSet<string> Untranslated =
@@ -87,6 +87,7 @@ public class LocalizationTests
 
     [Theory]
     [InlineData("es")]
+    [InlineData("it")]
     [InlineData("ru")]
     [InlineData("zh-Hans")]
     public void UseCaseProfilesTranslateThePreviewWithoutChangingThePlan(string language)
@@ -156,6 +157,7 @@ public class LocalizationTests
     }
 
     [Theory]
+    [InlineData("it-IT", "it")]
     [InlineData("ru", "ru")]
     [InlineData("ru-RU", "ru")]
     [InlineData("zh-CN", "zh-Hans")]

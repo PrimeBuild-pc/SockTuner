@@ -6,6 +6,8 @@
 - Show the match endpoint, estimated region from a capture when available, and measured ICMP RTT, jitter and probe loss.
 - Compare idle and loaded p95 RTT and throughput before and after a manual SQM change when both runs are comparable.
 - Expand PCI vendor identification, localize presets and recommendation previews, and retain hardware constraints when merging sparse reports.
+- Add Italian as an interface language (#57).
+- Add a complete removal in Preferences for the portable build: settings, history, logs, change audit, downloaded updates, `socktuner-*` temporary files and optionally the packaged program files. The shared PrimeBuild folder is removed only when empty, and SockTuner warns when an applied change could no longer be rolled back (#63).
 
 Validation on Windows 11 used the extracted x64 portable package. The match view was checked in its empty, measuring and completed states with keyboard navigation. A loopback HTTP transfer exercised the SQM baseline and repeat flow, and the packaged UDP responder returned all 100 authenticated loopback probes. Physical NIC writes, a router SQM change and Internet NAT between households require separate tests.
 

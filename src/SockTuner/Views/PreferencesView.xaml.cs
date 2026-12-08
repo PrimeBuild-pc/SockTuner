@@ -98,6 +98,39 @@ public partial class PreferencesView : UserControl
             : Loc.F($"Language saved: {language.NativeName}. Restart SockTuner to apply it."));
     }
 
+    private void RemoveData_Click(object sender, RoutedEventArgs e)
+    {
+        // Undo needs the audit, so warn before it goes while a change is still applied.
+        if (TransactionAuditStore.FindLatestReversibleApply(new TransactionAuditStore().Load()) is not null
+            && MessageBox.Show(
+                Loc.T("Some setting changes made by SockTuner are still applied. Undo them in Tuning plan first: once the change audit is deleted, SockTuner can no longer restore them. Remove the data anyway?"),
+                Loc.T("Remove SockTuner"),
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning) != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        var answer = MessageBox.Show(
+            Loc.T("SockTuner will close and delete its settings, history, logs, change audit, downloaded updates and temporary files. Also delete the SockTuner program files from this folder?"),
+            Loc.T("Remove SockTuner"),
+            MessageBoxButton.YesNoCancel,
+            MessageBoxImage.Warning);
+        if (answer == MessageBoxResult.Cancel) return;
+
+        try
+        {
+            AppDataRemoval.Start(includeProgramFiles: answer == MessageBoxResult.Yes);
+        }
+        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            StatusChanged?.Invoke(this, Loc.T("Could not start the removal: ") + exception.Message);
+            return;
+        }
+
+        Application.Current.Shutdown();
+    }
+
     private void CreateCompatibilityReport_Click(object sender, RoutedEventArgs e) => CreateCompatibilityReport();
 
     /// <summary>Also reached from the window's Export menu.</summary>

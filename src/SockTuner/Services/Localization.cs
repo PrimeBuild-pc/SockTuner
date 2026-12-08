@@ -33,6 +33,7 @@ public static class Loc
     [
         new("en", "English"),
         new("es", "Español"),
+        new("it", "Italiano"),
         new("ru", "Русский"),
         new("zh-Hans", "简体中文")
     ];
