@@ -166,6 +166,12 @@ public ref struct TranslatedString
 /// Running twice is harmless: a translated string is not itself an English key, so the second pass
 /// finds nothing to change.
 /// </remarks>
+/// <summary>A control whose own text properties the translator cannot see, so it translates them itself.</summary>
+public interface ITranslatable
+{
+    void Translate();
+}
+
 public static class UiTranslator
 {
     public static void Apply(DependencyObject root)
@@ -178,6 +184,9 @@ public static class UiTranslator
     {
         switch (node)
         {
+            case ITranslatable translatable:
+                translatable.Translate();
+                break;
             // The header is also an identifier: OpenHealthSection_Click matches a HealthFinding's
             // section against it, and the analyzers name those sections in English. The English
             // original moves to Tag so that routing keeps working in every language.

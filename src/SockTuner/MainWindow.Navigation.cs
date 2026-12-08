@@ -63,7 +63,7 @@ public partial class MainWindow
         }
     }
 
-    private void Settings_Click(object sender, RoutedEventArgs e) => SelectTab("Preferences");
+    private void Settings_Click(object sender, RoutedEventArgs e) => SelectTab(Sections.Preferences);
 
     private void AdvancedMode_Changed(object sender, RoutedEventArgs e)
     {
@@ -80,20 +80,21 @@ public partial class MainWindow
         // Preferences is reached from the gear, not from the list.
         var visible = SectionVisibility.Compute(
             [.. tabs.Select(tab => (SectionName(tab) ?? string.Empty, !tab.IsEnabled))],
-            AdvancedModeCheck.IsChecked == true, BasicSections, "Preferences");
+            AdvancedModeCheck.IsChecked == true, BasicSections, Sections.Preferences);
         for (var i = 0; i < tabs.Count; i++) tabs[i].Visibility = visible[i] ? Visibility.Visible : Visibility.Collapsed;
-        if (InventoryTabs.SelectedItem is System.Windows.Controls.TabItem { Visibility: not Visibility.Visible } hidden && SectionName(hidden) != "Preferences")
-            InventoryTabs.SelectedItem = tabs.First(tab => SectionName(tab) == "Dashboard");
+        if (InventoryTabs.SelectedItem is System.Windows.Controls.TabItem { Visibility: not Visibility.Visible } hidden && SectionName(hidden) != Sections.Preferences)
+            InventoryTabs.SelectedItem = tabs.First(tab => SectionName(tab) == Sections.Home);
     }
 
+    /// <summary>The stable id from <see cref="Sections"/>: headers are translated and may be renamed.</summary>
     private static string? SectionName(System.Windows.Controls.TabItem item) =>
-        item.Tag as string ?? item.Header?.ToString();
+        System.Windows.Automation.AutomationProperties.GetAutomationId(item) is { Length: > 0 } id ? id : null;
 
     private void ShowSection(System.Windows.Controls.TabItem tab)
     {
         // A health finding or a search can point at an advanced page: open it rather than refuse.
         var top = tab.Parent is System.Windows.Controls.TabControl parent && !ReferenceEquals(parent, InventoryTabs) ? parent.Parent as System.Windows.Controls.TabItem : tab;
-        if (top is { Visibility: not Visibility.Visible } && SectionName(top) != "Preferences" && AdvancedModeCheck.IsChecked != true) AdvancedModeCheck.IsChecked = true;
+        if (top is { Visibility: not Visibility.Visible } && SectionName(top) != Sections.Preferences && AdvancedModeCheck.IsChecked != true) AdvancedModeCheck.IsChecked = true;
         if (tab.Parent is System.Windows.Controls.TabControl inner && !ReferenceEquals(inner, InventoryTabs))
         {
             inner.SelectedItem = tab;
@@ -130,9 +131,11 @@ public partial class MainWindow
         StatusText.Text = Loc.F($"Jumped to {match.Header}.");
     }
 
-    private void SelectTab(string header)
+    /// <summary>Opens a section by id; an older English name (saved preferences, analyzers) is accepted too.</summary>
+    private void SelectTab(string nameOrId)
     {
-        var tab = AllSections().FirstOrDefault(item => string.Equals(SectionName(item), header, StringComparison.Ordinal));
+        var id = Sections.Resolve(nameOrId);
+        var tab = AllSections().FirstOrDefault(item => string.Equals(SectionName(item), id, StringComparison.Ordinal));
         if (tab is not null) ShowSection(tab);
     }
 
@@ -140,8 +143,9 @@ public partial class MainWindow
     {
         if (HealthGrid.SelectedItem is not HealthFinding finding) return;
 
-        var tab = AllSections().FirstOrDefault(item => string.Equals(
-            SectionName(item)?.Replace("_", string.Empty), finding.Section, StringComparison.OrdinalIgnoreCase));
+        // Findings name sections in English for the grid; the stable id does the routing.
+        var id = Sections.Resolve(finding.Section);
+        var tab = AllSections().FirstOrDefault(item => string.Equals(SectionName(item), id, StringComparison.Ordinal));
         if (tab is null)
         {
             StatusText.Text = Loc.F($"No section named {finding.Section}.");

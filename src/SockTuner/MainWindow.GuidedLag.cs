@@ -152,13 +152,13 @@ public partial class MainWindow
         };
     }
 
-    private void OpenLagRecommendations_Click(object sender, RoutedEventArgs e) => SelectTab("Recommendations");
+    private void OpenLagRecommendations_Click(object sender, RoutedEventArgs e) => SelectTab(Sections.Recommendations);
 
     private void OpenLagLoad_Click(object sender, RoutedEventArgs e)
     {
         if (!string.IsNullOrWhiteSpace(DiagnosticTargetText.Text))
             Throughput.UseLatencyTarget(DiagnosticTargetText.Text.Trim());
-        SelectTab("Throughput & bufferbloat");
+        SelectTab("Throughput");
     }
 
     private void OpenLagComparison_Click(object sender, RoutedEventArgs e)

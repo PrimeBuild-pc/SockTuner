@@ -7156,5 +7156,41 @@
   "ru": "Не удалось начать удаление: ",
   "zh-Hans": "无法开始移除：",
   "it": "Impossibile avviare la rimozione: "
+ },
+ "Home": {
+  "es": "Inicio",
+  "it": "Home",
+  "ru": "Главная",
+  "zh-Hans": "主页"
+ },
+ "Games": {
+  "es": "Juegos",
+  "it": "Giochi",
+  "ru": "Игры",
+  "zh-Hans": "游戏"
+ },
+ "Optimize": {
+  "es": "Optimizar",
+  "it": "Ottimizza",
+  "ru": "Оптимизация",
+  "zh-Hans": "优化"
+ },
+ "Home network": {
+  "es": "Red doméstica",
+  "it": "Rete di casa",
+  "ru": "Домашняя сеть",
+  "zh-Hans": "家庭网络"
+ },
+ "Advanced": {
+  "es": "Avanzado",
+  "it": "Avanzate",
+  "ru": "Дополнительно",
+  "zh-Hans": "高级"
+ },
+ "What changes": {
+  "es": "Qué cambia",
+  "it": "Cosa cambia",
+  "ru": "Что изменится",
+  "zh-Hans": "会改变什么"
  }
 }
