@@ -53,24 +53,34 @@
     <td colspan="3" align="center"><b>Home</b> — a verdict for your connection, where lag starts and what to change</td>
   </tr>
   <tr>
-    <td width="33%"><a href="docs/assets/screenshots/games-beta4.png"><img src="docs/assets/screenshots/games-beta4.png" alt="Games with the match server, endpoint and tick rate" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/games-beta4.png"><img src="docs/assets/screenshots/games-beta4.png" alt="Games Play with the game picker, the verdict against its tick rate, ping, jitter and loss" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/region-filter-beta4.png"><img src="docs/assets/screenshots/region-filter-beta4.png" alt="Region filter with distance and ping limits and the server list" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/routes-beta4.png"><img src="docs/assets/screenshots/routes-beta4.png" alt="Routes comparing the direct connection with WARP and VPN paths" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Games › Play</b></td>
+    <td align="center"><b>Region filter</b></td>
+    <td align="center"><b>Routes</b></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="docs/assets/screenshots/devices-beta4.png"><img src="docs/assets/screenshots/devices-beta4.png" alt="Devices on the home network with the network map" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/bufferbloat-beta4.png"><img src="docs/assets/screenshots/bufferbloat-beta4.png" alt="Bufferbloat grade with what works on this line" width="100%"></a></td>
     <td width="33%"><a href="docs/assets/screenshots/optimize-presets-beta4.png"><img src="docs/assets/screenshots/optimize-presets-beta4.png" alt="Optimize presets for gaming, streaming and calls" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/tuning-plan-beta4.png"><img src="docs/assets/screenshots/tuning-plan-beta4.png" alt="Tuning plan listing driver-advertised NIC properties" width="100%"></a></td>
   </tr>
   <tr>
-    <td align="center"><b>Games</b></td>
+    <td align="center"><b>Devices</b></td>
+    <td align="center"><b>Bufferbloat</b></td>
     <td align="center"><b>Optimize</b></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="docs/assets/screenshots/tuning-plan-beta4.png"><img src="docs/assets/screenshots/tuning-plan-beta4.png" alt="Tuning plan listing driver-advertised NIC properties" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/dns-resolvers-beta4.png"><img src="docs/assets/screenshots/dns-resolvers-beta4.png" alt="DNS resolver benchmark and filtering resolvers" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/host-diagnostics-beta4.png"><img src="docs/assets/screenshots/host-diagnostics-beta4.png" alt="Host diagnostics with per-process TCP connections" width="100%"></a></td>
+  </tr>
+  <tr>
     <td align="center"><b>Tuning plan</b></td>
-  </tr>
-  <tr>
-    <td><a href="docs/assets/screenshots/dns-resolvers-beta4.png"><img src="docs/assets/screenshots/dns-resolvers-beta4.png" alt="DNS resolver benchmark" width="100%"></a></td>
-    <td><a href="docs/assets/screenshots/host-diagnostics-beta4.png"><img src="docs/assets/screenshots/host-diagnostics-beta4.png" alt="Host diagnostics with per-process TCP connections" width="100%"></a></td>
-    <td><a href="docs/assets/screenshots/preferences-beta4.png"><img src="docs/assets/screenshots/preferences-beta4.png" alt="Preferences with appearance, language and retention settings" width="100%"></a></td>
-  </tr>
-  <tr>
     <td align="center"><b>DNS resolvers</b></td>
     <td align="center"><b>Host diagnostics</b></td>
-    <td align="center"><b>Preferences</b></td>
   </tr>
 </table>
 
@@ -98,7 +108,12 @@ to you.
 | **Host diagnostics** | TCP connection ownership; opt-in, simultaneous ETW/latency observations with repeated-evidence gating for affinity or ancillary-device disable. Independent, optional cleanup of unused older driver packages protects all in-use versions. Every Apply needs user approval; package removal has no automatic undo. [Method and safeguards](docs/HOST-DIAGNOSTICS.md) |
 | **Throughput & bufferbloat** | Opt-in loaded-latency and throughput tests graded on the Waveform scale; external Waveform results can be imported and graded by the same code |
 | **UDP quality** | Authenticated UDP measurements to a responder you choose, separate upload/download loss, RTT/jitter and baseline comparison. The portable package includes the responder and [setup instructions](src/SockTuner.UdpResponder/README.md) |
-| **DNS resolvers** | Benchmark configured and extra resolvers, apply the fastest one or restore DHCP |
+| **Games** | Pick your game (CS2, Valorant, Fortnite, Call of Duty, Apex Legends, League of Legends, Rocket League): SockTuner finds the match server from the game's own connections, names its region or Valve relay on an offline map, judges ping, jitter and loss against the game's tick rate and records sessions with a weekday × hour ping heatmap |
+| **Region filter** | Block far or slow match servers with an outbound Windows Firewall rule on the game's executable, by distance, ping or your own allow/block list, through the same preview, consent, snapshot and rollback; an emergency switch on Home turns it off |
+| **Routes** | Compare the direct connection with Cloudflare WARP, WireGuard, Tailscale or ZeroTier paths already on the PC, to the same server; SockTuner never switches a VPN |
+| **Home network** | Devices on your network (on-demand ARP scan, names, makers from the IEEE list, renamable), who is using the network right now per app, a bufferbloat grade with what works on the line (calls, 4K, gaming), and simple Wi-Fi and NAT verdicts |
+| **While you play** | Optional always-on-top overlay (no hooks into the game), a tray icon with the current ping, loss/jitter notifications and a Windows Update download cap while a game runs, restored when it closes |
+| **DNS resolvers** | Benchmark configured and extra resolvers, apply the fastest one, switch to a filtering resolver (AdGuard DNS, Quad9) or restore DHCP |
 | **Presets** | Four use-case presets in Optimize (gaming, aggressive gaming, streaming, calls); each previews the exact changes before the same reversible write path applies them |
 | **Recommendations** | Ranked, evidence-based suggestions sent to the tuning plan, plus router guidance where the fix is not on the PC |
 | **Tuning** | Driver-advertised NIC properties, interface state and power, QoS policies and interrupt affinity, all through one allowlisted, reversible write path |
