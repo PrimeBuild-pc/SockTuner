@@ -1,3 +1,4 @@
+using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Security.Cryptography;
@@ -5,10 +6,18 @@ using SockTuner.Models;
 
 namespace SockTuner.Services.Collection;
 
-public sealed record PeerNatTiming(TimeSpan Round, TimeSpan Gap, TimeSpan SendInterval, TimeSpan KeepAlive)
+/// <param name="Quality">Path measurement run over the punched socket after round 3; null skips it.</param>
+/// <param name="QualityLead">How long the measuring side waits into its window, so a slightly late friend is already answering.</param>
+/// <param name="QualityWindow">Length of each of the two measurement windows.</param>
+public sealed record PeerNatTiming(TimeSpan Round, TimeSpan Gap, TimeSpan SendInterval, TimeSpan KeepAlive,
+    UdpQualityOptions? Quality = null, TimeSpan QualityLead = default, TimeSpan QualityWindow = default)
 {
+    // 20 s at 20 packets/s per direction: lead 2 s + 20 s + 2 s settle + summary retries fit in 30 s.
     public static PeerNatTiming Default { get; } = new(TimeSpan.FromSeconds(20), TimeSpan.FromSeconds(5),
-        TimeSpan.FromMilliseconds(200), TimeSpan.FromSeconds(15));
+        TimeSpan.FromMilliseconds(200), TimeSpan.FromSeconds(15), new(20, 20), TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(30));
+
+    /// <summary>From the agreed start to the end of the last window.</summary>
+    public TimeSpan Total => (Round + Gap) * 3 + Gap + (Quality is null ? TimeSpan.Zero : QualityWindow * 2);
 }
 
 public sealed record PeerNatOpen(PeerNatSession? Session, PeerNatFailure Failure, string? Detail = null);
@@ -102,6 +111,7 @@ public sealed class PeerNatSession : IDisposable
         var seen = new bool[4];
         var punchPortMatches = false;
         TimeSpan? clockOffset = null, punchDelay = null;
+        IPEndPoint? punchSource = null;
         var punchStart = _start + step * 2;
         var receiver = Task.Run(async () =>
         {
@@ -121,6 +131,7 @@ public sealed class PeerNatSession : IDisposable
                     // The smallest sample has the least network delay in it, so it is closest to the pure clock difference.
                     if (clockOffset is null || now - sentAt < clockOffset) clockOffset = now - sentAt;
                     if (round == 3) punchDelay ??= now > punchStart ? now - punchStart : TimeSpan.Zero;
+                    if (round == 3) punchSource ??= packet.RemoteEndPoint;
                     if (round == 3 && packet.RemoteEndPoint.Port == peer.Endpoint.Port) punchPortMatches = true;
                 }
             }
@@ -144,8 +155,62 @@ public sealed class PeerNatSession : IDisposable
         await end.CancelAsync();
         await receiver;
         token.ThrowIfCancellationRequested();
+        (UdpQualityReport? Report, string? Detail) quality = default;
+        // Only a side that received round 3 has a path to measure; the friend's own run then reports the missing reply.
+        if (_timing.Quality is { } options && punchSource is { } friend)
+            quality = await MeasurePathAsync(options, friend, _start + step * 3 + _timing.Gap, token);
         return new(_role, LocalPort, PeerNatFailure.None, seen[coldRound], seen[3], punchPortMatches,
-            ClockOffset: clockOffset, PunchDelay: punchDelay);
+            ClockOffset: clockOffset, PunchDelay: punchDelay, Quality: quality.Report, QualityDetail: quality.Detail);
+    }
+
+    /// <summary>
+    /// Two windows on the punched socket: first the guest measures and the host answers, then the reverse, so each side
+    /// gets the path seen from its own end. The key is derived from the shared secret, so only the friend can take part.
+    /// </summary>
+    private async Task<(UdpQualityReport?, string?)> MeasurePathAsync(UdpQualityOptions options, IPEndPoint friend,
+        DateTimeOffset begin, CancellationToken token)
+    {
+        var key = HKDF.DeriveKey(HashAlgorithmName.SHA256, _secret, 32, info: "SockTuner friend path quality"u8.ToArray());
+        var window = _timing.QualityWindow;
+        try
+        {
+            var (measureAt, answerAt) = _role == PeerRole.Guest ? (begin, begin + window) : (begin + window, begin);
+            if (_role == PeerRole.Host) await AnswerAsync(answerAt);
+            var result = await MeasureAsync(measureAt);
+            if (_role == PeerRole.Guest) await AnswerAsync(answerAt);
+            return result;
+        }
+        finally { CryptographicOperations.ZeroMemory(key); }
+
+        async Task AnswerAsync(DateTimeOffset from)
+        {
+            await WaitUntilAsync(from, token);
+            using var responder = new UdpQualityResponder(_udp, key);
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(token);
+            stop.CancelAfter(Remaining(from + window));
+            try { await responder.RunAsync(stop.Token); }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested) { }
+            catch (SocketException) { } // the measuring side reports the missing replies
+        }
+
+        async Task<(UdpQualityReport?, string?)> MeasureAsync(DateTimeOffset from)
+        {
+            await WaitUntilAsync(from + _timing.QualityLead, token);
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(token);
+            stop.CancelAfter(Remaining(from + window));
+            var probe = new UdpQualityProbe(_timing.QualityLead, _timing.QualityLead / 4);
+            try { return (await probe.MeasureAsync(_udp, friend, key, options, "friend", null, stop.Token), null); }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested) { return (null, "The path measurement ran out of time."); }
+            catch (IOException exception) { return (null, exception.Message); }
+            catch (SocketException exception) { return (null, exception.Message); }
+        }
+    }
+
+    private TimeSpan Remaining(DateTimeOffset until) => until - _time.GetUtcNow() is var left && left > TimeSpan.Zero ? left : TimeSpan.Zero;
+
+    private async Task WaitUntilAsync(DateTimeOffset at, CancellationToken token)
+    {
+        if (Remaining(at) is var wait && wait > TimeSpan.Zero) await Task.Delay(wait, _time, token);
     }
 
     private async Task SendRoundAsync(int round, UdpClient from, IPEndPoint to, DateTimeOffset begin, CancellationToken token)

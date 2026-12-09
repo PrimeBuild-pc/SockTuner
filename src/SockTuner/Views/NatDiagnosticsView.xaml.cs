@@ -231,7 +231,7 @@ public partial class NatDiagnosticsView : UserControl
         SetPeerBusy(true);
         PeerRunButton.IsEnabled = PeerCopyButton.IsEnabled = PeerReportButton.IsEnabled = false;
         ResultText.Text = Loc.T("Friend test running; keep this window open until it finishes.");
-        PeerStatusText.Text = Loc.F($"Waiting for the agreed start at {peer.Start.ToLocalTime():HH:mm:ss}; then about 75 seconds of testing.");
+        PeerStatusText.Text = Loc.F($"Waiting for the agreed start at {peer.Start.ToLocalTime():HH:mm:ss}; then about two and a half minutes of testing.");
         try
         {
             var result = await session.RunAsync(peer, _peerCancellation.Token);
@@ -255,6 +255,13 @@ public partial class NatDiagnosticsView : UserControl
                     Loc.T(result.ClockSkewed
                         ? "Over 2 seconds: the rounds may not have lined up and the verdict may be wrong. Sync the Windows clock on both PCs (Settings › Time & language › Sync now) and retry."
                         : "Includes the one-way delay. The rounds are timed by each PC's clock, so a large difference would spoil them.")),
+                new(Loc.T("Path to your friend"), result.Quality is { MedianMs: { } median, P95Ms: { } p95 } quality
+                        ? Loc.F($"{median:0} ms median, {p95:0} ms P95, {quality.JitterMs ?? 0:0.0} ms jitter") : Loc.T("Not measured"),
+                    result.Quality is not null ? Loc.T("Round trip over the direct path between your two homes, measured from your end.")
+                        : result.QualityDetail ?? Loc.T("Needs packets from your friend while both were sending; nothing to measure.")),
+                new(Loc.T("Packet loss on the path"), result.Quality is { DownloadLossPercent: { } back } lossy
+                        ? Loc.F($"{lossy.UploadLossPercent:0.0} % to your friend, {back:0.0} % back") : Loc.T("Not measured"),
+                    Loc.T("Lost packets in each direction while measuring. Peer-to-peer games and voice chat use this same kind of path.")),
                 new(Loc.T("Windows Firewall"), Loc.T("Not checked"),
                     Loc.T("If nothing arrived, security software on this PC may have blocked it; allow SockTuner inbound and retry."))
             };

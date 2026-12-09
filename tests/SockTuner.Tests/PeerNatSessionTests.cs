@@ -14,10 +14,17 @@ public class PeerNatSessionTests
     private static DateTimeOffset Soon(int milliseconds) =>
         DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.AddMilliseconds(milliseconds + 999).ToUnixTimeSeconds());
 
+    private static readonly PeerNatTiming WithQuality = Fast with
+    {
+        Quality = new(1, 20),
+        QualityLead = TimeSpan.FromMilliseconds(300),
+        QualityWindow = TimeSpan.FromMilliseconds(2500)
+    };
+
     private static UdpClient Loopback() => new(new IPEndPoint(IPAddress.Loopback, 0));
     private static IPEndPoint Local(UdpClient udp) => (IPEndPoint)udp.Client.LocalEndPoint!;
-    private static PeerNatSession Session(PeerRole role, UdpClient udp, IPEndPoint? advertised = null) =>
-        new(role, udp, advertised ?? Local(udp), null, Fast, TimeProvider.System, allowSameAddress: true);
+    private static PeerNatSession Session(PeerRole role, UdpClient udp, IPEndPoint? advertised = null, PeerNatTiming? timing = null) =>
+        new(role, udp, advertised ?? Local(udp), null, timing ?? Fast, TimeProvider.System, allowSameAddress: true);
 
     /// <summary>Stands in for a NAT's inbound filter: forwards only the rounds the scenario lets through.</summary>
     private sealed class Filter : IAsyncDisposable
@@ -49,13 +56,13 @@ public class PeerNatSessionTests
         }
     }
 
-    private static async Task<(PeerNatResult Host, PeerNatResult Guest)> Pair(Func<byte, bool>? hostInbound)
+    private static async Task<(PeerNatResult Host, PeerNatResult Guest)> Pair(Func<byte, bool>? hostInbound, PeerNatTiming? timing = null)
     {
         using var hostUdp = Loopback();
         using var guestUdp = Loopback();
         await using var filter = new Filter();
-        using var host = Session(PeerRole.Host, hostUdp, hostInbound is null ? null : filter.Endpoint);
-        using var guest = Session(PeerRole.Guest, guestUdp);
+        using var host = Session(PeerRole.Host, hostUdp, hostInbound is null ? null : filter.Endpoint, timing);
+        using var guest = Session(PeerRole.Guest, guestUdp, timing: timing);
         var hostCode = host.CreateHostCode(Soon(300));
         if (hostInbound is not null) filter.Start(host.Secret, Local(hostUdp), hostInbound);
         var reply = guest.AcceptHostCode(hostCode);
@@ -77,6 +84,42 @@ public class PeerNatSessionTests
             Assert.NotNull(r.PunchDelay);
             Assert.False(r.ClockSkewed);
         });
+    }
+
+    [Fact]
+    public async Task PunchedPathIsMeasuredFromBothEnds()
+    {
+        var (host, guest) = await Pair(null, WithQuality);
+        Assert.All(new[] { host, guest }, r =>
+        {
+            Assert.Null(r.QualityDetail);
+            var quality = Assert.IsType<SockTuner.Models.UdpQualityReport>(r.Quality);
+            Assert.Equal("friend", quality.Endpoint);
+            Assert.Equal(20, quality.Sent);
+            Assert.Equal(20, quality.ServerReceived);
+            Assert.Equal(20, quality.Received);
+            Assert.Contains("RTT median", PeerNatReading.PathQuality(r));
+        });
+    }
+
+    [Fact]
+    public async Task SideWithoutAPathSkipsAndItsFriendReportsTheMissingReply()
+    {
+        var (host, guest) = await Pair(_ => false, WithQuality);
+        Assert.Null(host.Quality);
+        Assert.Null(host.QualityDetail);
+        Assert.Null(guest.Quality);
+        Assert.NotNull(guest.QualityDetail);
+        Assert.Equal("failed", PeerNatReading.PathQuality(guest));
+    }
+
+    [Fact]
+    public void DefaultTimingFitsTheMeasurementInItsWindow()
+    {
+        var t = PeerNatTiming.Default;
+        var needed = t.QualityLead + TimeSpan.FromSeconds(t.Quality!.DurationSeconds) + t.QualityLead + t.QualityLead / 4 * 5;
+        Assert.True(needed < t.QualityWindow);
+        Assert.InRange(t.Total.TotalSeconds, 120, 150);
     }
 
     [Fact]

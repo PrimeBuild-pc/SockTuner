@@ -87,7 +87,7 @@
                         <StackPanel Margin="0,4,0,0">
                             <TextBlock Text="The test above talks to public STUN servers, so it can only see how your router treats replies. A friend's packets are ones you never asked for, which is what a game's own NAT check does. Each of you gets a verdict for your own router."
                                        TextWrapping="Wrap" Margin="0,0,0,8"/>
-                    <TextBlock Text="Your friend sees your public IP and the test port, and you see theirs. Codes are never saved or added to reports. Only small fixed packets are sent, only to the address in the code, for about 75 seconds after the agreed start. Windows Firewall may ask about SockTuner; it can also block the packets, in which case the result says so instead of guessing."
+                    <TextBlock Text="Your friend sees your public IP and the test port, and you see theirs. Codes are never saved or added to reports. Only small packets are sent (a few hundred, up to 128 bytes each), only to the address in the code, for about two and a half minutes after the agreed start. Windows Firewall may ask about SockTuner; it can also block the packets, in which case the result says so instead of guessing."
                                TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                         </StackPanel>
                     </Expander>

@@ -17,6 +17,7 @@ public sealed class UdpQualityResponder : IDisposable
 
     private readonly UdpClient _udp;
     private readonly byte[] _key;
+    private readonly bool _ownsSocket = true;
     private readonly Dictionary<Guid, Session> _sessions = [];
     public IPEndPoint Endpoint => (IPEndPoint)_udp.Client.LocalEndPoint!;
 
@@ -25,6 +26,9 @@ public sealed class UdpQualityResponder : IDisposable
         _key = UdpQualityProtocol.ParseKey(key);
         _udp = new UdpClient(endpoint);
     }
+
+    /// <summary>Answers on a socket the caller keeps (the friend test's punched socket); the key is copied.</summary>
+    internal UdpQualityResponder(UdpClient shared, ReadOnlySpan<byte> key) => (_udp, _key, _ownsSocket) = (shared, key.ToArray(), false);
 
     public async Task RunAsync(CancellationToken token)
     {
@@ -71,7 +75,7 @@ public sealed class UdpQualityResponder : IDisposable
 
     public void Dispose()
     {
-        _udp.Dispose();
+        if (_ownsSocket) _udp.Dispose();
         System.Security.Cryptography.CryptographicOperations.ZeroMemory(_key);
     }
 }

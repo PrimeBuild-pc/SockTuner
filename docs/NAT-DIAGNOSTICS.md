@@ -81,10 +81,17 @@ link-local and multicast targets, bad checksums and expired codes are rejected.
   difference (it includes the one-way delay); over 2 s the rounds may not line up and the result warns
   that the verdict may be wrong. The time to the first packet in round 3 shows how quickly the two
   routers let traffic through. Nothing can be measured this way when no packet arrives.
+- Path quality: if round 3 got through, the same socket then carries two 30 s windows of the `STQ1`
+  measurement used by **UDP quality** (20 s at 20 packets/s, 128 bytes). In the first the guest measures
+  and the host answers; in the second the reverse, so each side sees round trip (median, P95), jitter and
+  loss in each direction from its own end. The HMAC key is derived from the code's secret with HKDF, so
+  no separate key or port forward is needed. A side that received nothing in round 3 skips it, and its
+  friend's result says the reply was missing. There is no relay: a path that cannot be punched is
+  reported, not routed through a third party.
 - **Copy anonymous result** puts the verdict, those timings, the app and Windows versions on the
   clipboard for a bug report: no IP address, code, secret or port.
 - Both people see each other's public IP and the test port. Codes are never stored, logged or exported.
-  Nothing is sent except those packets, only to the address in the code, for about 75 s after the start.
+  Nothing is sent except those packets, only to the address in the code, for about 140 s after the start.
   It tests one remote IP; another peer's router or a game's own rules may still differ.
 
 ## What is deliberately not claimed
