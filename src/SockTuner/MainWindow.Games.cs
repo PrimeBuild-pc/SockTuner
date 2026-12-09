@@ -33,6 +33,9 @@ public partial class MainWindow
     {
         GamePicker.ItemsSource = GameCatalog.All;
         GamePicker.SelectedItem = GameCatalog.Get(_preferences.GameId) ?? GameCatalog.All[0];
+        // Installed games' own icons, read in the background; the tiles show initials until then.
+        Task.Run(() => GameIcons.Load(GameCatalog.All))
+            .ContinueWith(_ => GamePicker.Items.Refresh(), TaskScheduler.FromCurrentSynchronizationContext());
         if (_preferences is { MyLatitude: { } latitude, MyLongitude: { } longitude })
             _myLocation = (latitude, longitude, false);
         ShowGameSessions(GameSessionStore.Load());
@@ -85,6 +88,7 @@ public partial class MainWindow
             _ = RestoreUpdatesLimitAsync();
 
         _runningGame = running;
+        if (running is not null && GameIcons.Remember(running.Game, running.ProcessId)) GamePicker.Items.Refresh();
         if (running is not null && _gameSession is null && !_gameBusy && SelectedGame?.Id != running.Game.Id)
             GamePicker.SelectedItem = running.Game;
         GameRunningText.Text = running is null

@@ -329,12 +329,52 @@
                                         <controls:VerdictRing x:Name="GameVerdictRing" Title="Not measured yet" Text="Start a match, then find the server."
                                                               Margin="0,0,32,0" VerticalAlignment="Top"/>
                                         <StackPanel Grid.Column="1">
-                                            <DockPanel>
-                                                <ComboBox x:Name="GamePicker" DockPanel.Dock="Left" Width="280" DisplayMemberPath="Name"
-                                                          SelectionChanged="GamePicker_SelectionChanged" AutomationProperties.Name="Game"/>
-                                                <TextBlock x:Name="GameRunningText" VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap"
-                                                           AutomationProperties.LiveSetting="Polite"/>
-                                            </DockPanel>
+                                            <!-- Tiles: the installed game's own icon, read at runtime, or its initial. No logo ships with SockTuner. -->
+                                            <ListBox x:Name="GamePicker" SelectionChanged="GamePicker_SelectionChanged" AutomationProperties.Name="Game"
+                                                     BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Margin="-4,0,0,0">
+                                                <ListBox.Resources>
+                                                    <controls:GameTileConverter x:Key="GameTile"/>
+                                                </ListBox.Resources>
+                                                <ListBox.ItemsPanel>
+                                                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                                                </ListBox.ItemsPanel>
+                                                <ListBox.ItemContainerStyle>
+                                                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource DefaultListBoxItemStyle}">
+                                                        <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+                                                        <Setter Property="Padding" Value="6"/>
+                                                        <Setter Property="Margin" Value="4"/>
+                                                    </Style>
+                                                </ListBox.ItemContainerStyle>
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Width="96">
+                                                            <Grid Width="40" Height="40" HorizontalAlignment="Center">
+                                                                <Ellipse x:Name="InitialBack" Fill="{DynamicResource AccentFillColorDefaultBrush}"/>
+                                                                <TextBlock x:Name="Initial" Text="{Binding Converter={StaticResource GameTile}, ConverterParameter=initial}"
+                                                                           FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                           Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                                <Image x:Name="Icon" Source="{Binding Converter={StaticResource GameTile}, ConverterParameter=icon}"
+                                                                       Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                                            </Grid>
+                                                            <TextBlock Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" Margin="0,6,0,0"
+                                                                       MaxHeight="34" TextTrimming="CharacterEllipsis"/>
+                                                        </StackPanel>
+                                                        <DataTemplate.Triggers>
+                                                            <Trigger SourceName="Icon" Property="Source" Value="{x:Null}">
+                                                                <Setter TargetName="Icon" Property="Visibility" Value="Collapsed"/>
+                                                            </Trigger>
+                                                            <MultiTrigger>
+                                                                <MultiTrigger.Conditions>
+                                                                    <Condition SourceName="Icon" Property="Visibility" Value="Visible"/>
+                                                                </MultiTrigger.Conditions>
+                                                                <Setter TargetName="InitialBack" Property="Visibility" Value="Collapsed"/>
+                                                                <Setter TargetName="Initial" Property="Visibility" Value="Collapsed"/>
+                                                            </MultiTrigger>
+                                                        </DataTemplate.Triggers>
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+                                            </ListBox>
+                                            <TextBlock x:Name="GameRunningText" Margin="0,4,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
                                             <UniformGrid Columns="3" Margin="0,16,0,0">
                                                 <controls:MetricTile x:Name="GamePingTile" Title="Ping" Unit="ms" Text="Median round trip to the server" Margin="0,0,12,0"/>
                                                 <controls:MetricTile x:Name="GameJitterTile" Title="Jitter" Unit="ms" Text="Change between consecutive replies" Margin="0,0,12,0"/>
@@ -432,6 +472,28 @@
                                         <controls:PingHeatmap x:Name="PingHeatmapChart" AutomationProperties.Name="Average ping by weekday and hour"/>
                                     </StackPanel>
                                 </Border>
+                                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="When you need a match" FontSize="20" FontWeight="SemiBold"/>
+                                        <Grid Margin="0,10,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Text="Without the game" FontWeight="SemiBold"/>
+                                                <TextBlock Text="Home's check: ping to a public server, your network, Wi-Fi and speed." TextWrapping="Wrap" Margin="0,4,0,0"
+                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="In a match" FontWeight="SemiBold"/>
+                                                <TextBlock Text="The real game server, its region and the ping you actually play on." TextWrapping="Wrap" Margin="0,4,0,0"
+                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Text="1. Open the game and join a match, not the menu." TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                        <TextBlock Text="2. Press Find the game server. For UDP games, use Search UDP traffic." TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                        <TextBlock Text="3. Press Record session to keep ping, jitter and loss for this match." TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
                                 <Expander Header="About this game" Margin="0,12,0,0" AutomationProperties.Name="About this game">
                                     <TextBlock x:Name="GameDetailsText" TextWrapping="Wrap" Margin="0,8,0,0"/>
                                 </Expander>

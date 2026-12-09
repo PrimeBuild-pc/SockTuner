@@ -10108,5 +10108,53 @@
     "it": "Apri Giochi",
     "ru": "Открыть «Игры»",
     "zh-Hans": "打开“游戏”"
+  },
+  "When you need a match": {
+    "es": "Cuándo necesitas una partida",
+    "it": "Quando serve una partita",
+    "ru": "Когда нужен матч",
+    "zh-Hans": "何时需要进行对局"
+  },
+  "Without the game": {
+    "es": "Sin el juego",
+    "it": "Senza il gioco",
+    "ru": "Без игры",
+    "zh-Hans": "不开游戏"
+  },
+  "Home's check: ping to a public server, your network, Wi-Fi and speed.": {
+    "es": "La comprobación de Inicio: ping a un servidor público, tu red, Wi-Fi y velocidad.",
+    "it": "Il controllo della Home: ping a un server pubblico, rete, Wi-Fi e velocità.",
+    "ru": "Проверка на главной: пинг до публичного сервера, сеть, Wi-Fi и скорость.",
+    "zh-Hans": "主页检查：到公共服务器的延迟、你的网络、Wi-Fi 和速度。"
+  },
+  "In a match": {
+    "es": "En una partida",
+    "it": "In partita",
+    "ru": "В матче",
+    "zh-Hans": "对局中"
+  },
+  "The real game server, its region and the ping you actually play on.": {
+    "es": "El servidor real del juego, su región y el ping con el que juegas de verdad.",
+    "it": "Il vero server di gioco, la sua regione e il ping con cui giochi davvero.",
+    "ru": "Настоящий игровой сервер, его регион и пинг, с которым вы реально играете.",
+    "zh-Hans": "真实的游戏服务器、其所在区域以及你实际游戏时的延迟。"
+  },
+  "1. Open the game and join a match, not the menu.": {
+    "es": "1. Abre el juego y entra en una partida, no en el menú.",
+    "it": "1. Apri il gioco ed entra in una partita, non nel menu.",
+    "ru": "1. Запустите игру и зайдите в матч, а не в меню.",
+    "zh-Hans": "1. 打开游戏并进入对局，而不是停在菜单。"
+  },
+  "2. Press Find the game server. For UDP games, use Search UDP traffic.": {
+    "es": "2. Pulsa Buscar el servidor del juego. En juegos UDP, usa Buscar tráfico UDP.",
+    "it": "2. Premi Trova il server di gioco. Per i giochi UDP usa Cerca nel traffico UDP.",
+    "ru": "2. Нажмите «Найти игровой сервер». Для UDP-игр — «Искать в UDP-трафике».",
+    "zh-Hans": "2. 点击“查找游戏服务器”。UDP 游戏请使用“搜索 UDP 流量”。"
+  },
+  "3. Press Record session to keep ping, jitter and loss for this match.": {
+    "es": "3. Pulsa Grabar sesión para guardar ping, jitter y pérdida de esta partida.",
+    "it": "3. Premi Registra la sessione per salvare ping, jitter e perdita di questa partita.",
+    "ru": "3. Нажмите «Записать сеанс», чтобы сохранить пинг, джиттер и потери матча.",
+    "zh-Hans": "3. 点击“记录会话”以保存本局的延迟、抖动和丢包。"
   }
 }
