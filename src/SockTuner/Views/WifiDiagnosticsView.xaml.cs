@@ -24,6 +24,7 @@ public partial class WifiDiagnosticsView : UserControl
     private WifiRadioInfo? _spectrumRadio;
     private bool _spectrumBandPinned;
     private bool _settingSpectrumBand;
+    private readonly List<WifiSpotReading> _spots = [];
 
     public WifiDiagnosticsView()
     {
@@ -126,6 +127,7 @@ public partial class WifiDiagnosticsView : UserControl
         RebuildReport();
         ObserveButton.IsEnabled = InterfaceComboBox.SelectedItem is WifiRadioInfo { Connected: true }
                                   && _observationCancellation is null;
+        MeasureSpotButton.IsEnabled = ObserveButton.IsEnabled;
     }
 
     private async void Observe_Click(object sender, RoutedEventArgs e)
@@ -142,6 +144,7 @@ public partial class WifiDiagnosticsView : UserControl
         {
             if (_unloaded) return;
             _samples.Add(sample);
+            ShowSignalTrend(_samples);
             ObservationUpdated?.Invoke(this, _samples.ToArray());
             RebuildReport();
             SetStatus(Loc.F($"Observed {_samples.Count} passive sample(s)…"));
@@ -182,6 +185,75 @@ public partial class WifiDiagnosticsView : UserControl
     }
 
     private void CancelObserve_Click(object sender, RoutedEventArgs e) => _observationCancellation?.Cancel();
+
+    /// <summary>Ten one-second readings of the current association at a place the user names.</summary>
+    private async void MeasureSpot_Click(object sender, RoutedEventArgs e)
+    {
+        if (InterfaceComboBox.SelectedItem is not WifiRadioInfo { Connected: true } radio) return;
+        var spot = SpotNameText.Text.Trim() is { Length: > 0 } name ? name : Loc.F($"Place {_spots.Count + 1}");
+        var readings = new List<WifiObservationSample>();
+        _observationCancellation?.Dispose();
+        _observationCancellation = new CancellationTokenSource();
+        SetBusy(true, observing: true);
+        SetStatus(Loc.F($"Measuring the signal at {spot}: stay where you are for 10 seconds…"));
+        var progress = new Progress<WifiObservationSample>(sample =>
+        {
+            if (_unloaded) return;
+            readings.Add(sample);
+            ShowSignalTrend(readings);
+        });
+
+        try
+        {
+            await _observer.ObserveAsync(radio.InterfaceId, TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(1), progress, _observationCancellation.Token);
+            if (_unloaded) return;
+            _spots.Add(WifiSpotReading.From(spot, readings));
+            ShowSpots();
+            SpotNameText.Text = string.Empty;
+            SetStatus(Loc.F($"Signal measured at {spot}."));
+        }
+        catch (OperationCanceledException)
+        {
+            if (!_unloaded) SetStatus(Loc.T("Measurement cancelled."));
+        }
+        catch (Exception exception)
+        {
+            if (!_unloaded) SetStatus(Loc.F($"Wi-Fi observation failed: {exception.Message}"));
+        }
+        finally
+        {
+            _observationCancellation.Dispose();
+            _observationCancellation = null;
+            if (!_unloaded) SetBusy(false);
+        }
+    }
+
+    private void ShowSignalTrend(IReadOnlyList<WifiObservationSample> samples)
+    {
+        SignalSparkline.Values = samples.Select(sample => (double?)sample.RssiDbm).ToArray();
+        var signals = samples.Select(sample => sample.RssiDbm).OfType<int>().ToArray();
+        SignalTrendText.Text = signals.Length == 0
+            ? Loc.T("The driver did not report a signal level.")
+            : Loc.F($"Now {signals[^1]} dBm · weakest {signals.Min()} dBm · strongest {signals.Max()} dBm.");
+    }
+
+    private void ShowSpots()
+    {
+        SpotsGrid.ItemsSource = _spots.Select(spot => new
+        {
+            spot.Spot,
+            Average = spot.AverageRssiDbm is { } average ? $"{average} dBm" : Loc.T("Not reported"),
+            Lowest = spot.LowestRssiDbm is { } lowest ? $"{lowest} dBm" : Loc.T("Not reported"),
+            Rate = spot.ReceiveRateKbps == 0 ? Loc.T("Not reported") : $"{spot.ReceiveRateKbps / 1000d:0} Mbit/s",
+            Verdict = Loc.T(spot.Verdict)
+        }).ToArray();
+        SpotsGrid.Visibility = Visibility.Visible;
+        if (WifiSpotReading.Extremes(_spots) is ({ } best, { } worst))
+        {
+            SpotsSummaryText.Text = Loc.F($"Strongest place: {best.Spot} ({best.LowestRssiDbm} dBm at its weakest). Weakest: {worst.Spot} ({worst.LowestRssiDbm} dBm).");
+            SpotsSummaryText.Visibility = Visibility.Visible;
+        }
+    }
 
     private void RebuildReport()
     {
@@ -380,6 +452,7 @@ public partial class WifiDiagnosticsView : UserControl
         RefreshButton.IsEnabled = !busy;
         InterfaceComboBox.IsEnabled = !busy;
         ObserveButton.IsEnabled = !busy && InterfaceComboBox.SelectedItem is WifiRadioInfo { Connected: true };
+        MeasureSpotButton.IsEnabled = ObserveButton.IsEnabled;
         CancelObserveButton.IsEnabled = busy && observing;
     }
 

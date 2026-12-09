@@ -10,10 +10,10 @@ namespace SockTuner.Services.Diagnosis;
 public static class WifiRadioAnalyzer
 {
     /// <summary>Enough signal that the radio is not the limiting factor.</summary>
-    private const int ComfortableRssiDbm = -60;
+    internal const int ComfortableRssiDbm = -60;
 
     /// <summary>Below this, retries and rate drops are expected rather than exceptional.</summary>
-    private const int WeakRssiDbm = -70;
+    internal const int WeakRssiDbm = -70;
 
     /// <summary>Neighbours this far down are heard but do not meaningfully take airtime.</summary>
     private const int AudibleNeighbourRssiDbm = -85;

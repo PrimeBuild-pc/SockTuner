@@ -9490,5 +9490,131 @@
   "it": "Nulla ricevuto: bloccato dal firewall IPv6 del router o da Windows",
   "ru": "Ничего не получено: блокирует IPv6-брандмауэр роутера или Windows",
   "zh-Hans": "未收到任何数据：被路由器的 IPv6 防火墙或 Windows 拦截"
+ },
+ "Signal around the house": {
+  "es": "Señal en casa",
+  "ru": "Сигнал по дому",
+  "zh-Hans": "家中各处的信号",
+  "it": "Segnale in casa"
+ },
+ "Reads the signal of your current connection once a second, as the Wi-Fi driver reports it, without a scan. Measure where you play, then in other rooms, to see where the signal holds. Each place is judged on its weakest second.": {
+  "es": "Lee la señal de tu conexión actual una vez por segundo, tal como la informa el controlador Wi-Fi, sin escanear. Mide donde juegas y luego en otras habitaciones para ver dónde se mantiene la señal. Cada lugar se juzga por su segundo más débil.",
+  "ru": "Раз в секунду считывает сигнал текущего подключения так, как его сообщает драйвер Wi-Fi, без сканирования. Измерьте там, где играете, затем в других комнатах, чтобы увидеть, где сигнал держится. Каждое место оценивается по самой слабой секунде.",
+  "zh-Hans": "每秒读取一次当前连接的信号（由 Wi-Fi 驱动报告），不进行扫描。先在你玩游戏的地方测量，再到其他房间测量，看看哪里信号稳定。每个位置按其最弱的一秒评判。",
+  "it": "Legge il segnale della connessione attuale una volta al secondo, come lo riporta il driver Wi-Fi, senza scansioni. Misura dove giochi, poi nelle altre stanze, per vedere dove il segnale regge. Ogni posto è giudicato sul suo secondo peggiore."
+ },
+ "Signal over time": {
+  "es": "Señal en el tiempo",
+  "ru": "Сигнал во времени",
+  "zh-Hans": "信号随时间变化",
+  "it": "Segnale nel tempo"
+ },
+ "Observe or measure a place to draw the signal.": {
+  "es": "Observa o mide un lugar para dibujar la señal.",
+  "ru": "Запустите наблюдение или измерьте место, чтобы построить график сигнала.",
+  "zh-Hans": "观察或测量一个位置以绘制信号。",
+  "it": "Osserva o misura un posto per disegnare il segnale."
+ },
+ "Where you are, e.g. desk": {
+  "es": "Dónde estás, p. ej. escritorio",
+  "ru": "Где вы, например «стол»",
+  "zh-Hans": "你所在的位置，例如书桌",
+  "it": "Dove sei, es. scrivania"
+ },
+ "Place name": {
+  "es": "Nombre del lugar",
+  "ru": "Название места",
+  "zh-Hans": "位置名称",
+  "it": "Nome del posto"
+ },
+ "Measure this place (10 s)": {
+  "es": "Medir este lugar (10 s)",
+  "ru": "Измерить здесь (10 с)",
+  "zh-Hans": "测量此位置（10 秒）",
+  "it": "Misura questo posto (10 s)"
+ },
+ "Signal by place": {
+  "es": "Señal por lugar",
+  "ru": "Сигнал по местам",
+  "zh-Hans": "各位置的信号",
+  "it": "Segnale per posto"
+ },
+ "Place": {
+  "es": "Lugar",
+  "ru": "Место",
+  "zh-Hans": "位置",
+  "it": "Posto"
+ },
+ "Average signal": {
+  "es": "Señal media",
+  "ru": "Средний сигнал",
+  "zh-Hans": "平均信号",
+  "it": "Segnale medio"
+ },
+ "Weakest": {
+  "es": "Más débil",
+  "ru": "Самый слабый",
+  "zh-Hans": "最弱",
+  "it": "Più debole"
+ },
+ "Receive rate": {
+  "es": "Velocidad de recepción",
+  "ru": "Скорость приёма",
+  "zh-Hans": "接收速率",
+  "it": "Velocità di ricezione"
+ },
+ "Place {0}": {
+  "es": "Lugar {0}",
+  "ru": "Место {0}",
+  "zh-Hans": "位置 {0}",
+  "it": "Posto {0}"
+ },
+ "Measuring the signal at {0}: stay where you are for 10 seconds…": {
+  "es": "Midiendo la señal en {0}: quédate donde estás 10 segundos…",
+  "ru": "Измерение сигнала: {0}. Оставайтесь на месте 10 секунд…",
+  "zh-Hans": "正在测量 {0} 的信号：请原地停留 10 秒…",
+  "it": "Misura del segnale in {0}: resta dove sei per 10 secondi…"
+ },
+ "Signal measured at {0}.": {
+  "es": "Señal medida en {0}.",
+  "ru": "Сигнал измерен: {0}.",
+  "zh-Hans": "已测量 {0} 的信号。",
+  "it": "Segnale misurato in {0}."
+ },
+ "The driver did not report a signal level.": {
+  "es": "El controlador no informó del nivel de señal.",
+  "ru": "Драйвер не сообщил уровень сигнала.",
+  "zh-Hans": "驱动没有报告信号强度。",
+  "it": "Il driver non ha riportato il livello del segnale."
+ },
+ "Now {0} dBm · weakest {1} dBm · strongest {2} dBm.": {
+  "es": "Ahora {0} dBm · mínimo {1} dBm · máximo {2} dBm.",
+  "ru": "Сейчас {0} дБм · минимум {1} дБм · максимум {2} дБм.",
+  "zh-Hans": "当前 {0} dBm · 最弱 {1} dBm · 最强 {2} dBm。",
+  "it": "Ora {0} dBm · minimo {1} dBm · massimo {2} dBm."
+ },
+ "Strongest place: {0} ({1} dBm at its weakest). Weakest: {2} ({3} dBm).": {
+  "es": "Mejor lugar: {0} ({1} dBm en su peor momento). Peor: {2} ({3} dBm).",
+  "ru": "Лучшее место: {0} ({1} дБм в худший момент). Худшее: {2} ({3} дБм).",
+  "zh-Hans": "信号最好的位置：{0}（最弱时 {1} dBm）。最差：{2}（{3} dBm）。",
+  "it": "Posto migliore: {0} ({1} dBm nel momento peggiore). Peggiore: {2} ({3} dBm)."
+ },
+ "Usable, may spike": {
+  "es": "Usable, puede tener picos",
+  "ru": "Пригодно, возможны скачки",
+  "zh-Hans": "可用，可能有波动",
+  "it": "Usabile, può avere picchi"
+ },
+ "Too weak for gaming": {
+  "es": "Demasiado débil para jugar",
+  "ru": "Слишком слабый для игр",
+  "zh-Hans": "信号太弱，不适合游戏",
+  "it": "Troppo debole per giocare"
+ },
+ "Not reported": {
+  "es": "No informado",
+  "ru": "Не сообщается",
+  "zh-Hans": "未报告",
+  "it": "Non riportato"
  }
 }

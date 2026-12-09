@@ -107,6 +107,35 @@
 
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
+                    <TextBlock Text="Signal around the house" Style="{StaticResource SectionTitleText}"/>
+                    <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,8"
+                                    ToolTip="Reads the signal of your current connection once a second, as the Wi-Fi driver reports it, without a scan. Measure where you play, then in other rooms, to see where the signal holds. Each place is judged on its weakest second."/>
+                    <controls:LiveSparkline x:Name="SignalSparkline" Height="60" AutomationProperties.Name="Signal over time"/>
+                    <TextBlock x:Name="SignalTrendText" Text="Observe or measure a place to draw the signal."
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,8" TextWrapping="Wrap"/>
+                    <WrapPanel>
+                        <TextBox x:Name="SpotNameText" Width="220" Margin="0,0,8,8" Style="{StaticResource PlaceholderBox}"
+                                 Tag="Where you are, e.g. desk" AutomationProperties.Name="Place name"/>
+                        <Button x:Name="MeasureSpotButton" Content="Measure this place (10 s)" ContentTemplate="{StaticResource IconContent}" Tag="&#xE707;"
+                                Click="MeasureSpot_Click" Margin="0,0,0,8" IsEnabled="False"/>
+                    </WrapPanel>
+                    <DataGrid x:Name="SpotsGrid" AutoGenerateColumns="False" MaxHeight="240" Style="{StaticResource ResultGrid}"
+                              AutomationProperties.Name="Signal by place" Visibility="Collapsed">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Place" Binding="{Binding Spot}" Width="2*" MinWidth="120" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="Average signal" Binding="{Binding Average}" Width="120" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="Weakest" Binding="{Binding Lowest}" Width="100" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="Receive rate" Binding="{Binding Rate}" Width="110" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="Verdict" Binding="{Binding Verdict}" Width="2*" MinWidth="140" ElementStyle="{StaticResource WrapCellText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="SpotsSummaryText" Margin="0,8,0,0" TextWrapping="Wrap" FontWeight="SemiBold"
+                               Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <TextBlock Text="Channel map" Style="{StaticResource SectionTitleText}" VerticalAlignment="Center"/>
