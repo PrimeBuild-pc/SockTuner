@@ -113,7 +113,7 @@ to you.
 | **Routes** | Compare the direct connection with your other lines (Wi-Fi next to Ethernet, a tethered phone), Cloudflare WARP, WireGuard, Tailscale or ZeroTier paths already on the PC, to the same server; SockTuner never switches a VPN, and says which interface metric makes Windows use the faster line |
 | **Home network** | Devices on your network (on-demand ARP scan, names, makers from the IEEE list, renamable), who is using the network right now per app, a bufferbloat grade with what works on the line (calls, 4K, gaming), and simple Wi-Fi and NAT verdicts |
 | **While you play** | Optional always-on-top overlay (no hooks into the game), a tray icon with the current ping, loss/jitter notifications, Wi-Fi drop and access-point switch alerts counted per session and a Windows Update download cap while a game runs, restored when it closes |
-| **DNS resolvers** | Benchmark configured and extra resolvers, apply the fastest one, switch to a filtering resolver (AdGuard DNS, Quad9) or restore DHCP |
+| **DNS resolvers** | Benchmark configured and extra resolvers, apply the fastest one, switch to a filtering resolver (AdGuard DNS, Quad9) or restore DHCP; check whether the resolver in use redirects missing names and validates DNSSEC |
 | **Presets** | Four use-case presets in Optimize (gaming, aggressive gaming, streaming, calls); each previews the exact changes before the same reversible write path applies them |
 | **Recommendations** | Ranked, evidence-based suggestions sent to the tuning plan, plus router guidance where the fix is not on the PC |
 | **Tuning** | Driver-advertised NIC properties, interface state and power, QoS policies and interrupt affinity, all through one allowlisted, reversible write path |

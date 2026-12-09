@@ -140,6 +140,48 @@ public partial class DnsResolversView : UserControl
     /// typed in. Without the ones in use there is nothing to compare against, so a "faster" result
     /// would have no meaning.
     /// </summary>
+    private async void CheckDnsIntegrity_Click(object sender, RoutedEventArgs e)
+    {
+        var resolvers = BuildResolverCandidates().Where(candidate => candidate.InUse)
+            .Select(candidate => IPAddress.Parse(candidate.Address)).ToList();
+        if (resolvers.Count == 0)
+        {
+            DnsIntegrityText.Text = Loc.T("No IPv4 resolver is in use on a connected adapter.");
+            return;
+        }
+
+        CheckDnsIntegrityButton.IsEnabled = false;
+        DnsIntegrityText.Text = Loc.T("Checking…");
+        try
+        {
+            var results = new List<DnsIntegrityResult>();
+            foreach (var resolver in resolvers)
+                results.Add(await DnsIntegrityResult.CheckAsync(resolver, CancellationToken.None));
+            DnsIntegrityText.Text = string.Join(Environment.NewLine, results.Select(DescribeIntegrity));
+        }
+        finally
+        {
+            CheckDnsIntegrityButton.IsEnabled = true;
+        }
+    }
+
+    internal static string DescribeIntegrity(DnsIntegrityResult result)
+    {
+        var missing = result.RedirectsMissingNames switch
+        {
+            true => Loc.T("sends made-up names to an address instead of saying they do not exist (NXDOMAIN redirection); pick another resolver above"),
+            false => Loc.T("says made-up names do not exist, as it should"),
+            null => Loc.T("did not answer the made-up name")
+        };
+        var dnssec = result.ValidatesDnssec switch
+        {
+            true => Loc.T("checks DNSSEC signatures"),
+            false => Loc.T("does not check DNSSEC signatures"),
+            null => Loc.T("gave no clear DNSSEC answer")
+        };
+        return Loc.F($"{result.Resolver}: {missing}; {dnssec}.");
+    }
+
     private IReadOnlyList<DnsResolverCandidate> BuildResolverCandidates()
     {
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

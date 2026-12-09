@@ -94,6 +94,19 @@
                     </WrapPanel>
                 </StackPanel>
             </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Does your resolver tell the truth?" FontSize="16" FontWeight="SemiBold"/>
+                    <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,8"
+                                    ToolTip="Asks each resolver in use two questions, once. A made-up name must come back &quot;no such name&quot;: an address instead means typos are sent to the provider's own page, which can also break games and launchers that rely on that answer. dnssec-failed.org is signed wrongly on purpose: a resolver that checks DNSSEC refuses it, one that answers it does not check signatures."/>
+                    <WrapPanel>
+                        <Button x:Name="CheckDnsIntegrityButton" Content="Check resolvers in use" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D5;"
+                                Click="CheckDnsIntegrity_Click" Margin="0,0,8,8"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="DnsIntegrityText" Text="Not checked yet." TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
