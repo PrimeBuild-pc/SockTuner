@@ -4,8 +4,8 @@ using System.Windows.Media;
 
 namespace SockTuner.Views.Controls;
 
-/// <summary>One device drawn under the router: a name and a second line (maker or address).</summary>
-public sealed record NetworkMapNode(string Label, string Detail, bool IsSelf);
+/// <summary>One device drawn under the router: a name, a second line (model, maker or address) and an optional Segoe Fluent glyph.</summary>
+public sealed record NetworkMapNode(string Label, string Detail, bool IsSelf, string? Glyph = null);
 
 /// <summary>
 /// The home network as a tree: the Internet, the router under it, and every device found under the
@@ -68,16 +68,26 @@ public sealed class NetworkMap : FrameworkElement
         var secondary = Resource("TextFillColorSecondaryBrush", Brushes.DimGray);
         var line = new Pen(Resource("ControlStrokeColorDefaultBrush", Brushes.Gray), 1.2);
 
-        void Node(Point center, string label, string? detail, bool highlighted)
+        void Node(Point center, string label, string? detail, bool highlighted, string? glyph = null)
         {
             var rect = new Rect(center.X - NodeWidth / 2, center.Y - NodeHeight / 2, NodeWidth, NodeHeight);
             context.DrawRoundedRectangle(card, highlighted ? new Pen(accent, 2) : stroke, rect, 6, 6);
-            var title = Text(label, 12, text, dpi, FontWeights.SemiBold);
+            var inset = 0.0;
+            if (glyph is not null)
+            {
+                var icon = new FormattedText(glyph, CultureInfo.InvariantCulture, FlowDirection,
+                    new Typeface(new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 18, text, dpi);
+                context.DrawText(icon, new Point(rect.Left + 8, center.Y - icon.Height / 2));
+                inset = 28;
+            }
+
+            var middle = center.X + inset / 2;
+            var title = Text(label, 12, text, dpi, FontWeights.SemiBold, inset);
             var top = detail is null ? center.Y - title.Height / 2 : rect.Top + 5;
-            context.DrawText(title, new Point(center.X - title.Width / 2, top));
+            context.DrawText(title, new Point(middle - title.Width / 2, top));
             if (detail is null) return;
-            var second = Text(detail, 11, secondary, dpi, FontWeights.Normal);
-            context.DrawText(second, new Point(center.X - second.Width / 2, top + title.Height));
+            var second = Text(detail, 11, secondary, dpi, FontWeights.Normal, inset);
+            context.DrawText(second, new Point(middle - second.Width / 2, top + title.Height));
         }
 
         var internet = new Point(width / 2, Top + NodeHeight / 2);
@@ -97,18 +107,18 @@ public sealed class NetworkMap : FrameworkElement
             context.DrawLine(line, new Point(router.X, router.Y + NodeHeight / 2), new Point(centre.X, centre.Y - NodeHeight / 2));
         }
 
-        Node(internet, InternetLabel, null, false);
-        Node(router, RouterLabel, null, false);
+        Node(internet, InternetLabel, null, false, "\uE774");
+        Node(router, RouterLabel, null, false, "\uE968");
         for (var index = 0; index < Nodes.Count; index++)
-            Node(centres[index], Nodes[index].Label, Nodes[index].Detail, Nodes[index].IsSelf);
+            Node(centres[index], Nodes[index].Label, Nodes[index].Detail, Nodes[index].IsSelf, Nodes[index].Glyph);
     }
 
-    private FormattedText Text(string value, double size, Brush brush, double dpi, FontWeight weight)
+    private FormattedText Text(string value, double size, Brush brush, double dpi, FontWeight weight, double inset = 0)
     {
         var formatted = new FormattedText(value, CultureInfo.CurrentUICulture, FlowDirection,
             new Typeface(new FontFamily("Segoe UI Variable Text, Segoe UI"), FontStyles.Normal, weight, FontStretches.Normal), size, brush, dpi)
         {
-            MaxTextWidth = NodeWidth - 10,
+            MaxTextWidth = NodeWidth - 10 - inset,
             MaxLineCount = 1,
             Trimming = TextTrimming.CharacterEllipsis
         };

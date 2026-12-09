@@ -20,6 +20,10 @@ public partial class DevicesView : UserControl
         public string Vendor => Device.Vendor ?? Loc.T("Unknown maker");
         public string Address => Device.Address;
         public string Mac => Device.Mac;
+        public string Glyph => DeviceKinds.Glyph(Device.Kind);
+        public string KindName => Loc.T(DeviceKinds.DisplayName(Device.Kind));
+        public string Model => Device.Model ?? string.Empty;
+        public string Ipv6 => string.Join(Environment.NewLine, Device.Ipv6 ?? []);
     }
 
     private bool _busy;
@@ -34,7 +38,7 @@ public partial class DevicesView : UserControl
         names.TryGetValue(device.Mac, out var name) ? name
         : device.IsSelf ? Loc.T("This PC")
         : device.IsGateway ? Loc.T("Router")
-        : device.HostName ?? Loc.T("Unnamed device");
+        : device.Announced?.FriendlyName ?? device.HostName ?? device.Announced?.HostName ?? Loc.T("Unnamed device");
 
     private async void ScanDevices_Click(object sender, RoutedEventArgs e) => await ScanAsync(CancellationToken.None);
 
@@ -84,7 +88,7 @@ public partial class DevicesView : UserControl
         DeviceMap.RouterLabel = list.FirstOrDefault(row => row.Device.IsGateway)?.Name ?? Loc.T("Router");
         DeviceMap.InternetLabel = Loc.T("Internet");
         DeviceMap.Nodes = [.. list.Where(row => !row.Device.IsGateway)
-            .Select(row => new NetworkMapNode(row.Name, row.Device.Vendor ?? row.Address, row.Device.IsSelf))];
+            .Select(row => new NetworkMapNode(row.Name, row.Device.Model ?? row.Device.Vendor ?? row.Address, row.Device.IsSelf, row.Glyph))];
     }
 
     private void DevicesGrid_CellEditEnding(object? sender, DataGridCellEditEndingEventArgs e)

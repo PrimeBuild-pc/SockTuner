@@ -9814,5 +9814,71 @@
     "it": "Un controllo dopo l'altro: piccole sonde ICMP e una connessione TCP verso un riferimento pubblico, il percorso e il DNS, un confronto dei resolver DNS, una scansione ARP della rete locale, la radio Wi-Fi se sei in Wi-Fi e, se spuntato, un download e un upload verso speed.cloudflare.com mentre si misura il ping. Le misure che richiedono l'amministratore restano separate.",
     "ru": "Проверки одна за другой: небольшие ICMP-зонды и TCP-подключение к публичному узлу, маршрут и DNS, сравнение DNS-серверов, ARP-опрос локальной сети, радиомодуль Wi-Fi при подключении по Wi-Fi и, если отмечено, загрузка и отдача на speed.cloudflare.com с измерением пинга. Измерения с правами администратора остаются отдельными.",
     "zh-Hans": "依次检查：向公共参考发送少量 ICMP 探测和一次 TCP 连接、路由和 DNS、DNS 解析器测速、本地网络 ARP 扫描、使用 Wi-Fi 时的无线电，以及（若勾选）在测量延迟的同时向 speed.cloudflare.com 下载和上传。需要管理员权限的测量仍单独进行。"
+  },
+  "Router or access point": {
+    "es": "Router o punto de acceso",
+    "it": "Router o access point",
+    "ru": "Роутер или точка доступа",
+    "zh-Hans": "路由器或接入点"
+  },
+  "Phone or tablet": {
+    "es": "Teléfono o tableta",
+    "it": "Telefono o tablet",
+    "ru": "Телефон или планшет",
+    "zh-Hans": "手机或平板"
+  },
+  "TV or media player": {
+    "es": "TV o reproductor multimedia",
+    "it": "TV o lettore multimediale",
+    "ru": "Телевизор или медиаплеер",
+    "zh-Hans": "电视或媒体播放器"
+  },
+  "Game console": {
+    "es": "Consola de videojuegos",
+    "it": "Console di gioco",
+    "ru": "Игровая приставка",
+    "zh-Hans": "游戏主机"
+  },
+  "Printer": {
+    "es": "Impresora",
+    "it": "Stampante",
+    "ru": "Принтер",
+    "zh-Hans": "打印机"
+  },
+  "Network storage": {
+    "es": "Almacenamiento en red",
+    "it": "Archiviazione di rete",
+    "ru": "Сетевое хранилище",
+    "zh-Hans": "网络存储"
+  },
+  "Smart home device": {
+    "es": "Dispositivo domótico",
+    "it": "Dispositivo domotico",
+    "ru": "Устройство умного дома",
+    "zh-Hans": "智能家居设备"
+  },
+  "Unknown device": {
+    "es": "Dispositivo desconocido",
+    "it": "Dispositivo sconosciuto",
+    "ru": "Неизвестное устройство",
+    "zh-Hans": "未知设备"
+  },
+  "Model": {
+    "es": "Modelo",
+    "it": "Modello",
+    "ru": "Модель",
+    "zh-Hans": "型号"
+  },
+  "IPv6": {
+    "es": "IPv6",
+    "it": "IPv6",
+    "ru": "IPv6",
+    "zh-Hans": "IPv6"
+  },
+  "Asks every address of your local /24 who is there (an ARP request, 16 at a time), then looks up names by reverse DNS and NetBIOS. One mDNS query and one SSDP search let devices announce their name and model; IPv6 addresses come from Windows' neighbour cache. The maker comes from the bundled IEEE list and the type icon is a best guess. No port is scanned, nothing leaves your network and nothing is changed. Names you give stay on this PC and are never put in a report.": {
+    "es": "Pregunta a cada dirección de tu /24 local quién está ahí (una petición ARP, 16 a la vez) y busca nombres por DNS inverso y NetBIOS. Una consulta mDNS y una búsqueda SSDP permiten que los dispositivos anuncien su nombre y modelo; las direcciones IPv6 vienen de la caché de vecinos de Windows. El fabricante sale de la lista IEEE incluida y el icono de tipo es una estimación. No se escanea ningún puerto, nada sale de tu red y nada se cambia. Los nombres que pongas se quedan en este PC y nunca van a un informe.",
+    "it": "Chiede a ogni indirizzo della tua /24 locale chi c'è (una richiesta ARP, 16 alla volta), poi cerca i nomi con DNS inverso e NetBIOS. Una query mDNS e una ricerca SSDP permettono ai dispositivi di annunciare nome e modello; gli indirizzi IPv6 vengono dalla cache dei vicini di Windows. Il produttore viene dall'elenco IEEE incluso e l'icona del tipo è una stima. Nessuna porta viene scansionata, nulla esce dalla tua rete e nulla viene modificato. I nomi che dai restano su questo PC e non finiscono mai in un rapporto.",
+    "ru": "Опрашивает каждый адрес вашей локальной /24 (ARP-запрос, по 16 одновременно), затем ищет имена через обратный DNS и NetBIOS. Один mDNS-запрос и один SSDP-поиск позволяют устройствам сообщить имя и модель; адреса IPv6 берутся из кэша соседей Windows. Производитель — из встроенного списка IEEE, значок типа — предположение. Порты не сканируются, ничего не покидает вашу сеть и ничего не меняется. Заданные вами имена остаются на этом ПК и никогда не попадают в отчёт.",
+    "zh-Hans": "逐个询问本地 /24 的每个地址（ARP 请求，每次 16 个），然后通过反向 DNS 和 NetBIOS 查找名称。一次 mDNS 查询和一次 SSDP 搜索让设备报告名称和型号；IPv6 地址来自 Windows 邻居缓存。厂商来自内置 IEEE 列表，类型图标是推测。不扫描端口，数据不离开你的网络，也不更改任何内容。你设置的名称只保存在本机，绝不写入报告。"
   }
 }

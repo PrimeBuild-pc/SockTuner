@@ -13,7 +13,7 @@
                     <StackPanel Margin="0,0,18,0">
                         <TextBlock Text="Devices on your network" FontSize="22" FontWeight="SemiBold"/>
                         <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,0"
-                                        ToolTip="Asks every address of your local /24 who is there (an ARP request, 16 at a time), then looks up names by reverse DNS and NetBIOS. The maker comes from the bundled IEEE list. Phones that randomise their address show no maker. Nothing leaves your network and nothing is changed. Names you give stay on this PC and are never put in a report."/>
+                                        ToolTip="Asks every address of your local /24 who is there (an ARP request, 16 at a time), then looks up names by reverse DNS and NetBIOS. One mDNS query and one SSDP search let devices announce their name and model; IPv6 addresses come from Windows' neighbour cache. The maker comes from the bundled IEEE list and the type icon is a best guess. No port is scanned, nothing leaves your network and nothing is changed. Names you give stay on this PC and are never put in a report."/>
                     </StackPanel>
                     <Button x:Name="ScanDevicesButton" Grid.Column="1" Content="Find devices" ContentTemplate="{StaticResource IconContent}" Tag="&#xE721;"
                             Style="{StaticResource PrimaryButton}" Click="ScanDevices_Click" VerticalAlignment="Bottom"/>
@@ -32,9 +32,19 @@
                       CanUserAddRows="False" CanUserDeleteRows="False" CellEditEnding="DevicesGrid_CellEditEnding"
                       AutomationProperties.Name="Devices on your network">
                 <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Type" Width="56" IsReadOnly="True" SortMemberPath="KindName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" ToolTip="{Binding KindName}" AutomationProperties.Name="{Binding KindName}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                     <DataGridTextColumn Header="Name (double-click to rename)" Binding="{Binding Name}" Width="*" MinWidth="170"/>
                     <DataGridTextColumn Header="Maker" Binding="{Binding Vendor}" Width="*" MinWidth="150" IsReadOnly="True" ElementStyle="{StaticResource WrapCellText}"/>
+                    <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="*" MinWidth="140" IsReadOnly="True" ElementStyle="{StaticResource WrapCellText}"/>
                     <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="120" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="IPv6" Binding="{Binding Ipv6}" Width="200" IsReadOnly="True" ElementStyle="{StaticResource WrapCellText}"/>
                     <DataGridTextColumn Header="MAC" Binding="{Binding Mac}" Width="150" IsReadOnly="True"/>
                 </DataGrid.Columns>
             </DataGrid>
