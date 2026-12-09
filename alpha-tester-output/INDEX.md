@@ -18,7 +18,9 @@ default) that the tuning surface uses. Older probe reports may have only
 | --- | --- | --- | ---: | ---: | --- |
 | ASIX | ASIX AX88179 USB 3.0 to Gigabit Ethernet Adapter | 1.18.19.1128 | 25 | — (not reported) | 10.0.26200.0 |
 | Intel | Intel(R) Dual Band Wireless-AC 3168 | 19.51.38.2 | 19 | 19 | 10.0.26200.0 |
+| Intel | Intel(R) Ethernet Connection (17) I219-V | 12.19.2.45 | 0 | 37 | 10.0.22631 |
 | Intel | Intel(R) Ethernet Controller I226-V | 2.1.5.7 | 21 | 21 | 10.0.26200.0 |
+| Intel | Intel(R) Wi-Fi 6 AX201 160MHz | 23.20.0.4 | 0 | 19 | 10.0.22631 |
 | MediaTek | MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz Wireless LAN Card | 3.6.0.1425 | 17 | 17 | 10.0.26300.0 |
 | MediaTek | MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card | 3.6.0.1425 | 0 | 17 | 10.0.26300 |
 | MediaTek | MediaTek Wi-Fi 7 MT7925 Wireless LAN Card | 5.7.0.4669 | 20 | — (not reported) | 10.0.26200.0 |
@@ -46,8 +48,8 @@ Kept for completeness; these are not tuning targets.
 
 ## Coverage
 
-- 18 physical adapter model(s) across 4 vendor(s): ASIX, Intel, MediaTek, Realtek.
-- 96 distinct NDIS keywords observed.
+- 20 physical adapter model(s) across 4 vendor(s): ASIX, Intel, MediaTek, Realtek.
+- 110 distinct NDIS keywords observed.
 
 ### Gaps worth filling
 

@@ -76,7 +76,7 @@ public static class UseCaseProfiles
         new("EnableConnectedPowerGating", Off, "Power gating while the link is up adds the same wake-up delay to the first packet after idle.", LinkKind.Wired, OffWording),
         new("AutoPowerSaveModeEnabled", Off, "Automatic power-save mode slows the controller when traffic is light.", LinkKind.Wired, OffWording),
         new("ReduceSpeedOnPowerDown", Off, "Dropping the link speed on power-down makes the adapter renegotiate when it wakes.", LinkKind.Wired, OffWording),
-        new("MIMOPowerSaveMode", "3", "Spatial-multiplexing power save drops to one receive chain when idle and needs time to wake the others.", LinkKind.Wireless, @"^No SMPS$")
+        new("MIMOPowerSaveMode", "3", "Spatial-multiplexing power save drops to one receive chain when idle and needs time to wake the others.", LinkKind.Wireless, @"^(No|Senza) SMPS$")
     ];
 
     public static IReadOnlyList<UseCaseProfile> All { get; } =
@@ -112,7 +112,7 @@ public static class UseCaseProfiles
                 new KeywordTarget("RoamAggressiveness", "0",
                     "At the lowest setting the radio stays on the access point it already has instead of scanning for a "
                     + "better one; a scan is a gap in data flow, and mid-match is the worst time for one.",
-                    LinkKind.Wireless, @"^\d*\.?\s*low(est)?$"),
+                    LinkKind.Wireless, @"^\d*\.?\s*(low(est)?|minim\w*)$"),
                 ..PowerSaving
             ],
             [
