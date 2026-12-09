@@ -35,9 +35,12 @@ internal static class EtwUdpFlowCapture
             return ([], "Administrator rights are required to see each app's network use.");
 
         var totals = new Dictionary<int, (long Sent, long Received)>();
+        // Named from the trace's own process events: a short-lived process (a download tool, an
+        // updater) is often gone before its buffered network events are even read.
+        var names = new Dictionary<int, string>();
         void Record(int processId, int size, bool received)
         {
-            var total = totals.GetValueOrDefault(processId);
+            if (!totals.TryGetValue(processId, out var total) && !names.ContainsKey(processId)) names[processId] = ProcessName(processId);
             totals[processId] = received ? (total.Sent, total.Received + size) : (total.Sent + size, total.Received);
         }
 
@@ -45,8 +48,12 @@ internal static class EtwUdpFlowCapture
         {
             using var session = new TraceEventSession(KernelTraceEventParser.KernelSessionName);
             session.StopOnDispose = true;
-            session.EnableKernelProvider(KernelTraceEventParser.Keywords.NetworkTCPIP);
+            session.EnableKernelProvider(KernelTraceEventParser.Keywords.NetworkTCPIP | KernelTraceEventParser.Keywords.Process);
             var kernel = session.Source.Kernel;
+            void Name(Microsoft.Diagnostics.Tracing.Parsers.Kernel.ProcessTraceData data) =>
+                names[data.ProcessID] = System.IO.Path.GetFileNameWithoutExtension(data.ImageFileName);
+            kernel.ProcessStart += Name;
+            kernel.ProcessDCStart += Name;
             kernel.TcpIpSend += data => Record(data.ProcessID, data.size, false);
             kernel.TcpIpRecv += data => Record(data.ProcessID, data.size, true);
             kernel.TcpIpSendIPV6 += data => Record(data.ProcessID, data.size, false);
@@ -68,7 +75,7 @@ internal static class EtwUdpFlowCapture
             return ([], $"Could not read the network trace: {exception.Message}");
         }
 
-        return ([.. totals.Select(pair => new AppTrafficSample(pair.Key, ProcessName(pair.Key), pair.Value.Sent, pair.Value.Received, duration.TotalSeconds))], null);
+        return ([.. totals.Select(pair => new AppTrafficSample(pair.Key, names[pair.Key], pair.Value.Sent, pair.Value.Received, duration.TotalSeconds))], null);
     }
 
     private static string ProcessName(int processId)

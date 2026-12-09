@@ -11,7 +11,10 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,18,0">
                         <TextBlock Text="Bufferbloat grade" FontSize="18" FontWeight="SemiBold"/>
-                        <TextBlock x:Name="BufferbloatGradeText" Text="Not measured" FontSize="56" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        <!-- A letter grade fills the box; longer states ("Not measured") shrink to fit instead of wrapping. -->
+                        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Height="76" Margin="0,6,0,0">
+                            <TextBlock x:Name="BufferbloatGradeText" Text="Not measured" FontSize="56" FontWeight="Bold"/>
+                        </Viewbox>
                         <TextBlock x:Name="BufferbloatSummaryText" Text="Latency increase under load is graded on the Waveform scale. It describes queue growth in front of the slowest link, not link speed."
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
