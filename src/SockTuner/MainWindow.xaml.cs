@@ -91,7 +91,7 @@ public partial class MainWindow : Window
         DnsResolvers.Applied += async (_, _) => await RefreshInventoryAsync();
         Interfaces.Plan = TuningPlan;
         Interfaces.StatusChanged += (_, text) => StatusText.Text = text;
-        Interfaces.OpenPlanRequested += (_, _) => SelectTab("Tuning plan");
+        Interfaces.OpenPlanRequested += (_, _) => SelectTab(Sections.TuningPlan);
         Preferences.Snapshot = () => _snapshot;
         TuningPlan.ReportAdapterRequested += (_, _) => Preferences.CreateCompatibilityReport();
         Preferences.StatusChanged += (_, text) => StatusText.Text = text;
@@ -106,7 +106,7 @@ public partial class MainWindow : Window
         Throughput.RecommendationsRequested += async (_, _) =>
         {
             await Recommendations.BuildAsync();
-            SelectTab("Recommendations");
+            SelectTab(Sections.Recommendations);
         };
         Recommendations.LastDiagnosis = () => _lastReport;
         Recommendations.LastDpcIsrHostGuidance = () => _lastDpcIsrHostGuidance;
@@ -115,7 +115,7 @@ public partial class MainWindow : Window
         Recommendations.Wifi = WifiDiagnostics;
         Recommendations.Plan = TuningPlan;
         Recommendations.StatusChanged += (_, text) => StatusText.Text = text;
-        Recommendations.OpenPlanRequested += (_, _) => SelectTab("Tuning plan");
+        Recommendations.OpenPlanRequested += (_, _) => SelectTab(Sections.TuningPlan);
         // Consent is granted or withdrawn by whichever surface asked for it; the cached preferences
         // follow, so a later save of window geometry cannot quietly write the old consent back.
         WriteConsentDialog.Changed += (_, _) =>
@@ -256,10 +256,10 @@ public partial class MainWindow : Window
     private List<System.Windows.Controls.TabItem> SelectableTabs() =>
         [.. InventoryTabs.Items.OfType<System.Windows.Controls.TabItem>().Where(item => item.IsEnabled && item.Visibility == Visibility.Visible)];
 
-    /// <summary>What a first-time user needs: look, improve, undo. Everything else is behind Advanced mode.</summary>
+    /// <summary>What a first-time user needs: check, play, improve, the home network. The rest is behind Advanced mode.</summary>
     private static readonly HashSet<string> BasicSections = new(StringComparer.Ordinal)
     {
-        "Dashboard", "Gaming diagnostics", "Recommendations", "Game ports & NAT", "Wi-Fi diagnostics", "Tuning plan"
+        Sections.Home, Sections.Games, Sections.Optimize, Sections.HomeNetwork
     };
 
     /// <summary>
@@ -271,7 +271,6 @@ public partial class MainWindow : Window
             ? [item, .. inner.Items.OfType<System.Windows.Controls.TabItem>()]
             : new[] { item });
 
-    // UiTranslator parks the English header in Tag; the analyzers name sections in English.
 
     private void HealthGrid_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e) =>
         OpenHealthSection_Click(sender, e);
@@ -925,7 +924,7 @@ public partial class MainWindow : Window
         .Order(StringComparer.OrdinalIgnoreCase)
         .ToArray();
 
-    private void OpenTuningPlan_Click(object sender, RoutedEventArgs e) => SelectTab("Tuning plan");
+    private void OpenTuningPlan_Click(object sender, RoutedEventArgs e) => SelectTab(Sections.TuningPlan);
 
     private async void UndoLastChange_Click(object sender, RoutedEventArgs e)
     {
@@ -936,7 +935,7 @@ public partial class MainWindow : Window
     private void DashboardCheckDrift_Click(object sender, RoutedEventArgs e)
     {
         TuningPlan.CheckForDrift();
-        SelectTab("Tuning plan");
+        SelectTab(Sections.TuningPlan);
     }
 
     private void ShowRecoveryState()

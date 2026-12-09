@@ -49,7 +49,7 @@ public partial class MainWindow
         }
 
         await Recommendations.BuildAsync(diagnosisOnly: true);
-        SelectTab("Recommendations");
+        SelectTab(Sections.Recommendations);
     }
 
     private void QuickRestart_Click(object sender, RoutedEventArgs e)

@@ -112,7 +112,7 @@ public partial class MainWindow
 
     private void OpenInterruptAffinityForModify(string instanceId)
     {
-        SelectTab("Interrupt affinity");
+        SelectTab("InterruptAffinity");
         InterruptAffinity.SelectDevice(instanceId);
     }
 
