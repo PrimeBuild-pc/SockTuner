@@ -9353,6 +9353,42 @@
   "zh-Hans": "缓存的信标已有 {0}–{1} 秒。",
   "it": "I beacon in cache hanno {0}–{1} s."
  },
+ "Wi-Fi drops": {
+  "es": "Cortes de Wi-Fi",
+  "ru": "Обрывы Wi-Fi",
+  "zh-Hans": "Wi-Fi 断线",
+  "it": "Cadute Wi-Fi"
+ },
+ "Wi-Fi roams": {
+  "es": "Cambios de punto de acceso",
+  "ru": "Смены точки доступа",
+  "zh-Hans": "接入点切换",
+  "it": "Cambi di access point"
+ },
+ "Wi-Fi disconnected at {0}: expect a lag spike or a dropped match.": {
+  "es": "El Wi-Fi se desconectó a las {0}: espera un pico de lag o una partida perdida.",
+  "ru": "Wi-Fi отключился в {0}: возможен скачок задержки или вылет из матча.",
+  "zh-Hans": "Wi-Fi 于 {0} 断开：可能出现延迟峰值或掉线。",
+  "it": "Il Wi-Fi si è disconnesso alle {0}: aspettati un picco di lag o una partita persa."
+ },
+ "Wi-Fi switched access point at {0}: this often causes a short lag spike.": {
+  "es": "El Wi-Fi cambió de punto de acceso a las {0}: suele causar un breve pico de lag.",
+  "ru": "Wi-Fi переключился на другую точку доступа в {0}: это часто вызывает короткий скачок задержки.",
+  "zh-Hans": "Wi-Fi 于 {0} 切换了接入点：这通常会造成短暂的延迟峰值。",
+  "it": "Il Wi-Fi ha cambiato access point alle {0}: spesso causa un breve picco di lag."
+ },
+ "Wi-Fi dropped {0} time(s) and switched access point {1} time(s); ping peaked at {2} ms around those moments, with {3} lost probe(s).": {
+  "es": "El Wi-Fi se cortó {0} vez/veces y cambió de punto de acceso {1} vez/veces; el ping llegó a {2} ms en esos momentos, con {3} sondeo(s) perdido(s).",
+  "ru": "Wi-Fi обрывался {0} раз и менял точку доступа {1} раз; в эти моменты пинг доходил до {2} мс, потеряно проб: {3}.",
+  "zh-Hans": "Wi-Fi 断线 {0} 次、切换接入点 {1} 次；在这些时刻附近 ping 最高达 {2} ms，丢失 {3} 个探测包。",
+  "it": "Il Wi-Fi è caduto {0} volte e ha cambiato access point {1} volte; in quei momenti il ping è arrivato a {2} ms, con {3} sonde perse."
+ },
+ "Wi-Fi dropped {0} time(s) and switched access point {1} time(s); the server did not answer around those moments.": {
+  "es": "El Wi-Fi se cortó {0} vez/veces y cambió de punto de acceso {1} vez/veces; el servidor no respondió en esos momentos.",
+  "ru": "Wi-Fi обрывался {0} раз и менял точку доступа {1} раз; в эти моменты сервер не отвечал.",
+  "zh-Hans": "Wi-Fi 断线 {0} 次、切换接入点 {1} 次；在这些时刻附近服务器没有响应。",
+  "it": "Il Wi-Fi è caduto {0} volte e ha cambiato access point {1} volte; in quei momenti il server non ha risposto."
+ },
  "IPv6 direct path": {
   "es": "Ruta directa IPv6",
   "it": "Percorso diretto IPv6",

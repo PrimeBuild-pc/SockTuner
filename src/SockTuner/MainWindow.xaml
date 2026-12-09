@@ -396,6 +396,8 @@
                                                 <DataGridTextColumn Header="Average ping" Binding="{Binding AverageMs, StringFormat=0.0}" Width="110"/>
                                                 <DataGridTextColumn Header="Jitter" Binding="{Binding JitterMs, StringFormat=0.0}" Width="80"/>
                                                 <DataGridTextColumn Header="Loss %" Binding="{Binding LossPercent, StringFormat=0.#}" Width="80"/>
+                                                <DataGridTextColumn Header="Wi-Fi drops" Binding="{Binding WifiDisconnects}" Width="90"/>
+                                                <DataGridTextColumn Header="Wi-Fi roams" Binding="{Binding WifiRoams}" Width="90"/>
                                             </DataGrid.Columns>
                                         </DataGrid>
                                     </StackPanel>

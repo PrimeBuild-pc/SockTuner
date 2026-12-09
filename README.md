@@ -112,7 +112,7 @@ to you.
 | **Region filter** | Block far or slow match servers with an outbound Windows Firewall rule on the game's executable, by distance, ping or your own allow/block list, through the same preview, consent, snapshot and rollback; an emergency switch on Home turns it off |
 | **Routes** | Compare the direct connection with Cloudflare WARP, WireGuard, Tailscale or ZeroTier paths already on the PC, to the same server; SockTuner never switches a VPN |
 | **Home network** | Devices on your network (on-demand ARP scan, names, makers from the IEEE list, renamable), who is using the network right now per app, a bufferbloat grade with what works on the line (calls, 4K, gaming), and simple Wi-Fi and NAT verdicts |
-| **While you play** | Optional always-on-top overlay (no hooks into the game), a tray icon with the current ping, loss/jitter notifications and a Windows Update download cap while a game runs, restored when it closes |
+| **While you play** | Optional always-on-top overlay (no hooks into the game), a tray icon with the current ping, loss/jitter notifications, Wi-Fi drop and access-point switch alerts counted per session and a Windows Update download cap while a game runs, restored when it closes |
 | **DNS resolvers** | Benchmark configured and extra resolvers, apply the fastest one, switch to a filtering resolver (AdGuard DNS, Quad9) or restore DHCP |
 | **Presets** | Four use-case presets in Optimize (gaming, aggressive gaming, streaming, calls); each previews the exact changes before the same reversible write path applies them |
 | **Recommendations** | Ranked, evidence-based suggestions sent to the tuning plan, plus router guidance where the fix is not on the PC |
