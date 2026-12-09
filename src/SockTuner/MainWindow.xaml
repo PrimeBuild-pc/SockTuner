@@ -88,112 +88,62 @@
             <TabItem Header="Home" AutomationProperties.AutomationId="Home" controls:Nav.Glyph="&#xE80F;" IsSelected="True">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
                     <StackPanel>
+                        <!-- Verdict first, then three numbers, then one action. The evidence stays one click away. -->
                         <Border Style="{StaticResource Card}" Padding="24">
-                            <StackPanel>
-                                <TextBlock Text="Diagnose your connection" FontSize="28" FontWeight="SemiBold"/>
-                                <TextBlock Text="Four steps. Nothing changes without your OK." FontSize="15"
-                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,18"/>
-                                <UniformGrid Columns="4">
-                                    <Border Style="{StaticResource Card}" Background="{DynamicResource SubtleFillColorSecondaryBrush}" Margin="0,0,12,0" Padding="18">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <controls:VerdictRing x:Name="HomeVerdictRing" Title="Not checked yet" Text="Check your connection to see a verdict."
+                                                      Margin="0,0,32,0" VerticalAlignment="Top"/>
+                                <StackPanel Grid.Column="1">
+                                    <UniformGrid Columns="3">
+                                        <controls:MetricTile x:Name="HomePingTile" Title="Ping" Unit="ms" Text="Median round trip to the server" Margin="0,0,12,0"/>
+                                        <controls:MetricTile x:Name="HomeStabilityTile" Title="Stability" Unit="%" Text="Replies within the game's jitter limit" Margin="0,0,12,0"
+                                                             ToolTip="Share of consecutive replies whose round trips differ by no more than half a server update (the game's comfortable jitter limit). Lost probes count under packet loss, not here."/>
+                                        <controls:MetricTile x:Name="HomeLossTile" Title="Packet loss" Unit="%" Text="Probes that never came back"/>
+                                    </UniformGrid>
+                                    <WrapPanel Margin="0,18,0,0">
+                                        <Button x:Name="QuickCheckButton" Content="Check my connection" ContentTemplate="{StaticResource IconContent}"
+                                                Tag="&#xE768;" Click="QuickCheck_Click" Style="{StaticResource PrimaryButton}" MinHeight="44" Padding="20,6" Margin="0,0,8,0"/>
+                                        <Button Content="Cancel" Click="CancelDiagnostic_Click" IsEnabled="{Binding IsEnabled, ElementName=CancelDiagnosticButton}" MinHeight="44" Margin="0,0,8,0"/>
+                                        <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="What the check does"
+                                                        ToolTip="The diagnosis sends a bounded set of small ICMP probes and a TCP connection to a public reference. It reads system and driver information. Bandwidth tests and privileged captures are separate optional steps. You do not need to identify the problem first."/>
+                                        <views:BusySpinner x:Name="QuickCheckSpinner" Width="32" Height="32" Visibility="Collapsed" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </WrapPanel>
+                                    <TextBlock x:Name="QuickCheckStatusText" Text="Test your connection." TextWrapping="Wrap" Margin="0,8,0,0"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+                                    <Border Background="{DynamicResource SubtleFillColorSecondaryBrush}" CornerRadius="6" Padding="14,10" Margin="0,16,0,0">
                                         <DockPanel>
-                                            <Button x:Name="QuickCheckButton" DockPanel.Dock="Bottom" Content="Start diagnosis" ContentTemplate="{StaticResource IconContent}"
-                                                    Tag="&#xE768;" Click="QuickCheck_Click" Style="{StaticResource PrimaryButton}"
-                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" MinHeight="44" Margin="0,16,0,0"/>
+                                            <Button DockPanel.Dock="Right" Content="See what to change" Click="OpenLagRecommendations_Click" VerticalAlignment="Center"
+                                                    IsEnabled="{Binding IsEnabled, ElementName=OpenLagRecommendationsButton}" Margin="12,0,0,0"/>
                                             <StackPanel>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Border Width="28" Height="28" CornerRadius="14" Background="{DynamicResource AccentFillColorDefaultBrush}">
-                                                        <TextBlock Text="1" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
-                                                    </Border>
-                                                    <TextBlock Text="&#xE9D9;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="30" Margin="12,0,0,0"/>
-                                                </StackPanel>
-                                                <TextBlock Text="Check" FontSize="22" FontWeight="SemiBold" Margin="0,10,0,0"/>
-                                                <views:BusySpinner x:Name="QuickCheckSpinner" Width="44" Height="44" Visibility="Collapsed"
-                                                                   HorizontalAlignment="Left" Margin="0,10,0,0"/>
-                                                <TextBlock x:Name="QuickCheckStatusText" Text="Test your connection." FontSize="15" TextWrapping="Wrap" Margin="0,8,0,0"
+                                                <TextBlock Text="Where lag starts" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Text, ElementName=GuidedLocationText}" TextWrapping="Wrap" Margin="0,2,0,0"
                                                            AutomationProperties.LiveSetting="Polite"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </Border>
-                                    <Border Style="{StaticResource Card}" Background="{DynamicResource SubtleFillColorSecondaryBrush}" Margin="0,0,12,0" Padding="18">
-                                        <DockPanel>
-                                            <Button x:Name="QuickPresetButton" DockPanel.Dock="Bottom" Content="Review suggested actions" ContentTemplate="{StaticResource IconContent}"
-                                                    Tag="&#xE945;" Click="QuickPreset_Click" Style="{StaticResource PrimaryButton}"
-                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" MinHeight="44" Margin="0,16,0,0"/>
-                                            <StackPanel>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Border Width="28" Height="28" CornerRadius="14" Background="{DynamicResource AccentFillColorDefaultBrush}">
-                                                        <TextBlock Text="2" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
-                                                    </Border>
-                                                    <TextBlock Text="&#xE945;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="30" Margin="12,0,0,0"/>
-                                                </StackPanel>
-                                                <TextBlock Text="Improve" FontSize="22" FontWeight="SemiBold" Margin="0,10,0,0"/>
-                                                <TextBlock x:Name="QuickPresetStatusText" Text="You review the changes first." FontSize="15" TextWrapping="Wrap" Margin="0,8,0,0"
-                                                           AutomationProperties.LiveSetting="Polite"/>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource Card}" Background="{DynamicResource SubtleFillColorSecondaryBrush}" Margin="0,0,12,0" Padding="18">
-                                        <DockPanel>
-                                            <Button x:Name="QuickRestartButton" DockPanel.Dock="Bottom" Content="Restart Windows…" ContentTemplate="{StaticResource IconContent}"
-                                                    Tag="&#xE777;" Click="QuickRestart_Click"
-                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" MinHeight="44" Margin="0,16,0,0"/>
-                                            <StackPanel>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Border Width="28" Height="28" CornerRadius="14" Background="{DynamicResource AccentFillColorDefaultBrush}">
-                                                        <TextBlock Text="3" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
-                                                    </Border>
-                                                    <TextBlock Text="&#xE777;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="30" Margin="12,0,0,0"/>
-                                                </StackPanel>
-                                                <TextBlock Text="Restart" FontSize="22" FontWeight="SemiBold" Margin="0,10,0,0"/>
-                                                <TextBlock x:Name="QuickRestartStatusText" Text="Only when an applied change requires it." FontSize="15" TextWrapping="Wrap" Margin="0,8,0,0"
-                                                           AutomationProperties.LiveSetting="Polite"/>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource Card}" Background="{DynamicResource SubtleFillColorSecondaryBrush}" Padding="18">
-                                        <DockPanel>
-                                            <Button x:Name="QuickCompareButton" DockPanel.Dock="Bottom" Content="Did it help?" ContentTemplate="{StaticResource IconContent}"
-                                                    Tag="&#xE895;" Click="ReRunAndCompare_Click" IsEnabled="{Binding IsEnabled, ElementName=ReRunDiagnosticButton}"
-                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" MinHeight="44" Margin="0,16,0,0"/>
-                                            <StackPanel>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Border Width="28" Height="28" CornerRadius="14" Background="{DynamicResource AccentFillColorDefaultBrush}">
-                                                        <TextBlock Text="4" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
-                                                    </Border>
-                                                    <TextBlock Text="&#xE7FC;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="30" Margin="12,0,0,0"/>
-                                                </StackPanel>
-                                                <TextBlock Text="Compare" FontSize="22" FontWeight="SemiBold" Margin="0,10,0,0"/>
-                                                <TextBlock x:Name="QuickPlayStatusText" Text="Not checked yet." FontSize="15" TextWrapping="Wrap" Margin="0,8,0,0"
-                                                           AutomationProperties.LiveSetting="Polite"/>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </Border>
-                                </UniformGrid>
-                                <Button Content="Cancel" Click="CancelDiagnostic_Click" HorizontalAlignment="Left" Margin="0,12,0,0"
-                                        IsEnabled="{Binding IsEnabled, ElementName=CancelDiagnosticButton}" MinHeight="44"/>
-                                <TextBlock Text="The diagnosis sends a bounded set of small ICMP probes and a TCP connection to a public reference. It reads system and driver information. Bandwidth tests and privileged captures are separate optional steps. You do not need to identify the problem first."
-                                           TextWrapping="Wrap" Margin="0,16,0,0"/>
-                            </StackPanel>
+                                </StackPanel>
+                            </Grid>
                         </Border>
 
-                        <Border Style="{StaticResource Card}" Margin="0,18,0,0">
-                            <StackPanel>
-                                <TextBlock Text="Diagnosis result" FontSize="20" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="DiagnosisInterfaceText" Text="Windows will select the adapter used to reach the test target."
-                                           TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
-                                <TextBlock x:Name="DiagnosisSummaryText" Text="Start diagnosis to see observations, hypotheses and next steps."
-                                           TextWrapping="Wrap" Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite"/>
-                                <WrapPanel Margin="0,12,0,0">
-                                    <Button Content="Review suggested actions" Click="QuickPreset_Click" MinHeight="44" Margin="0,0,8,0"/>
-                                    <Button Content="Create compatibility report" Click="DiagnosisCompatibility_Click" MinHeight="44"/>
-                                    <Button Content="Export full diagnostic report" Click="ExportReportHtml_Click" MinHeight="44" Margin="8,0,0,0"/>
-                                </WrapPanel>
-                            </StackPanel>
-                        </Border>
+                        <controls:ActionCard x:Name="LastSessionCard" Glyph="&#xE7FC;" Title="Last game session" Text="No game session recorded yet." Margin="0,18,0,0"/>
+
+                        <Expander Header="Check details" Margin="0,18,0,0" HorizontalAlignment="Stretch" AutomationProperties.Name="Check details">
+                            <Border Style="{StaticResource Card}" Margin="0,18,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Diagnosis result" FontSize="20" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="DiagnosisInterfaceText" Text="Windows will select the adapter used to reach the test target."
+                                               TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+                                    <TextBlock x:Name="DiagnosisSummaryText" Text="Start diagnosis to see observations, hypotheses and next steps."
+                                               TextWrapping="Wrap" Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite"/>
+                                    <WrapPanel Margin="0,12,0,0">
+                                        <Button Content="Review suggested actions" Click="QuickPreset_Click" MinHeight="44" Margin="0,0,8,0"/>
+                                        <Button Content="Create compatibility report" Click="DiagnosisCompatibility_Click" MinHeight="44"/>
+                                        <Button Content="Export full diagnostic report" Click="ExportReportHtml_Click" MinHeight="44" Margin="8,0,0,0"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
 
                         <Border Style="{StaticResource Card}" Margin="0,18,0,0">
                             <StackPanel>
@@ -228,24 +178,6 @@
                                 </DataGrid>
                                 </Expander>
                             </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource Card}" Margin="0,18,0,0">
-                            <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <StackPanel>
-                                    <TextBlock Text="Undo" FontSize="20" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="RecoverySummaryText" Text="No successful change is waiting to be undone."
-                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,12,0"/>
-                                    <TextBlock x:Name="WorkflowWriteStateText" Foreground="{DynamicResource SystemFillColorCautionBrush}" TextWrapping="Wrap" Margin="0,6,12,0"/>
-                                </StackPanel>
-                                <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <Button x:Name="UndoLastChangeButton" Content="Undo last successful change" ContentTemplate="{StaticResource IconContent}" Tag="&#xE7A7;"
-                                            Click="UndoLastChange_Click" IsEnabled="False" Margin="0,0,8,0"/>
-                                    <Button Content="Check for drift" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D9;" Click="DashboardCheckDrift_Click" Margin="0,0,8,0"/>
-                                    <Button Content="Open recovery history" ContentTemplate="{StaticResource IconContent}" Tag="&#xE81C;" Click="OpenTuningPlan_Click"/>
-                                </WrapPanel>
-                            </Grid>
                         </Border>
 
                         <Expander Header="Details" Margin="0,18,0,0" HorizontalAlignment="Stretch" AutomationProperties.Name="Dashboard details">
@@ -294,7 +226,7 @@
                             <StackPanel>
                                 <TextBlock Text="Network quality" FontSize="20" FontWeight="SemiBold"/>
                                 <TextBlock x:Name="DashboardNetworkSummaryText"
-                                           Text="Run Gaming diagnostics or a passive Wi-Fi observation to populate these charts."
+                                           Text="Run the check or a passive Wi-Fi observation to fill these charts."
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,5,0,16"
                                            AutomationProperties.LiveSetting="Polite"/>
                                 <Grid>
@@ -709,6 +641,125 @@
                  own AutomationId, so routing and automation reach it directly. -->
             <TabItem Header="Optimize" AutomationProperties.AutomationId="Optimize" controls:Nav.Glyph="&#xE945;">
                 <TabControl x:Name="OptimizeTabs" Style="{StaticResource PivotTabControl}">
+                    <TabItem Header="Presets" AutomationProperties.AutomationId="Presets">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Pick what you use this connection for. You see every change before it is applied."
+                                           TextWrapping="Wrap" FontSize="15"/>
+                                <TextBlock x:Name="PresetAdapterText" Text="No adapter selected." TextWrapping="Wrap" Margin="0,4,0,12"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                <UniformGrid Columns="2">
+                                    <controls:ActionCard x:Name="PresetGamingCard" Glyph="&#xE7FC;" Title="Gaming: balanced" Margin="0,0,12,12"
+                                                         Text="Turn off adapter power saving that delays the first packet.">
+                                        <Button Content="Preview changes" CommandParameter="gaming-balanced" Click="PresetPreview_Click" HorizontalAlignment="Left"/>
+                                    </controls:ActionCard>
+                                    <controls:ActionCard x:Name="PresetAggressiveCard" Glyph="&#xE945;" Title="Gaming: aggressive (experimental)" Margin="0,0,0,12"
+                                                         Text="Trade CPU and peak throughput for lower latency. Experimental.">
+                                        <Button Content="Preview changes" CommandParameter="competitive-gaming" Click="PresetPreview_Click" HorizontalAlignment="Left"/>
+                                    </controls:ActionCard>
+                                    <controls:ActionCard x:Name="PresetStreamingCard" Glyph="&#xE714;" Title="Streaming and upload" Margin="0,0,12,12"
+                                                         Text="Keep upload offloads on so long uploads stay steady.">
+                                        <Button Content="Preview changes" CommandParameter="streaming-and-upload" Click="PresetPreview_Click" HorizontalAlignment="Left"/>
+                                    </controls:ActionCard>
+                                    <controls:ActionCard x:Name="PresetCallsCard" Glyph="&#xE717;" Title="Calls and remote work" Margin="0,0,0,12"
+                                                         Text="Remove idle power changes so calls stay consistent.">
+                                        <Button Content="Preview changes" CommandParameter="calls-and-remote-work" Click="PresetPreview_Click" HorizontalAlignment="Left"/>
+                                    </controls:ActionCard>
+                                </UniformGrid>
+
+                                <!-- The compact preview: the same dry run as the tuning plan, summarised. Apply goes
+                                     through the plan's own confirmation, consent and elevation. -->
+                                <Border x:Name="PresetPreviewCard" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,0,0,12"
+                                        BorderBrush="{DynamicResource AccentFillColorDefaultBrush}" BorderThickness="2">
+                                    <StackPanel>
+                                        <TextBlock x:Name="PresetPreviewTitle" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <ItemsControl x:Name="PresetPreviewList" Margin="0,8,0,0" AutomationProperties.Name="Changes in this preset">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,2"/></DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock x:Name="PresetPreviewNotes" TextWrapping="Wrap" Margin="0,8,0,0"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <StackPanel x:Name="PresetConfirmPanel" Orientation="Horizontal" Margin="0,10,0,0" Visibility="Collapsed">
+                                            <TextBlock x:Name="PresetConfirmLabel" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBox x:Name="PresetConfirmText" Width="140" AutomationProperties.Name="Confirmation word"/>
+                                        </StackPanel>
+                                        <WrapPanel Margin="0,12,0,0">
+                                            <Button x:Name="PresetApplyButton" Content="Apply" ContentTemplate="{StaticResource IconContent}" Tag="&#xE73E;"
+                                                    Click="PresetApply_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                            <Button Content="Discard" Click="PresetDiscard_Click" Margin="0,0,8,0"/>
+                                            <Button Content="Open the full plan" Click="OpenTuningPlan_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock x:Name="PresetStatusText" TextWrapping="Wrap" Margin="0,0,0,12" AutomationProperties.LiveSetting="Polite"/>
+
+                                <UniformGrid Columns="2">
+                                    <controls:ActionCard x:Name="DnsCard" Glyph="&#xE774;" Title="Faster DNS" Margin="0,0,12,12"
+                                                         Text="Find the resolver that answers fastest from here.">
+                                        <StackPanel>
+                                            <WrapPanel>
+                                                <Button x:Name="DnsCardRunButton" Content="Find the fastest" Click="DnsCardRun_Click" Margin="0,0,8,6"/>
+                                                <Button x:Name="DnsCardApplyButton" Content="Use it" Click="DnsCardApply_Click" Margin="0,0,8,6"/>
+                                                <Button Content="Restore automatic DNS" Click="DnsCardRevert_Click" Margin="0,0,0,6"/>
+                                            </WrapPanel>
+                                            <TextBlock x:Name="DnsCardApplyText" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </StackPanel>
+                                    </controls:ActionCard>
+                                    <controls:ActionCard x:Name="CompareCard" Glyph="&#xE9D2;" Title="Before and after" Margin="0,0,0,12"
+                                                         Text="Repeat the same check to see whether a change helped."
+                                                         Status="{Binding Text, ElementName=VerificationHeadlineText}">
+                                        <StackPanel>
+                                            <WrapPanel>
+                                                <Button x:Name="QuickCompareButton" Content="Did it help?" ContentTemplate="{StaticResource IconContent}"
+                                                        Tag="&#xE895;" Click="ReRunAndCompare_Click" IsEnabled="{Binding IsEnabled, ElementName=ReRunDiagnosticButton}" Margin="0,0,8,6"/>
+                                                <Button Content="Undo" ContentTemplate="{StaticResource IconContent}" Tag="&#xE7A7;" Click="UndoLastChange_Click"
+                                                        IsEnabled="{Binding IsEnabled, ElementName=UndoLastChangeButton}" Margin="0,0,0,6"/>
+                                            </WrapPanel>
+                                            <TextBlock x:Name="QuickPlayStatusText" Text="Not checked yet." TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+                                        </StackPanel>
+                                    </controls:ActionCard>
+                                    <controls:ActionCard Glyph="&#xE8FD;" Title="Suggested for you" Margin="0,0,12,12"
+                                                         Text="Review the actions your last check points to.">
+                                        <StackPanel>
+                                            <Button x:Name="QuickPresetButton" Content="Review suggested actions" ContentTemplate="{StaticResource IconContent}"
+                                                    Tag="&#xE945;" Click="QuickPreset_Click" HorizontalAlignment="Left" Margin="0,0,0,6"/>
+                                            <TextBlock x:Name="QuickPresetStatusText" Text="You review the changes first." TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+                                        </StackPanel>
+                                    </controls:ActionCard>
+                                    <controls:ActionCard Glyph="&#xE777;" Title="Restart" Margin="0,0,0,12"
+                                                         Text="Restart Windows only when an applied change needs it.">
+                                        <StackPanel>
+                                            <Button x:Name="QuickRestartButton" Content="Restart Windows…" ContentTemplate="{StaticResource IconContent}"
+                                                    Tag="&#xE777;" Click="QuickRestart_Click" HorizontalAlignment="Left" Margin="0,0,0,6"/>
+                                            <TextBlock x:Name="QuickRestartStatusText" Text="Only when an applied change requires it." TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+                                        </StackPanel>
+                                    </controls:ActionCard>
+                                </UniformGrid>
+
+                                <Border Style="{StaticResource Card}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Undo" FontSize="20" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="RecoverySummaryText" Text="No successful change is waiting to be undone."
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,12,0"/>
+                                            <TextBlock x:Name="WorkflowWriteStateText" Foreground="{DynamicResource SystemFillColorCautionBrush}" TextWrapping="Wrap" Margin="0,6,12,0"/>
+                                        </StackPanel>
+                                        <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <Button x:Name="UndoLastChangeButton" Content="Undo last successful change" ContentTemplate="{StaticResource IconContent}" Tag="&#xE7A7;"
+                                                    Click="UndoLastChange_Click" IsEnabled="False" Margin="0,0,8,0"/>
+                                            <Button Content="Check for drift" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D9;" Click="DashboardCheckDrift_Click" Margin="0,0,8,0"/>
+                                            <Button Content="Open recovery history" ContentTemplate="{StaticResource IconContent}" Tag="&#xE81C;" Click="OpenTuningPlan_Click"/>
+                                        </WrapPanel>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
                     <TabItem Header="Recommendations" AutomationProperties.AutomationId="Recommendations">
                         <views:RecommendationsView x:Name="Recommendations"/>
                     </TabItem>

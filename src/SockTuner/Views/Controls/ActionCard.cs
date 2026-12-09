@@ -54,10 +54,10 @@ public sealed class ActionCard : ContentControl, ITranslatable
 
     public void Translate()
     {
-        Title = Loc.T(Title);
-        Text = Loc.T(Text);
-        Status = Loc.T(Status);
-        Details = Loc.T(Details);
-        Badge = Loc.T(Badge);
+        UiTranslator.Local(this, TitleProperty);
+        UiTranslator.Local(this, TextProperty);
+        UiTranslator.Local(this, StatusProperty);
+        UiTranslator.Local(this, DetailsProperty);
+        UiTranslator.Local(this, BadgeProperty);
     }
 }

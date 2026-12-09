@@ -13,6 +13,7 @@ public static class Sections
     public const string Recommendations = "Recommendations";
     public const string TuningPlan = "TuningPlan";
     public const string Preferences = "Preferences";
+    public const string Presets = "Presets";
 
     /// <summary>
     /// The English names the analyzers put in a finding's Section and that older preferences saved.
@@ -50,7 +51,7 @@ public static class Sections
 
     /// <summary>Every id a TabItem in the main window must carry.</summary>
     public static IReadOnlyCollection<string> All { get; } =
-        [.. Names.Values, Optimize, HomeNetwork];
+        [.. Names.Values, Optimize, HomeNetwork, Presets];
 
     /// <summary>An id for a section id or a legacy English name; null when neither is known.</summary>
     public static string? Resolve(string? nameOrId)

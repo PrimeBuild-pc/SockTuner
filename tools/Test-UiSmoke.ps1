@@ -27,7 +27,7 @@ Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
 $sections = [ordered]@{
     'Home'              = @()
     'Games'             = @('GamesDiagnosis')
-    'Optimize'          = @('Recommendations', 'DnsResolvers')
+    'Optimize'          = @('Presets', 'Recommendations', 'DnsResolvers')
     'HomeNetwork'       = @('WifiDiagnostics', 'Throughput', 'GamePortsNat', 'Interfaces')
     'TuningPlan'        = @()
     'InterruptAffinity' = @()

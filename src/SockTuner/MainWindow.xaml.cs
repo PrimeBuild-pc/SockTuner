@@ -70,8 +70,12 @@ public partial class MainWindow : Window
         ReferenceLinkList.ItemsSource = ReferenceLinks.All;
         MonitorSamplesGrid.ItemsSource = _monitorSamples;
         History.ExportRequested += (_, report) => SaveReport(report, html: true, redact: true);
+        ConnectOptimizeCards();
         if (History.Latest?.Report is { } previousReport)
+        {
             ShowDashboardLatency(previousReport.GameTarget, live: false);
+            ShowHomeVerdict(PlayabilityAnalyzer.Judge(previousReport.GameTarget, previousReport.Game ?? _gameProfiles[0]), previousReport.StartedAt);
+        }
         else
             ShowDashboardLatency(ProbeStatistics.Calculate("Game endpoint", string.Empty, []), live: false);
         DrawChart(DashboardWifiCanvas, [], (Brush)FindResource("AccentFillColorDefaultBrush"));
@@ -312,6 +316,7 @@ public partial class MainWindow : Window
         ShowHealthCheck(snapshot);
         _adapterRows = snapshot.Adapters;
         TuningPlan.SetAdapters(snapshot.Adapters);
+        ShowPresetAdapter();
         Interfaces.SetAdapters(snapshot.Adapters);
         DnsResolvers.SetAdapters(snapshot.Adapters);
         Throughput.SetAdapters(snapshot.Adapters);
@@ -613,7 +618,7 @@ public partial class MainWindow : Window
         UndoLastChangeButton.IsEnabled = !isBusy && TuningPlan.CanUndoLastChange;
         ReRunDiagnosticButton.IsEnabled = !isBusy && _baselineBeforeApply is not null;
         CaptureDpcIsrCheckBox.IsEnabled = !isBusy;
-        if (isBusy) QuickCheckStatusText.Text = Loc.T("Reading this PC and measuring the connection… You can cancel from Gaming diagnostics.");
+        if (isBusy) QuickCheckStatusText.Text = Loc.T("Reading this PC and measuring the connection…");
         RunDiagnosticButton.IsEnabled = !isBusy;
         CancelDiagnosticButton.IsEnabled = isBusy;
         DiagnosticTargetText.IsEnabled = !isBusy;
@@ -662,6 +667,7 @@ public partial class MainWindow : Window
         DiagnosticSamplesGrid.ItemsSource = null;
         RouteSamplesGrid.ItemsSource = null;
         PlayabilityHeadlineText.Text = value;
+        ShowHomeRunning(value);
         PlayabilityDetailText.Text = string.Empty;
         PlayabilityMetricsGrid.ItemsSource = null;
         PlayabilityTickText.Text = string.Empty;
@@ -671,6 +677,7 @@ public partial class MainWindow : Window
     {
         var verdict = PlayabilityAnalyzer.Judge(gameEndpoint, game);
         _lastCheckAt = DateTimeOffset.Now;
+        ShowHomeVerdict(verdict, _lastCheckAt.Value);
         PlayabilityHeadlineText.Text = Loc.F($"{verdict.Headline} — decided by {verdict.DecidedBy}");
         PlayabilityDetailText.Text = verdict.Detail;
         PlayabilityMetricsGrid.ItemsSource = verdict.Metrics;

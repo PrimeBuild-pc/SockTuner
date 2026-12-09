@@ -58,6 +58,13 @@ public partial class DnsResolversView : UserControl
         SetStatus(Loc.T("Stopping the resolver benchmark\u2026"));
     }
 
+    /// <summary>The view's own benchmark, for the Optimize card that offers the same flow.</summary>
+    public void RunBenchmark() => RunDnsBenchmark_Click(this, new RoutedEventArgs());
+
+    public void ApplyFastest() => ApplyBestDns_Click(this, new RoutedEventArgs());
+
+    public void RestoreAutomatic() => RevertDns_Click(this, new RoutedEventArgs());
+
     private async void RunDnsBenchmark_Click(object sender, RoutedEventArgs e)
     {
         if (!int.TryParse(DnsRoundsText.Text.Trim(), out var rounds) || rounds is < 1 or > 10)

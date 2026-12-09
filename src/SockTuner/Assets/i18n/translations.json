@@ -4961,12 +4961,6 @@
   "zh-Hans": "网络质量",
   "it": "Qualità della rete"
  },
- "Run Gaming diagnostics or a passive Wi-Fi observation to populate these charts.": {
-  "es": "Ejecuta el diagnóstico de juegos o una observación Wi-Fi pasiva para completar estos gráficos.",
-  "ru": "Запустите игровую диагностику или пассивное наблюдение Wi-Fi, чтобы заполнить эти графики.",
-  "zh-Hans": "运行游戏诊断或 Wi-Fi 被动观察以填充这些图表。",
-  "it": "Esegui la diagnostica gaming o un'osservazione Wi-Fi passiva per popolare questi grafici."
- },
  "GAME ENDPOINT LATENCY": {
   "es": "LATENCIA DEL ENDPOINT DEL JUEGO",
   "ru": "ЗАДЕРЖКА ИГРОВОГО УЗЛА",
@@ -5986,12 +5980,6 @@
   "ru": "Windows отклонила запрос на перезагрузку.",
   "zh-Hans": "Windows 拒绝了重启请求。",
   "it": "Windows ha rifiutato la richiesta di riavvio."
- },
- "Checked at {0:HH:mm} against a public server. Enter your game's server in Gaming diagnostics for a precise check.": {
-  "es": "Comprobado a las {0:HH:mm} contra un servidor público. Indica el servidor de tu juego en Diagnóstico de juegos para una comprobación precisa.",
-  "ru": "Проверено в {0:HH:mm} на публичном сервере. Укажите сервер игры в «Gaming diagnostics» для точной проверки.",
-  "zh-Hans": "已于 {0:HH:mm} 对公共服务器检查。请在“游戏诊断”中输入游戏服务器以获得精确结果。",
-  "it": "Controllato alle {0:HH:mm} rispetto a un server pubblico. Inserisci il server del tuo gioco in Diagnostica gaming per un controllo preciso."
  },
  "Diagnosis": {
   "es": "Diagnóstico",
@@ -7192,5 +7180,305 @@
   "it": "Cosa cambia",
   "ru": "Что изменится",
   "zh-Hans": "会改变什么"
+ },
+ "Changes in this preset": {
+  "es": "Cambios de este perfil",
+  "it": "Modifiche di questo preset",
+  "ru": "Изменения в этом профиле",
+  "zh-Hans": "此预设包含的更改"
+ },
+ "Check details": {
+  "es": "Detalles de la comprobación",
+  "it": "Dettagli del controllo",
+  "ru": "Подробности проверки",
+  "zh-Hans": "检查详情"
+ },
+ "Check your connection to see a verdict.": {
+  "es": "Comprueba tu conexión para ver un veredicto.",
+  "it": "Controlla la connessione per vedere un giudizio.",
+  "ru": "Проверьте подключение, чтобы получить оценку.",
+  "zh-Hans": "检查连接以查看结论。"
+ },
+ "Confirmation word": {
+  "es": "Palabra de confirmación",
+  "it": "Parola di conferma",
+  "ru": "Слово подтверждения",
+  "zh-Hans": "确认词"
+ },
+ "Discard": {
+  "es": "Descartar",
+  "it": "Scarta",
+  "ru": "Отменить",
+  "zh-Hans": "放弃"
+ },
+ "Faster DNS": {
+  "es": "DNS más rápido",
+  "it": "DNS più veloce",
+  "ru": "Более быстрый DNS",
+  "zh-Hans": "更快的 DNS"
+ },
+ "Find the fastest": {
+  "es": "Buscar el más rápido",
+  "it": "Trova il più veloce",
+  "ru": "Найти самый быстрый",
+  "zh-Hans": "查找最快的"
+ },
+ "Find the resolver that answers fastest from here.": {
+  "es": "Encuentra el resolvedor que responde más rápido desde aquí.",
+  "it": "Trova il resolver che risponde più in fretta da qui.",
+  "ru": "Найдите DNS-сервер, который отвечает быстрее всего отсюда.",
+  "zh-Hans": "找出从这里响应最快的解析器。"
+ },
+ "Keep upload offloads on so long uploads stay steady.": {
+  "es": "Mantén activas las descargas de subida para que las subidas largas sean estables.",
+  "it": "Lascia attivi gli offload di upload perché gli upload lunghi restino stabili.",
+  "ru": "Оставьте разгрузку отдачи включённой, чтобы длинные загрузки шли ровно.",
+  "zh-Hans": "保持上传卸载开启，让长时间上传保持稳定。"
+ },
+ "Last game session": {
+  "es": "Última sesión de juego",
+  "it": "Ultima sessione di gioco",
+  "ru": "Последняя игровая сессия",
+  "zh-Hans": "上次游戏会话"
+ },
+ "Median round trip to the server": {
+  "es": "Ida y vuelta mediana al servidor",
+  "it": "Andata e ritorno mediano verso il server",
+  "ru": "Медианная задержка до сервера и обратно",
+  "zh-Hans": "到服务器的往返中位数"
+ },
+ "No adapter selected.": {
+  "es": "Ningún adaptador seleccionado.",
+  "it": "Nessuna scheda selezionata.",
+  "ru": "Адаптер не выбран.",
+  "zh-Hans": "未选择适配器。"
+ },
+ "No game session recorded yet.": {
+  "es": "Aún no hay ninguna sesión de juego registrada.",
+  "it": "Nessuna sessione di gioco registrata finora.",
+  "ru": "Игровых сессий пока не записано.",
+  "zh-Hans": "尚未记录游戏会话。"
+ },
+ "Not checked yet": {
+  "es": "Sin comprobar",
+  "it": "Non ancora controllato",
+  "ru": "Ещё не проверено",
+  "zh-Hans": "尚未检查"
+ },
+ "Open the full plan": {
+  "es": "Abrir el plan completo",
+  "it": "Apri il piano completo",
+  "ru": "Открыть полный план",
+  "zh-Hans": "打开完整计划"
+ },
+ "Packet loss": {
+  "es": "Pérdida de paquetes",
+  "it": "Perdita di pacchetti",
+  "ru": "Потеря пакетов",
+  "zh-Hans": "丢包"
+ },
+ "Pick what you use this connection for. You see every change before it is applied.": {
+  "es": "Elige para qué usas esta conexión. Verás cada cambio antes de aplicarlo.",
+  "it": "Scegli per cosa usi questa connessione. Vedi ogni modifica prima che venga applicata.",
+  "ru": "Выберите, для чего вы используете это подключение. Каждое изменение вы увидите до применения.",
+  "zh-Hans": "选择这条连接的用途。每项更改在应用前都会先给你查看。"
+ },
+ "Ping": {
+  "es": "Ping",
+  "it": "Ping",
+  "ru": "Пинг",
+  "zh-Hans": "延迟"
+ },
+ "Probes that never came back": {
+  "es": "Sondas que nunca volvieron",
+  "it": "Sonde mai tornate indietro",
+  "ru": "Пробы, которые не вернулись",
+  "zh-Hans": "没有返回的探测包"
+ },
+ "Remove idle power changes so calls stay consistent.": {
+  "es": "Elimina los cambios de energía en reposo para que las llamadas sean constantes.",
+  "it": "Togli i cambi di risparmio energetico a riposo perché le chiamate restino costanti.",
+  "ru": "Уберите переходы питания в простое, чтобы звонки были стабильными.",
+  "zh-Hans": "去掉空闲时的电源切换，让通话保持稳定。"
+ },
+ "Repeat the same check to see whether a change helped.": {
+  "es": "Repite la misma comprobación para ver si un cambio ayudó.",
+  "it": "Ripeti lo stesso controllo per vedere se una modifica è servita.",
+  "ru": "Повторите ту же проверку, чтобы увидеть, помогло ли изменение.",
+  "zh-Hans": "重复同一项检查，看看更改是否有帮助。"
+ },
+ "Replies within the game's jitter limit": {
+  "es": "Respuestas dentro del límite de jitter del juego",
+  "it": "Risposte entro il limite di jitter del gioco",
+  "ru": "Ответы в пределах допустимого джиттера игры",
+  "zh-Hans": "在游戏抖动上限内的回复"
+ },
+ "Restart Windows only when an applied change needs it.": {
+  "es": "Reinicia Windows solo cuando un cambio aplicado lo necesite.",
+  "it": "Riavvia Windows solo quando una modifica applicata lo richiede.",
+  "ru": "Перезагружайте Windows, только когда этого требует применённое изменение.",
+  "zh-Hans": "仅在已应用的更改需要时才重启 Windows。"
+ },
+ "Restore automatic DNS": {
+  "es": "Restaurar DNS automático",
+  "it": "Ripristina DNS automatico",
+  "ru": "Вернуть автоматический DNS",
+  "zh-Hans": "恢复自动 DNS"
+ },
+ "Review the actions your last check points to.": {
+  "es": "Revisa las acciones que señala tu última comprobación.",
+  "it": "Rivedi le azioni indicate dal tuo ultimo controllo.",
+  "ru": "Просмотрите действия, на которые указала последняя проверка.",
+  "zh-Hans": "查看上次检查指出的操作。"
+ },
+ "Run the check or a passive Wi-Fi observation to fill these charts.": {
+  "es": "Ejecuta la comprobación o una observación Wi-Fi pasiva para rellenar estos gráficos.",
+  "it": "Esegui il controllo o un'osservazione Wi-Fi passiva per riempire questi grafici.",
+  "ru": "Запустите проверку или пассивное наблюдение Wi-Fi, чтобы заполнить эти графики.",
+  "zh-Hans": "运行检查或被动 Wi-Fi 观测来填充这些图表。"
+ },
+ "See what to change": {
+  "es": "Ver qué cambiar",
+  "it": "Vedi cosa cambiare",
+  "ru": "Что изменить",
+  "zh-Hans": "查看要更改的内容"
+ },
+ "Share of consecutive replies whose round trips differ by no more than half a server update (the game's comfortable jitter limit). Lost probes count under packet loss, not here.": {
+  "es": "Porcentaje de respuestas consecutivas cuyos tiempos de ida y vuelta no difieren más de media actualización del servidor (el límite cómodo de jitter del juego). Las sondas perdidas cuentan como pérdida de paquetes, no aquí.",
+  "it": "Quota di risposte consecutive i cui tempi di andata e ritorno differiscono al massimo di mezzo aggiornamento del server (il limite di jitter comodo del gioco). Le sonde perse contano come perdita di pacchetti, non qui.",
+  "ru": "Доля последовательных ответов, задержки которых отличаются не больше чем на половину обновления сервера (комфортный предел джиттера для игры). Потерянные пробы учитываются в потере пакетов, а не здесь.",
+  "zh-Hans": "相邻回复的往返时间相差不超过半个服务器更新周期（游戏的舒适抖动上限）的比例。丢失的探测包计入丢包，不计入这里。"
+ },
+ "Stability": {
+  "es": "Estabilidad",
+  "it": "Stabilità",
+  "ru": "Стабильность",
+  "zh-Hans": "稳定性"
+ },
+ "Suggested for you": {
+  "es": "Sugerido para ti",
+  "it": "Suggerito per te",
+  "ru": "Рекомендовано вам",
+  "zh-Hans": "为你推荐"
+ },
+ "Trade CPU and peak throughput for lower latency. Experimental.": {
+  "es": "Cambia CPU y rendimiento máximo por menor latencia. Experimental.",
+  "it": "Scambia CPU e throughput massimo con una latenza più bassa. Sperimentale.",
+  "ru": "Обменяйте ресурсы процессора и пиковую пропускную способность на меньшую задержку. Экспериментально.",
+  "zh-Hans": "用 CPU 和峰值吞吐量换取更低延迟。实验性。"
+ },
+ "Turn off adapter power saving that delays the first packet.": {
+  "es": "Desactiva el ahorro de energía del adaptador que retrasa el primer paquete.",
+  "it": "Disattiva il risparmio energetico della scheda che ritarda il primo pacchetto.",
+  "ru": "Отключите энергосбережение адаптера, которое задерживает первый пакет.",
+  "zh-Hans": "关闭会延迟首个数据包的适配器节能功能。"
+ },
+ "Use it": {
+  "es": "Usarlo",
+  "it": "Usalo",
+  "ru": "Использовать",
+  "zh-Hans": "使用它"
+ },
+ "What the check does": {
+  "es": "Qué hace la comprobación",
+  "it": "Cosa fa il controllo",
+  "ru": "Что делает проверка",
+  "zh-Hans": "检查会做什么"
+ },
+ "Where lag starts": {
+  "es": "Dónde empieza el lag",
+  "it": "Dove nasce il lag",
+  "ru": "Где начинается лаг",
+  "zh-Hans": "延迟从哪里开始"
+ },
+ "Good": {
+  "es": "Bueno",
+  "it": "Buono",
+  "ru": "Хорошо",
+  "zh-Hans": "良好"
+ },
+ "Playable, borderline": {
+  "es": "Jugable, al límite",
+  "it": "Giocabile, al limite",
+  "ru": "Играбельно, на грани",
+  "zh-Hans": "可玩，临界"
+ },
+ "Not playable": {
+  "es": "No jugable",
+  "it": "Non giocabile",
+  "ru": "Играть нельзя",
+  "zh-Hans": "不可玩"
+ },
+ "Canceled": {
+  "es": "Cancelado",
+  "it": "Annullato",
+  "ru": "Отменено",
+  "zh-Hans": "已取消"
+ },
+ "{0} · checked {1:g}": {
+  "es": "{0} · comprobado {1:g}",
+  "it": "{0} · controllato {1:g}",
+  "ru": "{0} · проверено {1:g}",
+  "zh-Hans": "{0} · 检查于 {1:g}"
+ },
+ "Review: {0}": {
+  "es": "Revisar: {0}",
+  "it": "Revisione: {0}",
+  "ru": "Проверка: {0}",
+  "zh-Hans": "查看：{0}"
+ },
+ "{0} change(s), {1} high-risk.": {
+  "es": "{0} cambio(s), {1} de alto riesgo.",
+  "it": "{0} modifica/e, {1} ad alto rischio.",
+  "ru": "Изменений: {0}, высокого риска: {1}.",
+  "zh-Hans": "{0} 项更改，其中 {1} 项高风险。"
+ },
+ "Your connection drops for a few seconds while the adapter restarts.": {
+  "es": "Tu conexión se corta unos segundos mientras el adaptador se reinicia.",
+  "it": "La connessione cade per qualche secondo mentre la scheda si riavvia.",
+  "ru": "Подключение пропадёт на несколько секунд, пока адаптер перезапускается.",
+  "zh-Hans": "适配器重启时，连接会中断几秒钟。"
+ },
+ "Some changes take effect after a Windows restart.": {
+  "es": "Algunos cambios se aplican tras reiniciar Windows.",
+  "it": "Alcune modifiche hanno effetto dopo un riavvio di Windows.",
+  "ru": "Некоторые изменения вступят в силу после перезагрузки Windows.",
+  "zh-Hans": "部分更改在重启 Windows 后生效。"
+ },
+ "Every change is saved first and can be undone.": {
+  "es": "Cada cambio se guarda antes y se puede deshacer.",
+  "it": "Ogni modifica viene salvata prima e si può annullare.",
+  "ru": "Каждое изменение сначала сохраняется, и его можно отменить.",
+  "zh-Hans": "每项更改都会先保存，并且可以撤销。"
+ },
+ "Type {0} to confirm:": {
+  "es": "Escribe {0} para confirmar:",
+  "it": "Scrivi {0} per confermare:",
+  "ru": "Введите {0} для подтверждения:",
+  "zh-Hans": "输入 {0} 以确认："
+ },
+ "Applied at {0:t}. Use “Did it help?” to measure it.": {
+  "es": "Aplicado a las {0:t}. Usa «¿Ha ayudado?» para medirlo.",
+  "it": "Applicato alle {0:t}. Usa «Ha aiutato?» per misurarlo.",
+  "ru": "Применено в {0:t}. Нажмите «Помогло ли?», чтобы измерить эффект.",
+  "zh-Hans": "已于 {0:t} 应用。使用“有帮助吗？”来测量效果。"
+ },
+ "Applies to {0}. Choose another adapter in the full plan.": {
+  "es": "Se aplica a {0}. Elige otro adaptador en el plan completo.",
+  "it": "Si applica a {0}. Scegli un'altra scheda nel piano completo.",
+  "ru": "Применяется к {0}. Другой адаптер можно выбрать в полном плане.",
+  "zh-Hans": "应用于 {0}。可在完整计划中选择其他适配器。"
+ },
+ "Checked at {0:HH:mm} against a public server. Enter your game's server in Games for a precise check.": {
+  "es": "Comprobado a las {0:HH:mm} contra un servidor público. Indica el servidor de tu juego en Juegos para una comprobación precisa.",
+  "it": "Controllato alle {0:HH:mm} verso un server pubblico. Inserisci il server del tuo gioco in Giochi per un controllo preciso.",
+  "ru": "Проверено в {0:HH:mm} на публичном сервере. Укажите сервер своей игры в разделе «Игры» для точной проверки.",
+  "zh-Hans": "已于 {0:HH:mm} 针对公共服务器检查。在“游戏”中输入你的游戏服务器以进行精确检查。"
+ },
+ "Reading this PC and measuring the connection…": {
+  "es": "Leyendo este PC y midiendo la conexión…",
+  "it": "Lettura del PC e misura della connessione…",
+  "ru": "Считываем данные ПК и измеряем подключение…",
+  "zh-Hans": "正在读取此电脑并测量连接…"
  }
 }
