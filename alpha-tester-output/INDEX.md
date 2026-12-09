@@ -30,8 +30,8 @@ default) that the tuning surface uses. Older probe reports may have only
 | Realtek | Realtek Gaming 2.5GbE Family Controller | 1125.28.20.1224 | 28 | — (not reported) | 10.0.26200.0 |
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.27.50.919 | 30 | 30 | 10.0.26300.0 |
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.20.729.2024 | 30 | 30 | 10.0.26200.0 |
-| Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.21.903.2024 | 30 | — (not reported) | 10.0.26200.0 |
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.31.50.603 | 30 | 30 | 10.0.26200.0 |
+| Realtek | Realtek PCIe 2.5GbE Family Controller | 1125.21.903.2024 | 30 | — (not reported) | 10.0.26200.0 |
 | Realtek | Realtek PCIe 2.5GbE Family Controller | 10.79.50.1003 | 33 | 33 | 10.0.26200.0 |
 | Realtek | Realtek PCIe GbE Family Controller | 1168.31.50.603 | 0 | 29 | 10.0.26300 |
 
