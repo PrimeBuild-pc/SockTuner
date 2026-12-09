@@ -105,7 +105,9 @@ public class PeerNatSessionTests
     [Fact]
     public async Task SideWithoutAPathSkipsAndItsFriendReportsTheMissingReply()
     {
-        var (host, guest) = await Pair(_ => false, WithQuality);
+        // Longer rounds: on a loaded CI runner the 400 ms round could end before the friend's round-3 packets arrived.
+        var (host, guest) = await Pair(_ => false, WithQuality with { Round = TimeSpan.FromMilliseconds(800) });
+        Assert.True(guest.PunchInbound);
         Assert.Null(host.Quality);
         Assert.Null(host.QualityDetail);
         Assert.Null(guest.Quality);
