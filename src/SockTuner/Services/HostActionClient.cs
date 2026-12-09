@@ -41,7 +41,13 @@ public enum HostActionKind
     /// <see cref="HostActionRequest.DurationSeconds"/> seconds from the kernel network trace: headers
     /// only, to find a game's match server. Changes nothing.
     /// </summary>
-    CaptureGameFlows
+    CaptureGameFlows,
+
+    /// <summary>
+    /// Delete every Windows Firewall rule in SockTuner's region filter group: the full removal's
+    /// clean-up, run before the change audit is deleted. Touches no rule outside that group.
+    /// </summary>
+    RemoveRegionFilterRules
 }
 
 public sealed record HostActionRequest(Guid RequestId, HostActionKind Kind, int DurationSeconds = 0, string? Target = null);
@@ -237,6 +243,12 @@ internal static class HostActionHost
 
                 var disableExit = await RunPnputilAsync(["/disable-device", request.Target], cancellationToken);
                 return (disableExit.ExitCode == 0, disableExit.ExitCode == 0 ? null : disableExit.Output, null);
+
+            case HostActionKind.RemoveRegionFilterRules:
+                FirewallRuleStore.RemoveAll();
+                return FirewallRuleStore.ExistingRuleNames().Count == 0
+                    ? (true, null, null)
+                    : (false, "Some region filter rules are still present.", null);
 
             default:
                 throw new InvalidDataException($"Unknown host action: {request.Kind}.");

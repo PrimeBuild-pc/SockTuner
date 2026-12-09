@@ -147,12 +147,13 @@ public partial class TuningPlanView : UserControl
         var accepted = 0;
         foreach (var change in changes)
         {
-            if (change.ProposedValue is not { } value) continue;
             try
             {
                 var specification = resolve(change.SettingId, change.TargetId);
                 specification.ResolveAddress(change.TargetId);
-                specification.Validate(value);
+                // A null value is a removal (a QoS policy, a firewall rule): valid only where absent is a real state.
+                if (change.ProposedValue is { } value) specification.Validate(value);
+                else if (!specification.SupportsAbsentValue) continue;
             }
             catch (Exception exception) when (exception is ArgumentException or InvalidOperationException
                                               or KeyNotFoundException)

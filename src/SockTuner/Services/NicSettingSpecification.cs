@@ -121,6 +121,11 @@ public static class SettingSpecifications
                 return new QosPolicySpecification();
             }
 
+            if (string.Equals(settingId, FirewallRuleSpecification.SettingId, StringComparison.Ordinal))
+            {
+                return new FirewallRuleSpecification();
+            }
+
             if (string.Equals(settingId, AdapterStateSpecification.SettingId, StringComparison.Ordinal))
             {
                 // Re-read every time: an adapter can be removed between preparing a plan and applying it.
@@ -163,6 +168,7 @@ public static class SettingSpecifications
                 CimGlobalSettingSpecification.Resolve(settingId, targetId, globals ?? []),
             DnsServerSpecification.SettingId => new DnsServerSpecification(),
             QosPolicySpecification.SettingId => new QosPolicySpecification(),
+            FirewallRuleSpecification.SettingId => new FirewallRuleSpecification(),
             AdapterStateSpecification.SettingId =>
                 new AdapterStateSpecification(presentAdapters ?? new HashSet<Guid>()),
             AdapterPowerSavingSpecification.SettingId =>

@@ -126,6 +126,12 @@
                             </Grid>
                         </Border>
 
+                        <Border x:Name="HomeRegionFilterBanner" Background="{DynamicResource SystemFillColorCautionBackgroundBrush}" CornerRadius="6" Padding="14,10" Margin="0,18,0,0" Visibility="Collapsed">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Turn off the region filter" Click="RegionFilterOff_Click" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                <TextBlock x:Name="HomeRegionFilterText" Text="The region filter is blocking game servers." TextWrapping="Wrap" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </Border>
                         <controls:ActionCard x:Name="LastSessionCard" Glyph="&#xE7FC;" Title="Last game session" Text="No game session recorded yet." Margin="0,18,0,0"/>
 
                         <Expander Header="Check details" Margin="0,18,0,0" HorizontalAlignment="Stretch" AutomationProperties.Name="Check details">
@@ -377,6 +383,106 @@
 
                                 <Expander Header="About this game" Margin="0,12,0,0" AutomationProperties.Name="About this game">
                                     <TextBlock x:Name="GameDetailsText" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                </Expander>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                    <!-- Region filter: monitor the servers matchmaking gives you, and optionally block far or slow
+                         ones with an outbound firewall rule on the game's executable, through the same plan,
+                         consent, snapshot, verification and rollback as every other change. -->
+                    <TabItem Header="Region filter" AutomationProperties.AutomationId="GamesRegionFilter">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
+                            <StackPanel>
+                                <Border Style="{StaticResource Card}" Padding="24">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <Button x:Name="RegionFilterOffButton" DockPanel.Dock="Right" Content="Turn off the region filter" ContentTemplate="{StaticResource IconContent}" Tag="&#xE711;"
+                                                    Click="RegionFilterOff_Click" Visibility="Collapsed" VerticalAlignment="Top"
+                                                    ToolTip="Removes every rule the region filter created, in one step."/>
+                                            <StackPanel>
+                                                <TextBlock x:Name="RegionFilterStateTitle" Text="Region filter is off" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                <TextBlock x:Name="RegionFilterStateText" Text="Nothing is blocked. The list below shows the servers your matches used."
+                                                           TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                        <Border x:Name="RegionFilterGameNote" Background="{DynamicResource SystemFillColorCautionBackgroundBrush}" CornerRadius="6" Padding="14,10" Margin="0,14,0,0" Visibility="Collapsed">
+                                            <TextBlock x:Name="RegionFilterGameNoteText" TextWrapping="Wrap"/>
+                                        </Border>
+                                        <WrapPanel Margin="0,16,0,0">
+                                            <StackPanel Margin="0,0,24,8">
+                                                <TextBlock x:Name="RegionRadiusLabel" Text="Maximum distance: off" Style="{StaticResource FieldLabelText}"/>
+                                                <Slider x:Name="RegionRadiusSlider" Width="280" Minimum="0" Maximum="6000" SmallChange="100" LargeChange="500" TickFrequency="100"
+                                                        IsSnapToTickEnabled="True" Margin="0,6,0,0" ValueChanged="RegionFilterSettings_Changed"
+                                                        AutomationProperties.Name="Maximum distance in kilometres, zero turns it off"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="0,0,24,8">
+                                                <TextBlock Text="MAXIMUM PING (MS)" Style="{StaticResource FieldLabelText}"/>
+                                                <TextBox x:Name="RegionMaxPingText" Width="120" Margin="0,6,0,0" Style="{StaticResource PlaceholderBox}" Tag="Off"
+                                                         TextChanged="RegionFilterSettings_Changed" AutomationProperties.Name="Maximum ping in milliseconds, empty turns it off"
+                                                         ToolTip="Blocks servers slower than this even when they are close. Measure the servers first."/>
+                                            </StackPanel>
+                                            <CheckBox x:Name="RegionAutoOffCheck" Content="Turn off when the game closes" IsChecked="False" VerticalAlignment="Bottom" Margin="0,0,0,10"
+                                                      Checked="RegionFilterSettings_Changed" Unchecked="RegionFilterSettings_Changed"/>
+                                        </WrapPanel>
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <Button x:Name="RegionPreviewButton" Content="Preview the block" ContentTemplate="{StaticResource IconContent}" Tag="&#xE72E;"
+                                                    Click="RegionPreview_Click" Style="{StaticResource PrimaryButton}" MinHeight="44" Padding="20,6" Margin="0,0,8,6"/>
+                                            <Button x:Name="RegionMeasureButton" Content="Measure ping to the servers" Click="RegionMeasure_Click" MinHeight="44" Margin="0,0,8,6"
+                                                    ToolTip="Sends three pings to each listed server. Servers that ignore pings stay unmeasured."/>
+                                            <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="What the region filter blocks"
+                                                            ToolTip="Only the game's own executable is blocked, and only towards the servers outside your filter. Login, store, voice chat and anti-cheat keep working. Servers with no known place and no ping are never blocked."/>
+                                        </WrapPanel>
+                                        <TextBlock x:Name="RegionStatusText" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                   AutomationProperties.LiveSetting="Polite"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border x:Name="RegionPreviewCard" Style="{StaticResource Card}" Visibility="Collapsed" Margin="0,12,0,0"
+                                        BorderBrush="{DynamicResource AccentFillColorDefaultBrush}" BorderThickness="2">
+                                    <StackPanel>
+                                        <TextBlock x:Name="RegionPreviewTitle" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="RegionPreviewNotes" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <WrapPanel Margin="0,12,0,0">
+                                            <Button x:Name="RegionApplyButton" Content="Apply" ContentTemplate="{StaticResource IconContent}" Tag="&#xE73E;"
+                                                    Click="RegionApply_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                            <Button Content="Discard" Click="RegionDiscard_Click" Margin="0,0,8,0"/>
+                                            <Button Content="Open the full plan" Click="OpenTuningPlan_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Servers" FontSize="20" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Relays from the operator's own list and servers seen in your matches. Distances use estimated places."
+                                                   TextWrapping="Wrap" Margin="0,4,0,8" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <controls:WorldMap x:Name="RegionMap" Margin="0,0,0,10" AutomationProperties.Name="World map with you, the servers and the distance limit"/>
+                                        <DataGrid x:Name="RegionServersGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="360" HeadersVisibility="Column"
+                                                  AutomationProperties.Name="Game servers and what the filter does with them">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Server" Binding="{Binding Label}" Width="2*"/>
+                                                <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="140"/>
+                                                <DataGridTextColumn Header="Distance km" Binding="{Binding Distance}" Width="100"/>
+                                                <DataGridTextColumn Header="Ping ms" Binding="{Binding Ping}" Width="80"/>
+                                                <DataGridTextColumn Header="Filter" Binding="{Binding Decision}" Width="2*"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <Button Content="Always allow" Click="RegionAllow_Click" Margin="0,0,8,0"/>
+                                            <Button Content="Always block" Click="RegionDeny_Click" Margin="0,0,8,0"/>
+                                            <Button Content="Clear my choice" Click="RegionClearChoice_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Expander Header="Before you turn it on" Margin="0,12,0,0" AutomationProperties.Name="Before you turn it on">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <TextBlock Text="Queues can get longer: the game has fewer servers to choose from." TextWrapping="Wrap"/>
+                                        <TextBlock Text="Matchmaking can fail with a connection error when every nearby server is full." TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                        <TextBlock Text="A relay can serve several regions; blocking it can block more than you expect." TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                        <TextBlock Text="Games that let you pick a region, or tie it to your account, gain nothing from the filter." TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                        <TextBlock Text="If anything stops working, turn the filter off: it removes every rule in one step." TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
                                 </Expander>
                             </StackPanel>
                         </ScrollViewer>

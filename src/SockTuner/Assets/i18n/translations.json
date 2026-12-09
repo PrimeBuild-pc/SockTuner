@@ -8032,5 +8032,383 @@
   "ru": "Производители сетевых устройств: реестр IEEE OUI.",
   "zh-Hans": "网络设备制造商信息来自 IEEE OUI 注册表。",
   "it": "Produttori dei dispositivi di rete dal registro OUI dell'IEEE."
+ },
+ "Turn off the region filter": {
+  "es": "Desactivar el filtro de región",
+  "ru": "Отключить фильтр регионов",
+  "zh-Hans": "关闭地区过滤",
+  "it": "Disattiva il filtro regione"
+ },
+ "The region filter is blocking game servers.": {
+  "es": "El filtro de región está bloqueando servidores de juego.",
+  "ru": "Фильтр регионов блокирует игровые серверы.",
+  "zh-Hans": "地区过滤正在屏蔽游戏服务器。",
+  "it": "Il filtro regione sta bloccando server di gioco."
+ },
+ "Region filter": {
+  "es": "Filtro de región",
+  "ru": "Фильтр регионов",
+  "zh-Hans": "地区过滤",
+  "it": "Filtro regione"
+ },
+ "Removes every rule the region filter created, in one step.": {
+  "es": "Elimina en un solo paso todas las reglas creadas por el filtro de región.",
+  "ru": "Удаляет все правила фильтра регионов за один шаг.",
+  "zh-Hans": "一步删除地区过滤创建的所有规则。",
+  "it": "Rimuove in un solo passo tutte le regole create dal filtro regione."
+ },
+ "Region filter is off": {
+  "es": "El filtro de región está desactivado",
+  "ru": "Фильтр регионов выключен",
+  "zh-Hans": "地区过滤已关闭",
+  "it": "Il filtro regione è disattivato"
+ },
+ "Nothing is blocked. The list below shows the servers your matches used.": {
+  "es": "No se bloquea nada. La lista muestra los servidores que usaron tus partidas.",
+  "ru": "Ничего не блокируется. Ниже — серверы, на которых проходили ваши матчи.",
+  "zh-Hans": "未屏蔽任何内容。下方列表显示你的比赛使用过的服务器。",
+  "it": "Non viene bloccato nulla. L'elenco sotto mostra i server usati dalle tue partite."
+ },
+ "Maximum distance: off": {
+  "es": "Distancia máxima: desactivada",
+  "ru": "Максимальное расстояние: выкл.",
+  "zh-Hans": "最大距离：关闭",
+  "it": "Distanza massima: disattivata"
+ },
+ "Maximum distance in kilometres, zero turns it off": {
+  "es": "Distancia máxima en kilómetros; cero la desactiva",
+  "ru": "Максимальное расстояние в километрах; ноль отключает",
+  "zh-Hans": "最大距离（公里），0 表示关闭",
+  "it": "Distanza massima in chilometri; zero la disattiva"
+ },
+ "MAXIMUM PING (MS)": {
+  "es": "PING MÁXIMO (MS)",
+  "ru": "МАКСИМАЛЬНЫЙ ПИНГ (МС)",
+  "zh-Hans": "最大延迟（毫秒）",
+  "it": "PING MASSIMO (MS)"
+ },
+ "Maximum ping in milliseconds, empty turns it off": {
+  "es": "Ping máximo en milisegundos; vacío lo desactiva",
+  "ru": "Максимальный пинг в миллисекундах; пусто — выкл.",
+  "zh-Hans": "最大延迟（毫秒），留空表示关闭",
+  "it": "Ping massimo in millisecondi; vuoto lo disattiva"
+ },
+ "Blocks servers slower than this even when they are close. Measure the servers first.": {
+  "es": "Bloquea servidores más lentos que esto aunque estén cerca. Mide antes los servidores.",
+  "ru": "Блокирует серверы с пингом выше этого, даже близкие. Сначала измерьте серверы.",
+  "zh-Hans": "即使服务器很近，延迟高于此值也会被屏蔽。请先测量服务器。",
+  "it": "Blocca i server più lenti di così anche se vicini. Misura prima i server."
+ },
+ "Turn off when the game closes": {
+  "es": "Desactivar al cerrar el juego",
+  "ru": "Отключать при закрытии игры",
+  "zh-Hans": "游戏关闭时关闭过滤",
+  "it": "Disattiva alla chiusura del gioco"
+ },
+ "Preview the block": {
+  "es": "Ver el bloqueo antes de aplicarlo",
+  "ru": "Просмотреть блокировку",
+  "zh-Hans": "预览屏蔽",
+  "it": "Anteprima del blocco"
+ },
+ "Measure ping to the servers": {
+  "es": "Medir el ping a los servidores",
+  "ru": "Измерить пинг до серверов",
+  "zh-Hans": "测量到服务器的延迟",
+  "it": "Misura il ping verso i server"
+ },
+ "Sends three pings to each listed server. Servers that ignore pings stay unmeasured.": {
+  "es": "Envía tres ping a cada servidor de la lista. Los que ignoran los ping quedan sin medir.",
+  "ru": "Отправляет по три пинга каждому серверу из списка. Серверы, игнорирующие пинг, остаются без измерения.",
+  "zh-Hans": "向列表中的每台服务器发送三次 ping。忽略 ping 的服务器将保持未测量。",
+  "it": "Invia tre ping a ogni server dell'elenco. Quelli che ignorano i ping restano non misurati."
+ },
+ "What the region filter blocks": {
+  "es": "Qué bloquea el filtro de región",
+  "ru": "Что блокирует фильтр регионов",
+  "zh-Hans": "地区过滤会屏蔽什么",
+  "it": "Cosa blocca il filtro regione"
+ },
+ "Only the game's own executable is blocked, and only towards the servers outside your filter. Login, store, voice chat and anti-cheat keep working. Servers with no known place and no ping are never blocked.": {
+  "es": "Solo se bloquea el ejecutable del juego y solo hacia los servidores fuera de tu filtro. Inicio de sesión, tienda, chat de voz y antitrampas siguen funcionando. Los servidores sin ubicación ni ping conocidos nunca se bloquean.",
+  "ru": "Блокируется только исполняемый файл игры и только к серверам вне фильтра. Вход, магазин, голосовой чат и античит продолжают работать. Серверы без известного местоположения и пинга никогда не блокируются.",
+  "zh-Hans": "只屏蔽游戏自身的可执行文件，且仅针对过滤范围外的服务器。登录、商店、语音聊天和反作弊不受影响。位置和延迟都未知的服务器永远不会被屏蔽。",
+  "it": "Viene bloccato solo l'eseguibile del gioco, e solo verso i server fuori dal filtro. Accesso, negozio, chat vocale e anti-cheat continuano a funzionare. I server senza posizione e senza ping noti non vengono mai bloccati."
+ },
+ "Servers": {
+  "es": "Servidores",
+  "ru": "Серверы",
+  "zh-Hans": "服务器",
+  "it": "Server"
+ },
+ "Relays from the operator's own list and servers seen in your matches. Distances use estimated places.": {
+  "es": "Relés de la lista del propio operador y servidores vistos en tus partidas. Las distancias usan ubicaciones estimadas.",
+  "ru": "Ретрансляторы из списка оператора и серверы из ваших матчей. Расстояния рассчитаны по примерным местоположениям.",
+  "zh-Hans": "来自运营商自有列表的中继，以及你比赛中出现过的服务器。距离基于估算位置。",
+  "it": "Relay dall'elenco dell'operatore e server visti nelle tue partite. Le distanze usano posizioni stimate."
+ },
+ "World map with you, the servers and the distance limit": {
+  "es": "Mapa del mundo contigo, los servidores y el límite de distancia",
+  "ru": "Карта мира с вами, серверами и пределом расстояния",
+  "zh-Hans": "显示你、服务器和距离限制的世界地图",
+  "it": "Mappa del mondo con te, i server e il limite di distanza"
+ },
+ "Game servers and what the filter does with them": {
+  "es": "Servidores de juego y qué hace el filtro con ellos",
+  "ru": "Игровые серверы и что с ними делает фильтр",
+  "zh-Hans": "游戏服务器及过滤对其的处理",
+  "it": "Server di gioco e cosa ne fa il filtro"
+ },
+ "Server": {
+  "es": "Servidor",
+  "ru": "Сервер",
+  "zh-Hans": "服务器",
+  "it": "Server"
+ },
+ "Distance km": {
+  "es": "Distancia km",
+  "ru": "Расстояние, км",
+  "zh-Hans": "距离（公里）",
+  "it": "Distanza km"
+ },
+ "Ping ms": {
+  "es": "Ping ms",
+  "ru": "Пинг, мс",
+  "zh-Hans": "延迟（毫秒）",
+  "it": "Ping ms"
+ },
+ "Filter": {
+  "es": "Filtro",
+  "ru": "Фильтр",
+  "zh-Hans": "过滤",
+  "it": "Filtro"
+ },
+ "Always allow": {
+  "es": "Permitir siempre",
+  "ru": "Всегда разрешать",
+  "zh-Hans": "始终允许",
+  "it": "Consenti sempre"
+ },
+ "Always block": {
+  "es": "Bloquear siempre",
+  "ru": "Всегда блокировать",
+  "zh-Hans": "始终屏蔽",
+  "it": "Blocca sempre"
+ },
+ "Clear my choice": {
+  "es": "Borrar mi elección",
+  "ru": "Сбросить мой выбор",
+  "zh-Hans": "清除我的选择",
+  "it": "Annulla la mia scelta"
+ },
+ "Before you turn it on": {
+  "es": "Antes de activarlo",
+  "ru": "Прежде чем включить",
+  "zh-Hans": "开启之前",
+  "it": "Prima di attivarlo"
+ },
+ "Queues can get longer: the game has fewer servers to choose from.": {
+  "es": "Las colas pueden alargarse: el juego tiene menos servidores entre los que elegir.",
+  "ru": "Очереди могут стать длиннее: у игры меньше серверов на выбор.",
+  "zh-Hans": "排队时间可能变长：游戏可选的服务器更少。",
+  "it": "Le code possono allungarsi: il gioco ha meno server tra cui scegliere."
+ },
+ "Matchmaking can fail with a connection error when every nearby server is full.": {
+  "es": "El emparejamiento puede fallar con un error de conexión si todos los servidores cercanos están llenos.",
+  "ru": "Подбор может завершиться ошибкой соединения, если все ближайшие серверы заполнены.",
+  "zh-Hans": "附近服务器都满员时，匹配可能因连接错误而失败。",
+  "it": "Il matchmaking può fallire con un errore di connessione quando tutti i server vicini sono pieni."
+ },
+ "A relay can serve several regions; blocking it can block more than you expect.": {
+  "es": "Un relé puede servir a varias regiones; bloquearlo puede bloquear más de lo que esperas.",
+  "ru": "Один ретранслятор может обслуживать несколько регионов; его блокировка может отрезать больше, чем вы ожидаете.",
+  "zh-Hans": "一个中继可能服务多个地区；屏蔽它可能会屏蔽超出预期的范围。",
+  "it": "Un relay può servire più regioni; bloccarlo può bloccare più del previsto."
+ },
+ "Games that let you pick a region, or tie it to your account, gain nothing from the filter.": {
+  "es": "Los juegos que te dejan elegir la región, o la vinculan a tu cuenta, no ganan nada con el filtro.",
+  "ru": "Играм, где регион выбирается вручную или привязан к учётной записи, фильтр ничего не даёт.",
+  "zh-Hans": "可自行选择地区或地区绑定账号的游戏，无法从过滤中获益。",
+  "it": "I giochi che ti fanno scegliere la regione, o la legano all'account, non guadagnano nulla dal filtro."
+ },
+ "If anything stops working, turn the filter off: it removes every rule in one step.": {
+  "es": "Si algo deja de funcionar, desactiva el filtro: elimina todas las reglas en un solo paso.",
+  "ru": "Если что-то перестало работать, отключите фильтр: он удалит все правила за один шаг.",
+  "zh-Hans": "如果出现异常，请关闭过滤：一步即可删除所有规则。",
+  "it": "Se qualcosa smette di funzionare, disattiva il filtro: rimuove tutte le regole in un solo passo."
+ },
+ "Deletes settings, history, game sessions, region filter rules, logs, the change audit, downloaded updates and temporary files, then closes SockTuner. Files you saved elsewhere are kept.": {
+  "es": "Elimina ajustes, historial, sesiones de juego, reglas del filtro de región, registros, la auditoría de cambios, actualizaciones descargadas y archivos temporales, y cierra SockTuner. Se conservan los archivos que guardaste en otro lugar.",
+  "ru": "Удаляет настройки, историю, игровые сеансы, правила фильтра регионов, журналы, аудит изменений, загруженные обновления и временные файлы, затем закрывает SockTuner. Файлы, сохранённые в других местах, остаются.",
+  "zh-Hans": "删除设置、历史、游戏会话、地区过滤规则、日志、更改审计、已下载的更新和临时文件，然后关闭 SockTuner。你保存到其他位置的文件会保留。",
+  "it": "Elimina impostazioni, storico, sessioni di gioco, regole del filtro regione, log, registro delle modifiche, aggiornamenti scaricati e file temporanei, poi chiude SockTuner. I file salvati altrove restano."
+ },
+ "Allowed by you": {
+  "es": "Permitido por ti",
+  "ru": "Разрешено вами",
+  "zh-Hans": "由你允许",
+  "it": "Consentito da te"
+ },
+ "Blocked by you": {
+  "es": "Bloqueado por ti",
+  "ru": "Заблокировано вами",
+  "zh-Hans": "由你屏蔽",
+  "it": "Bloccato da te"
+ },
+ "Blocked: too far": {
+  "es": "Bloqueado: demasiado lejos",
+  "ru": "Заблокировано: слишком далеко",
+  "zh-Hans": "已屏蔽：距离太远",
+  "it": "Bloccato: troppo lontano"
+ },
+ "Blocked: ping too high": {
+  "es": "Bloqueado: ping demasiado alto",
+  "ru": "Заблокировано: слишком высокий пинг",
+  "zh-Hans": "已屏蔽：延迟过高",
+  "it": "Bloccato: ping troppo alto"
+ },
+ "Left alone: place and ping unknown": {
+  "es": "Sin tocar: ubicación y ping desconocidos",
+  "ru": "Не трогаем: местоположение и пинг неизвестны",
+  "zh-Hans": "不处理：位置和延迟未知",
+  "it": "Lasciato stare: posizione e ping sconosciuti"
+ },
+ "Allowed": {
+  "es": "Permitido",
+  "ru": "Разрешено",
+  "zh-Hans": "允许",
+  "it": "Consentito"
+ },
+ "Region filter is on": {
+  "es": "El filtro de región está activado",
+  "ru": "Фильтр регионов включён",
+  "zh-Hans": "地区过滤已开启",
+  "it": "Il filtro regione è attivo"
+ },
+ "No servers to measure yet. Find a server in Play during a match.": {
+  "es": "Aún no hay servidores que medir. Busca un servidor en Jugar durante una partida.",
+  "ru": "Пока нечего измерять. Найдите сервер на вкладке «Игра» во время матча.",
+  "zh-Hans": "暂无可测量的服务器。请在比赛中于“游戏”页查找服务器。",
+  "it": "Ancora nessun server da misurare. Trova un server in Gioca durante una partita."
+ },
+ "Nothing to block with these limits.": {
+  "es": "Nada que bloquear con estos límites.",
+  "ru": "При этих ограничениях блокировать нечего.",
+  "zh-Hans": "按这些限制没有需要屏蔽的服务器。",
+  "it": "Niente da bloccare con questi limiti."
+ },
+ "The rule was refused: check that the game's executable path is a full path.": {
+  "es": "Se rechazó la regla: comprueba que la ruta del ejecutable del juego sea completa.",
+  "ru": "Правило отклонено: проверьте, что путь к исполняемому файлу игры полный.",
+  "zh-Hans": "规则被拒绝：请确认游戏可执行文件的路径是完整路径。",
+  "it": "La regola è stata rifiutata: verifica che il percorso dell'eseguibile del gioco sia completo."
+ },
+ "No change: the firewall already matches this filter.": {
+  "es": "Sin cambios: el firewall ya coincide con este filtro.",
+  "ru": "Изменений нет: брандмауэр уже соответствует фильтру.",
+  "zh-Hans": "无更改：防火墙已与此过滤一致。",
+  "it": "Nessuna modifica: il firewall corrisponde già a questo filtro."
+ },
+ "Only the game's executable is blocked, and only towards these servers.": {
+  "es": "Solo se bloquea el ejecutable del juego y solo hacia estos servidores.",
+  "ru": "Блокируется только исполняемый файл игры и только к этим серверам.",
+  "zh-Hans": "只屏蔽游戏的可执行文件，且仅针对这些服务器。",
+  "it": "Viene bloccato solo l'eseguibile del gioco, e solo verso questi server."
+ },
+ "Login, store, voice chat and anti-cheat keep working.": {
+  "es": "Inicio de sesión, tienda, chat de voz y antitrampas siguen funcionando.",
+  "ru": "Вход, магазин, голосовой чат и античит продолжают работать.",
+  "zh-Hans": "登录、商店、语音聊天和反作弊不受影响。",
+  "it": "Accesso, negozio, chat vocale e anti-cheat continuano a funzionare."
+ },
+ "Region filter turned off. Every rule was removed.": {
+  "es": "Filtro de región desactivado. Se eliminaron todas las reglas.",
+  "ru": "Фильтр регионов отключён. Все правила удалены.",
+  "zh-Hans": "地区过滤已关闭。所有规则已删除。",
+  "it": "Filtro regione disattivato. Tutte le regole sono state rimosse."
+ },
+ "{0}: {1} The filter is unlikely to help here.": {
+  "es": "{0}: {1} Es poco probable que el filtro ayude aquí.",
+  "ru": "{0}: {1} Здесь фильтр вряд ли поможет.",
+  "zh-Hans": "{0}：{1} 此处过滤不太可能有帮助。",
+  "it": "{0}: {1} Qui il filtro difficilmente aiuta."
+ },
+ "Maximum distance: {0:N0} km": {
+  "es": "Distancia máxima: {0:N0} km",
+  "ru": "Максимальное расстояние: {0:N0} км",
+  "zh-Hans": "最大距离：{0:N0} 公里",
+  "it": "Distanza massima: {0:N0} km"
+ },
+ "Blocking far or slow servers for {0}.": {
+  "es": "Bloqueando servidores lejanos o lentos para {0}.",
+  "ru": "Блокируются далёкие или медленные серверы для {0}.",
+  "zh-Hans": "正在为 {0} 屏蔽较远或较慢的服务器。",
+  "it": "Blocco dei server lontani o lenti per {0}."
+ },
+ "The region filter is blocking game servers for {0}.": {
+  "es": "El filtro de región está bloqueando servidores de juego para {0}.",
+  "ru": "Фильтр регионов блокирует игровые серверы для {0}.",
+  "zh-Hans": "地区过滤正在为 {0} 屏蔽游戏服务器。",
+  "it": "Il filtro regione sta bloccando server di gioco per {0}."
+ },
+ "The filter settings could not be saved: {0}": {
+  "es": "No se pudieron guardar los ajustes del filtro: {0}",
+  "ru": "Не удалось сохранить настройки фильтра: {0}",
+  "zh-Hans": "无法保存过滤设置：{0}",
+  "it": "Impossibile salvare le impostazioni del filtro: {0}"
+ },
+ "Measuring {0} servers…": {
+  "es": "Midiendo {0} servidores…",
+  "ru": "Измерение {0} серверов…",
+  "zh-Hans": "正在测量 {0} 台服务器…",
+  "it": "Misurazione di {0} server…"
+ },
+ "{0} of {1} servers answered.": {
+  "es": "Respondieron {0} de {1} servidores.",
+  "ru": "Ответили {0} из {1} серверов.",
+  "zh-Hans": "{1} 台服务器中有 {0} 台响应。",
+  "it": "Hanno risposto {0} server su {1}."
+ },
+ "Start {0} once so SockTuner can find its executable.": {
+  "es": "Abre {0} una vez para que SockTuner encuentre su ejecutable.",
+  "ru": "Запустите {0} хотя бы раз, чтобы SockTuner нашёл его исполняемый файл.",
+  "zh-Hans": "请先启动一次 {0}，以便 SockTuner 找到其可执行文件。",
+  "it": "Avvia {0} una volta, così SockTuner trova il suo eseguibile."
+ },
+ "Review: remove the region filter for {0}": {
+  "es": "Revisión: quitar el filtro de región de {0}",
+  "ru": "Проверка: снять фильтр регионов для {0}",
+  "zh-Hans": "确认：移除 {0} 的地区过滤",
+  "it": "Revisione: rimuovi il filtro regione per {0}"
+ },
+ "Review: block {0} servers for {1}": {
+  "es": "Revisión: bloquear {0} servidores para {1}",
+  "ru": "Проверка: заблокировать {0} серверов для {1}",
+  "zh-Hans": "确认：为 {1} 屏蔽 {0} 台服务器",
+  "it": "Revisione: blocca {0} server per {1}"
+ },
+ "{0} change(s) in the plan.": {
+  "es": "{0} cambio(s) en el plan.",
+  "ru": "Изменений в плане: {0}.",
+  "zh-Hans": "计划中有 {0} 项更改。",
+  "it": "{0} modifica/e nel piano."
+ },
+ "Applied at {0:t}.": {
+  "es": "Aplicado a las {0:t}.",
+  "ru": "Применено в {0:t}.",
+  "zh-Hans": "已于 {0:t} 应用。",
+  "it": "Applicato alle {0:t}."
+ },
+ "The region filter rules could not be removed. You can delete the \"SockTuner GeoFilter\" group in Windows Defender Firewall later. Remove the data anyway?": {
+  "es": "No se pudieron eliminar las reglas del filtro de región. Puedes borrar el grupo \"SockTuner GeoFilter\" más tarde en Firewall de Windows Defender. ¿Eliminar los datos de todos modos?",
+  "ru": "Не удалось удалить правила фильтра регионов. Группу \"SockTuner GeoFilter\" можно удалить позже в брандмауэре Защитника Windows. Всё равно удалить данные?",
+  "zh-Hans": "无法删除地区过滤规则。你可以稍后在 Windows Defender 防火墙中删除“SockTuner GeoFilter”组。仍要删除数据吗？",
+  "it": "Impossibile rimuovere le regole del filtro regione. Puoi eliminare il gruppo \"SockTuner GeoFilter\" più tardi in Windows Defender Firewall. Rimuovere comunque i dati?"
+ },
+ "Off": {
+  "es": "Desactivado",
+  "ru": "Выкл.",
+  "zh-Hans": "关闭",
+  "it": "Disattivato"
  }
 }

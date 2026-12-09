@@ -18,7 +18,11 @@ public partial class MainWindow
     /// <summary>Wires the Optimize cards to the views that own the work; called once from the constructor.</summary>
     private void ConnectOptimizeCards()
     {
-        TuningPlan.StatusChanged += (_, text) => { if (_presetUsed) PresetStatusText.Text = text; };
+        TuningPlan.StatusChanged += (_, text) =>
+        {
+            if (_presetUsed) PresetStatusText.Text = text;
+            if (RegionPreviewCard.IsVisible) RegionStatusText.Text = text;
+        };
         // The DNS card drives the resolver view's own benchmark and apply, and shows its words.
         DnsCard.SetBinding(ActionCard.StatusProperty, new Binding(nameof(DnsResolvers.DnsVerdictText.Text)) { Source = DnsResolvers.DnsVerdictText });
         DnsCardApplyText.SetBinding(System.Windows.Controls.TextBlock.TextProperty,

@@ -56,6 +56,7 @@ public partial class MainWindow
         SteamRelayButton.Visibility = game.UsesSteamRelay ? Visibility.Visible : Visibility.Collapsed;
         if (_gameSession is null) ClearGameServer();
         WatchRunningGame();
+        RefreshRegionFilter();
     }
 
     /// <summary>Which catalogue title is running; ends a recorded session when its game closes.</summary>
@@ -73,6 +74,12 @@ public partial class MainWindow
 
         if (_gameSession is not null && (running is null || running.ProcessId != _runningGame?.ProcessId))
             _gameSession.Cancel();
+
+        // Opt-in: when a filtered game closes, its block goes with it (one administrator prompt).
+        if (_runningGame is { } closed && running?.ProcessId != closed.ProcessId
+            && GeoFilterStore.Load(closed.Game.Id).TurnOffWhenGameCloses
+            && FirewallRuleStore.ExistingRuleNames().Contains(FirewallRuleSpecification.NameFor(closed.Game.Id)))
+            _ = TurnOffRegionFilterAsync();
 
         _runningGame = running;
         if (running is not null && _gameSession is null && !_gameBusy && SelectedGame?.Id != running.Game.Id)
@@ -204,6 +211,18 @@ public partial class MainWindow
         var profile = new DiagnosticProfile("game", "Game server", 20, TimeSpan.FromMilliseconds(250), TimeSpan.FromSeconds(1), game.Profile.PayloadBytes);
         var statistics = await NetworkDiagnosticService.ProbeAsync("Game server", address, profile, CancellationToken.None);
         ShowGameMeasurement(game, statistics);
+
+        // Every server met in a match feeds the region filter's monitor.
+        try
+        {
+            GeoFilterStore.AddSighting(game.Id, new GeoServer(address, _gameRegion ?? address, _serverMarker?.Latitude, _serverMarker?.Longitude,
+                relay is null, statistics.MedianMs));
+            RefreshRegionFilter();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            WriteLog("games.sighting_not_saved", exception.Message);
+        }
     }
 
     private void ShowGameMeasurement(GameTitle game, ProbeStatistics statistics)

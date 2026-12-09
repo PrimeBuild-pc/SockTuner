@@ -98,7 +98,7 @@ public partial class PreferencesView : UserControl
             : Loc.F($"Language saved: {language.NativeName}. Restart SockTuner to apply it."));
     }
 
-    private void RemoveData_Click(object sender, RoutedEventArgs e)
+    private async void RemoveData_Click(object sender, RoutedEventArgs e)
     {
         // Undo needs the audit, so warn before it goes while a change is still applied.
         if (TransactionAuditStore.FindLatestReversibleApply(new TransactionAuditStore().Load()) is not null
@@ -117,6 +117,27 @@ public partial class PreferencesView : UserControl
             MessageBoxButton.YesNoCancel,
             MessageBoxImage.Warning);
         if (answer == MessageBoxResult.Cancel) return;
+
+        // Region filter rules live in Windows Firewall, outside the data folder: removed first, elevated.
+        if (FirewallRuleStore.ExistingRuleNames().Count > 0)
+        {
+            var removed = false;
+            try
+            {
+                removed = (await new HostActionClient().ExecuteAsync(
+                    new HostActionRequest(Guid.NewGuid(), HostActionKind.RemoveRegionFilterRules), CancellationToken.None)).Success;
+            }
+            catch (Exception exception) when (exception is ElevatedWorkerDeclinedException or TimeoutException
+                or System.IO.IOException or System.IO.InvalidDataException or InvalidOperationException)
+            {
+                StatusChanged?.Invoke(this, exception.Message);
+            }
+
+            if (!removed && MessageBox.Show(
+                    Loc.T("The region filter rules could not be removed. You can delete the \"SockTuner GeoFilter\" group in Windows Defender Firewall later. Remove the data anyway?"),
+                    Loc.T("Remove SockTuner"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                return;
+        }
 
         try
         {

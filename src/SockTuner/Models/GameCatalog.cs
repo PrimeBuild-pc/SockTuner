@@ -26,7 +26,8 @@ public sealed record GameTitle(
     string RegionSelection,
     string? Relay,
     int? SteamAppId,
-    string Notes)
+    string Notes,
+    bool RegionFilter = false)
 {
     [JsonIgnore] public GameProfile Profile => GameProfiles.Get(ProfileId);
 

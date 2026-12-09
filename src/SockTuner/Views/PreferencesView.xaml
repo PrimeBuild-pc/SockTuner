@@ -51,7 +51,7 @@
         <Border Style="{StaticResource Card}" Margin="0,28,0,0" Width="620" HorizontalAlignment="Left">
             <StackPanel>
                 <TextBlock Text="Remove SockTuner" FontSize="22" FontWeight="SemiBold"/>
-                <TextBlock Text="Deletes settings, history, logs, the change audit, downloaded updates and temporary files, then closes SockTuner. Files you saved elsewhere are kept."
+                <TextBlock Text="Deletes settings, history, game sessions, region filter rules, logs, the change audit, downloaded updates and temporary files, then closes SockTuner. Files you saved elsewhere are kept."
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,14"/>
                 <Button Content="Remove SockTuner data…" ContentTemplate="{StaticResource IconContent}" Tag="&#xE74D;" Click="RemoveData_Click"
                         HorizontalAlignment="Left" AutomationProperties.Name="Remove SockTuner data"/>
