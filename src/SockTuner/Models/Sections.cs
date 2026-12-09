@@ -17,6 +17,7 @@ public static class Sections
     public const string GamesPlay = "GamesPlay";
     public const string GamesRegionFilter = "GamesRegionFilter";
     public const string HomeDevices = "HomeDevices";
+    public const string GamesPaths = "GamesPaths";
 
     /// <summary>
     /// The English names the analyzers put in a finding's Section and that older preferences saved.
@@ -55,7 +56,7 @@ public static class Sections
 
     /// <summary>Every id a TabItem in the main window must carry.</summary>
     public static IReadOnlyCollection<string> All { get; } =
-        [.. Names.Values.Distinct(), Games, Optimize, HomeNetwork, Presets, GamesPlay, GamesRegionFilter, HomeDevices];
+        [.. Names.Values.Distinct(), Games, Optimize, HomeNetwork, Presets, GamesPlay, GamesRegionFilter, HomeDevices, GamesPaths];
 
     /// <summary>An id for a section id or a legacy English name; null when neither is known.</summary>
     public static string? Resolve(string? nameOrId)

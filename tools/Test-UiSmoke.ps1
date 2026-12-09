@@ -26,7 +26,7 @@ Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
 # Parent id => sub-page ids, in navigation order. Keep in step with Sections.cs and MainWindow.xaml.
 $sections = [ordered]@{
     'Home'              = @()
-    'Games'             = @('GamesPlay', 'GamesRegionFilter', 'GamesDiagnosis')
+    'Games'             = @('GamesPlay', 'GamesRegionFilter', 'GamesPaths', 'GamesDiagnosis')
     'Optimize'          = @('Presets', 'Recommendations', 'DnsResolvers')
     'HomeNetwork'       = @('HomeDevices', 'WifiDiagnostics', 'Throughput', 'GamePortsNat', 'Interfaces')
     'TuningPlan'        = @()

@@ -1,0 +1,60 @@
+<UserControl x:Class="SockTuner.Views.PathsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
+        <StackPanel>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Is another route faster today?" FontSize="22" FontWeight="SemiBold"/>
+                    <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,0"
+                                    ToolTip="Finds the connections already on this PC (your normal connection, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) and pings the same server through each, taking turns, 30 times. A route wins only if its median is at least 3 ms lower and it is no worse at the slowest 5 % or on loss. SockTuner never turns a VPN on or off: connect it yourself, then compare."/>
+                    <WrapPanel Margin="0,12,0,0">
+                        <StackPanel Width="260" Margin="0,0,12,8">
+                            <TextBlock Text="SERVER" Style="{StaticResource FieldLabelText}"/>
+                            <TextBox x:Name="PathTargetText" Margin="0,6,0,0" Style="{StaticResource PlaceholderBox}" Tag="IP address or host name"
+                                     AutomationProperties.Name="Server to compare"/>
+                        </StackPanel>
+                        <Button x:Name="ComparePathsButton" Content="Compare routes" ContentTemplate="{StaticResource IconContent}" Tag="&#xE8AB;"
+                                Style="{StaticResource PrimaryButton}" Click="ComparePaths_Click" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="PathTargetHintText" Text="The game server found in Play is filled in for you." TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="PathVerdictText" Text="Not compared yet." FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Margin="4,16,0,0"
+                       AutomationProperties.LiveSetting="Polite"/>
+            <TextBlock x:Name="PathStatusText" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="4,6,0,0"/>
+
+            <DataGrid x:Name="PathsGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,10,0,0" MinHeight="120"
+                      AutomationProperties.Name="Routes compared">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Route" Binding="{Binding Name}" Width="*" MinWidth="140"/>
+                    <DataGridTextColumn Header="Interface" Binding="{Binding Interface}" Width="*" MinWidth="140"/>
+                    <DataGridTextColumn Header="Median" Binding="{Binding Median}" Width="90"/>
+                    <DataGridTextColumn Header="P95" Binding="{Binding P95}" Width="90"/>
+                    <DataGridTextColumn Header="Jitter" Binding="{Binding Jitter}" Width="90"/>
+                    <DataGridTextColumn Header="Loss" Binding="{Binding Loss}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Want a route of your own?" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="SockTuner does not install or switch any of these. Set one up, connect it, then compare again here."
+                               TextWrapping="Wrap" Margin="0,6,0,10"/>
+                    <WrapPanel>
+                        <Button Content="Cloudflare WARP" Tag="0" Click="OpenGuide_Click" Margin="0,0,8,8"
+                                ToolTip="Free app from Cloudflare. Sometimes takes a shorter route to a game server, sometimes a longer one."/>
+                        <Button Content="Tailscale exit node on a friend's PC" Tag="1" Click="OpenGuide_Click" Margin="0,0,8,8"
+                                ToolTip="Route your traffic out through a friend's connection, for example one closer to the servers."/>
+                        <Button Content="Oracle Cloud Always Free" Tag="2" Click="OpenGuide_Click" Margin="0,0,8,8"
+                                ToolTip="A free virtual machine in a data centre near the servers, to run WireGuard on."/>
+                        <Button Content="WireGuard quick start" Tag="3" Click="OpenGuide_Click" Margin="0,0,8,8"
+                                ToolTip="The official guide to setting up a WireGuard tunnel."/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

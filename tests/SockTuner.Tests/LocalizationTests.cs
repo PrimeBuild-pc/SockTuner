@@ -57,7 +57,9 @@ public class LocalizationTests
          Path.Combine("Views", "InterfacesView.xaml"),
          Path.Combine("Views", "HistoryView.xaml"),
          Path.Combine("Views", "RecommendationsView.xaml"),
-         Path.Combine("Views", "PreferencesView.xaml")];
+         Path.Combine("Views", "PreferencesView.xaml"),
+         Path.Combine("Views", "DevicesView.xaml"),
+         Path.Combine("Views", "PathsView.xaml")];
 
     [Theory]
     [MemberData(nameof(XamlFiles))]
