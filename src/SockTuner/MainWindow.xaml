@@ -97,8 +97,11 @@
                                 <StackPanel Grid.Column="1">
                                     <UniformGrid Columns="3">
                                         <controls:MetricTile x:Name="HomePingTile" Title="Ping" Unit="ms" Text="Median round trip to the server" Margin="0,0,12,0"/>
-                                        <controls:MetricTile x:Name="HomeStabilityTile" Title="Stability" Unit="%" Text="Replies within the game's jitter limit" Margin="0,0,12,0"
-                                                             ToolTip="Share of consecutive replies whose round trips differ by no more than half a server update (the game's comfortable jitter limit). Lost probes count under packet loss, not here."/>
+                                        <Grid Margin="0,0,12,0">
+                                            <controls:MetricTile x:Name="HomeStabilityTile" Title="Stability" Unit="%" Text="Replies within the game's jitter limit"/>
+                                            <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="What stability means"
+                                                            HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Share of consecutive replies whose round trips differ by no more than half a server update (the game's comfortable jitter limit). Lost probes count under packet loss, not here."/>
+                                        </Grid>
                                         <controls:MetricTile x:Name="HomeLossTile" Title="Packet loss" Unit="%" Text="Probes that never came back"/>
                                     </UniformGrid>
                                     <WrapPanel Margin="0,18,0,0">
@@ -370,7 +373,7 @@
                                         <DockPanel Margin="0,10,0,0">
                                             <Button x:Name="LimitUpdatesButton" DockPanel.Dock="Right" Content="Limit while I play" Click="LimitUpdates_Click" VerticalAlignment="Top"
                                                     ToolTip="Caps Windows Update and Store background downloads (Delivery Optimization) at 10 % of the available bandwidth through the tuning plan: preview, consent, snapshot and rollback. The cap is removed when the game closes."/>
-                                            <TextBlock x:Name="LimitUpdatesText" Text="Windows Update can download in the background during a match. Start a game to limit it while you play."
+                                            <TextBlock x:Name="LimitUpdatesText" Text="Background updates can slow a match. Start a game to limit them."
                                                        TextWrapping="Wrap" Margin="0,0,12,0" AutomationProperties.LiveSetting="Polite"/>
                                         </DockPanel>
                                     </StackPanel>
@@ -386,8 +389,11 @@
                                                    AutomationProperties.LiveSetting="Polite"/>
                                         <controls:WorldMap x:Name="GameMap" Margin="0,10,0,0" LocationPicked="GameMap_LocationPicked"
                                                            AutomationProperties.Name="World map with you and the game server"/>
-                                        <TextBlock Text="Locations are estimates. Scroll or press + and − to zoom, drag or use the arrows to move, double-click to reset."
-                                                   TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                            <TextBlock Text="Locations are estimates." VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="How to move the map"
+                                                            ToolTip="Scroll or press + and − to zoom, drag or use the arrows to move, double-click to reset."/>
+                                        </StackPanel>
                                         <TextBlock Text="IP geolocation by DB-IP.com (CC BY 4.0). Country outlines from Natural Earth." FontSize="11" Margin="0,4,0,0"
                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                     </StackPanel>
@@ -499,8 +505,12 @@
                                 <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                                     <StackPanel>
                                         <TextBlock Text="Servers" FontSize="20" FontWeight="SemiBold"/>
-                                        <TextBlock Text="Relays from the operator's own list and servers seen in your matches. Distances use estimated places."
-                                                   TextWrapping="Wrap" Margin="0,4,0,8" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                                            <TextBlock Text="Servers seen in your matches. Distances are estimates." VerticalAlignment="Center"
+                                                       TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="Where the servers come from"
+                                                            ToolTip="Relays from the operator's own list and servers seen in your matches. Distances use estimated places."/>
+                                        </StackPanel>
                                         <controls:WorldMap x:Name="RegionMap" Margin="0,0,0,10" AutomationProperties.Name="World map with you, the servers and the distance limit"/>
                                         <DataGrid x:Name="RegionServersGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="360" HeadersVisibility="Column"
                                                   AutomationProperties.Name="Game servers and what the filter does with them">
@@ -541,7 +551,7 @@
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
                                 <TextBlock Text="Match server" FontSize="24" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="MatchStateText" Text="No match server detected. Join a match and find a connection, import a capture, or enter a known endpoint below."
+                                <TextBlock x:Name="MatchStateText" Text="No match server yet. Join a match, import a capture or enter one below."
                                            AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,6,0,0"/>
                                 <TextBlock x:Name="MatchRegionText" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 <TextBlock x:Name="MatchMetricsText" TextWrapping="Wrap" FontSize="16" FontWeight="SemiBold" Margin="0,6,0,0"/>
@@ -558,7 +568,7 @@
                                         <Button Content="Use selected connection" Click="UseMatchConnection_Click" HorizontalAlignment="Left" Margin="0,8,0,0"/>
                                     </StackPanel>
                                 </Expander>
-                                <TextBlock Text="RTT, jitter and loss come from ICMP probes. A server may ignore these probes while the game still works."
+                                <TextBlock Text="Probes use ICMP: some servers ignore them while the game still works."
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
                             </StackPanel>
                         </Border>

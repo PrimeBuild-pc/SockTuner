@@ -9880,5 +9880,113 @@
     "it": "Chiede a ogni indirizzo della tua /24 locale chi c'è (una richiesta ARP, 16 alla volta), poi cerca i nomi con DNS inverso e NetBIOS. Una query mDNS e una ricerca SSDP permettono ai dispositivi di annunciare nome e modello; gli indirizzi IPv6 vengono dalla cache dei vicini di Windows. Il produttore viene dall'elenco IEEE incluso e l'icona del tipo è una stima. Nessuna porta viene scansionata, nulla esce dalla tua rete e nulla viene modificato. I nomi che dai restano su questo PC e non finiscono mai in un rapporto.",
     "ru": "Опрашивает каждый адрес вашей локальной /24 (ARP-запрос, по 16 одновременно), затем ищет имена через обратный DNS и NetBIOS. Один mDNS-запрос и один SSDP-поиск позволяют устройствам сообщить имя и модель; адреса IPv6 берутся из кэша соседей Windows. Производитель — из встроенного списка IEEE, значок типа — предположение. Порты не сканируются, ничего не покидает вашу сеть и ничего не меняется. Заданные вами имена остаются на этом ПК и никогда не попадают в отчёт.",
     "zh-Hans": "逐个询问本地 /24 的每个地址（ARP 请求，每次 16 个），然后通过反向 DNS 和 NetBIOS 查找名称。一次 mDNS 查询和一次 SSDP 搜索让设备报告名称和型号；IPv6 地址来自 Windows 邻居缓存。厂商来自内置 IEEE 列表，类型图标是推测。不扫描端口，数据不离开你的网络，也不更改任何内容。你设置的名称只保存在本机，绝不写入报告。"
+  },
+  "Background updates can slow a match. Start a game to limit them.": {
+    "es": "Las actualizaciones en segundo plano pueden frenar una partida. Inicia un juego para limitarlas.",
+    "it": "Gli aggiornamenti in background possono rallentare una partita. Avvia un gioco per limitarli.",
+    "ru": "Фоновые обновления могут тормозить матч. Запустите игру, чтобы ограничить их.",
+    "zh-Hans": "后台更新可能拖慢对局。启动游戏以限制它们。"
+  },
+  "Locations are estimates.": {
+    "es": "Las ubicaciones son estimaciones.",
+    "it": "Le posizioni sono stime.",
+    "ru": "Местоположения приблизительные.",
+    "zh-Hans": "位置为估计值。"
+  },
+  "How to move the map": {
+    "es": "Cómo mover el mapa",
+    "it": "Come muovere la mappa",
+    "ru": "Как перемещать карту",
+    "zh-Hans": "如何移动地图"
+  },
+  "Scroll or press + and − to zoom, drag or use the arrows to move, double-click to reset.": {
+    "es": "Desplaza o pulsa + y − para hacer zoom, arrastra o usa las flechas para moverte, doble clic para restablecer.",
+    "it": "Scorri o premi + e − per lo zoom, trascina o usa le frecce per spostarti, doppio clic per ripristinare.",
+    "ru": "Прокрутка или + и − для масштаба, перетаскивание или стрелки для перемещения, двойной щелчок для сброса.",
+    "zh-Hans": "滚动或按 + 和 − 缩放，拖动或使用方向键移动，双击重置。"
+  },
+  "Servers seen in your matches. Distances are estimates.": {
+    "es": "Servidores vistos en tus partidas. Las distancias son estimaciones.",
+    "it": "Server visti nelle tue partite. Le distanze sono stime.",
+    "ru": "Серверы из ваших матчей. Расстояния приблизительные.",
+    "zh-Hans": "你的对局中出现的服务器。距离为估计值。"
+  },
+  "Where the servers come from": {
+    "es": "De dónde salen los servidores",
+    "it": "Da dove vengono i server",
+    "ru": "Откуда берутся серверы",
+    "zh-Hans": "服务器来源"
+  },
+  "No match server yet. Join a match, import a capture or enter one below.": {
+    "es": "Aún no hay servidor de partida. Únete a una partida, importa una captura o introduce uno abajo.",
+    "it": "Nessun server di partita ancora. Entra in partita, importa una cattura o inseriscine uno qui sotto.",
+    "ru": "Сервер матча пока не найден. Зайдите в матч, импортируйте захват или введите адрес ниже.",
+    "zh-Hans": "尚无对局服务器。加入对局、导入抓包或在下方输入。"
+  },
+  "Probes use ICMP: some servers ignore them while the game still works.": {
+    "es": "Las sondas usan ICMP: algunos servidores las ignoran aunque el juego funcione.",
+    "it": "Le sonde usano ICMP: alcuni server le ignorano anche se il gioco funziona.",
+    "ru": "Зонды используют ICMP: некоторые серверы их игнорируют, хотя игра работает.",
+    "zh-Hans": "探测使用 ICMP：部分服务器会忽略它们，但游戏仍正常。"
+  },
+  "Read from the Windows cache. No Wi-Fi scan is triggered.": {
+    "es": "Leído de la caché de Windows. No se lanza ningún escaneo Wi-Fi.",
+    "it": "Letto dalla cache di Windows. Nessuna scansione Wi-Fi viene avviata.",
+    "ru": "Данные из кэша Windows. Сканирование Wi-Fi не запускается.",
+    "zh-Hans": "读取自 Windows 缓存，不会触发 Wi-Fi 扫描。"
+  },
+  "How much ping grows while the line is full.": {
+    "es": "Cuánto sube el ping con la línea llena.",
+    "it": "Quanto cresce il ping con la linea piena.",
+    "ru": "Насколько растёт пинг при загруженной линии.",
+    "zh-Hans": "线路满载时延迟增加多少。"
+  },
+  "How the grade works": {
+    "es": "Cómo se calcula la nota",
+    "it": "Come funziona il voto",
+    "ru": "Как выставляется оценка",
+    "zh-Hans": "评级方式"
+  },
+  "2. In your router, turn on SQM (Smart Queue) a little below these speeds.": {
+    "es": "2. En tu router, activa SQM (Smart Queue) un poco por debajo de estas velocidades.",
+    "it": "2. Nel router, attiva SQM (Smart Queue) un po' sotto queste velocità.",
+    "ru": "2. В роутере включите SQM (Smart Queue) чуть ниже этих скоростей.",
+    "zh-Hans": "2. 在路由器中开启 SQM（智能队列），设置略低于这些速度。"
+  },
+  "What SQM is": {
+    "es": "Qué es SQM",
+    "it": "Cos'è SQM",
+    "ru": "Что такое SQM",
+    "zh-Hans": "什么是 SQM"
+  },
+  "This fills your connection while it runs. Nothing on this PC is changed.": {
+    "es": "Esto llena tu conexión mientras dura. No se cambia nada en este PC.",
+    "it": "Satura la connessione mentre è in corso. Nulla viene modificato su questo PC.",
+    "ru": "Во время теста канал загружен полностью. На этом ПК ничего не меняется.",
+    "zh-Hans": "测试期间会占满你的连接。本机不做任何更改。"
+  },
+  "Read-only: each resolver is asked directly and nothing is changed.": {
+    "es": "Solo lectura: se consulta cada resolutor directamente y no se cambia nada.",
+    "it": "Sola lettura: ogni resolver viene interrogato direttamente e nulla cambia.",
+    "ru": "Только чтение: каждый DNS-сервер опрашивается напрямую, ничего не меняется.",
+    "zh-Hans": "只读：直接查询每个解析器，不做任何更改。"
+  },
+  "SockTuner never installs or switches these. Connect one, then compare here.": {
+    "es": "SockTuner nunca los instala ni los activa. Conecta uno y compara aquí.",
+    "it": "SockTuner non li installa né li attiva mai. Collegane uno, poi confronta qui.",
+    "ru": "SockTuner их не устанавливает и не переключает. Подключите один и сравните здесь.",
+    "zh-Hans": "SockTuner 不会安装或切换这些。连接一个后在此比较。"
+  },
+  "What stability means": {
+    "es": "Qué significa estabilidad",
+    "it": "Cosa significa stabilità",
+    "ru": "Что значит стабильность",
+    "zh-Hans": "稳定性的含义"
+  },
+  "In your router, turn on Smart Queue Management (often called SQM, QoS or Smart Queue) and set it a little below the speeds measured here.": {
+    "es": "En tu router, activa Smart Queue Management (a menudo llamado SQM, QoS o Smart Queue) y ajústalo un poco por debajo de las velocidades medidas aquí.",
+    "ru": "Включите в роутере Smart Queue Management (часто называется SQM, QoS или Smart Queue) и задайте скорость чуть ниже измеренной здесь.",
+    "zh-Hans": "在路由器中开启智能队列管理（常称为 SQM、QoS 或 Smart Queue），并将其设为略低于此处测得的速度。",
+    "it": "Nel router attiva lo Smart Queue Management (spesso chiamato SQM, QoS o Smart Queue) e impostalo un po' sotto le velocità misurate qui."
   }
 }
