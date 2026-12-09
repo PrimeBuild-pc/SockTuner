@@ -97,12 +97,14 @@ public static class LocalNetworkScanner
 
         var found = new System.Collections.Concurrent.ConcurrentBag<(IPAddress Address, string Mac)>();
         var done = 0;
-        await Parallel.ForEachAsync(Subnet(self), new ParallelOptions { MaxDegreeOfParallelism = Concurrency, CancellationToken = cancellationToken },
+        // On a subnet wider than /24 the router can sit outside this PC's /24: ask it too.
+        var targets = Subnet(self).Append(gateway).OfType<IPAddress>().Distinct();
+        await Parallel.ForEachAsync(targets, new ParallelOptions { MaxDegreeOfParallelism = Concurrency, CancellationToken = cancellationToken },
             (address, _) =>
             {
                 if (address.Equals(self)) found.Add((address, LocalMac(self)));
                 else if (Arp(address) is { } mac) found.Add((address, mac));
-                progress?.Report(Interlocked.Increment(ref done));
+                progress?.Report(Math.Min(254, Interlocked.Increment(ref done)));
                 return ValueTask.CompletedTask;
             });
 
@@ -111,7 +113,7 @@ public static class LocalNetworkScanner
             item.Address.ToString(), item.Mac, vendors.Vendor(item.Mac),
             item.Address.Equals(self) ? Environment.MachineName : await NameAsync(item.Address, cancellationToken),
             item.Address.Equals(gateway), item.Address.Equals(self))));
-        return [.. devices.OrderBy(device => IPAddress.Parse(device.Address).GetAddressBytes()[3])];
+        return [.. devices.OrderByDescending(device => device.IsGateway).ThenBy(device => IPAddress.Parse(device.Address).GetAddressBytes()[3])];
     }
 
     private static string? Arp(IPAddress address)
