@@ -33,6 +33,11 @@ public partial class PreferencesView : UserControl
     /// <summary>A line for the window's status bar.</summary>
     public event EventHandler<string>? StatusChanged;
 
+    /// <summary>The user asked to see the welcome tour again; the window shows it.</summary>
+    public event EventHandler? WelcomeTourRequested;
+
+    private void ShowWelcomeTour_Click(object sender, RoutedEventArgs e) => WelcomeTourRequested?.Invoke(this, EventArgs.Empty);
+
     /// <summary>The inventory a compatibility report is built from; null until the first refresh.</summary>
     public Func<NetworkSnapshot?> Snapshot { get; set; } = () => null;
 

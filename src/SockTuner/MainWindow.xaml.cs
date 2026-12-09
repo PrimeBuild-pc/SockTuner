@@ -101,6 +101,7 @@ public partial class MainWindow : Window
         Preferences.Snapshot = () => _snapshot;
         TuningPlan.ReportAdapterRequested += (_, _) => Preferences.CreateCompatibilityReport();
         Preferences.StatusChanged += (_, text) => StatusText.Text = text;
+        Preferences.WelcomeTourRequested += (_, _) => ShowWelcomeTour();
         Throughput.StatusChanged += (_, text) => StatusText.Text = text;
         Throughput.BusyChanged += (_, busy) =>
         {
@@ -154,6 +155,7 @@ public partial class MainWindow : Window
         ApplyMode();
         ShowWriteState();
         ShowRecoveryState();
+        if (!_preferences.WelcomeTourSeen) Loaded += (_, _) => ShowWelcomeTour();
         WriteLog("app.started", "SockTuner UI started.");
     }
 
