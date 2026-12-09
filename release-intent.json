@@ -1,7 +1,5 @@
 {
   "version": "0.9.0-beta.4",
   "type": "prerelease",
-  "channels": [
-    "github"
-  ]
+  "channels": ["github"]
 }
