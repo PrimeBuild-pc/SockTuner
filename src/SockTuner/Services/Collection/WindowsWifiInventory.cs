@@ -18,6 +18,7 @@ internal static class WindowsWifiInventory
     private const uint ClientVersionVistaOrLater = 2;
     private const uint RadioStateOpcode = 4;
     private const uint CurrentConnectionOpcode = 7;
+    private const uint RssiOpcode = 0x10000102;
     private const uint BssTypeAny = 3;
 
     internal static WifiInventoryResult Read()
@@ -100,7 +101,9 @@ internal static class WindowsWifiInventory
             var bsses = ReadBssList(handle, interfaceGuid);
             var connected = bsses.Bsses.FirstOrDefault(item =>
                 string.Equals(item.Bssid, connection.Bssid, StringComparison.OrdinalIgnoreCase));
-            return new(timestamp, interfaceId, connection.Bssid, connected?.RssiDbm,
+            // The driver's live RSSI follows the user around the house; the cached beacon only moves
+            // when Windows happens to scan.
+            return new(timestamp, interfaceId, connection.Bssid, ReadLiveRssi(handle, interfaceGuid) ?? connected?.RssiDbm,
                 connection.Transmit, connection.Receive, connection.Error ?? bsses.Error);
         }
         finally
@@ -268,6 +271,26 @@ internal static class WindowsWifiInventory
             WlanFreeMemory(pointer);
         }
     }
+
+    /// <summary>Signal of the current association as the driver reports it now; null where it does not.</summary>
+    private static int? ReadLiveRssi(nint handle, Guid interfaceGuid)
+    {
+        if (WlanQueryInterface(handle, ref interfaceGuid, RssiOpcode, nint.Zero, out var size, out var pointer, nint.Zero) != ErrorSuccess)
+        {
+            return null;
+        }
+
+        try
+        {
+            return size >= 4 ? PlausibleRssi(Marshal.ReadInt32(pointer)) : null;
+        }
+        finally
+        {
+            WlanFreeMemory(pointer);
+        }
+    }
+
+    internal static int? PlausibleRssi(int value) => value is >= -120 and < 0 ? value : null;
 
     private static RadioStateRead ReadRadioState(nint handle, Guid interfaceGuid, uint? selectedPhy)
     {
