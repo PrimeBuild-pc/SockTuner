@@ -21,6 +21,9 @@ public partial class WifiDiagnosticsView : UserControl
     private CancellationTokenSource? _observationCancellation;
     private CancellationTokenSource? _refreshCancellation;
     private bool _unloaded;
+    private WifiRadioInfo? _spectrumRadio;
+    private bool _spectrumBandPinned;
+    private bool _settingSpectrumBand;
 
     public WifiDiagnosticsView()
     {
@@ -117,6 +120,7 @@ public partial class WifiDiagnosticsView : UserControl
 
     private void Interface_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        _spectrumBandPinned = false;
         _samples.Clear();
         ObservationUpdated?.Invoke(this, []);
         RebuildReport();
@@ -207,6 +211,7 @@ public partial class WifiDiagnosticsView : UserControl
         EvidenceGrid.ItemsSource = report.Evidence;
         FindingsGrid.ItemsSource = report.Findings;
         ChannelsGrid.ItemsSource = report.Channels;
+        ShowSpectrum(report.Radio);
         VerdictText.Text = report.VerdictDisplay;
         SummaryText.Text = report.Summary;
         UnknownsText.Text = report.Unknowns.Count == 0
@@ -260,6 +265,63 @@ public partial class WifiDiagnosticsView : UserControl
                 + (radio.Error is null ? string.Empty : Environment.NewLine + "Partial data: " + radio.Error);
         }
     }
+
+    private void ShowSpectrum(WifiRadioInfo? radio)
+    {
+        _spectrumRadio = radio;
+        if (!_spectrumBandPinned && radio?.ConnectedBss is { Band: not WifiBand.Unknown } connected)
+        {
+            _settingSpectrumBand = true;
+            SpectrumBandComboBox.SelectedIndex = connected.Band switch
+            {
+                WifiBand.TwoPointFourGhz => 0,
+                WifiBand.SixGhz => 2,
+                _ => 1
+            };
+            _settingSpectrumBand = false;
+        }
+
+        DrawSpectrum();
+    }
+
+    private void SpectrumBand_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_settingSpectrumBand) _spectrumBandPinned = true;
+        DrawSpectrum();
+    }
+
+    private void DrawSpectrum()
+    {
+        // SelectionChanged fires while the XAML is still loading, before the chart exists.
+        if (SpectrumChart is null || SpectrumSummaryText is null) return;
+        var band = SpectrumBandComboBox.SelectedIndex switch
+        {
+            0 => WifiBand.TwoPointFourGhz,
+            2 => WifiBand.SixGhz,
+            _ => WifiBand.FiveGhz
+        };
+        var radio = _spectrumRadio;
+        IReadOnlyList<WifiBssInfo> networks = radio is null ? []
+            : radio.ConnectedBss is { } own && !radio.Neighbours.Any(item => SameBss(item, own))
+                ? [.. radio.Neighbours, own]
+                : radio.Neighbours;
+        var inBand = networks.Where(item => item.Band == band).ToArray();
+        var connected = radio?.ConnectedBss is { } bss && bss.Band == band ? bss : null;
+        var overlapping = connected is null ? 0 : inBand.Count(item => !SameBss(item, connected) && connected.Overlaps(item));
+        var bandName = ((ComboBoxItem)SpectrumBandComboBox.SelectedItem).Content as string ?? string.Empty;
+
+        var summary = radio is null ? Loc.T("Refresh to draw the networks around you.")
+            : inBand.Length == 0 ? Loc.F($"No cached network on {bandName}.")
+            : connected is null ? Loc.F($"{inBand.Length} cached network(s) on {bandName}.")
+            : overlapping == 0 ? Loc.F($"{inBand.Length} cached network(s) on {bandName}; none overlaps yours.")
+            : Loc.F($"{inBand.Length} cached network(s) on {bandName}; {overlapping} overlap yours (orange).");
+        SpectrumSummaryText.Text = summary;
+        SpectrumChart.Summary = summary;
+        SpectrumChart.Show(inBand, band, connected?.Bssid);
+    }
+
+    private static bool SameBss(WifiBssInfo first, WifiBssInfo second) =>
+        string.Equals(first.Bssid, second.Bssid, StringComparison.OrdinalIgnoreCase);
 
     public void CancelActiveWork()
     {

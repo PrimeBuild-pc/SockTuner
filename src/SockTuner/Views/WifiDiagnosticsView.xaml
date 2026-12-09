@@ -107,6 +107,24 @@
 
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Channel map" Style="{StaticResource SectionTitleText}" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="SpectrumBandComboBox" Grid.Column="1" MinWidth="110" SelectedIndex="1"
+                                  SelectionChanged="SpectrumBand_SelectionChanged" AutomationProperties.Name="Wi-Fi band">
+                            <ComboBoxItem Content="2.4 GHz"/>
+                            <ComboBoxItem Content="5 GHz"/>
+                            <ComboBoxItem Content="6 GHz"/>
+                        </ComboBox>
+                    </Grid>
+                    <TextBlock x:Name="SpectrumSummaryText" Text="Refresh to draw the networks around you."
+                               Margin="0,6,0,8" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                    <controls:WifiSpectrum x:Name="SpectrumChart" AutomationProperties.Name="Channel map"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
                     <TextBlock Text="Nearby channel pressure" Style="{StaticResource SectionTitleText}"/>
                     <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,12"
                                     ToolTip="Cached beacons show potential pressure, not the airtime used by every client. Utilization appears only when an access point publishes BSS Load."/>

@@ -9250,5 +9250,65 @@
   "it": "Pacchetti persi in ciascuna direzione durante la misura. I giochi peer-to-peer e la chat vocale usano questo stesso tipo di percorso.",
   "ru": "Потерянные пакеты в каждом направлении во время измерения. Одноранговые игры и голосовой чат используют такой же путь.",
   "zh-Hans": "测量期间每个方向丢失的数据包。点对点游戏和语音聊天使用的正是这类路径。"
+ },
+ "Channel map": {
+  "es": "Mapa de canales",
+  "ru": "Карта каналов",
+  "zh-Hans": "信道图",
+  "it": "Mappa dei canali"
+ },
+ "Wi-Fi band": {
+  "es": "Banda Wi-Fi",
+  "ru": "Диапазон Wi-Fi",
+  "zh-Hans": "Wi-Fi 频段",
+  "it": "Banda Wi-Fi"
+ },
+ "2.4 GHz": {
+  "es": "2,4 GHz",
+  "ru": "2,4 ГГц",
+  "zh-Hans": "2.4 GHz",
+  "it": "2,4 GHz"
+ },
+ "5 GHz": {
+  "es": "5 GHz",
+  "ru": "5 ГГц",
+  "zh-Hans": "5 GHz",
+  "it": "5 GHz"
+ },
+ "6 GHz": {
+  "es": "6 GHz",
+  "ru": "6 ГГц",
+  "zh-Hans": "6 GHz",
+  "it": "6 GHz"
+ },
+ "Refresh to draw the networks around you.": {
+  "es": "Actualiza para dibujar las redes que te rodean.",
+  "ru": "Обновите, чтобы показать сети вокруг вас.",
+  "zh-Hans": "刷新以绘制周围的网络。",
+  "it": "Aggiorna per disegnare le reti intorno a te."
+ },
+ "No cached network on {0}.": {
+  "es": "No hay redes en caché en {0}.",
+  "ru": "В кэше нет сетей в диапазоне {0}.",
+  "zh-Hans": "{0} 上没有缓存的网络。",
+  "it": "Nessuna rete in cache su {0}."
+ },
+ "{0} cached network(s) on {1}.": {
+  "es": "{0} red(es) en caché en {1}.",
+  "ru": "Сетей в кэше в диапазоне {1}: {0}.",
+  "zh-Hans": "{1} 上有 {0} 个缓存的网络。",
+  "it": "{0} reti in cache su {1}."
+ },
+ "{0} cached network(s) on {1}; none overlaps yours.": {
+  "es": "{0} red(es) en caché en {1}; ninguna se superpone a la tuya.",
+  "ru": "Сетей в кэше в диапазоне {1}: {0}; ни одна не перекрывает вашу.",
+  "zh-Hans": "{1} 上有 {0} 个缓存的网络；没有与您的网络重叠。",
+  "it": "{0} reti in cache su {1}; nessuna si sovrappone alla tua."
+ },
+ "{0} cached network(s) on {1}; {2} overlap yours (orange).": {
+  "es": "{0} red(es) en caché en {1}; {2} se superponen a la tuya (en naranja).",
+  "ru": "Сетей в кэше в диапазоне {1}: {0}; {2} перекрывают вашу (оранжевые).",
+  "zh-Hans": "{1} 上有 {0} 个缓存的网络；{2} 个与您的网络重叠（橙色）。",
+  "it": "{0} reti in cache su {1}; {2} si sovrappongono alla tua (in arancione)."
  }
 }
