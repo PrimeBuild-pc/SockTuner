@@ -192,12 +192,17 @@ public partial class DnsResolversView : UserControl
 
     private async void RevertDns_Click(object sender, RoutedEventArgs e) => await ApplyDnsAsync(null);
 
+    // AdGuard DNS default servers (ads and trackers) and Quad9 (malicious domains), as each provider publishes them.
+    private async void UseAdGuardDns_Click(object sender, RoutedEventArgs e) => await ApplyDnsAsync("94.140.14.14", "94.140.15.15");
+
+    private async void UseQuad9_Click(object sender, RoutedEventArgs e) => await ApplyDnsAsync("9.9.9.9", "149.112.112.112");
+
     /// <summary>
     /// Applies a resolver list, or restores DHCP when <paramref name="primary"/> is null. Goes
     /// through the same elevated worker and the same snapshot, verify and rollback path as every
     /// other change; nothing here writes directly.
     /// </summary>
-    private async Task ApplyDnsAsync(string? primary)
+    private async Task ApplyDnsAsync(string? primary, string? secondary = null)
     {
         if (!WriteConsentDialog.Ensure(out var consentProblem))
         {
@@ -220,7 +225,7 @@ public partial class DnsResolversView : UserControl
             var before = await store.ReadAsync(address, CancellationToken.None);
             var after = primary is null
                 ? StoredSettingValue.Missing
-                : new StoredSettingValue(true, DnsServerSpecification.Canonical([primary]));
+                : new StoredSettingValue(true, DnsServerSpecification.Canonical(secondary is null ? [primary] : [primary, secondary]));
 
             if (before == after)
             {

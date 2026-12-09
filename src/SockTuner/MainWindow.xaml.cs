@@ -72,6 +72,7 @@ public partial class MainWindow : Window
         History.ExportRequested += (_, report) => SaveReport(report, html: true, redact: true);
         ConnectOptimizeCards();
         ConnectGamesPage();
+        ConnectExtras();
         if (History.Latest?.Report is { } previousReport)
         {
             ShowDashboardLatency(previousReport.GameTarget, live: false);

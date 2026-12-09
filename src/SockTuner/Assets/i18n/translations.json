@@ -8950,5 +8950,191 @@
   "ru": "Обычное подключение не ответило, а {0} ответил.",
   "zh-Hans": "常规连接没有响应；{0} 有响应。",
   "it": "La connessione normale non ha risposto; {0} sì."
+ },
+ "While you play": {
+  "es": "Mientras juegas",
+  "ru": "Во время игры",
+  "zh-Hans": "游戏时",
+  "it": "Mentre giochi"
+ },
+ "Show overlay": {
+  "es": "Mostrar superposición",
+  "ru": "Показать оверлей",
+  "zh-Hans": "显示悬浮窗",
+  "it": "Mostra overlay"
+ },
+ "A small always-on-top box with ping, loss and server. A separate window: nothing is hooked into or injected into the game. Drag it where you want it.": {
+  "es": "Un pequeño recuadro siempre visible con ping, pérdida y servidor. Es una ventana aparte: no se engancha ni se inyecta nada en el juego. Arrástralo donde quieras.",
+  "ru": "Небольшое окно поверх всех окон с пингом, потерями и сервером. Это отдельное окно: в игру ничего не внедряется и не перехватывается. Перетащите его куда удобно.",
+  "zh-Hans": "一个始终置顶的小框，显示 ping、丢包和服务器。它是独立窗口：不会挂钩或注入游戏。可拖动到任意位置。",
+  "it": "Un piccolo riquadro sempre in primo piano con ping, perdita e server. È una finestra separata: nel gioco non viene agganciato né iniettato nulla. Trascinalo dove vuoi."
+ },
+ "Overlay opacity": {
+  "es": "Opacidad de la superposición",
+  "ru": "Прозрачность оверлея",
+  "zh-Hans": "悬浮窗不透明度",
+  "it": "Opacità dell'overlay"
+ },
+ "Notify me when loss or jitter is high": {
+  "es": "Avisarme si la pérdida o el jitter son altos",
+  "ru": "Уведомлять при высоких потерях или джиттере",
+  "zh-Hans": "丢包或抖动过高时通知我",
+  "it": "Avvisami se perdita o jitter sono alti"
+ },
+ "While a session is recorded: a Windows notification when a 5-second burst loses more than 2 % or its jitter is above 20 ms. At most one every 2 minutes.": {
+  "es": "Mientras se graba una sesión: una notificación de Windows cuando una ráfaga de 5 segundos pierde más del 2 % o su jitter supera los 20 ms. Como mucho una cada 2 minutos.",
+  "ru": "Во время записи сеанса: уведомление Windows, когда 5-секундная серия теряет более 2 % или её джиттер выше 20 мс. Не чаще одного раза в 2 минуты.",
+  "zh-Hans": "记录会话期间：当某次 5 秒探测丢包超过 2% 或抖动高于 20 ms 时发出 Windows 通知。最多每 2 分钟一次。",
+  "it": "Mentre una sessione è registrata: una notifica di Windows quando una raffica di 5 secondi perde più del 2 % o il suo jitter supera i 20 ms. Al massimo una ogni 2 minuti."
+ },
+ "Limit while I play": {
+  "es": "Limitar mientras juego",
+  "ru": "Ограничить на время игры",
+  "zh-Hans": "游戏时限制",
+  "it": "Limita mentre gioco"
+ },
+ "Caps Windows Update and Store background downloads (Delivery Optimization) at 10 % of the available bandwidth through the tuning plan: preview, consent, snapshot and rollback. The cap is removed when the game closes.": {
+  "es": "Limita las descargas en segundo plano de Windows Update y Store (Optimización de distribución) al 10 % del ancho de banda disponible mediante el plan de ajustes: vista previa, consentimiento, instantánea y reversión. El límite se quita al cerrar el juego.",
+  "ru": "Ограничивает фоновые загрузки Windows Update и Store (оптимизация доставки) 10 % доступной полосы через план настройки: предпросмотр, согласие, снимок и откат. Ограничение снимается при закрытии игры.",
+  "zh-Hans": "通过调优计划将 Windows 更新和应用商店的后台下载（传递优化）限制为可用带宽的 10%：预览、同意、快照和回滚。游戏关闭时取消限制。",
+  "it": "Limita i download in background di Windows Update e Store (Ottimizzazione recapito) al 10 % della banda disponibile tramite il piano di modifiche: anteprima, consenso, snapshot e rollback. Il limite viene tolto quando il gioco si chiude."
+ },
+ "Windows Update can download in the background during a match. Start a game to limit it while you play.": {
+  "es": "Windows Update puede descargar en segundo plano durante una partida. Inicia un juego para limitarlo mientras juegas.",
+  "ru": "Windows Update может скачивать в фоне во время матча. Запустите игру, чтобы ограничить его на время игры.",
+  "zh-Hans": "Windows 更新可能在对局期间后台下载。启动游戏后即可在游戏时限制它。",
+  "it": "Windows Update può scaricare in background durante una partita. Avvia un gioco per limitarlo mentre giochi."
+ },
+ "When is your ping worst?": {
+  "es": "¿Cuándo es peor tu ping?",
+  "ru": "Когда ваш пинг хуже всего?",
+  "zh-Hans": "你的 ping 何时最差？",
+  "it": "Quando è peggiore il tuo ping?"
+ },
+ "Record a few sessions at different times to see a pattern.": {
+  "es": "Graba algunas sesiones a distintas horas para ver un patrón.",
+  "ru": "Запишите несколько сеансов в разное время, чтобы увидеть закономерность.",
+  "zh-Hans": "在不同时间记录几次会话即可看出规律。",
+  "it": "Registra qualche sessione in orari diversi per vedere un andamento."
+ },
+ "Average ping by weekday and hour": {
+  "es": "Ping medio por día de la semana y hora",
+  "ru": "Средний пинг по дням недели и часам",
+  "zh-Hans": "按星期和小时的平均 ping",
+  "it": "Ping medio per giorno della settimana e ora"
+ },
+ "Block ads and trackers": {
+  "es": "Bloquear anuncios y rastreadores",
+  "ru": "Блокировать рекламу и трекеры",
+  "zh-Hans": "拦截广告和跟踪器",
+  "it": "Blocca pubblicità e tracker"
+ },
+ "A filtering resolver answers \"no such site\" for known ad, tracker or malware domains, for every app on this adapter. It is applied like any resolver above: snapshotted first and reversible with Restore DHCP resolvers. Some sites break when their ad domains are blocked; game traffic is not filtered.": {
+  "es": "Un resolver con filtro responde \"ese sitio no existe\" para dominios conocidos de anuncios, rastreadores o malware, para todas las aplicaciones de este adaptador. Se aplica como cualquier resolver de arriba: primero una instantánea y reversible con Restaurar resolvers DHCP. Algunos sitios fallan cuando se bloquean sus dominios de anuncios; el tráfico de juegos no se filtra.",
+  "ru": "Фильтрующий резолвер отвечает «такого сайта нет» для известных доменов рекламы, трекеров и вредоносного ПО — для всех приложений на этом адаптере. Применяется как любой резолвер выше: сначала снимок, отменяется кнопкой восстановления DHCP-резолверов. Некоторые сайты ломаются при блокировке их рекламных доменов; игровой трафик не фильтруется.",
+  "zh-Hans": "过滤型解析器会对已知的广告、跟踪器或恶意软件域名回答“无此站点”，作用于此网卡上的所有应用。它像上面的任何解析器一样应用：先做快照，可通过“恢复 DHCP 解析器”撤销。部分网站在其广告域名被拦截后可能无法正常显示；游戏流量不会被过滤。",
+  "it": "Un resolver filtrante risponde \"sito inesistente\" per i domini noti di pubblicità, tracker o malware, per tutte le app di questa scheda. Si applica come qualsiasi resolver sopra: prima uno snapshot, ed è annullabile con Ripristina i resolver DHCP. Alcuni siti si rompono quando i loro domini pubblicitari sono bloccati; il traffico di gioco non viene filtrato."
+ },
+ "Use AdGuard DNS (ads and trackers)": {
+  "es": "Usar AdGuard DNS (anuncios y rastreadores)",
+  "ru": "Использовать AdGuard DNS (реклама и трекеры)",
+  "zh-Hans": "使用 AdGuard DNS（广告和跟踪器）",
+  "it": "Usa AdGuard DNS (pubblicità e tracker)"
+ },
+ "94.140.14.14 and 94.140.15.15": {
+  "es": "94.140.14.14 y 94.140.15.15",
+  "ru": "94.140.14.14 и 94.140.15.15",
+  "zh-Hans": "94.140.14.14 和 94.140.15.15",
+  "it": "94.140.14.14 e 94.140.15.15"
+ },
+ "Use Quad9 (malicious sites)": {
+  "es": "Usar Quad9 (sitios maliciosos)",
+  "ru": "Использовать Quad9 (вредоносные сайты)",
+  "zh-Hans": "使用 Quad9（恶意网站）",
+  "it": "Usa Quad9 (siti malevoli)"
+ },
+ "9.9.9.9 and 149.112.112.112": {
+  "es": "9.9.9.9 y 149.112.112.112",
+  "ru": "9.9.9.9 и 149.112.112.112",
+  "zh-Hans": "9.9.9.9 和 149.112.112.112",
+  "it": "9.9.9.9 e 149.112.112.112"
+ },
+ "Open SockTuner": {
+  "es": "Abrir SockTuner",
+  "ru": "Открыть SockTuner",
+  "zh-Hans": "打开 SockTuner",
+  "it": "Apri SockTuner"
+ },
+ "Connection problem during your match": {
+  "es": "Problema de conexión durante tu partida",
+  "ru": "Проблема с подключением во время матча",
+  "zh-Hans": "对局中出现连接问题",
+  "it": "Problema di connessione durante la partita"
+ },
+ "Packets are being lost on the way to the game server.": {
+  "es": "Se están perdiendo paquetes de camino al servidor de juego.",
+  "ru": "Пакеты теряются на пути к игровому серверу.",
+  "zh-Hans": "发往游戏服务器的数据包正在丢失。",
+  "it": "Si stanno perdendo pacchetti verso il server di gioco."
+ },
+ "Ping to the game server is jumping around.": {
+  "es": "El ping al servidor de juego está dando saltos.",
+  "ru": "Пинг до игрового сервера скачет.",
+  "zh-Hans": "到游戏服务器的 ping 波动很大。",
+  "it": "Il ping verso il server di gioco sta oscillando."
+ },
+ "Start a game from the list first: the cap is meant for while you play.": {
+  "es": "Inicia primero un juego de la lista: el límite es para mientras juegas.",
+  "ru": "Сначала запустите игру из списка: ограничение рассчитано на время игры.",
+  "zh-Hans": "请先启动列表中的游戏：此限制用于游戏期间。",
+  "it": "Avvia prima un gioco dell'elenco: il limite serve mentre giochi."
+ },
+ "Remove the cap": {
+  "es": "Quitar el límite",
+  "ru": "Снять ограничение",
+  "zh-Hans": "取消限制",
+  "it": "Togli il limite"
+ },
+ "The Windows Update cap was removed; the previous setting is back.": {
+  "es": "Se quitó el límite de Windows Update; vuelve el ajuste anterior.",
+  "ru": "Ограничение Windows Update снято; восстановлена прежняя настройка.",
+  "zh-Hans": "已取消 Windows 更新限制，之前的设置已恢复。",
+  "it": "Il limite di Windows Update è stato tolto; è tornata l'impostazione precedente."
+ },
+ "The tuning plan has other changes waiting. Apply or discard them first.": {
+  "es": "El plan de ajustes tiene otros cambios pendientes. Aplícalos o descártalos primero.",
+  "ru": "В плане настройки ждут другие изменения. Сначала примените или отмените их.",
+  "zh-Hans": "调优计划中还有其他待处理的更改。请先应用或放弃它们。",
+  "it": "Il piano di modifiche ha altre modifiche in attesa. Applicale o scartale prima."
+ },
+ "The change was refused.": {
+  "es": "El cambio fue rechazado.",
+  "ru": "Изменение отклонено.",
+  "zh-Hans": "更改被拒绝。",
+  "it": "La modifica è stata rifiutata."
+ },
+ "Nothing was changed. See the tuning plan for details.": {
+  "es": "No se cambió nada. Consulta el plan de ajustes para más detalles.",
+  "ru": "Ничего не изменено. Подробности — в плане настройки.",
+  "zh-Hans": "未做任何更改。详情见调优计划。",
+  "it": "Non è stato cambiato nulla. Vedi il piano di modifiche per i dettagli."
+ },
+ "{0} · {1:0.#}% loss · {2}": {
+  "es": "{0} · {1:0.#}% de pérdida · {2}",
+  "ru": "{0} · потери {1:0.#}% · {2}",
+  "zh-Hans": "{0} · 丢包 {1:0.#}% · {2}",
+  "it": "{0} · {1:0.#}% di perdita · {2}"
+ },
+ "Windows Update background downloads are capped at {0} % until {1} closes.": {
+  "es": "Las descargas en segundo plano de Windows Update están limitadas al {0} % hasta que se cierre {1}.",
+  "ru": "Фоновые загрузки Windows Update ограничены {0} % до закрытия {1}.",
+  "zh-Hans": "在 {1} 关闭前，Windows 更新后台下载被限制为 {0}%。",
+  "it": "I download in background di Windows Update sono limitati al {0} % finché {1} non si chiude."
+ },
+ "Slowest: {0} around {1:00}:00, {2:0} ms. Fastest: {3} around {4:00}:00, {5:0} ms.": {
+  "es": "Más lento: {0} hacia las {1:00}:00, {2:0} ms. Más rápido: {3} hacia las {4:00}:00, {5:0} ms.",
+  "ru": "Медленнее всего: {0} около {1:00}:00, {2:0} мс. Быстрее всего: {3} около {4:00}:00, {5:0} мс.",
+  "zh-Hans": "最慢：{0} {1:00}:00 左右，{2:0} ms。最快：{3} {4:00}:00 左右，{5:0} ms。",
+  "it": "Più lento: {0} verso le {1:00}:00, {2:0} ms. Più veloce: {3} verso le {4:00}:00, {5:0} ms."
  }
 }

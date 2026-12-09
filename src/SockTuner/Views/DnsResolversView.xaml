@@ -83,6 +83,15 @@
                               ToolTip="Only acts when the gain is above the noise floor. Still asks for elevation, and every change is snapshotted."
                               AutomationProperties.Name="Apply the fastest resolver automatically"/>
                     <TextBlock x:Name="DnsApplyStatusText" Text="No resolver change requested." Margin="0,10,0,0" TextWrapping="Wrap"/>
+                    <TextBlock Text="Block ads and trackers" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,0"/>
+                    <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,8"
+                                    ToolTip="A filtering resolver answers &quot;no such site&quot; for known ad, tracker or malware domains, for every app on this adapter. It is applied like any resolver above: snapshotted first and reversible with Restore DHCP resolvers. Some sites break when their ad domains are blocked; game traffic is not filtered."/>
+                    <WrapPanel>
+                        <Button Content="Use AdGuard DNS (ads and trackers)" Click="UseAdGuardDns_Click" Margin="0,0,8,8"
+                                ToolTip="94.140.14.14 and 94.140.15.15"/>
+                        <Button Content="Use Quad9 (malicious sites)" Click="UseQuad9_Click" Margin="0,0,8,8"
+                                ToolTip="9.9.9.9 and 149.112.112.112"/>
+                    </WrapPanel>
                 </StackPanel>
             </Border>
         </StackPanel>

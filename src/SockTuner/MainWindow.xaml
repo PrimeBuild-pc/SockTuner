@@ -342,6 +342,26 @@
 
                                 <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                                     <StackPanel>
+                                        <TextBlock Text="While you play" FontSize="20" FontWeight="SemiBold"/>
+                                        <WrapPanel Margin="0,10,0,0">
+                                            <ToggleButton x:Name="OverlayToggle" Content="Show overlay" Checked="Overlay_Changed" Unchecked="Overlay_Changed" Margin="0,0,12,6"
+                                                          ToolTip="A small always-on-top box with ping, loss and server. A separate window: nothing is hooked into or injected into the game. Drag it where you want it."/>
+                                            <TextBlock Text="Overlay opacity" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                                            <Slider x:Name="OverlayOpacitySlider" Minimum="0.3" Maximum="1" Value="0.85" Width="140" VerticalAlignment="Center" Margin="0,0,16,6"
+                                                    ValueChanged="OverlayOpacity_Changed" AutomationProperties.Name="Overlay opacity"/>
+                                            <CheckBox x:Name="GameAlertsCheck" Content="Notify me when loss or jitter is high" Margin="0,0,0,6" VerticalAlignment="Center"
+                                                      ToolTip="While a session is recorded: a Windows notification when a 5-second burst loses more than 2 % or its jitter is above 20 ms. At most one every 2 minutes."/>
+                                        </WrapPanel>
+                                        <DockPanel Margin="0,10,0,0">
+                                            <Button x:Name="LimitUpdatesButton" DockPanel.Dock="Right" Content="Limit while I play" Click="LimitUpdates_Click" VerticalAlignment="Top"
+                                                    ToolTip="Caps Windows Update and Store background downloads (Delivery Optimization) at 10 % of the available bandwidth through the tuning plan: preview, consent, snapshot and rollback. The cap is removed when the game closes."/>
+                                            <TextBlock x:Name="LimitUpdatesText" Text="Windows Update can download in the background during a match. Start a game to limit it while you play."
+                                                       TextWrapping="Wrap" Margin="0,0,12,0" AutomationProperties.LiveSetting="Polite"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                                    <StackPanel>
                                         <DockPanel>
                                             <ToggleButton x:Name="PickMyLocationButton" DockPanel.Dock="Right" Content="Set my location" Checked="PickMyLocation_Changed" Unchecked="PickMyLocation_Changed"
                                                           ToolTip="Click your city on the map. Saved on this PC only."/>
@@ -381,6 +401,14 @@
                                     </StackPanel>
                                 </Border>
 
+                                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="When is your ping worst?" FontSize="20" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="PingHeatmapText" Text="Record a few sessions at different times to see a pattern." TextWrapping="Wrap" Margin="0,4,0,8"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <controls:PingHeatmap x:Name="PingHeatmapChart" AutomationProperties.Name="Average ping by weekday and hour"/>
+                                    </StackPanel>
+                                </Border>
                                 <Expander Header="About this game" Margin="0,12,0,0" AutomationProperties.Name="About this game">
                                     <TextBlock x:Name="GameDetailsText" TextWrapping="Wrap" Margin="0,8,0,0"/>
                                 </Expander>
