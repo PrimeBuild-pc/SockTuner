@@ -46,6 +46,17 @@ public sealed class ActionCard : ContentControl, ITranslatable
     public string Badge { get => (string)GetValue(BadgeProperty); set => SetValue(BadgeProperty, value); }
 
     // A template is not in the logical tree the translator walks, so its one fixed label is set here.
+    // A named group, so a screen reader says which card a "Preview changes" button belongs to.
+    protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new CardPeer(this);
+
+    private sealed class CardPeer(ActionCard owner) : System.Windows.Automation.Peers.FrameworkElementAutomationPeer(owner)
+    {
+        protected override string GetNameCore() => owner.Title ?? string.Empty;
+        protected override System.Windows.Automation.Peers.AutomationControlType GetAutomationControlTypeCore() =>
+            System.Windows.Automation.Peers.AutomationControlType.Group;
+        protected override string GetClassNameCore() => nameof(ActionCard);
+    }
+
     public override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
