@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 using SockTuner.Models;
+using SockTuner.Services.Collection;
 
 namespace SockTuner.Persistence;
 
@@ -22,17 +23,20 @@ public sealed record GameSession(
     double? MinimumMs,
     double? AverageMs,
     double? JitterMs,
-    double LossPercent)
+    double LossPercent,
+    int? WifiDisconnects = null,
+    int? WifiRoams = null)
 {
     public TimeSpan Duration => Ended - Started;
 
-    /// <summary>Summarises the probe samples of one session.</summary>
+    /// <summary>Summarises the probe samples of one session; Wi-Fi counts stay null unless the game ran over Wi-Fi.</summary>
     public static GameSession From(GameTitle game, DateTimeOffset started, DateTimeOffset ended, string server, string? region,
-        IReadOnlyList<ProbeSample> samples)
+        IReadOnlyList<ProbeSample> samples, WifiSessionImpact? wifi = null)
     {
         var statistics = ProbeStatistics.Calculate(game.Name, server, samples);
         return new(game.Id, game.Name, started, ended, server, region, statistics.Sent, statistics.Received,
-            statistics.MinimumMs, statistics.AverageMs, statistics.JitterMs, statistics.LossPercent);
+            statistics.MinimumMs, statistics.AverageMs, statistics.JitterMs, statistics.LossPercent,
+            wifi?.Disconnects, wifi?.Roams);
     }
 }
 
@@ -71,7 +75,7 @@ public static class GameSessionStore
         static string Field(string? value) => value is null ? string.Empty
             : value.IndexOfAny([',', '"', '\n']) >= 0 ? $"\"{value.Replace("\"", "\"\"")}\"" : value;
 
-        var csv = new StringBuilder("game,started_utc,duration_min,server,region,sent,received,min_ms,avg_ms,jitter_ms,loss_pct\n");
+        var csv = new StringBuilder("game,started_utc,duration_min,server,region,sent,received,min_ms,avg_ms,jitter_ms,loss_pct,wifi_disconnects,wifi_roams\n");
         foreach (var session in sessions)
         {
             csv.Append(Field(session.GameName)).Append(',')
@@ -81,7 +85,8 @@ public static class GameSessionStore
                 .Append(session.Sent).Append(',').Append(session.Received).Append(',')
                 .Append(Number(session.MinimumMs)).Append(',').Append(Number(session.AverageMs)).Append(',')
                 .Append(Number(session.JitterMs)).Append(',')
-                .Append(session.LossPercent.ToString("0.0", CultureInfo.InvariantCulture)).Append('\n');
+                .Append(session.LossPercent.ToString("0.0", CultureInfo.InvariantCulture)).Append(',')
+                .Append(session.WifiDisconnects).Append(',').Append(session.WifiRoams).Append('\n');
         }
 
         return csv.ToString();

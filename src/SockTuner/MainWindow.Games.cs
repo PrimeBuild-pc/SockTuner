@@ -349,6 +349,9 @@ public partial class MainWindow
         GameStatusText.Text = Loc.T("Recording. The session ends when the game closes or you stop it.");
         var started = DateTimeOffset.Now;
         var samples = new List<ProbeSample>();
+        var wifiEvents = new List<WifiLinkEvent>();
+        // Only a game that runs over Wi-Fi gets Wi-Fi counts; a wired session stores none rather than zero.
+        using var wifiMonitor = WifiEventMonitor.RoutesOverWifi(server.Address) ? WifiEventMonitor.TryStart() : null;
         var burst = new DiagnosticProfile("session", "Game session", 5, TimeSpan.FromMilliseconds(200), TimeSpan.FromSeconds(1), game.Profile.PayloadBytes);
         try
         {
@@ -359,6 +362,17 @@ public partial class MainWindow
                 var recent = ProbeStatistics.Calculate("Game session", server.Address.ToString(), samples.TakeLast(120).ToArray());
                 ShowGameMeasurement(game, recent);
                 ShowGameExtras(recent, statistics);
+                if (wifiMonitor?.Drain() is { Count: > 0 } fresh)
+                {
+                    wifiEvents.AddRange(fresh);
+                    if (fresh.LastOrDefault(item => item.Kind != WifiLinkEventKind.Reconnected) is { } latest)
+                    {
+                        GameStatusText.Text = latest.Kind == WifiLinkEventKind.Disconnected
+                            ? Loc.F($"Wi-Fi disconnected at {latest.At:T}: expect a lag spike or a dropped match.")
+                            : Loc.F($"Wi-Fi switched access point at {latest.At:T}: this often causes a short lag spike.");
+                    }
+                }
+
                 await Task.Delay(TimeSpan.FromSeconds(5), session.Token);
             }
         }
@@ -370,11 +384,19 @@ public partial class MainWindow
         }
 
         if (samples.Count == 0) return;
-        var saved = GameSession.From(game, started, DateTimeOffset.Now, server.Address.ToString(), _gameRegion, samples);
+        if (wifiMonitor is not null) wifiEvents.AddRange(wifiMonitor.Drain());
+        var wifi = wifiMonitor is null ? null : WifiSessionImpact.From(wifiEvents, samples);
+        var saved = GameSession.From(game, started, DateTimeOffset.Now, server.Address.ToString(), _gameRegion, samples, wifi);
         try
         {
             ShowGameSessions(GameSessionStore.Add(saved));
             GameStatusText.Text = Loc.F($"Session saved: {saved.Duration.TotalMinutes:0} min.");
+            if (wifi is { Disconnects: > 0 } or { Roams: > 0 })
+            {
+                GameStatusText.Text += " " + (wifi.WorstNearbyMs is { } worst
+                    ? Loc.F($"Wi-Fi dropped {wifi.Disconnects} time(s) and switched access point {wifi.Roams} time(s); ping peaked at {worst:0} ms around those moments, with {wifi.LostNearby} lost probe(s).")
+                    : Loc.F($"Wi-Fi dropped {wifi.Disconnects} time(s) and switched access point {wifi.Roams} time(s); the server did not answer around those moments."));
+            }
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
