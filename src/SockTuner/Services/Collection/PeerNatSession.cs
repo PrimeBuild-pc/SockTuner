@@ -101,6 +101,8 @@ public sealed class PeerNatSession : IDisposable
         end.CancelAfter(step * 3 + _timing.Gap);
         var seen = new bool[4];
         var punchPortMatches = false;
+        TimeSpan? clockOffset = null, punchDelay = null;
+        var punchStart = _start + step * 2;
         var receiver = Task.Run(async () =>
         {
             try
@@ -113,8 +115,12 @@ public sealed class PeerNatSession : IDisposable
                     catch (SocketException exception) when (exception.SocketErrorCode == SocketError.ConnectionReset) { continue; }
                     // Classified by the round inside the packet, so a skewed clock cannot turn a cold packet into a late one.
                     if (!packet.RemoteEndPoint.Address.Equals(peer.Endpoint.Address)
-                        || !PeerPacket.TryParse(packet.Buffer, _secret, out var round)) continue;
+                        || !PeerPacket.TryParse(packet.Buffer, _secret, out var round, out var sentAt)) continue;
+                    var now = _time.GetUtcNow();
                     seen[round] = true;
+                    // The smallest sample has the least network delay in it, so it is closest to the pure clock difference.
+                    if (clockOffset is null || now - sentAt < clockOffset) clockOffset = now - sentAt;
+                    if (round == 3) punchDelay ??= now > punchStart ? now - punchStart : TimeSpan.Zero;
                     if (round == 3 && packet.RemoteEndPoint.Port == peer.Endpoint.Port) punchPortMatches = true;
                 }
             }
@@ -125,7 +131,7 @@ public sealed class PeerNatSession : IDisposable
         {
             using var throwaway = new UdpClient(AddressFamily.InterNetwork);
             await SendRoundAsync(sendRound, throwaway, peer.Endpoint, _start + step * (sendRound - 1), end.Token);
-            await SendRoundAsync(3, _udp, peer.Endpoint, _start + step * 2, end.Token);
+            await SendRoundAsync(3, _udp, peer.Endpoint, punchStart, end.Token);
             await Task.Delay(_timing.Gap, _time, end.Token);
         }
         catch (OperationCanceledException) when (!token.IsCancellationRequested) { }
@@ -138,7 +144,8 @@ public sealed class PeerNatSession : IDisposable
         await end.CancelAsync();
         await receiver;
         token.ThrowIfCancellationRequested();
-        return new(_role, LocalPort, PeerNatFailure.None, seen[coldRound], seen[3], punchPortMatches);
+        return new(_role, LocalPort, PeerNatFailure.None, seen[coldRound], seen[3], punchPortMatches,
+            ClockOffset: clockOffset, PunchDelay: punchDelay);
     }
 
     private async Task SendRoundAsync(int round, UdpClient from, IPEndPoint to, DateTimeOffset begin, CancellationToken token)
@@ -148,7 +155,7 @@ public sealed class PeerNatSession : IDisposable
         var until = begin + _timing.Round;
         for (ushort counter = 0; _time.GetUtcNow() < until; counter++)
         {
-            await from.SendAsync(PeerPacket.Create(_secret, (byte)round, counter), to, token);
+            await from.SendAsync(PeerPacket.Create(_secret, (byte)round, counter, _time.GetUtcNow()), to, token);
             await Task.Delay(_timing.SendInterval, _time, token);
         }
     }

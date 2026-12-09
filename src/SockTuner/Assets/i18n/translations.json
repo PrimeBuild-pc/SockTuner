@@ -9136,5 +9136,65 @@
   "ru": "Медленнее всего: {0} около {1:00}:00, {2:0} мс. Быстрее всего: {3} около {4:00}:00, {5:0} мс.",
   "zh-Hans": "最慢：{0} {1:00}:00 左右，{2:0} ms。最快：{3} {4:00}:00 左右，{5:0} ms。",
   "it": "Più lento: {0} verso le {1:00}:00, {2:0} ms. Più veloce: {3} verso le {4:00}:00, {5:0} ms."
+ },
+ "Copy anonymous result": {
+  "es": "Copiar resultado anónimo",
+  "it": "Copia risultato anonimo",
+  "ru": "Копировать анонимный результат",
+  "zh-Hans": "复制匿名结果"
+ },
+ "Verdict and timings only, without IP addresses, codes or ports: ready to paste into a bug report.": {
+  "es": "Solo veredicto y tiempos, sin direcciones IP, códigos ni puertos: listo para pegar en un informe de errores.",
+  "it": "Solo verdetto e tempi, senza indirizzi IP, codici o porte: pronto da incollare in una segnalazione.",
+  "ru": "Только вердикт и время, без IP-адресов, кодов и портов: можно вставить в отчёт об ошибке.",
+  "zh-Hans": "仅包含结论和时间，不含 IP 地址、代码或端口：可直接粘贴到问题报告中。"
+ },
+ "Anonymous result copied: no IP addresses, codes or ports.": {
+  "es": "Resultado anónimo copiado: sin direcciones IP, códigos ni puertos.",
+  "it": "Risultato anonimo copiato: nessun indirizzo IP, codice o porta.",
+  "ru": "Анонимный результат скопирован: без IP-адресов, кодов и портов.",
+  "zh-Hans": "已复制匿名结果：不含 IP 地址、代码或端口。"
+ },
+ "This code comes from an older SockTuner; both of you need the same version.": {
+  "es": "Este código procede de una versión anterior de SockTuner; ambos necesitáis la misma versión.",
+  "it": "Questo codice viene da una versione precedente di SockTuner; serve la stessa versione a entrambi.",
+  "ru": "Этот код создан более старой версией SockTuner; у вас обоих должна быть одна версия.",
+  "zh-Hans": "此代码来自旧版 SockTuner；你们双方需要使用相同版本。"
+ },
+ "First packet while both sending": {
+  "es": "Primer paquete con ambos enviando",
+  "it": "Primo pacchetto con entrambi in invio",
+  "ru": "Первый пакет при отправке с обеих сторон",
+  "zh-Hans": "双方同时发送时的首个数据包"
+ },
+ "How long the two routers took to let packets through once both started sending.": {
+  "es": "Cuánto tardaron los dos routers en dejar pasar paquetes una vez que ambos empezaron a enviar.",
+  "it": "Quanto hanno impiegato i due router a far passare i pacchetti dopo che entrambi hanno iniziato a inviare.",
+  "ru": "Сколько времени понадобилось двум роутерам, чтобы пропустить пакеты после начала отправки с обеих сторон.",
+  "zh-Hans": "双方开始发送后，两台路由器放行数据包所用的时间。"
+ },
+ "Clock difference": {
+  "es": "Diferencia de reloj",
+  "it": "Differenza tra gli orologi",
+  "ru": "Разница часов",
+  "zh-Hans": "时钟差"
+ },
+ "Over 2 seconds: the rounds may not have lined up and the verdict may be wrong. Sync the Windows clock on both PCs (Settings › Time & language › Sync now) and retry.": {
+  "es": "Más de 2 segundos: puede que las rondas no coincidieran y el veredicto sea erróneo. Sincroniza el reloj de Windows en ambos PC (Configuración › Hora e idioma › Sincronizar ahora) y vuelve a intentarlo.",
+  "it": "Oltre 2 secondi: i turni potrebbero non essersi allineati e il verdetto potrebbe essere sbagliato. Sincronizza l'orologio di Windows su entrambi i PC (Impostazioni › Data/ora e lingua › Sincronizza ora) e riprova.",
+  "ru": "Больше 2 секунд: раунды могли не совпасть, и вердикт может быть неверным. Синхронизируйте часы Windows на обоих ПК (Параметры › Время и язык › Синхронизировать) и повторите.",
+  "zh-Hans": "超过 2 秒：各轮次可能未对齐，结论可能有误。请在两台电脑上同步 Windows 时钟（设置 › 时间和语言 › 立即同步）后重试。"
+ },
+ "Includes the one-way delay. The rounds are timed by each PC's clock, so a large difference would spoil them.": {
+  "es": "Incluye el retardo en un sentido. Las rondas se programan con el reloj de cada PC, así que una diferencia grande las estropearía.",
+  "it": "Include il ritardo di sola andata. I turni seguono l'orologio di ciascun PC, quindi una differenza grande li rovinerebbe.",
+  "ru": "Включает одностороннюю задержку. Раунды идут по часам каждого ПК, поэтому большая разница их нарушит.",
+  "zh-Hans": "包含单向延迟。各轮次按各自电脑的时钟计时，差异过大会打乱它们。"
+ },
+ "{0:0.0} s": {
+  "es": "{0:0.0} s",
+  "it": "{0:0.0} s",
+  "ru": "{0:0.0} с",
+  "zh-Hans": "{0:0.0} 秒"
  }
-}
+}

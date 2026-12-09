@@ -8,7 +8,7 @@ public class PeerNatPairingTests
 {
     private static readonly DateTimeOffset Now = new(2026, 10, 19, 12, 0, 0, TimeSpan.Zero);
     private static PairingCode Sample(string ip = "203.0.113.7", int port = 3074) =>
-        new(new IPEndPoint(IPAddress.Parse(ip), port), [1, 2, 3, 4, 5, 6, 7, 8], Now.AddMinutes(3));
+        new(new IPEndPoint(IPAddress.Parse(ip), port), [.. Enumerable.Range(1, PairingCode.SecretLength).Select(i => (byte)i)], Now.AddMinutes(3));
 
     [Fact]
     public void CodeRoundTripsThroughText()
@@ -46,7 +46,7 @@ public class PeerNatPairingTests
         var flipped = text[..^3] + (text[^3] == 'A' ? 'B' : 'A') + text[^2..];
         Assert.Null(PairingCode.Parse(flipped, Now, out var corrupt));
         Assert.Equal(PairingError.Checksum, corrupt);
-        foreach (var junk in new[] { null, "", "hello", "STP1-", "STP1-!!!!", "STP2-" + text[5..] })
+        foreach (var junk in new[] { null, "", "hello", "STP2-", "STP2-!!!!", "STP3-" + text[5..] })
             Assert.NotEqual(PairingError.None, Run(junk));
         PairingError Run(string? s) { PairingCode.Parse(s, Now, out var e); return e; }
     }
@@ -74,13 +74,26 @@ public class PeerNatPairingTests
     }
 
     [Fact]
+    public void FirstVersionCodesAskForTheSameVersion()
+    {
+        Assert.Null(PairingCode.Parse("STP1-AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0e", Now, out var error));
+        Assert.Equal(PairingError.OldVersion, error);
+    }
+
+    [Fact]
+    public void SecretIsLongEnoughToKeyPacketTags() =>
+        Assert.Equal(16, PairingCode.Parse(Sample().Format(), Now, out _)!.Secret.Length);
+
+    [Fact]
     public void PacketsRequireTheSharedSecretAndAKnownRound()
     {
         byte[] secret = [1, 2, 3, 4, 5, 6, 7, 8], other = [8, 7, 6, 5, 4, 3, 2, 1];
-        var packet = PeerPacket.Create(secret, 2, 9);
+        var sent = new DateTimeOffset(2026, 12, 9, 18, 30, 15, 250, TimeSpan.Zero);
+        var packet = PeerPacket.Create(secret, 2, 9, sent);
         Assert.Equal(PeerPacket.Length, packet.Length);
-        Assert.True(PeerPacket.TryParse(packet, secret, out var round));
+        Assert.True(PeerPacket.TryParse(packet, secret, out var round, out var stamped));
         Assert.Equal(2, round);
+        Assert.Equal(sent, stamped);
         Assert.False(PeerPacket.TryParse(packet, other, out _));
         for (var size = 0; size < packet.Length; size++) Assert.False(PeerPacket.TryParse(packet.AsSpan(0, size), secret, out _));
         for (var i = 0; i < packet.Length; i++)
@@ -89,7 +102,7 @@ public class PeerNatPairingTests
             broken[i] ^= 0x01;
             Assert.False(PeerPacket.TryParse(broken, secret, out _));
         }
-        Assert.False(PeerPacket.TryParse(PeerPacket.Create(secret, 9, 0), secret, out _));
+        Assert.False(PeerPacket.TryParse(PeerPacket.Create(secret, 9, 0, sent), secret, out _));
     }
 }
 
@@ -107,6 +120,27 @@ public class PeerNatReadingTests
     [Fact]
     public void ColdTrafficWithoutPunchStillReadsOpen() =>
         Assert.StartsWith("Open-like", PeerNatReading.Of(new(PeerRole.Guest, 1, PeerNatFailure.None, true, false)));
+
+    [Fact]
+    public void ReportCarriesVerdictAndTimingsButNoPort()
+    {
+        var result = new PeerNatResult(PeerRole.Guest, 3074, PeerNatFailure.None, false, true, true,
+            ClockOffset: TimeSpan.FromSeconds(2.5), PunchDelay: TimeSpan.FromMilliseconds(400));
+        var report = PeerNatReading.Report(result, "0.9.0-beta.5", "10.0.26200.0");
+        Assert.Contains("Verdict: Moderate-like", report);
+        Assert.Contains("First packet while both sending after: 0.4 s", report);
+        Assert.Contains("2.5 s (over 2 s: verdict may be wrong)", report);
+        Assert.DoesNotContain("3074", report);
+        Assert.Matches("not measured", PeerNatReading.Report(new(PeerRole.Host, 1, PeerNatFailure.NoStunReply), "x", "y"));
+    }
+
+    [Theory]
+    [InlineData(1.9, false)]
+    [InlineData(-2.1, true)]
+    [InlineData(null, false)]
+    public void ClockSkewNeedsMoreThanTwoSecondsEitherWay(double? seconds, bool skewed) =>
+        Assert.Equal(skewed, new PeerNatResult(PeerRole.Host, 1, PeerNatFailure.None,
+            ClockOffset: seconds is { } s ? TimeSpan.FromSeconds(s) : null).ClockSkewed);
 
     [Fact]
     public void EveryFailureHasItsOwnText() =>

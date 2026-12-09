@@ -74,6 +74,8 @@ public class PeerNatSessionTests
             Assert.True(r.ColdInbound);
             Assert.True(r.PunchInbound);
             Assert.True(r.PunchSourceMatchesCode);
+            Assert.NotNull(r.PunchDelay);
+            Assert.False(r.ClockSkewed);
         });
     }
 
@@ -148,7 +150,7 @@ public class PeerNatSessionTests
         using var hostUdp = Loopback();
         using var host = Session(PeerRole.Host, hostUdp);
         var code = host.CreateHostCode(DateTimeOffset.UtcNow.AddSeconds(5));
-        var result = await host.RunAsync(code with { Secret = new byte[8] }, CancellationToken.None);
+        var result = await host.RunAsync(code with { Secret = new byte[PairingCode.SecretLength] }, CancellationToken.None);
         Assert.Equal(PeerNatFailure.PairingMismatch, result.Failure);
     }
 

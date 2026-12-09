@@ -79,6 +79,8 @@
                         <Button x:Name="PeerCopyButton" Content="Copy my code" Click="PeerCopy_Click" IsEnabled="False" Margin="0,0,8,8"/>
                         <Button x:Name="PeerRunButton" Content="Start the friend test" Click="PeerRun_Click" IsEnabled="False" Margin="0,0,8,8"/>
                         <Button x:Name="PeerCancelButton" Content="Cancel friend test" Click="PeerCancel_Click" IsEnabled="False" Margin="0,0,8,8"/>
+                        <Button x:Name="PeerReportButton" Content="Copy anonymous result" Click="PeerReport_Click" IsEnabled="False" Margin="0,0,8,8"
+                                ToolTip="Verdict and timings only, without IP addresses, codes or ports: ready to paste into a bug report."/>
                     </WrapPanel>
                     <TextBlock x:Name="PeerStatusText" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
                     <Expander Header="Privacy and limits" Margin="0,8,0,0" AutomationProperties.Name="Friend test privacy and limits">
