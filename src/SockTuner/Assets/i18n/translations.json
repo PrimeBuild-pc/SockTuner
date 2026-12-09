@@ -9448,5 +9448,47 @@
   "ru": "Два замера нельзя сравнить: оба должны передавать данные всё время. Попробуйте файл побольше или другой адрес.",
   "zh-Hans": "两次测量无法比较：两次都必须全程传输数据。请换一个更大的文件或其他端点。",
   "it": "Le due misure non si possono confrontare: entrambe devono trasferire dati per tutto il tempo. Prova un file più grande o un altro endpoint."
+ },
+ "IPv6 direct path": {
+  "es": "Ruta directa IPv6",
+  "it": "Percorso diretto IPv6",
+  "ru": "Прямой путь IPv6",
+  "zh-Hans": "IPv6 直连路径"
+ },
+ "IPv6 usually has no NAT: this shows whether the router's IPv6 firewall lets your friend's packets in. Games that support IPv6 can use this path.": {
+  "es": "IPv6 normalmente no tiene NAT: esto muestra si el firewall IPv6 del router deja entrar los paquetes de tu amigo. Los juegos compatibles con IPv6 pueden usar esta ruta.",
+  "it": "IPv6 di solito non ha NAT: questo mostra se il firewall IPv6 del router lascia entrare i pacchetti del tuo amico. I giochi che supportano IPv6 possono usare questo percorso.",
+  "ru": "В IPv6 обычно нет NAT: здесь видно, пропускает ли IPv6-брандмауэр роутера пакеты друга. Игры с поддержкой IPv6 могут использовать этот путь.",
+  "zh-Hans": "IPv6 通常没有 NAT：这里显示路由器的 IPv6 防火墙是否放行朋友的数据包。支持 IPv6 的游戏可以使用这条路径。"
+ },
+ "Not tested: one of you has no global IPv6 address": {
+  "es": "No probado: uno de vosotros no tiene dirección IPv6 global",
+  "it": "Non provato: uno dei due non ha un indirizzo IPv6 globale",
+  "ru": "Не проверено: у одного из вас нет глобального IPv6-адреса",
+  "zh-Hans": "未测试：你们其中一方没有全局 IPv6 地址"
+ },
+ "No verdict": {
+  "es": "Sin veredicto",
+  "it": "Nessun verdetto",
+  "ru": "Нет вердикта",
+  "zh-Hans": "无结论"
+ },
+ "Open: unsolicited packets arrive": {
+  "es": "Abierto: llegan paquetes no solicitados",
+  "it": "Aperto: arrivano pacchetti non richiesti",
+  "ru": "Открыт: незапрошенные пакеты доходят",
+  "zh-Hans": "开放：未经请求的数据包可以到达"
+ },
+ "Works once both send": {
+  "es": "Funciona cuando ambos envían",
+  "it": "Funziona quando entrambi inviano",
+  "ru": "Работает, когда обе стороны отправляют",
+  "zh-Hans": "双方都发送后可用"
+ },
+ "Nothing received: blocked by the router's IPv6 firewall or by Windows": {
+  "es": "No se recibió nada: bloqueado por el firewall IPv6 del router o por Windows",
+  "it": "Nulla ricevuto: bloccato dal firewall IPv6 del router o da Windows",
+  "ru": "Ничего не получено: блокирует IPv6-брандмауэр роутера или Windows",
+  "zh-Hans": "未收到任何数据：被路由器的 IPv6 防火墙或 Windows 拦截"
  }
 }

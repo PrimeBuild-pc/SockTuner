@@ -105,7 +105,9 @@ public class PeerNatSessionTests
     [Fact]
     public async Task SideWithoutAPathSkipsAndItsFriendReportsTheMissingReply()
     {
-        var (host, guest) = await Pair(_ => false, WithQuality);
+        // Longer rounds: on a loaded CI runner the 400 ms round could end before the friend's round-3 packets arrived.
+        var (host, guest) = await Pair(_ => false, WithQuality with { Round = TimeSpan.FromMilliseconds(800) });
+        Assert.True(guest.PunchInbound);
         Assert.Null(host.Quality);
         Assert.Null(host.QualityDetail);
         Assert.Null(guest.Quality);
@@ -121,6 +123,29 @@ public class PeerNatSessionTests
         Assert.True(needed < t.QualityWindow);
         Assert.InRange(t.Total.TotalSeconds, 120, 150);
     }
+
+    [Fact]
+    public async Task RoundsRunOverIpv6Too()
+    {
+        if (!Socket.OSSupportsIPv6) return;
+        using var hostUdp = new UdpClient(new IPEndPoint(IPAddress.IPv6Loopback, 0));
+        using var guestUdp = new UdpClient(new IPEndPoint(IPAddress.IPv6Loopback, 0));
+        using var host = Session(PeerRole.Host, hostUdp);
+        using var guest = Session(PeerRole.Guest, guestUdp);
+        var hostCode = host.CreateHostCode(Soon(300));
+        var reply = guest.AcceptHostCode(hostCode);
+        var results = await Task.WhenAll(host.RunAsync(reply, CancellationToken.None), guest.RunAsync(hostCode, CancellationToken.None))
+            .WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.All(results, r => Assert.True(r.ColdInbound && r.PunchInbound));
+    }
+
+    [Theory]
+    [InlineData("2a01:4f8:1:2::10", "2a01:4f8:1:2::99", true)]
+    [InlineData("2a01:4f8:1:2::10", "2a01:4f8:1:3::10", false)]
+    [InlineData("203.0.113.7", "203.0.113.7", true)]
+    [InlineData("203.0.113.7", "203.0.113.8", false)]
+    public void SameNetworkMeansSameIpv4OrSameIpv6Prefix(string a, string b, bool same) =>
+        Assert.Equal(same, PeerNatSession.SameNetwork(IPAddress.Parse(a), IPAddress.Parse(b)));
 
     [Fact]
     public async Task FilterThatDropsColdRoundsStillAllowsPunching()

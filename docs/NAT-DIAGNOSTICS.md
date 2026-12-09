@@ -2,7 +2,7 @@
 
 This page answers **what happened to SockTuner's UDP packets**, not whether every game has an
 Open NAT or whether a network change is needed. A restrictive observation without gaming symptoms
-is not a fault. This test does not measure latency, TCP or IPv6.
+is not a fault. This test does not measure latency, TCP or IPv6 (the friend test below covers IPv6 and the path).
 
 ## Use
 
@@ -88,6 +88,11 @@ link-local and multicast targets, bad checksums and expired codes are rejected.
   no separate key or port forward is needed. A side that received nothing in round 3 skips it, and its
   friend's result says the reply was missing. There is no relay: a path that cannot be punched is
   reported, not routed through a third party.
+- IPv6: when this PC has a global IPv6 address, the code also carries it and the same rounds run on the
+  same port over IPv6, at the same time as IPv4 (no path measurement there). The address is found by asking
+  Windows which source it would use, without sending anything. IPv6 normally has no NAT, so the result
+  reads the router's IPv6 firewall: open, works once both send, or nothing received. Both PCs in the same
+  /64 give no verdict. Private, link-local, documentation and IPv4-mapped addresses are rejected.
 - **Copy anonymous result** puts the verdict, those timings, the app and Windows versions on the
   clipboard for a bug report: no IP address, code, secret or port.
 - Both people see each other's public IP and the test port. Codes are never stored, logged or exported.
