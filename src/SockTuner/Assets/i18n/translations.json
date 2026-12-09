@@ -9196,5 +9196,59 @@
   "it": "{0:0.0} s",
   "ru": "{0:0.0} с",
   "zh-Hans": "{0:0.0} 秒"
+ },
+ "Your friend sees your public IP and the test port, and you see theirs. Codes are never saved or added to reports. Only small packets are sent (a few hundred, up to 128 bytes each), only to the address in the code, for about two and a half minutes after the agreed start. Windows Firewall may ask about SockTuner; it can also block the packets, in which case the result says so instead of guessing.": {
+  "es": "Tu amigo ve tu IP pública y el puerto de prueba, y tú ves los suyos. Los códigos nunca se guardan ni se añaden a los informes. Solo se envían paquetes pequeños (unos cientos, de hasta 128 bytes cada uno), solo a la dirección del código, durante unos dos minutos y medio después del inicio acordado. El Firewall de Windows puede preguntar por SockTuner; también puede bloquear los paquetes, y en ese caso el resultado lo indica en lugar de adivinar.",
+  "it": "Il tuo amico vede il tuo IP pubblico e la porta di prova, e tu vedi i suoi. I codici non vengono mai salvati né aggiunti ai report. Vengono inviati solo pacchetti piccoli (qualche centinaio, fino a 128 byte ciascuno), solo all'indirizzo del codice, per circa due minuti e mezzo dopo l'inizio concordato. Windows Firewall può chiedere di SockTuner; può anche bloccare i pacchetti, e in quel caso il risultato lo dice invece di tirare a indovinare.",
+  "ru": "Ваш друг видит ваш публичный IP и тестовый порт, а вы — его. Коды никогда не сохраняются и не добавляются в отчёты. Отправляются только небольшие пакеты (несколько сотен, до 128 байт каждый), только на адрес из кода, примерно две с половиной минуты после согласованного начала. Брандмауэр Windows может спросить о SockTuner; он также может блокировать пакеты, и тогда результат сообщит об этом, а не будет гадать.",
+  "zh-Hans": "你的朋友会看到你的公网 IP 和测试端口，你也会看到对方的。代码从不保存，也不会加入报告。只会发送小数据包（几百个，每个最多 128 字节），且只发往代码中的地址，持续约两分半钟（从约定开始时间算起）。Windows 防火墙可能会询问 SockTuner；它也可能拦截这些数据包，此时结果会如实说明，而不是猜测。"
+ },
+ "Waiting for the agreed start at {0:HH:mm:ss}; then about two and a half minutes of testing.": {
+  "es": "Esperando el inicio acordado a las {0:HH:mm:ss}; después, unos dos minutos y medio de prueba.",
+  "it": "In attesa dell'inizio concordato alle {0:HH:mm:ss}; poi circa due minuti e mezzo di prova.",
+  "ru": "Ожидание согласованного начала в {0:HH:mm:ss}; затем около двух с половиной минут проверки.",
+  "zh-Hans": "等待约定的开始时间 {0:HH:mm:ss}；之后约两分半钟的测试。"
+ },
+ "Path to your friend": {
+  "es": "Ruta hasta tu amigo",
+  "it": "Percorso verso il tuo amico",
+  "ru": "Путь до друга",
+  "zh-Hans": "到朋友的路径"
+ },
+ "{0:0} ms median, {1:0} ms P95, {2:0.0} ms jitter": {
+  "es": "{0:0} ms de mediana, {1:0} ms P95, {2:0.0} ms de jitter",
+  "it": "{0:0} ms mediana, {1:0} ms P95, {2:0.0} ms jitter",
+  "ru": "медиана {0:0} мс, P95 {1:0} мс, джиттер {2:0.0} мс",
+  "zh-Hans": "中位数 {0:0} ms，P95 {1:0} ms，抖动 {2:0.0} ms"
+ },
+ "Round trip over the direct path between your two homes, measured from your end.": {
+  "es": "Ida y vuelta por la ruta directa entre vuestras dos casas, medida desde tu lado.",
+  "it": "Andata e ritorno sul percorso diretto tra le vostre due case, misurato dal tuo lato.",
+  "ru": "Время приёма-передачи по прямому пути между вашими домами, измеренное с вашей стороны.",
+  "zh-Hans": "你们两家之间直连路径的往返时间，从你这端测得。"
+ },
+ "Needs packets from your friend while both were sending; nothing to measure.": {
+  "es": "Necesita paquetes de tu amigo mientras ambos enviabais; no hay nada que medir.",
+  "it": "Servono pacchetti del tuo amico mentre entrambi inviavate; niente da misurare.",
+  "ru": "Нужны пакеты от друга во время одновременной отправки; измерять нечего.",
+  "zh-Hans": "需要在双方同时发送时收到朋友的数据包；没有可测量的内容。"
+ },
+ "Packet loss on the path": {
+  "es": "Pérdida de paquetes en la ruta",
+  "it": "Perdita di pacchetti sul percorso",
+  "ru": "Потери пакетов на пути",
+  "zh-Hans": "路径上的丢包"
+ },
+ "{0:0.0} % to your friend, {1:0.0} % back": {
+  "es": "{0:0.0} % hacia tu amigo, {1:0.0} % de vuelta",
+  "it": "{0:0.0} % verso il tuo amico, {1:0.0} % al ritorno",
+  "ru": "{0:0.0} % к другу, {1:0.0} % обратно",
+  "zh-Hans": "发往朋友 {0:0.0} %，返回 {1:0.0} %"
+ },
+ "Lost packets in each direction while measuring. Peer-to-peer games and voice chat use this same kind of path.": {
+  "es": "Paquetes perdidos en cada sentido durante la medición. Los juegos entre pares y el chat de voz usan este mismo tipo de ruta.",
+  "it": "Pacchetti persi in ciascuna direzione durante la misura. I giochi peer-to-peer e la chat vocale usano questo stesso tipo di percorso.",
+  "ru": "Потерянные пакеты в каждом направлении во время измерения. Одноранговые игры и голосовой чат используют такой же путь.",
+  "zh-Hans": "测量期间每个方向丢失的数据包。点对点游戏和语音聊天使用的正是这类路径。"
  }
 }

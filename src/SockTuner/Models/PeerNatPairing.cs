@@ -94,9 +94,11 @@ public enum PeerNatFailure { None, PortUnavailable, NoStunReply, SameNetwork, Pa
 /// <param name="PunchSourceMatchesCode">The friend's source port matched the port in their code (their mapping is stable).</param>
 /// <param name="ClockOffset">Smallest (local receive − friend send) time seen: clock difference plus one-way delay.</param>
 /// <param name="PunchDelay">From this side's start of round 3 to the first round-3 packet received.</param>
+/// <param name="Quality">Path measured from this side over the punched socket; its Endpoint is a label, never an address.</param>
+/// <param name="QualityDetail">Why the path measurement failed, when it was attempted.</param>
 public sealed record PeerNatResult(PeerRole Role, int LocalPort, PeerNatFailure Failure, bool ColdInbound = false,
     bool PunchInbound = false, bool PunchSourceMatchesCode = false, string? Detail = null,
-    TimeSpan? ClockOffset = null, TimeSpan? PunchDelay = null)
+    TimeSpan? ClockOffset = null, TimeSpan? PunchDelay = null, UdpQualityReport? Quality = null, string? QualityDetail = null)
 {
     /// <summary>Rounds are scheduled by each PC's clock; past this the windows may not overlap and the verdict can be wrong.</summary>
     public static readonly TimeSpan ClockTolerance = TimeSpan.FromSeconds(2);
@@ -128,7 +130,18 @@ public static class PeerNatReading
             $"Friend's port matched their code: {(measured && r.PunchInbound ? YesNo(r.PunchSourceMatchesCode) : "not measured")}",
             $"First packet while both sending after: {Seconds(r.PunchDelay)}",
             $"Clock difference incl. one-way delay: {Seconds(r.ClockOffset)}{(r.ClockSkewed ? " (over 2 s: verdict may be wrong)" : "")}",
+            $"Path quality: {PathQuality(r)}",
             "No IP addresses, codes or ports are included.");
+    }
+
+    /// <summary>Round trip, jitter and loss each way, invariant culture: the same text whatever the UI language.</summary>
+    public static string PathQuality(PeerNatResult r)
+    {
+        if (r.Quality is not { } q) return r.QualityDetail is null ? "not measured" : "failed";
+        var c = System.Globalization.CultureInfo.InvariantCulture;
+        string Ms(double? value) => value is { } v ? v.ToString("0.0", c) + " ms" : "n/a";
+        string Pct(double? value) => value is { } v ? v.ToString("0.0", c) + " %" : "n/a";
+        return $"RTT median {Ms(q.MedianMs)}, P95 {Ms(q.P95Ms)}, jitter {Ms(q.JitterMs)}; loss to friend {Pct(q.UploadLossPercent)}, from friend {Pct(q.DownloadLossPercent)} ({q.Sent} packets)";
     }
 
     /// <summary>Verdict for the local NAT only. A silent result is never reported as a clean "Strict".</summary>
