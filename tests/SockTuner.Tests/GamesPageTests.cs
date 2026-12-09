@@ -203,7 +203,7 @@ public class GameSessionStoreTests
 
         var csv = GameSessionStore.ToCsv([session]).Split('\n');
 
-        Assert.Equal("\"Game, \"\"quoted\"\"\",1970-01-01 00:00:00,5.0,1.2.3.4,,10,10,12.3,14.5,1.3,0.0", csv[1]);
+        Assert.Equal("\"Game, \"\"quoted\"\"\",1970-01-01 00:00:00,5.0,1.2.3.4,,10,10,12.3,14.5,1.3,0.0,,", csv[1]);
     }
 }
 
