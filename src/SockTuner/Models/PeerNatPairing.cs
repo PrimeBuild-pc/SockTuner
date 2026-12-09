@@ -4,7 +4,7 @@ using SockTuner.Services.Collection;
 
 namespace SockTuner.Models;
 
-public enum PairingError { None, Malformed, Checksum, NotPublic, Expired, TooFar }
+public enum PairingError { None, Malformed, Checksum, NotPublic, Expired, TooFar, OldVersion }
 
 /// <summary>
 /// What one side tells the other: its public IPv4 endpoint, a shared secret that only filters stray packets
@@ -13,15 +13,17 @@ public enum PairingError { None, Malformed, Checksum, NotPublic, Expired, TooFar
 /// </summary>
 public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOffset Start)
 {
-    public const int SecretLength = 8;
-    private const string Prefix = "STP1-";
+    // 128 bits: the secret also keys the packet tags, so it must not be guessable from captured traffic.
+    public const int SecretLength = 16;
+    private const string Prefix = "STP2-";
+    private const byte Version = 2;
     private static readonly TimeSpan MaximumLead = TimeSpan.FromMinutes(15);
     private const int PayloadLength = 1 + 4 + 2 + SecretLength + 8;
 
     public string Format()
     {
         var bytes = new byte[PayloadLength + 2];
-        bytes[0] = 1;
+        bytes[0] = Version;
         Endpoint.Address.GetAddressBytes().CopyTo(bytes, 1);
         System.Buffers.Binary.BinaryPrimitives.WriteUInt16BigEndian(bytes.AsSpan(5), (ushort)Endpoint.Port);
         Secret.CopyTo(bytes, 7);
@@ -34,6 +36,7 @@ public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOff
     {
         error = PairingError.Malformed;
         text = text?.Trim();
+        if (text?.StartsWith("STP1-", StringComparison.Ordinal) == true) error = PairingError.OldVersion;
         if (text is null || !text.StartsWith(Prefix, StringComparison.Ordinal)) return null;
         byte[] bytes;
         try
@@ -42,7 +45,7 @@ public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOff
             bytes = Convert.FromBase64String(base64.PadRight((base64.Length + 3) / 4 * 4, '='));
         }
         catch (FormatException) { return null; }
-        if (bytes.Length != PayloadLength + 2 || bytes[0] != 1) return null;
+        if (bytes.Length != PayloadLength + 2 || bytes[0] != Version) return null;
         if (!SHA256.HashData(bytes.AsSpan(0, PayloadLength))[..2].AsSpan().SequenceEqual(bytes.AsSpan(PayloadLength)))
         {
             error = PairingError.Checksum;
@@ -89,11 +92,45 @@ public enum PeerNatFailure { None, PortUnavailable, NoStunReply, SameNetwork, Pa
 /// <param name="ColdInbound">A datagram from the friend's IP and a never-contacted port reached this socket before this side sent anything.</param>
 /// <param name="PunchInbound">The friend's datagram arrived while both sides were sending from the shared port.</param>
 /// <param name="PunchSourceMatchesCode">The friend's source port matched the port in their code (their mapping is stable).</param>
+/// <param name="ClockOffset">Smallest (local receive − friend send) time seen: clock difference plus one-way delay.</param>
+/// <param name="PunchDelay">From this side's start of round 3 to the first round-3 packet received.</param>
 public sealed record PeerNatResult(PeerRole Role, int LocalPort, PeerNatFailure Failure, bool ColdInbound = false,
-    bool PunchInbound = false, bool PunchSourceMatchesCode = false, string? Detail = null);
+    bool PunchInbound = false, bool PunchSourceMatchesCode = false, string? Detail = null,
+    TimeSpan? ClockOffset = null, TimeSpan? PunchDelay = null)
+{
+    /// <summary>Rounds are scheduled by each PC's clock; past this the windows may not overlap and the verdict can be wrong.</summary>
+    public static readonly TimeSpan ClockTolerance = TimeSpan.FromSeconds(2);
+    public bool ClockSkewed => ClockOffset is { } offset && offset.Duration() > ClockTolerance;
+}
 
 public static class PeerNatReading
 {
+    /// <summary>Short English label for the anonymous report; the UI shows <see cref="Of"/>.</summary>
+    public static string Label(PeerNatResult r) => r.Failure != PeerNatFailure.None ? $"No verdict ({r.Failure})"
+        : r.ColdInbound ? "Open-like" : r.PunchInbound ? "Moderate-like" : "Strict-like or blocked inbound";
+
+    /// <summary>
+    /// Text for a public bug report (issue #67): verdict and timings only. The result type holds no address,
+    /// code or secret, so none can leak here; the local port is left out too because it can equal the public one.
+    /// </summary>
+    public static string Report(PeerNatResult r, string appVersion, string windowsVersion)
+    {
+        static string YesNo(bool value) => value ? "yes" : "no";
+        static string Seconds(TimeSpan? value) => value is { } v ? $"{v.TotalSeconds.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)} s" : "not measured";
+        var measured = r.Failure == PeerNatFailure.None;
+        return string.Join(Environment.NewLine,
+            "SockTuner friend test (NAT)",
+            $"App: {appVersion}; Windows: {windowsVersion}",
+            $"Role: {r.Role}",
+            $"Verdict: {Label(r)}",
+            $"Unsolicited packet received: {(measured ? YesNo(r.ColdInbound) : "not measured")}",
+            $"Received while both sending: {(measured ? YesNo(r.PunchInbound) : "not measured")}",
+            $"Friend's port matched their code: {(measured && r.PunchInbound ? YesNo(r.PunchSourceMatchesCode) : "not measured")}",
+            $"First packet while both sending after: {Seconds(r.PunchDelay)}",
+            $"Clock difference incl. one-way delay: {Seconds(r.ClockOffset)}{(r.ClockSkewed ? " (over 2 s: verdict may be wrong)" : "")}",
+            "No IP addresses, codes or ports are included.");
+    }
+
     /// <summary>Verdict for the local NAT only. A silent result is never reported as a clean "Strict".</summary>
     public static string Of(PeerNatResult r) => r.Failure switch
     {

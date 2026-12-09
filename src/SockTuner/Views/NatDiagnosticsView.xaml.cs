@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using SockTuner.Models;
@@ -25,6 +26,7 @@ public partial class NatDiagnosticsView : UserControl
 
     private PeerNatSession? _peerSession;
     private PairingCode? _hostCode;
+    private string? _peerReport;
     private CancellationTokenSource? _peerCancellation;
     private PeerRole SelectedRole => GuestRadio.IsChecked == true ? PeerRole.Guest : PeerRole.Host;
 
@@ -146,12 +148,20 @@ public partial class NatDiagnosticsView : UserControl
 
     private void PeerCancel_Click(object sender, RoutedEventArgs e) => _peerCancellation?.Cancel();
 
+    private void PeerReport_Click(object sender, RoutedEventArgs e)
+    {
+        if (_peerReport is null) return;
+        try { Clipboard.SetText(_peerReport); PeerStatusText.Text = Loc.T("Anonymous result copied: no IP addresses, codes or ports."); }
+        catch (System.Runtime.InteropServices.ExternalException) { PeerStatusText.Text = Loc.T("Could not copy; select the code and copy it by hand."); }
+    }
+
     private static string PairingMessage(PairingError error) => Loc.T(error switch
     {
         PairingError.Checksum => "The code has a typing error; copy it again.",
         PairingError.NotPublic => "The code points at a private or local address; ask your friend to create it again.",
         PairingError.Expired => "This code has expired or starts too soon; ask your friend for a new one.",
         PairingError.TooFar => "This code starts too far ahead; ask your friend for a new one.",
+        PairingError.OldVersion => "This code comes from an older SockTuner; both of you need the same version.",
         _ => "This is not a SockTuner code."
     });
 
@@ -217,8 +227,9 @@ public partial class NatDiagnosticsView : UserControl
         if (peer is null) { PeerStatusText.Text = PairingMessage(error); return; }
         _peerCancellation = new CancellationTokenSource();
         EvidenceGrid.ItemsSource = null;
+        _peerReport = null;
         SetPeerBusy(true);
-        PeerRunButton.IsEnabled = PeerCopyButton.IsEnabled = false;
+        PeerRunButton.IsEnabled = PeerCopyButton.IsEnabled = PeerReportButton.IsEnabled = false;
         ResultText.Text = Loc.T("Friend test running; keep this window open until it finishes.");
         PeerStatusText.Text = Loc.F($"Waiting for the agreed start at {peer.Start.ToLocalTime():HH:mm:ss}; then about 75 seconds of testing.");
         try
@@ -227,6 +238,7 @@ public partial class NatDiagnosticsView : UserControl
             ResultText.Text = Loc.T(PeerNatReading.Of(result));
             var measured = result.Failure == PeerNatFailure.None;
             string Seen(bool value) => Loc.T(measured ? (value ? "Received" : "Nothing received") : "Not measured");
+            static string Duration(TimeSpan? value) => value is { } v ? Loc.F($"{v.TotalSeconds:0.0} s") : Loc.T("Not measured");
             EvidenceGrid.ItemsSource = new List<EvidenceRow>
             {
                 new(Loc.T("Local UDP port"), result.LocalPort.ToString(), Loc.T("Exclusively bound by SockTuner, not by the game.")),
@@ -237,10 +249,18 @@ public partial class NatDiagnosticsView : UserControl
                 new(Loc.T("Friend's public port"), Loc.T(!measured || !result.PunchInbound ? "Not measured"
                     : result.PunchSourceMatchesCode ? "Matched their code" : "Differed from their code"),
                     Loc.T("A different port points at your friend's router, not yours.")),
+                new(Loc.T("First packet while both sending"), Duration(result.PunchDelay),
+                    Loc.T("How long the two routers took to let packets through once both started sending.")),
+                new(Loc.T("Clock difference"), Duration(result.ClockOffset),
+                    Loc.T(result.ClockSkewed
+                        ? "Over 2 seconds: the rounds may not have lined up and the verdict may be wrong. Sync the Windows clock on both PCs (Settings › Time & language › Sync now) and retry."
+                        : "Includes the one-way delay. The rounds are timed by each PC's clock, so a large difference would spoil them.")),
                 new(Loc.T("Windows Firewall"), Loc.T("Not checked"),
                     Loc.T("If nothing arrived, security software on this PC may have blocked it; allow SockTuner inbound and retry."))
             };
             if (result.Detail is { } detail) PeerStatusText.Text = detail;
+            _peerReport = PeerNatReading.Report(result, AppVersion(), Environment.OSVersion.Version.ToString());
+            PeerReportButton.IsEnabled = true;
         }
         catch (OperationCanceledException) { ResultText.Text = Loc.T("Friend test cancelled; no NAT verdict."); }
         catch (Exception exception) { ResultText.Text = Loc.F($"Friend test failed: {exception.Message}"); }
@@ -261,6 +281,9 @@ public partial class NatDiagnosticsView : UserControl
         try { Process.Start(new ProcessStartInfo(preset.SourceUrl) { UseShellExecute = true }); }
         catch (Exception exception) { ResultText.Text = Loc.F($"Could not open reference: {exception.Message}"); }
     }
+
+    private static string AppVersion() => typeof(App).Assembly
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? "development";
 
     private sealed record EvidenceRow(string Observation, string Result, string Meaning);
 }

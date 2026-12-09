@@ -62,8 +62,9 @@ browser (WebRTC) checkers produce.
 
 The STUN test above stays as it is; the friend test is a second, separate choice. Two people run
 SockTuner on the same local port (for example the game's) and exchange one text code each by chat.
-A code holds the sender's public IPv4 endpoint, a short secret that only filters stray packets (it is
-not encryption) and the UTC start time. It is parsed as untrusted input: private, loopback, CGNAT,
+A code (`STP2-`) holds the sender's public IPv4 endpoint, a 128-bit secret that keys the tag on every
+test packet, so strangers' packets are ignored (it is not encryption), and the UTC start time. Codes from
+the first version (`STP1-`) are refused with a request to use the same SockTuner version. It is parsed as untrusted input: private, loopback, CGNAT,
 link-local and multicast targets, bad checksums and expired codes are rejected.
 
 - Round 1: the guest sends, the host only listens. Round 2: the reverse. Round 3: both send from the
@@ -76,6 +77,12 @@ link-local and multicast targets, bad checksums and expired codes are rejected.
   Moderate-like, nothing received is Strict-like *or* blocked inbound by Windows Firewall or security
   software (the two cannot be told apart, and the result says so). The same public IP in both codes
   gives no verdict. The NAT mapping is kept alive until the start; if it moves, the code is void.
+- Packets carry the sender's clock. The smallest receive-minus-send difference is shown as the clock
+  difference (it includes the one-way delay); over 2 s the rounds may not line up and the result warns
+  that the verdict may be wrong. The time to the first packet in round 3 shows how quickly the two
+  routers let traffic through. Nothing can be measured this way when no packet arrives.
+- **Copy anonymous result** puts the verdict, those timings, the app and Windows versions on the
+  clipboard for a bug report: no IP address, code, secret or port.
 - Both people see each other's public IP and the test port. Codes are never stored, logged or exported.
   Nothing is sent except those packets, only to the address in the code, for about 75 s after the start.
   It tests one remote IP; another peer's router or a game's own rules may still differ.
