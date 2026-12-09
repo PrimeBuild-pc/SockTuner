@@ -13,11 +13,12 @@ namespace SockTuner;
 public partial class MainWindow
 {
     private string? _presetPreviewId;
+    private bool _presetUsed; // tuning-plan status is relayed only once a preset was opened here
 
     /// <summary>Wires the Optimize cards to the views that own the work; called once from the constructor.</summary>
     private void ConnectOptimizeCards()
     {
-        TuningPlan.StatusChanged += (_, text) => PresetStatusText.Text = text;
+        TuningPlan.StatusChanged += (_, text) => { if (_presetUsed) PresetStatusText.Text = text; };
         // The DNS card drives the resolver view's own benchmark and apply, and shows its words.
         DnsCard.SetBinding(ActionCard.StatusProperty, new Binding(nameof(DnsResolvers.DnsVerdictText.Text)) { Source = DnsResolvers.DnsVerdictText });
         DnsCardApplyText.SetBinding(System.Windows.Controls.TextBlock.TextProperty,
@@ -55,6 +56,7 @@ public partial class MainWindow
     private async void PresetPreview_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not System.Windows.Controls.Button { CommandParameter: string id }) return;
+        _presetUsed = true;
         ShowPresetAdapter();
         PresetPreviewCard.Visibility = Visibility.Collapsed;
         _presetPreviewId = null;
