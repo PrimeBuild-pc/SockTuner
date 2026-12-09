@@ -86,7 +86,7 @@ public static class NicKeywordCatalog
         Add(TuningArea.Latency | TuningArea.Power, ChangeRisk.Medium,
             "Energy-efficient Ethernet saves power but adds wake-up latency and destabilises the link "
             + "with some switches.",
-            "*EEE", "AdvancedEEE", "EEEMaxSupportSpeed", "EnableGreenEthernet", "GreenEthernet", "GigaLite");
+            "*EEE", "AdvancedEEE", "EEEMaxSupportSpeed", "EEELinkAdvertisement", "EnableGreenEthernet", "GreenEthernet", "GigaLite");
         Add(TuningArea.Latency | TuningArea.Power, ChangeRisk.Medium,
             "Power saving reduces idle draw but can add latency on the first packet after an idle period.",
             "PowerSavingMode", "*IdleRestriction", "LowPowerEnable", "*NicAutoPowerSaver", "*EnableDynamicPowerGating",
@@ -129,6 +129,15 @@ public static class NicKeywordCatalog
             + "large packets while small ones keep working.",
             "*JumboPacket", "JumboPacket");
 
+        Add(TuningArea.Throughput, ChangeRisk.High,
+            "Forcing master/slave roles or changing how the link negotiates can leave a gigabit link down or "
+            + "stuck at a lower speed against some switches. Auto-negotiation is normally correct.",
+            "MasterSlave", "LinkNegotiationProcess", "WaitAutoNegComplete");
+        Add(TuningArea.Other, ChangeRisk.Low,
+            "Timestamping, frame spacing and link-event logging serve diagnostics and timing-sensitive protocols; "
+            + "they do not change latency or throughput for games.",
+            "*PtpHardwareTimestamp", "*SoftwareTimestamp", "AdaptiveIFS", "LogLinkStateEvent");
+
         // ---- VLAN and identity -------------------------------------------------------------
         Add(TuningArea.Vlan, ChangeRisk.Medium,
             "Disabling tagging drops 802.1p priority and VLAN membership on a trunked link.",
@@ -148,7 +157,7 @@ public static class NicKeywordCatalog
         Add(TuningArea.Wake | TuningArea.Power, ChangeRisk.Low,
             "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
             "*WakeOnMagicPacket", "*WakeOnPattern", "*ModernStandbyWoLMagicPacket", "WakeOnPattern",
-            "WakeOnMagicPacketFromS5", "S5WakeOnLan", "DisableWakeOnMagic", "DisableWakeOnPattern", "WakeOnLinkChange");
+            "WakeOnMagicPacketFromS5", "S5WakeOnLan", "DisableWakeOnMagic", "DisableWakeOnPattern", "WakeOnLinkChange", "WakeOnLink");
         Add(TuningArea.Wake | TuningArea.Power, ChangeRisk.Medium,
             "Reducing link speed at shutdown saves power but can prevent wake-on-LAN on some switches.",
             "WolShutdownLinkSpeed", "WolLinkSpeed");
