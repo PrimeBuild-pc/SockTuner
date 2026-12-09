@@ -8,8 +8,17 @@ using System.Text;
 
 namespace SockTuner.Services.Collection;
 
-/// <summary>One device that answered on the local network.</summary>
-public sealed record LanDevice(string Address, string Mac, string? Vendor, string? HostName, bool IsGateway, bool IsSelf);
+/// <summary>One device that answered on the local network, with what it announced about itself and its IPv6 addresses.</summary>
+public sealed record LanDevice(string Address, string Mac, string? Vendor, string? HostName, bool IsGateway, bool IsSelf,
+    DeviceAnnouncement? Announced = null, IReadOnlyList<string>? Ipv6 = null)
+{
+    public DeviceKind Kind => DeviceKinds.Classify(IsGateway, IsSelf, Vendor, HostName, Announced);
+
+    /// <summary>Maker and model as the device reports them, else null.</summary>
+    public string? Model => Announced is { } announced
+        ? string.Join(' ', new[] { announced.Manufacturer, announced.Model }.OfType<string>().Distinct()) is { Length: > 0 } text ? text : null
+        : null;
+}
 
 /// <summary>IEEE MA-L registry (bundled, offline): the first three bytes of a MAC name its maker.</summary>
 public sealed class OuiDirectory
@@ -54,7 +63,8 @@ public sealed class OuiDirectory
 /// <summary>
 /// On-demand discovery of the devices on this PC's own /24: an ARP request per address (at most
 /// <see cref="Concurrency"/> at a time), then reverse DNS and a NetBIOS name query for the ones that
-/// answered. Sends nothing outside the local subnet and changes nothing.
+/// answered, an mDNS query and an SSDP search answered by unicast, and Windows' IPv6 neighbour
+/// cache. Sends nothing outside the local subnet, scans no port and changes nothing.
 /// </summary>
 public static class LocalNetworkScanner
 {
@@ -108,12 +118,38 @@ public static class LocalNetworkScanner
                 return ValueTask.CompletedTask;
             });
 
+        var listen = TimeSpan.FromSeconds(2.5);
+        var mdns = Announcements(() => MdnsDiscovery.QueryAsync(self, listen, cancellationToken));
+        var ssdp = Announcements(() => SsdpDiscovery.SearchAsync(self, listen, cancellationToken));
+        var ipv6 = Ipv6Neighbors.InterfaceIndex(self) is { } index ? Ipv6Neighbors.Read(index) : new Dictionary<string, IReadOnlyList<string>>();
         var vendors = OuiDirectory.Shared;
-        var devices = await Task.WhenAll(found.Select(async item => new LanDevice(
+        var (mdnsFound, ssdpFound) = (await mdns, await ssdp);
+        var devices = (await Task.WhenAll(found.Select(async item => new LanDevice(
             item.Address.ToString(), item.Mac, vendors.Vendor(item.Mac),
             item.Address.Equals(self) ? Environment.MachineName : await NameAsync(item.Address, cancellationToken),
-            item.Address.Equals(gateway), item.Address.Equals(self))));
-        return [.. devices.OrderByDescending(device => device.IsGateway).ThenBy(device => IPAddress.Parse(device.Address).GetAddressBytes()[3])];
+            item.Address.Equals(gateway), item.Address.Equals(self),
+            DeviceAnnouncement.Merge(ssdpFound.GetValueOrDefault(item.Address), mdnsFound.GetValueOrDefault(item.Address)),
+            ipv6.GetValueOrDefault(item.Mac))))).ToList();
+        // Devices seen only over IPv6 (no IPv4 lease, or asleep for ARP) still belong on the list.
+        var known = devices.Select(device => device.Mac).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        devices.AddRange(ipv6.Where(pair => !known.Contains(pair.Key))
+            .Select(pair => new LanDevice(pair.Value[0], pair.Key, vendors.Vendor(pair.Key), null, false, false, null, pair.Value)));
+        return [.. devices.OrderByDescending(device => device.IsGateway).ThenBy(device => device.Address.Contains(':'))
+            .ThenBy(device => IPAddress.Parse(device.Address).GetAddressBytes()[3])];
+    }
+
+    /// <summary>A discovery that fails (no multicast route, socket refused) adds nothing instead of failing the scan.</summary>
+    private static async Task<IReadOnlyDictionary<IPAddress, DeviceAnnouncement>> Announcements(
+        Func<Task<IReadOnlyDictionary<IPAddress, DeviceAnnouncement>>> discover)
+    {
+        try
+        {
+            return await discover();
+        }
+        catch (SocketException)
+        {
+            return new Dictionary<IPAddress, DeviceAnnouncement>();
+        }
     }
 
     private static string? Arp(IPAddress address)
