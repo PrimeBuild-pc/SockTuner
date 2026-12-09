@@ -7480,5 +7480,557 @@
   "it": "Lettura del PC e misura della connessione…",
   "ru": "Считываем данные ПК и измеряем подключение…",
   "zh-Hans": "正在读取此电脑并测量连接…"
+ },
+ "Not measured yet": {
+  "es": "Aún sin medir",
+  "ru": "Ещё не измерено",
+  "zh-Hans": "尚未测量",
+  "it": "Non ancora misurato"
+ },
+ "Start a match, then find the server.": {
+  "es": "Empieza una partida y busca el servidor.",
+  "ru": "Начните матч, затем найдите сервер.",
+  "zh-Hans": "开始一局比赛，然后查找服务器。",
+  "it": "Avvia una partita, poi trova il server."
+ },
+ "Game": {
+  "es": "Juego",
+  "ru": "Игра",
+  "zh-Hans": "游戏",
+  "it": "Gioco"
+ },
+ "Change between consecutive replies": {
+  "es": "Cambio entre respuestas consecutivas",
+  "ru": "Разница между соседними ответами",
+  "zh-Hans": "相邻回复之间的变化",
+  "it": "Variazione tra risposte consecutive"
+ },
+ "Find the game server": {
+  "es": "Buscar el servidor del juego",
+  "ru": "Найти игровой сервер",
+  "zh-Hans": "查找游戏服务器",
+  "it": "Trova il server di gioco"
+ },
+ "Search UDP traffic (administrator)": {
+  "es": "Buscar tráfico UDP (administrador)",
+  "ru": "Искать в UDP-трафике (администратор)",
+  "zh-Hans": "搜索 UDP 流量（管理员）",
+  "it": "Cerca nel traffico UDP (amministratore)"
+ },
+ "Reads which addresses the game sends UDP packets to for 15 seconds. Headers only, nothing is saved. Needs administrator rights.": {
+  "es": "Lee durante 15 segundos a qué direcciones envía el juego paquetes UDP. Solo cabeceras, no se guarda nada. Requiere permisos de administrador.",
+  "ru": "15 секунд отслеживает, на какие адреса игра отправляет UDP-пакеты. Только заголовки, ничего не сохраняется. Нужны права администратора.",
+  "zh-Hans": "在 15 秒内读取游戏向哪些地址发送 UDP 数据包。仅读取报头，不保存任何内容。需要管理员权限。",
+  "it": "Legge per 15 secondi a quali indirizzi il gioco invia pacchetti UDP. Solo intestazioni, non salva nulla. Servono i diritti di amministratore."
+ },
+ "Record session": {
+  "es": "Grabar sesión",
+  "ru": "Записать сеанс",
+  "zh-Hans": "记录会话",
+  "it": "Registra la sessione"
+ },
+ "Pings the server every few seconds while the game runs and saves ping, jitter and loss when it ends.": {
+  "es": "Hace ping al servidor cada pocos segundos mientras el juego está abierto y guarda ping, jitter y pérdida al terminar.",
+  "ru": "Пингует сервер каждые несколько секунд, пока идёт игра, и в конце сохраняет пинг, джиттер и потери.",
+  "zh-Hans": "在游戏运行期间每隔几秒 ping 服务器，结束时保存延迟、抖动和丢包。",
+  "it": "Invia un ping al server ogni pochi secondi mentre il gioco è aperto e al termine salva ping, jitter e perdita."
+ },
+ "Name the Valve relay": {
+  "es": "Identificar el relé de Valve",
+  "ru": "Определить ретранслятор Valve",
+  "zh-Hans": "识别 Valve 中继",
+  "it": "Identifica il relay di Valve"
+ },
+ "Downloads Valve's public relay list once and keeps it on this PC, to name the relay's city.": {
+  "es": "Descarga una vez la lista pública de relés de Valve y la guarda en este PC para nombrar la ciudad del relé.",
+  "ru": "Однократно загружает открытый список ретрансляторов Valve и хранит его на этом ПК, чтобы назвать город ретранслятора.",
+  "zh-Hans": "下载一次 Valve 公开的中继列表并保存在此电脑上，用于显示中继所在城市。",
+  "it": "Scarica una volta l'elenco pubblico dei relay di Valve e lo conserva su questo PC, per indicare la città del relay."
+ },
+ "How the server is found": {
+  "es": "Cómo se encuentra el servidor",
+  "ru": "Как находится сервер",
+  "zh-Hans": "如何找到服务器",
+  "it": "Come viene trovato il server"
+ },
+ "SockTuner looks at the game's own connections. TCP needs no rights; most games use UDP, which needs administrator rights to see. Ping, jitter and loss come from ICMP probes, which some servers ignore.": {
+  "es": "SockTuner observa las conexiones del propio juego. TCP no requiere permisos; la mayoría de juegos usa UDP, que requiere permisos de administrador. Ping, jitter y pérdida proceden de sondas ICMP, que algunos servidores ignoran.",
+  "ru": "SockTuner смотрит на собственные соединения игры. Для TCP права не нужны; большинство игр использует UDP, для которого нужны права администратора. Пинг, джиттер и потери измеряются ICMP-пробами, которые некоторые серверы игнорируют.",
+  "zh-Hans": "SockTuner 查看游戏自身的连接。TCP 无需权限；大多数游戏使用 UDP，需要管理员权限才能查看。延迟、抖动和丢包来自 ICMP 探测，部分服务器会忽略它。",
+  "it": "SockTuner osserva le connessioni del gioco stesso. TCP non richiede diritti; la maggior parte dei giochi usa UDP, che richiede i diritti di amministratore. Ping, jitter e perdita derivano da sonde ICMP, che alcuni server ignorano."
+ },
+ "Pick your game, start a match, then find the server.": {
+  "es": "Elige tu juego, empieza una partida y busca el servidor.",
+  "ru": "Выберите игру, начните матч и найдите сервер.",
+  "zh-Hans": "选择游戏，开始一局比赛，然后查找服务器。",
+  "it": "Scegli il gioco, avvia una partita, poi trova il server."
+ },
+ "Set my location": {
+  "es": "Fijar mi ubicación",
+  "ru": "Указать моё местоположение",
+  "zh-Hans": "设置我的位置",
+  "it": "Imposta la mia posizione"
+ },
+ "Click your city on the map. Saved on this PC only.": {
+  "es": "Haz clic en tu ciudad en el mapa. Solo se guarda en este PC.",
+  "ru": "Щёлкните свой город на карте. Сохраняется только на этом ПК.",
+  "zh-Hans": "在地图上点击你所在的城市。仅保存在此电脑上。",
+  "it": "Fai clic sulla tua città nella mappa. Salvata solo su questo PC."
+ },
+ "Map": {
+  "es": "Mapa",
+  "ru": "Карта",
+  "zh-Hans": "地图",
+  "it": "Mappa"
+ },
+ "Your position is estimated from your public IP address.": {
+  "es": "Tu posición se estima a partir de tu IP pública.",
+  "ru": "Ваше местоположение оценено по публичному IP-адресу.",
+  "zh-Hans": "你的位置是根据公网 IP 地址估算的。",
+  "it": "La tua posizione è stimata dal tuo indirizzo IP pubblico."
+ },
+ "World map with you and the game server": {
+  "es": "Mapa del mundo contigo y el servidor del juego",
+  "ru": "Карта мира с вами и игровым сервером",
+  "zh-Hans": "显示你和游戏服务器的世界地图",
+  "it": "Mappa del mondo con te e il server di gioco"
+ },
+ "Locations are estimates. Scroll or press + and − to zoom, drag or use the arrows to move, double-click to reset.": {
+  "es": "Las ubicaciones son estimaciones. Usa la rueda o + y − para acercar, arrastra o usa las flechas para moverte, doble clic para restablecer.",
+  "ru": "Местоположения приблизительные. Колесо мыши или + и − — масштаб, перетаскивание или стрелки — перемещение, двойной щелчок — сброс.",
+  "zh-Hans": "位置均为估算。滚动鼠标或按 + 和 − 缩放，拖动或使用方向键移动，双击重置。",
+  "it": "Le posizioni sono stime. Usa la rotellina o + e − per lo zoom, trascina o usa le frecce per spostarti, doppio clic per ripristinare."
+ },
+ "IP geolocation by DB-IP.com (CC BY 4.0). Country outlines from Natural Earth.": {
+  "es": "Geolocalización IP de DB-IP.com (CC BY 4.0). Contornos de países de Natural Earth.",
+  "ru": "IP-геолокация: DB-IP.com (CC BY 4.0). Границы стран: Natural Earth.",
+  "zh-Hans": "IP 地理位置数据来自 DB-IP.com（CC BY 4.0）。国家轮廓来自 Natural Earth。",
+  "it": "Geolocalizzazione IP di DB-IP.com (CC BY 4.0). Confini dei paesi da Natural Earth."
+ },
+ "Export…": {
+  "es": "Exportar…",
+  "ru": "Экспорт…",
+  "zh-Hans": "导出…",
+  "it": "Esporta…"
+ },
+ "Session history": {
+  "es": "Historial de sesiones",
+  "ru": "История сеансов",
+  "zh-Hans": "会话历史",
+  "it": "Storico delle sessioni"
+ },
+ "Measured by SockTuner while you played. Stays on this PC.": {
+  "es": "Medido por SockTuner mientras jugabas. Se queda en este PC.",
+  "ru": "Измерено SockTuner во время игры. Хранится только на этом ПК.",
+  "zh-Hans": "由 SockTuner 在你游戏时测量。仅保存在此电脑上。",
+  "it": "Misurato da SockTuner mentre giocavi. Resta su questo PC."
+ },
+ "Game sessions": {
+  "es": "Sesiones de juego",
+  "ru": "Игровые сеансы",
+  "zh-Hans": "游戏会话",
+  "it": "Sessioni di gioco"
+ },
+ "Started": {
+  "es": "Inicio",
+  "ru": "Начало",
+  "zh-Hans": "开始时间",
+  "it": "Inizio"
+ },
+ "Minutes": {
+  "es": "Minutos",
+  "ru": "Минуты",
+  "zh-Hans": "分钟",
+  "it": "Minuti"
+ },
+ "Region": {
+  "es": "Región",
+  "ru": "Регион",
+  "zh-Hans": "地区",
+  "it": "Regione"
+ },
+ "Average ping": {
+  "es": "Ping medio",
+  "ru": "Средний пинг",
+  "zh-Hans": "平均延迟",
+  "it": "Ping medio"
+ },
+ "Loss %": {
+  "es": "Pérdida %",
+  "ru": "Потери, %",
+  "zh-Hans": "丢包 %",
+  "it": "Perdita %"
+ },
+ "About this game": {
+  "es": "Sobre este juego",
+  "ru": "Об этой игре",
+  "zh-Hans": "关于此游戏",
+  "it": "Informazioni su questo gioco"
+ },
+ "No game from the list is running.": {
+  "es": "No hay ningún juego de la lista abierto.",
+  "ru": "Ни одна игра из списка не запущена.",
+  "zh-Hans": "列表中没有正在运行的游戏。",
+  "it": "Nessun gioco dell'elenco è in esecuzione."
+ },
+ "No match server connection found. Join a match and try again.": {
+  "es": "No se encontró conexión con el servidor de la partida. Entra en una partida y vuelve a intentarlo.",
+  "ru": "Соединение с сервером матча не найдено. Войдите в матч и повторите.",
+  "zh-Hans": "未找到比赛服务器连接。进入一局比赛后重试。",
+  "it": "Nessuna connessione al server della partita. Entra in una partita e riprova."
+ },
+ "Reading the game's UDP traffic for 15 seconds. Keep playing…": {
+  "es": "Leyendo el tráfico UDP del juego durante 15 segundos. Sigue jugando…",
+  "ru": "Чтение UDP-трафика игры в течение 15 секунд. Продолжайте играть…",
+  "zh-Hans": "正在读取游戏 15 秒的 UDP 流量。请继续游戏…",
+  "it": "Lettura del traffico UDP del gioco per 15 secondi. Continua a giocare…"
+ },
+ "No steady two-way UDP flow found. Are you in a match, not a menu?": {
+  "es": "No se encontró un flujo UDP estable en ambos sentidos. ¿Estás en una partida y no en un menú?",
+  "ru": "Устойчивый двусторонний UDP-поток не найден. Вы в матче, а не в меню?",
+  "zh-Hans": "未找到稳定的双向 UDP 流。你是在比赛中，而不是在菜单里吗？",
+  "it": "Nessun flusso UDP costante nei due sensi. Sei in partita e non in un menu?"
+ },
+ "Administrator rights were declined; nothing was read.": {
+  "es": "Se rechazaron los permisos de administrador; no se leyó nada.",
+  "ru": "Права администратора не предоставлены; ничего не прочитано.",
+  "zh-Hans": "已拒绝管理员权限；未读取任何内容。",
+  "it": "I diritti di amministratore sono stati negati; non è stato letto nulla."
+ },
+ "location unknown": {
+  "es": "ubicación desconocida",
+  "ru": "местоположение неизвестно",
+  "zh-Hans": "位置未知",
+  "it": "posizione sconosciuta"
+ },
+ "This is a Valve relay: use “Name the Valve relay” to see its city.": {
+  "es": "Es un relé de Valve: usa «Identificar el relé de Valve» para ver su ciudad.",
+  "ru": "Это ретранслятор Valve: нажмите «Определить ретранслятор Valve», чтобы увидеть его город.",
+  "zh-Hans": "这是 Valve 中继：使用“识别 Valve 中继”查看其所在城市。",
+  "it": "È un relay di Valve: usa «Identifica il relay di Valve» per vederne la città."
+ },
+ "The server did not answer pings. Many game servers ignore them.": {
+  "es": "El servidor no respondió a los ping. Muchos servidores de juegos los ignoran.",
+  "ru": "Сервер не ответил на пинг. Многие игровые серверы его игнорируют.",
+  "zh-Hans": "服务器未响应 ping。许多游戏服务器会忽略 ping。",
+  "it": "Il server non ha risposto ai ping. Molti server di gioco li ignorano."
+ },
+ "You (estimated)": {
+  "es": "Tú (estimado)",
+  "ru": "Вы (оценка)",
+  "zh-Hans": "你（估算）",
+  "it": "Tu (stima)"
+ },
+ "You": {
+  "es": "Tú",
+  "ru": "Вы",
+  "zh-Hans": "你",
+  "it": "Tu"
+ },
+ "Your position is not known yet. Find a server or set it on the map.": {
+  "es": "Tu posición aún no se conoce. Busca un servidor o fíjala en el mapa.",
+  "ru": "Ваше местоположение пока неизвестно. Найдите сервер или укажите его на карте.",
+  "zh-Hans": "尚不知道你的位置。查找服务器或在地图上设置。",
+  "it": "La tua posizione non è ancora nota. Trova un server o impostala sulla mappa."
+ },
+ "Your position is the one you set.": {
+  "es": "Tu posición es la que fijaste.",
+  "ru": "Указано местоположение, которое вы задали.",
+  "zh-Hans": "你的位置为你设置的位置。",
+  "it": "La tua posizione è quella che hai impostato."
+ },
+ "Click where you are on the map.": {
+  "es": "Haz clic en el mapa donde te encuentras.",
+  "ru": "Щёлкните на карте, где вы находитесь.",
+  "zh-Hans": "在地图上点击你所在的位置。",
+  "it": "Fai clic sulla mappa dove ti trovi."
+ },
+ "Find the game server during a match before recording.": {
+  "es": "Busca el servidor durante una partida antes de grabar.",
+  "ru": "Перед записью найдите сервер во время матча.",
+  "zh-Hans": "录制前请在比赛中查找服务器。",
+  "it": "Trova il server durante una partita prima di registrare."
+ },
+ "Stop recording": {
+  "es": "Detener grabación",
+  "ru": "Остановить запись",
+  "zh-Hans": "停止记录",
+  "it": "Interrompi la registrazione"
+ },
+ "Recording. The session ends when the game closes or you stop it.": {
+  "es": "Grabando. La sesión termina al cerrar el juego o al detenerla.",
+  "ru": "Идёт запись. Сеанс завершится при закрытии игры или по вашей команде.",
+  "zh-Hans": "正在记录。游戏关闭或你停止时会话结束。",
+  "it": "Registrazione in corso. La sessione termina alla chiusura del gioco o quando la interrompi."
+ },
+ "The server did not answer pings during this session.": {
+  "es": "El servidor no respondió a los ping durante esta sesión.",
+  "ru": "Сервер не отвечал на пинг во время этого сеанса.",
+  "zh-Hans": "此会话期间服务器未响应 ping。",
+  "it": "Il server non ha risposto ai ping durante questa sessione."
+ },
+ "CSV file (*.csv)|*.csv": {
+  "es": "Archivo CSV (*.csv)|*.csv",
+  "ru": "Файл CSV (*.csv)|*.csv",
+  "zh-Hans": "CSV 文件 (*.csv)|*.csv",
+  "it": "File CSV (*.csv)|*.csv"
+ },
+ "Server tick rate: {0:0.#} Hz ({1}).": {
+  "es": "Tick rate del servidor: {0:0.#} Hz ({1}).",
+  "ru": "Тикрейт сервера: {0:0.#} Гц ({1}).",
+  "zh-Hans": "服务器 tick 率：{0:0.#} Hz（{1}）。",
+  "it": "Tick rate del server: {0:0.#} Hz ({1})."
+ },
+ "Protocol: {0}. Server ports: {1}.": {
+  "es": "Protocolo: {0}. Puertos del servidor: {1}.",
+  "ru": "Протокол: {0}. Порты сервера: {1}.",
+  "zh-Hans": "协议：{0}。服务器端口：{1}。",
+  "it": "Protocollo: {0}. Porte del server: {1}."
+ },
+ "Running now: {0}": {
+  "es": "En ejecución: {0}",
+  "ru": "Сейчас запущена: {0}",
+  "zh-Hans": "正在运行：{0}",
+  "it": "In esecuzione: {0}"
+ },
+ "Start {0} and join a match first.": {
+  "es": "Abre {0} y entra en una partida primero.",
+  "ru": "Сначала запустите {0} и войдите в матч.",
+  "zh-Hans": "请先启动 {0} 并进入一局比赛。",
+  "it": "Avvia {0} ed entra prima in una partita."
+ },
+ "{0} talks to its match server over UDP. Use “Search UDP traffic” to find it.": {
+  "es": "{0} se comunica con su servidor por UDP. Usa «Buscar tráfico UDP» para encontrarlo.",
+  "ru": "{0} связывается с сервером матча по UDP. Найдите его кнопкой «Искать в UDP-трафике».",
+  "zh-Hans": "{0} 通过 UDP 与比赛服务器通信。使用“搜索 UDP 流量”查找。",
+  "it": "{0} comunica con il server della partita via UDP. Usa «Cerca nel traffico UDP» per trovarlo."
+ },
+ "The UDP search failed: {0}": {
+  "es": "La búsqueda UDP falló: {0}",
+  "ru": "Поиск в UDP-трафике не удался: {0}",
+  "zh-Hans": "UDP 搜索失败：{0}",
+  "it": "La ricerca UDP non è riuscita: {0}"
+ },
+ "Valve relay, {0}": {
+  "es": "Relé de Valve, {0}",
+  "ru": "Ретранслятор Valve, {0}",
+  "zh-Hans": "Valve 中继，{0}",
+  "it": "Relay di Valve, {0}"
+ },
+ "{0} (estimated)": {
+  "es": "{0} (estimado)",
+  "ru": "{0} (оценка)",
+  "zh-Hans": "{0}（估算）",
+  "it": "{0} (stima)"
+ },
+ "Server {0} · {1}. Measuring…": {
+  "es": "Servidor {0} · {1}. Midiendo…",
+  "ru": "Сервер {0} · {1}. Измерение…",
+  "zh-Hans": "服务器 {0} · {1}。正在测量…",
+  "it": "Server {0} · {1}. Misurazione…"
+ },
+ "Good for {0}": {
+  "es": "Bueno para {0}",
+  "ru": "Хорошо для {0}",
+  "zh-Hans": "适合 {0}",
+  "it": "Buono per {0}"
+ },
+ "Borderline for {0}": {
+  "es": "Al límite para {0}",
+  "ru": "На грани для {0}",
+  "zh-Hans": "{0} 勉强可玩",
+  "it": "Al limite per {0}"
+ },
+ "Not playable for {0}": {
+  "es": "No jugable para {0}",
+  "ru": "Неиграбельно для {0}",
+  "zh-Hans": "{0} 无法正常游玩",
+  "it": "Non giocabile per {0}"
+ },
+ "Judged against {0:0.#} Hz · {1:t}": {
+  "es": "Evaluado a {0:0.#} Hz · {1:t}",
+  "ru": "Оценено для {0:0.#} Гц · {1:t}",
+  "zh-Hans": "按 {0:0.#} Hz 评估 · {1:t}",
+  "it": "Valutato a {0:0.#} Hz · {1:t}"
+ },
+ "Server {0} · {1}.": {
+  "es": "Servidor {0} · {1}.",
+  "ru": "Сервер {0} · {1}.",
+  "zh-Hans": "服务器 {0} · {1}。",
+  "it": "Server {0} · {1}."
+ },
+ "Valve relay list saved: {0} locations.": {
+  "es": "Lista de relés de Valve guardada: {0} ubicaciones.",
+  "ru": "Список ретрансляторов Valve сохранён: {0} точек.",
+  "zh-Hans": "已保存 Valve 中继列表：{0} 个位置。",
+  "it": "Elenco dei relay di Valve salvato: {0} località."
+ },
+ "Could not download Valve's relay list: {0}": {
+  "es": "No se pudo descargar la lista de relés de Valve: {0}",
+  "ru": "Не удалось загрузить список ретрансляторов Valve: {0}",
+  "zh-Hans": "无法下载 Valve 中继列表：{0}",
+  "it": "Impossibile scaricare l'elenco dei relay di Valve: {0}"
+ },
+ "Session saved: {0:0} min.": {
+  "es": "Sesión guardada: {0:0} min.",
+  "ru": "Сеанс сохранён: {0:0} мин.",
+  "zh-Hans": "会话已保存：{0:0} 分钟。",
+  "it": "Sessione salvata: {0:0} min."
+ },
+ "The session could not be saved: {0}": {
+  "es": "No se pudo guardar la sesión: {0}",
+  "ru": "Не удалось сохранить сеанс: {0}",
+  "zh-Hans": "无法保存会话：{0}",
+  "it": "Impossibile salvare la sessione: {0}"
+ },
+ "{0} · {1:g} · {2:0} min": {
+  "es": "{0} · {1:g} · {2:0} min",
+  "ru": "{0} · {1:g} · {2:0} мин",
+  "zh-Hans": "{0} · {1:g} · {2:0} 分钟",
+  "it": "{0} · {1:g} · {2:0} min"
+ },
+ "{0:0} ms average ping, {1:0.0} ms jitter, {2:0.#}% loss.": {
+  "es": "{0:0} ms de ping medio, {1:0.0} ms de jitter, {2:0.#}% de pérdida.",
+  "ru": "Средний пинг {0:0} мс, джиттер {1:0.0} мс, потери {2:0.#}%.",
+  "zh-Hans": "平均延迟 {0:0} ms，抖动 {1:0.0} ms，丢包 {2:0.#}%。",
+  "it": "Ping medio {0:0} ms, jitter {1:0.0} ms, perdita {2:0.#}%."
+ },
+ "Sessions exported to {0}": {
+  "es": "Sesiones exportadas a {0}",
+  "ru": "Сеансы экспортированы в {0}",
+  "zh-Hans": "会话已导出到 {0}",
+  "it": "Sessioni esportate in {0}"
+ },
+ "Export failed: {0}": {
+  "es": "La exportación falló: {0}",
+  "ru": "Ошибка экспорта: {0}",
+  "zh-Hans": "导出失败：{0}",
+  "it": "Esportazione non riuscita: {0}"
+ },
+ "No region menu. Set the maximum matchmaking ping in the game's settings.": {
+  "es": "Sin menú de región. Fija el ping máximo de emparejamiento en los ajustes del juego.",
+  "ru": "Выбора региона нет. Задайте максимальный пинг подбора в настройках игры.",
+  "zh-Hans": "没有地区菜单。请在游戏设置中设置匹配的最大延迟。",
+  "it": "Nessun menu delle regioni. Imposta il ping massimo del matchmaking nelle impostazioni del gioco."
+ },
+ "Official matches run through Valve's Steam Datagram Relay: the address you see is a relay, not the match server.": {
+  "es": "Las partidas oficiales pasan por el Steam Datagram Relay de Valve: la dirección que ves es un relé, no el servidor de la partida.",
+  "ru": "Официальные матчи идут через Steam Datagram Relay от Valve: видимый адрес — ретранслятор, а не сервер матча.",
+  "zh-Hans": "官方比赛通过 Valve 的 Steam Datagram Relay 传输：你看到的地址是中继，而不是比赛服务器。",
+  "it": "Le partite ufficiali passano dallo Steam Datagram Relay di Valve: l'indirizzo che vedi è un relay, non il server della partita."
+ },
+ "The region follows your account. Data centres are picked by ping inside it.": {
+  "es": "La región depende de tu cuenta. Los centros de datos se eligen por ping dentro de ella.",
+  "ru": "Регион определяется учётной записью. Внутри него дата-центры выбираются по пингу.",
+  "zh-Hans": "地区由你的账号决定。地区内按延迟选择数据中心。",
+  "it": "La regione segue il tuo account. I data center vengono scelti in base al ping al suo interno."
+ },
+ "Riot carries game traffic over its own backbone; the server address is usually a Riot edge.": {
+  "es": "Riot transporta el tráfico por su propia red troncal; la dirección del servidor suele ser un nodo perimetral de Riot.",
+  "ru": "Riot передаёт игровой трафик по собственной магистрали; адрес сервера обычно принадлежит пограничному узлу Riot.",
+  "zh-Hans": "Riot 通过自有骨干网传输游戏流量；服务器地址通常是 Riot 的边缘节点。",
+  "it": "Riot trasporta il traffico di gioco sulla propria rete dorsale; l'indirizzo del server è di solito un nodo periferico di Riot."
+ },
+ "Pick the matchmaking region in Settings › Game. A region filter adds nothing here.": {
+  "es": "Elige la región de emparejamiento en Ajustes › Juego. Un filtro de región no aporta nada aquí.",
+  "ru": "Регион подбора выбирается в «Настройки › Игра». Фильтр регионов здесь ничего не даёт.",
+  "zh-Hans": "在“设置 › 游戏”中选择匹配地区。地区过滤在此无用。",
+  "it": "Scegli la regione di matchmaking in Impostazioni › Gioco. Un filtro per regione qui non serve."
+ },
+ "The in-game region list shows its own ping per region.": {
+  "es": "La lista de regiones del juego muestra su propio ping por región.",
+  "ru": "Список регионов в игре показывает пинг для каждого региона.",
+  "zh-Hans": "游戏内的地区列表会显示各地区的延迟。",
+  "it": "L'elenco delle regioni nel gioco mostra il ping di ciascuna."
+ },
+ "No region menu. Matchmaking weighs ping, skill and player count.": {
+  "es": "Sin menú de región. El emparejamiento pondera ping, habilidad y número de jugadores.",
+  "ru": "Выбора региона нет. Подбор учитывает пинг, навык и число игроков.",
+  "zh-Hans": "没有地区菜单。匹配会综合考虑延迟、水平和玩家数量。",
+  "it": "Nessun menu delle regioni. Il matchmaking considera ping, abilità e numero di giocatori."
+ },
+ "The tick rate differs between battle royale and smaller playlists.": {
+  "es": "El tick rate difiere entre battle royale y las listas más pequeñas.",
+  "ru": "Тикрейт в королевской битве отличается от небольших режимов.",
+  "zh-Hans": "大逃杀与小型模式的 tick 率不同。",
+  "it": "Il tick rate cambia tra battle royale e modalità più piccole."
+ },
+ "Choose the data centre on the main menu before you queue.": {
+  "es": "Elige el centro de datos en el menú principal antes de buscar partida.",
+  "ru": "Выберите дата-центр в главном меню перед поиском матча.",
+  "zh-Hans": "排队前在主菜单中选择数据中心。",
+  "it": "Scegli il data center nel menu principale prima di entrare in coda."
+ },
+ "The data centre list shows ping and packet loss per site.": {
+  "es": "La lista de centros de datos muestra ping y pérdida por sitio.",
+  "ru": "В списке дата-центров указаны пинг и потери для каждого.",
+  "zh-Hans": "数据中心列表会显示每个站点的延迟和丢包。",
+  "it": "L'elenco dei data center mostra ping e perdita di pacchetti per sito."
+ },
+ "The server follows your account's region; changing it is an account transfer.": {
+  "es": "El servidor depende de la región de tu cuenta; cambiarlo es una transferencia de cuenta.",
+  "ru": "Сервер определяется регионом учётной записи; сменить его можно только переносом учётной записи.",
+  "zh-Hans": "服务器由账号所在地区决定；更改需要转移账号。",
+  "it": "Il server segue la regione del tuo account; cambiarla è un trasferimento dell'account."
+ },
+ "The client (LeagueClient.exe) is separate from the match process listed here.": {
+  "es": "El cliente (LeagueClient.exe) es distinto del proceso de partida indicado aquí.",
+  "ru": "Клиент (LeagueClient.exe) — отдельный процесс, не тот, что указан здесь для матча.",
+  "zh-Hans": "客户端 (LeagueClient.exe) 与此处列出的比赛进程是分开的。",
+  "it": "Il client (LeagueClient.exe) è separato dal processo di partita indicato qui."
+ },
+ "Tick the regions you accept in the matchmaking screen.": {
+  "es": "Marca las regiones que aceptas en la pantalla de emparejamiento.",
+  "ru": "Отметьте подходящие регионы на экране подбора.",
+  "zh-Hans": "在匹配界面勾选你接受的地区。",
+  "it": "Spunta le regioni che accetti nella schermata di matchmaking."
+ },
+ "Matchmaking only searches the regions you tick.": {
+  "es": "El emparejamiento solo busca en las regiones marcadas.",
+  "ru": "Подбор ищет только в отмеченных регионах.",
+  "zh-Hans": "匹配只会在你勾选的地区中搜索。",
+  "it": "Il matchmaking cerca solo nelle regioni spuntate."
+ },
+ "developer-stated": {
+  "es": "declarado por el desarrollador",
+  "ru": "заявлено разработчиком",
+  "zh-Hans": "开发者公布",
+  "it": "dichiarato dallo sviluppatore"
+ },
+ "community-reported": {
+  "es": "según la comunidad",
+  "ru": "по данным сообщества",
+  "zh-Hans": "社区报告",
+  "it": "riportato dalla community"
+ },
+ "a band, not a title": {
+  "es": "una franja, no un juego concreto",
+  "ru": "диапазон, а не конкретная игра",
+  "zh-Hans": "一个区间，而非具体游戏",
+  "it": "una fascia, non un gioco specifico"
+ },
+ "About the bundled data": {
+  "es": "Acerca de los datos incluidos",
+  "ru": "О встроенных данных",
+  "zh-Hans": "关于内置数据",
+  "it": "Informazioni sui dati inclusi"
+ },
+ "IP geolocation by DB-IP.com, licensed under CC BY 4.0. Locations are estimates.": {
+  "es": "Geolocalización IP de DB-IP.com, con licencia CC BY 4.0. Las ubicaciones son estimaciones.",
+  "ru": "IP-геолокация: DB-IP.com, лицензия CC BY 4.0. Местоположения приблизительные.",
+  "zh-Hans": "IP 地理位置数据来自 DB-IP.com，采用 CC BY 4.0 许可。位置均为估算。",
+  "it": "Geolocalizzazione IP di DB-IP.com, con licenza CC BY 4.0. Le posizioni sono stime."
+ },
+ "Country outlines from Natural Earth (public domain).": {
+  "es": "Contornos de países de Natural Earth (dominio público).",
+  "ru": "Границы стран: Natural Earth (общественное достояние).",
+  "zh-Hans": "国家轮廓来自 Natural Earth（公有领域）。",
+  "it": "Confini dei paesi da Natural Earth (pubblico dominio)."
+ },
+ "Network device makers from the IEEE OUI registry.": {
+  "es": "Fabricantes de dispositivos de red del registro OUI del IEEE.",
+  "ru": "Производители сетевых устройств: реестр IEEE OUI.",
+  "zh-Hans": "网络设备制造商信息来自 IEEE OUI 注册表。",
+  "it": "Produttori dei dispositivi di rete dal registro OUI dell'IEEE."
  }
-}
+}

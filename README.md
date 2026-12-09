@@ -229,3 +229,7 @@ SockTuner is free and open source. If it helps you, you can support its developm
 
 [MIT](LICENSE). Compatibility reports and bug reports are welcome through the GitHub issue forms; see
 [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+Bundled data: IP geolocation by [DB-IP.com](https://db-ip.com) (CC BY 4.0), country outlines from
+[Natural Earth](https://www.naturalearthdata.com) (public domain), device makers from the IEEE OUI registry.
+`tools/build-geodata.py` rebuilds them before a release.

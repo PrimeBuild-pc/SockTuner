@@ -1,0 +1,389 @@
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Net;
+using System.Windows;
+using System.Windows.Threading;
+using Microsoft.Win32;
+using SockTuner.Models;
+using SockTuner.Persistence;
+using SockTuner.Services;
+using SockTuner.Services.Collection;
+using SockTuner.Services.Diagnosis;
+using SockTuner.Views.Controls;
+
+namespace SockTuner;
+
+/// <summary>Games › Play: the running game, its server on a map, a verdict against its tick rate, sessions.</summary>
+public partial class MainWindow
+{
+    private readonly DispatcherTimer _gameWatch = new() { Interval = TimeSpan.FromSeconds(5) };
+    private RunningGame? _runningGame;
+    private IPEndPoint? _gameServer;
+    private string? _gameRegion;
+    private MapMarker? _serverMarker;
+    private (double Latitude, double Longitude, bool Estimated)? _myLocation;
+    private CancellationTokenSource? _gameSession;
+    private bool _gameBusy;
+
+    private GameTitle? SelectedGame => GamePicker.SelectedItem as GameTitle;
+
+    /// <summary>Called once from the constructor.</summary>
+    private void ConnectGamesPage()
+    {
+        GamePicker.ItemsSource = GameCatalog.All;
+        GamePicker.SelectedItem = GameCatalog.Get(_preferences.GameId) ?? GameCatalog.All[0];
+        if (_preferences is { MyLatitude: { } latitude, MyLongitude: { } longitude })
+            _myLocation = (latitude, longitude, false);
+        ShowGameSessions(GameSessionStore.Load());
+        _gameWatch.Tick += (_, _) => WatchRunningGame();
+        _gameWatch.Start();
+        WatchRunningGame();
+        UpdateGameMap();
+    }
+
+    private void GamePicker_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (SelectedGame is not { } game) return;
+        if (_preferences.GameId != game.Id) _preferences = AppPreferences.Update(preferences => preferences with { GameId = game.Id });
+        GameDetailsText.Text = string.Join(Environment.NewLine, new[]
+        {
+            Loc.F($"Server tick rate: {game.Profile.TickRateHz:0.#} Hz ({Loc.T(game.Profile.SourceDisplay)})."),
+            Loc.F($"Protocol: {game.Protocol}. Server ports: {string.Join(", ", game.Ports)}."),
+            Loc.T(game.RegionSelection),
+            Loc.T(game.Notes)
+        });
+        SteamRelayButton.Visibility = game.UsesSteamRelay ? Visibility.Visible : Visibility.Collapsed;
+        if (_gameSession is null) ClearGameServer();
+        WatchRunningGame();
+    }
+
+    /// <summary>Which catalogue title is running; ends a recorded session when its game closes.</summary>
+    private void WatchRunningGame()
+    {
+        RunningGame? running;
+        try
+        {
+            running = GameCatalog.Detect(Process.GetProcesses().Select(process =>
+            {
+                using (process) return (process.Id, process.ProcessName);
+            }));
+        }
+        catch (InvalidOperationException) { return; }
+
+        if (_gameSession is not null && (running is null || running.ProcessId != _runningGame?.ProcessId))
+            _gameSession.Cancel();
+
+        _runningGame = running;
+        if (running is not null && _gameSession is null && !_gameBusy && SelectedGame?.Id != running.Game.Id)
+            GamePicker.SelectedItem = running.Game;
+        GameRunningText.Text = running is null
+            ? Loc.T("No game from the list is running.")
+            : Loc.F($"Running now: {running.Game.Name}");
+    }
+
+    private RunningGame? RunningSelectedGame() =>
+        _runningGame is { } running && running.Game.Id == SelectedGame?.Id ? running : null;
+
+    /// <summary>The primary action: the game's own TCP connections first, since they need no rights.</summary>
+    private async void FindGameServer_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedGame is not { } game || _gameBusy) return;
+        if (RunningSelectedGame() is not { } running)
+        {
+            GameStatusText.Text = Loc.F($"Start {game.Name} and join a match first.");
+            return;
+        }
+
+        SetGameBusy(true);
+        try
+        {
+            var inventory = await Task.Run(WindowsProcessConnectionInventory.Read);
+            var server = inventory.Connections
+                .Where(connection => connection.ProcessId == running.ProcessId && connection.State == TcpConnectionState.Established
+                    && game.IsServerPort(connection.RemotePort) && IPAddress.TryParse(connection.RemoteAddress, out var address)
+                    && !GeoIpDatabase.IsPrivate(address))
+                .Select(connection => new IPEndPoint(IPAddress.Parse(connection.RemoteAddress), connection.RemotePort))
+                .FirstOrDefault();
+            if (server is null)
+            {
+                GameStatusText.Text = game.Protocol == "UDP"
+                    ? Loc.F($"{game.Name} talks to its match server over UDP. Use “Search UDP traffic” to find it.")
+                    : Loc.T("No match server connection found. Join a match and try again.");
+                return;
+            }
+
+            await UseGameServerAsync(game, server);
+        }
+        finally { SetGameBusy(false); }
+    }
+
+    private async void CaptureGameFlows_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedGame is not { } game || _gameBusy) return;
+        if (RunningSelectedGame() is not { } running)
+        {
+            GameStatusText.Text = Loc.F($"Start {game.Name} and join a match first.");
+            return;
+        }
+
+        SetGameBusy(true);
+        GameStatusText.Text = Loc.T("Reading the game's UDP traffic for 15 seconds. Keep playing…");
+        try
+        {
+            var response = await new HostActionClient().ExecuteAsync(new HostActionRequest(Guid.NewGuid(),
+                HostActionKind.CaptureGameFlows, 15, running.ProcessId.ToString(CultureInfo.InvariantCulture)), CancellationToken.None);
+            if (!response.Success)
+            {
+                GameStatusText.Text = Loc.F($"The UDP search failed: {response.Error}");
+                return;
+            }
+
+            if (GameFlowClassifier.Best(response.Flows ?? [], game) is not { } best)
+            {
+                GameStatusText.Text = Loc.T("No steady two-way UDP flow found. Are you in a match, not a menu?");
+                return;
+            }
+
+            WriteLog("games.udp_flow", $"{game.Id}: {best.Endpoint}, {best.PacketsPerSecond:0} packets/s, regularity {best.Regularity:0.00}");
+            await UseGameServerAsync(game, new IPEndPoint(IPAddress.Parse(best.Flow.RemoteAddress), best.Flow.RemotePort));
+        }
+        catch (ElevatedWorkerDeclinedException)
+        {
+            GameStatusText.Text = Loc.T("Administrator rights were declined; nothing was read.");
+        }
+        catch (Exception exception) when (exception is TimeoutException or IOException or InvalidDataException or InvalidOperationException)
+        {
+            GameStatusText.Text = Loc.F($"The UDP search failed: {exception.Message}");
+            WriteLog("games.udp_failed", exception.Message);
+        }
+        finally { SetGameBusy(false); }
+    }
+
+    private void SetGameBusy(bool busy)
+    {
+        _gameBusy = busy;
+        FindGameServerButton.IsEnabled = CaptureGameFlowsButton.IsEnabled = !busy;
+        GameSessionButton.IsEnabled = !busy || _gameSession is not null;
+    }
+
+    private void ClearGameServer()
+    {
+        (_gameServer, _gameRegion, _serverMarker) = (null, null, null);
+        GameVerdictRing.Verdict = VerdictLevel.Unknown;
+        GameVerdictRing.Title = Loc.T("Not measured yet");
+        GameVerdictRing.Text = Loc.T("Start a match, then find the server.");
+        GamePingTile.Value = GameJitterTile.Value = GameLossTile.Value = "—";
+        GamePingTile.Trend = [];
+        UpdateGameMap();
+    }
+
+    /// <summary>Names the server's place, puts it on the map and measures it against the game's tick rate.</summary>
+    private async Task UseGameServerAsync(GameTitle game, IPEndPoint server)
+    {
+        _gameServer = server;
+        var address = server.Address.ToString();
+        var relay = game.UsesSteamRelay ? SteamRelayDirectory.Cached(game.SteamAppId!.Value) is { } pops ? SteamRelayDirectory.Find(pops, address) : null : null;
+        if (relay is not null)
+        {
+            _gameRegion = Loc.F($"Valve relay, {relay.Description}");
+            _serverMarker = new(relay.Latitude, relay.Longitude, _gameRegion, MapMarkerKind.Relay);
+        }
+        else
+        {
+            var location = await Task.Run(() => GeoIpDatabase.Shared.Lookup(server.Address));
+            _gameRegion = location is null ? null : Loc.F($"{CountryName(location.CountryCode)} (estimated)");
+            _serverMarker = location is null ? null : new(location.Latitude, location.Longitude, _gameRegion!, MapMarkerKind.Server);
+        }
+
+        GameStatusText.Text = Loc.F($"Server {server} · {_gameRegion ?? Loc.T("location unknown")}. Measuring…")
+            + (game.UsesSteamRelay && relay is null ? " " + Loc.T("This is a Valve relay: use “Name the Valve relay” to see its city.") : string.Empty);
+        await EnsureMyLocationAsync();
+        UpdateGameMap();
+
+        var profile = new DiagnosticProfile("game", "Game server", 20, TimeSpan.FromMilliseconds(250), TimeSpan.FromSeconds(1), game.Profile.PayloadBytes);
+        var statistics = await NetworkDiagnosticService.ProbeAsync("Game server", address, profile, CancellationToken.None);
+        ShowGameMeasurement(game, statistics);
+    }
+
+    private void ShowGameMeasurement(GameTitle game, ProbeStatistics statistics)
+    {
+        GamePingTile.Value = statistics.MedianMs is { } median ? $"{median:0}" : "—";
+        GamePingTile.Trend = [.. statistics.Samples.Select(sample => sample.RoundTripTimeMs)];
+        GameJitterTile.Value = statistics.JitterMs is { } jitter ? $"{jitter:0.0}" : "—";
+        GameLossTile.Value = statistics.Sent > 0 ? $"{statistics.LossPercent:0.#}" : "—";
+
+        var verdict = PlayabilityAnalyzer.Judge(statistics, game.Profile);
+        GameVerdictRing.Verdict = VerdictRing.From(verdict.Grade);
+        GameVerdictRing.Title = verdict.Grade switch
+        {
+            PlayabilityGrade.Good => Loc.F($"Good for {game.Name}"),
+            PlayabilityGrade.Playable => Loc.F($"Borderline for {game.Name}"),
+            PlayabilityGrade.Poor => Loc.F($"Not playable for {game.Name}"),
+            _ => Loc.T("Not measured")
+        };
+        GameVerdictRing.Text = statistics.Received == 0
+            ? Loc.T("The server did not answer pings. Many game servers ignore them.")
+            : Loc.F($"Judged against {game.Profile.TickRateHz:0.#} Hz · {DateTime.Now:t}");
+        if (_serverMarker is not null && statistics.MedianMs is { } ms)
+        {
+            _serverMarker = _serverMarker with { Label = $"{_gameRegion} · {ms:0} ms" };
+            UpdateGameMap();
+        }
+
+        GameStatusText.Text = Loc.F($"Server {_gameServer} · {_gameRegion ?? Loc.T("location unknown")}.");
+    }
+
+    private static string CountryName(string code)
+    {
+        try { return new RegionInfo(code).DisplayName; }
+        catch (ArgumentException) { return code; }
+    }
+
+    /// <summary>The user's own pick wins; otherwise one STUN request and the offline database, labelled as an estimate.</summary>
+    private async Task EnsureMyLocationAsync()
+    {
+        if (_myLocation is not null) return;
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(6));
+            if (await new NatDiagnosticProbe().PublicAddressAsync(timeout.Token) is { } publicAddress
+                && await Task.Run(() => GeoIpDatabase.Shared.Lookup(publicAddress)) is { } location)
+                _myLocation = (location.Latitude, location.Longitude, true);
+        }
+        catch (Exception exception) when (exception is System.Net.Sockets.SocketException or OperationCanceledException)
+        {
+            WriteLog("games.public_address_failed", exception.Message);
+        }
+    }
+
+    private void UpdateGameMap()
+    {
+        var markers = new List<MapMarker>();
+        if (_myLocation is { } me)
+            markers.Add(new(me.Latitude, me.Longitude, me.Estimated ? Loc.T("You (estimated)") : Loc.T("You"), MapMarkerKind.Self));
+        if (_serverMarker is not null) markers.Add(_serverMarker);
+        GameMap.Markers = markers;
+        GameMapText.Text = _myLocation switch
+        {
+            null => Loc.T("Your position is not known yet. Find a server or set it on the map."),
+            { Estimated: true } => Loc.T("Your position is estimated from your public IP address."),
+            _ => Loc.T("Your position is the one you set.")
+        };
+    }
+
+    private void PickMyLocation_Changed(object sender, RoutedEventArgs e)
+    {
+        GameMap.IsPicking = PickMyLocationButton.IsChecked == true;
+        if (GameMap.IsPicking) GameMapText.Text = Loc.T("Click where you are on the map.");
+        else UpdateGameMap();
+    }
+
+    private void GameMap_LocationPicked(object? sender, (double Latitude, double Longitude) location)
+    {
+        _myLocation = (location.Latitude, location.Longitude, false);
+        _preferences = AppPreferences.Update(preferences => preferences with { MyLatitude = location.Latitude, MyLongitude = location.Longitude });
+        PickMyLocationButton.IsChecked = false;
+        UpdateGameMap();
+    }
+
+    private async void SteamRelay_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedGame is not { UsesSteamRelay: true } game) return;
+        SteamRelayButton.IsEnabled = false;
+        try
+        {
+            var pops = await SteamRelayDirectory.DownloadAsync(game.SteamAppId!.Value, CancellationToken.None);
+            GameStatusText.Text = Loc.F($"Valve relay list saved: {pops.Count} locations.");
+            if (_gameServer is { } server) await UseGameServerAsync(game, server);
+        }
+        catch (Exception exception) when (exception is System.Net.Http.HttpRequestException or TaskCanceledException
+            or IOException or InvalidDataException or System.Text.Json.JsonException or UnauthorizedAccessException)
+        {
+            GameStatusText.Text = Loc.F($"Could not download Valve's relay list: {exception.Message}");
+        }
+        finally { SteamRelayButton.IsEnabled = true; }
+    }
+
+    /// <summary>Starts or stops a session: a short ping burst every five seconds until the game closes or the user stops.</summary>
+    private async void GameSession_Click(object sender, RoutedEventArgs e)
+    {
+        if (_gameSession is not null)
+        {
+            _gameSession.Cancel();
+            return;
+        }
+
+        if (SelectedGame is not { } game || RunningSelectedGame() is null || _gameServer is not { } server)
+        {
+            GameStatusText.Text = Loc.T("Find the game server during a match before recording.");
+            return;
+        }
+
+        using var session = _gameSession = new CancellationTokenSource();
+        GameSessionButton.Content = Loc.T("Stop recording");
+        GameStatusText.Text = Loc.T("Recording. The session ends when the game closes or you stop it.");
+        var started = DateTimeOffset.Now;
+        var samples = new List<ProbeSample>();
+        var burst = new DiagnosticProfile("session", "Game session", 5, TimeSpan.FromMilliseconds(200), TimeSpan.FromSeconds(1), game.Profile.PayloadBytes);
+        try
+        {
+            while (!session.IsCancellationRequested)
+            {
+                var statistics = await NetworkDiagnosticService.ProbeAsync("Game session", server.Address.ToString(), burst, session.Token);
+                samples.AddRange(statistics.Samples);
+                ShowGameMeasurement(game, ProbeStatistics.Calculate("Game session", server.Address.ToString(), samples.TakeLast(120).ToArray()));
+                await Task.Delay(TimeSpan.FromSeconds(5), session.Token);
+            }
+        }
+        catch (OperationCanceledException) { }
+        finally
+        {
+            _gameSession = null;
+            GameSessionButton.Content = Loc.T("Record session");
+        }
+
+        if (samples.Count == 0) return;
+        var saved = GameSession.From(game, started, DateTimeOffset.Now, server.Address.ToString(), _gameRegion, samples);
+        try
+        {
+            ShowGameSessions(GameSessionStore.Add(saved));
+            GameStatusText.Text = Loc.F($"Session saved: {saved.Duration.TotalMinutes:0} min.");
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            GameStatusText.Text = Loc.F($"The session could not be saved: {exception.Message}");
+        }
+    }
+
+    private void ShowGameSessions(IReadOnlyList<GameSession> sessions)
+    {
+        GameSessionsGrid.ItemsSource = sessions;
+        if (sessions.FirstOrDefault() is not { } last) return;
+        LastSessionCard.Text = Loc.F($"{last.GameName} · {last.Started:g} · {last.Duration.TotalMinutes:0} min");
+        LastSessionCard.Status = last.AverageMs is { } average
+            ? Loc.F($"{average:0} ms average ping, {last.JitterMs ?? 0:0.0} ms jitter, {last.LossPercent:0.#}% loss.")
+            : Loc.T("The server did not answer pings during this session.");
+    }
+
+    private void ExportGameSessions_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Filter = Loc.T("CSV file (*.csv)|*.csv"),
+            DefaultExt = ".csv",
+            AddExtension = true,
+            FileName = $"SockTuner-game-sessions-{DateTime.Now:yyyyMMdd}.csv"
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            File.WriteAllText(dialog.FileName, GameSessionStore.ToCsv(GameSessionStore.Load()));
+            StatusText.Text = Loc.F($"Sessions exported to {dialog.FileName}");
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            StatusText.Text = Loc.F($"Export failed: {exception.Message}");
+        }
+    }
+}

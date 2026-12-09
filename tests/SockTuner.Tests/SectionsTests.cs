@@ -39,7 +39,7 @@ public class SectionsTests
     [InlineData("Routes & DNS", "RoutesDns")]
     [InlineData("Network bindings", "NetworkBindings")]
     [InlineData("Offloads", "Offloads")]
-    [InlineData("Gaming diagnostics", "Games")]
+    [InlineData("Gaming diagnostics", "GamesDiagnosis")]
     [InlineData("Throughput & bufferbloat", "Throughput")]
     [InlineData("Dashboard", "Home")]
     // Ids pass through, in any case.

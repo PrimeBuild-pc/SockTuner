@@ -57,5 +57,14 @@
                         HorizontalAlignment="Left" AutomationProperties.Name="Remove SockTuner data"/>
             </StackPanel>
         </Border>
+
+        <Border Style="{StaticResource Card}" Margin="0,28,0,0" Width="620" HorizontalAlignment="Left">
+            <StackPanel>
+                <TextBlock Text="About the bundled data" FontSize="22" FontWeight="SemiBold"/>
+                <TextBlock Text="IP geolocation by DB-IP.com, licensed under CC BY 4.0. Locations are estimates." TextWrapping="Wrap" Margin="0,6,0,0"/>
+                <TextBlock Text="Country outlines from Natural Earth (public domain)." TextWrapping="Wrap" Margin="0,4,0,0"/>
+                <TextBlock Text="Network device makers from the IEEE OUI registry." TextWrapping="Wrap" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
     </StackPanel>
 </UserControl>
