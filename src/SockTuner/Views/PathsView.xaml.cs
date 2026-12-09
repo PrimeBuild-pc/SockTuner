@@ -56,7 +56,7 @@ public partial class PathsView : UserControl
                 return;
             }
 
-            var paths = AlternatePaths.Detect();
+            var paths = AlternatePaths.Detect(target);
             if (paths.Count == 0)
             {
                 PathVerdictText.Text = Loc.T("No connection found.");
@@ -76,9 +76,12 @@ public partial class PathsView : UserControl
             if (paths.Count == 1) return;
             PathVerdictText.Text = winner is null
                 ? Loc.T("No route is better than your normal connection today.")
-                : gain > 0
+                : (gain > 0
                     ? Loc.F($"Today {Loc.T(winner.Name)} is {gain:0} ms faster towards {place}.")
-                    : Loc.F($"Your normal connection did not answer; {Loc.T(winner.Name)} did.");
+                    : Loc.F($"Your normal connection did not answer; {Loc.T(winner.Name)} did."))
+                  + (winner.Path.Kind == PathKind.Line && paths.FirstOrDefault(path => path.Kind == PathKind.Direct) is { } direct
+                    ? " " + Loc.F($"Windows sends games over the line with the lowest interface metric: to use {winner.Interface}, give it a lower metric than {direct.Interface} (Interfaces page, or the adapter's IPv4 properties).")
+                    : "");
         }
         catch (SocketException)
         {
