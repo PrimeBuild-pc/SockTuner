@@ -1,5 +1,6 @@
 using System.IO;
 using System.Net;
+using System.Net.Http;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -187,6 +188,85 @@ public partial class ThroughputView : UserControl
         }
     }
 
+    private async void CompareStreams_Click(object sender, RoutedEventArgs e)
+    {
+        if (!CompareStreamsButton.IsEnabled) return;
+        if (!Uri.TryCreate(ThroughputEndpointText.Text.Trim(), UriKind.Absolute, out var transferUri)
+            || transferUri.Scheme is not ("http" or "https"))
+        {
+            SetStatus(Loc.T("Enter an HTTP or HTTPS throughput URL."));
+            return;
+        }
+
+        if (!int.TryParse(ThroughputSecondsText.Text.Trim(), out var seconds)
+            || seconds < 1 || seconds > ThroughputProbe.MaximumDuration.TotalSeconds)
+        {
+            SetStatus(Loc.F($"Seconds per phase must be between 1 and {ThroughputProbe.MaximumDuration.TotalSeconds:0}."));
+            return;
+        }
+
+        if (ThroughputDirectionComboBox.SelectedItem is not TransferDirection direction)
+        {
+            SetStatus(Loc.T("Select a transfer direction."));
+            return;
+        }
+
+        _throughputCancellation?.Dispose();
+        _throughputCancellation = new CancellationTokenSource();
+        var token = _throughputCancellation.Token;
+        SetThroughputBusy(true);
+        StreamScalingText.Text = Loc.T("Running…");
+        AppLog.Write("throughput.streams_started", $"Endpoint={transferUri}; Direction={direction}; Seconds={seconds}.");
+        try
+        {
+            var duration = TimeSpan.FromSeconds(seconds);
+            var endpoint = transferUri.AbsoluteUri;
+            SetStatus(Loc.T("Measuring with one connection…"));
+            var single = await _throughput.RunAsync(endpoint, direction, 1, duration, token);
+            SetStatus(Loc.F($"Measuring with {ThroughputProbe.MaximumStreams} connections…"));
+            var several = await _throughput.RunAsync(endpoint, direction, ThroughputProbe.MaximumStreams, duration, token);
+            // An idle round trip to the same host turns the single rate into bytes in flight.
+            var ping = await NetworkDiagnosticService.ProbeAsync("Stream comparison", transferUri.DnsSafeHost,
+                new DiagnosticProfile("streams", "Stream comparison", 5, TimeSpan.FromMilliseconds(200), TimeSpan.FromSeconds(1)), token);
+            var scaling = StreamScalingAnalyzer.Analyze(single, several, ping.MedianMs);
+            StreamScalingText.Text = DescribeScaling(scaling, single, several);
+            SetStatus(Loc.T("Measurement complete."));
+            AppLog.Write("throughput.streams_completed", $"{scaling.Verdict}; ratio {scaling.Ratio:0.00}; {single.Summary}; {several.Summary}.");
+        }
+        catch (OperationCanceledException)
+        {
+            StreamScalingText.Text = Loc.T("The run was cancelled before it could be graded.");
+            SetStatus(Loc.T("Measurement cancelled."));
+        }
+        catch (Exception exception) when (exception is System.Net.Sockets.SocketException or HttpRequestException
+            or IOException or InvalidOperationException)
+        {
+            StreamScalingText.Text = exception.Message;
+            SetStatus(Loc.T("Measurement failed."));
+            AppLog.Write("throughput.streams_failed", exception.Message);
+        }
+        finally
+        {
+            SetThroughputBusy(false);
+        }
+    }
+
+    internal static string DescribeScaling(StreamScaling scaling, ThroughputResult single, ThroughputResult several)
+    {
+        var one = ThroughputResult.FormatRate(single.BitsPerSecond);
+        var many = ThroughputResult.FormatRate(several.BitsPerSecond);
+        return scaling.Verdict switch
+        {
+            StreamScalingVerdict.OneConnectionFillsTheLine =>
+                Loc.F($"One connection reaches {one} and {several.Streams} reach {many}: a single download already gets the whole line."),
+            StreamScalingVerdict.WindowLimited =>
+                Loc.F($"One connection stops at {one} while {several.Streams} reach {many}. Each round trip carried about {scaling.InFlightBytes / 1024:0} KB, the size of an unscaled TCP window: check that Windows receive-window auto-tuning is Normal (netsh interface tcp show global)."),
+            StreamScalingVerdict.PerConnectionLimit =>
+                Loc.F($"One connection reaches {one} while {several.Streams} reach {many} ({scaling.Ratio:0.0}×). The server or the provider limits each connection: apps that open several (Steam, browsers, download managers) get the full line, and nothing on this PC changes that."),
+            _ => Loc.T("The two runs cannot be compared: both must move data for the whole time. Try a larger file or another endpoint.")
+        };
+    }
+
     private IReadOnlyList<LinkUtilization> BuildUtilization(
         IReadOnlyList<AdapterCounterSample> before, IReadOnlyList<AdapterCounterSample> after, TimeSpan elapsed)
     {
@@ -245,6 +325,7 @@ public partial class ThroughputView : UserControl
     {
         BusyChanged?.Invoke(this, isBusy);
         RunThroughputButton.IsEnabled = !isBusy;
+        CompareStreamsButton.IsEnabled = !isBusy;
         CancelThroughputButton.IsEnabled = isBusy;
         SaveSqmBaselineButton.IsEnabled = !isBusy && _lastSqmRun is not null;
         RepeatSqmButton.IsEnabled = !isBusy && _sqmBaseline is not null;

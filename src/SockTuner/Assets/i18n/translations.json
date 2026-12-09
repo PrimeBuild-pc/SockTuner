@@ -9389,6 +9389,66 @@
   "zh-Hans": "Wi-Fi 断线 {0} 次、切换接入点 {1} 次；在这些时刻附近服务器没有响应。",
   "it": "Il Wi-Fi è caduto {0} volte e ha cambiato access point {1} volte; in quei momenti il server non ha risposto."
  },
+ "One connection or several": {
+  "es": "Una conexión o varias",
+  "ru": "Одно соединение или несколько",
+  "zh-Hans": "单连接还是多连接",
+  "it": "Una connessione o più"
+ },
+ "Downloads the throughput endpoint above with one connection, then with eight, in the selected direction and for the selected seconds each. If eight are much faster, something limits each connection: the server, the provider, or this PC's TCP receive window.": {
+  "es": "Descarga el endpoint de rendimiento de arriba con una conexión y luego con ocho, en la dirección y durante los segundos elegidos. Si ocho son mucho más rápidas, algo limita cada conexión: el servidor, el proveedor o la ventana de recepción TCP de este PC.",
+  "ru": "Загружает указанный выше адрес одним соединением, затем восемью, в выбранном направлении и на выбранное число секунд. Если восемь намного быстрее, что-то ограничивает каждое соединение: сервер, провайдер или окно приёма TCP этого ПК.",
+  "zh-Hans": "先用一个连接、再用八个连接，按所选方向和秒数下载上方的吞吐量端点。如果八个连接快得多，说明有东西限制了每个连接：服务器、运营商，或这台电脑的 TCP 接收窗口。",
+  "it": "Scarica l'endpoint di throughput qui sopra con una connessione, poi con otto, nella direzione e per i secondi scelti. Se otto sono molto più veloci, qualcosa limita ogni connessione: il server, il provider o la finestra di ricezione TCP di questo PC."
+ },
+ "Compare 1 and 8 connections": {
+  "es": "Comparar 1 y 8 conexiones",
+  "ru": "Сравнить 1 и 8 соединений",
+  "zh-Hans": "比较 1 个与 8 个连接",
+  "it": "Confronta 1 e 8 connessioni"
+ },
+ "Check why a single download is slower than the line.": {
+  "es": "Comprueba por qué una sola descarga es más lenta que la línea.",
+  "ru": "Узнайте, почему одиночная загрузка медленнее линии.",
+  "zh-Hans": "检查为什么单个下载比线路速度慢。",
+  "it": "Verifica perché un singolo download è più lento della linea."
+ },
+ "Measuring with one connection…": {
+  "es": "Midiendo con una conexión…",
+  "ru": "Замер с одним соединением…",
+  "zh-Hans": "正在用一个连接测量…",
+  "it": "Misura con una connessione…"
+ },
+ "Measuring with {0} connections…": {
+  "es": "Midiendo con {0} conexiones…",
+  "ru": "Замер с {0} соединениями…",
+  "zh-Hans": "正在用 {0} 个连接测量…",
+  "it": "Misura con {0} connessioni…"
+ },
+ "One connection reaches {0} and {1} reach {2}: a single download already gets the whole line.": {
+  "es": "Una conexión alcanza {0} y {1} alcanzan {2}: una sola descarga ya aprovecha toda la línea.",
+  "ru": "Одно соединение даёт {0}, {1} — {2}: одиночная загрузка уже использует всю линию.",
+  "zh-Hans": "一个连接达到 {0}，{1} 个连接达到 {2}：单个下载已经能用满整条线路。",
+  "it": "Una connessione arriva a {0} e {1} arrivano a {2}: un singolo download sfrutta già tutta la linea."
+ },
+ "One connection stops at {0} while {1} reach {2}. Each round trip carried about {3} KB, the size of an unscaled TCP window: check that Windows receive-window auto-tuning is Normal (netsh interface tcp show global).": {
+  "es": "Una conexión se queda en {0} mientras {1} alcanzan {2}. Cada ida y vuelta llevó unos {3} KB, el tamaño de una ventana TCP sin escalar: comprueba que el ajuste automático de la ventana de recepción de Windows esté en Normal (netsh interface tcp show global).",
+  "ru": "Одно соединение упирается в {0}, а {1} дают {2}. За каждый круг передавалось около {3} КБ — размер немасштабированного окна TCP: проверьте, что автонастройка окна приёма Windows установлена в Normal (netsh interface tcp show global).",
+  "zh-Hans": "一个连接停在 {0}，而 {1} 个连接达到 {2}。每个往返约传输 {3} KB，正好是未缩放 TCP 窗口的大小：请检查 Windows 接收窗口自动调优是否为 Normal（netsh interface tcp show global）。",
+  "it": "Una connessione si ferma a {0} mentre {1} arrivano a {2}. Ogni andata e ritorno ha portato circa {3} KB, la dimensione di una finestra TCP non scalata: verifica che l'auto-tuning della finestra di ricezione di Windows sia Normal (netsh interface tcp show global)."
+ },
+ "One connection reaches {0} while {1} reach {2} ({3}×). The server or the provider limits each connection: apps that open several (Steam, browsers, download managers) get the full line, and nothing on this PC changes that.": {
+  "es": "Una conexión alcanza {0} mientras {1} alcanzan {2} ({3}×). El servidor o el proveedor limita cada conexión: las apps que abren varias (Steam, navegadores, gestores de descargas) obtienen toda la línea, y nada en este PC lo cambia.",
+  "ru": "Одно соединение даёт {0}, а {1} — {2} ({3}×). Сервер или провайдер ограничивает каждое соединение: приложения с несколькими соединениями (Steam, браузеры, менеджеры загрузок) получают всю линию, и на этом ПК это не изменить.",
+  "zh-Hans": "一个连接达到 {0}，而 {1} 个连接达到 {2}（{3}×）。服务器或运营商限制了每个连接：会开多个连接的应用（Steam、浏览器、下载管理器）能用满线路，这台电脑上无法改变这一点。",
+  "it": "Una connessione arriva a {0} mentre {1} arrivano a {2} ({3}×). Il server o il provider limita ogni connessione: le app che ne aprono più di una (Steam, browser, download manager) usano tutta la linea, e su questo PC non si può cambiare."
+ },
+ "The two runs cannot be compared: both must move data for the whole time. Try a larger file or another endpoint.": {
+  "es": "No se pueden comparar las dos mediciones: ambas deben transferir datos todo el tiempo. Prueba con un archivo más grande u otro endpoint.",
+  "ru": "Два замера нельзя сравнить: оба должны передавать данные всё время. Попробуйте файл побольше или другой адрес.",
+  "zh-Hans": "两次测量无法比较：两次都必须全程传输数据。请换一个更大的文件或其他端点。",
+  "it": "Le due misure non si possono confrontare: entrambe devono trasferire dati per tutto il tempo. Prova un file più grande o un altro endpoint."
+ },
  "IPv6 direct path": {
   "es": "Ruta directa IPv6",
   "it": "Percorso diretto IPv6",
