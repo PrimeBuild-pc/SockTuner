@@ -47,29 +47,29 @@
 
 <table>
   <tr>
-    <td colspan="3"><a href="docs/assets/screenshots/dashboard-alpha8.png"><img src="docs/assets/screenshots/dashboard-alpha8.png" alt="Dashboard with adapter counts and the health check" width="100%"></a></td>
+    <td colspan="3"><a href="docs/assets/screenshots/home-beta4.png"><img src="docs/assets/screenshots/home-beta4.png" alt="Home with the connection verdict, ping, stability and packet loss" width="100%"></a></td>
   </tr>
   <tr>
-    <td colspan="3" align="center"><b>Dashboard</b> — inventory at a glance and a health check that opens the section that fixes each finding</td>
+    <td colspan="3" align="center"><b>Home</b> — a verdict for your connection, where lag starts and what to change</td>
   </tr>
   <tr>
-    <td width="33%"><a href="docs/assets/screenshots/gaming-diagnostics-alpha8.png"><img src="docs/assets/screenshots/gaming-diagnostics-alpha8.png" alt="Gaming diagnostics with endpoint, profile and tick rate" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/host-diagnostics-alpha8.png"><img src="docs/assets/screenshots/host-diagnostics-alpha8.png" alt="Host diagnostics with per-process TCP connections" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/tuning-plan-alpha8.png"><img src="docs/assets/screenshots/tuning-plan-alpha8.png" alt="Tuning plan listing driver-advertised NIC properties" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/games-beta4.png"><img src="docs/assets/screenshots/games-beta4.png" alt="Games with the match server, endpoint and tick rate" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/optimize-presets-beta4.png"><img src="docs/assets/screenshots/optimize-presets-beta4.png" alt="Optimize presets for gaming, streaming and calls" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/tuning-plan-beta4.png"><img src="docs/assets/screenshots/tuning-plan-beta4.png" alt="Tuning plan listing driver-advertised NIC properties" width="100%"></a></td>
   </tr>
   <tr>
-    <td align="center"><b>Gaming diagnostics</b></td>
-    <td align="center"><b>Host diagnostics</b></td>
+    <td align="center"><b>Games</b></td>
+    <td align="center"><b>Optimize</b></td>
     <td align="center"><b>Tuning plan</b></td>
   </tr>
   <tr>
-    <td><a href="docs/assets/screenshots/dns-resolvers-alpha8.png"><img src="docs/assets/screenshots/dns-resolvers-alpha8.png" alt="DNS resolver benchmark" width="100%"></a></td>
-    <td><a href="docs/assets/screenshots/interrupt-affinity-alpha8.png"><img src="docs/assets/screenshots/interrupt-affinity-alpha8.png" alt="Interrupt affinity per device" width="100%"></a></td>
-    <td><a href="docs/assets/screenshots/preferences-alpha8.png"><img src="docs/assets/screenshots/preferences-alpha8.png" alt="Preferences with appearance, language, retention and update settings" width="100%"></a></td>
+    <td><a href="docs/assets/screenshots/dns-resolvers-beta4.png"><img src="docs/assets/screenshots/dns-resolvers-beta4.png" alt="DNS resolver benchmark" width="100%"></a></td>
+    <td><a href="docs/assets/screenshots/host-diagnostics-beta4.png"><img src="docs/assets/screenshots/host-diagnostics-beta4.png" alt="Host diagnostics with per-process TCP connections" width="100%"></a></td>
+    <td><a href="docs/assets/screenshots/preferences-beta4.png"><img src="docs/assets/screenshots/preferences-beta4.png" alt="Preferences with appearance, language and retention settings" width="100%"></a></td>
   </tr>
   <tr>
     <td align="center"><b>DNS resolvers</b></td>
-    <td align="center"><b>Interrupt affinity</b></td>
+    <td align="center"><b>Host diagnostics</b></td>
     <td align="center"><b>Preferences</b></td>
   </tr>
 </table>
@@ -99,6 +99,7 @@ to you.
 | **Throughput & bufferbloat** | Opt-in loaded-latency and throughput tests graded on the Waveform scale; external Waveform results can be imported and graded by the same code |
 | **UDP quality** | Authenticated UDP measurements to a responder you choose, separate upload/download loss, RTT/jitter and baseline comparison. The portable package includes the responder and [setup instructions](src/SockTuner.UdpResponder/README.md) |
 | **DNS resolvers** | Benchmark configured and extra resolvers, apply the fastest one or restore DHCP |
+| **Presets** | Four use-case presets in Optimize (gaming, aggressive gaming, streaming, calls); each previews the exact changes before the same reversible write path applies them |
 | **Recommendations** | Ranked, evidence-based suggestions sent to the tuning plan, plus router guidance where the fix is not on the PC |
 | **Tuning** | Driver-advertised NIC properties, interface state and power, QoS policies and interrupt affinity, all through one allowlisted, reversible write path |
 | **Records** | Versioned reports, local history, before/after comparison, trends, drift checks, continuous monitoring with a watchdog, and redacted exports |
@@ -106,7 +107,7 @@ to you.
 
 ## How a change is applied
 
-Start with **Dashboard → Start diagnosis**. No symptom questionnaire or server address is required.
+Start with **Home → Check my connection**. No symptom questionnaire or server address is required.
 Windows selects the interface used to reach the public reference; SockTuner shows that choice, driver,
 observations, uncertainty and suggested next steps. Optional traffic tests and privileged captures stay
 separate. **Review suggested actions** offers individual unchecked changes derived from that run;
@@ -155,7 +156,7 @@ UDP responder are self-contained executables: no separate .NET runtime installat
 4. For UDP quality, enable Advanced mode and run `UdpResponder/SockTuner.UdpResponder.exe` on a
    second computer using the included README. The app does not create firewall rules or install a service.
 
-**Updates:** **Dashboard → Updates** checks the stable or preview channel on GitHub Releases. Automatic
+**Updates:** **Preferences → Updates** checks the stable or preview channel on GitHub Releases. Automatic
 installation verifies the SHA-256 checksum and requires both the installed app and the update to be
 signed by the same publisher, so it becomes available once releases are signed.
 
