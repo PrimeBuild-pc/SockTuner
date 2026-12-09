@@ -47,42 +47,54 @@
 
 <table>
   <tr>
-    <td colspan="3"><a href="docs/assets/screenshots/home-beta4.png"><img src="docs/assets/screenshots/home-beta4.png" alt="Home with the connection verdict, ping, stability and packet loss" width="100%"></a></td>
+    <td colspan="3"><a href="docs/assets/screenshots/home.png"><img src="docs/assets/screenshots/home.png" alt="Home after the complete check: verdict, ping, stability, packet loss and each step done" width="100%"></a></td>
   </tr>
   <tr>
-    <td colspan="3" align="center"><b>Home</b> — a verdict for your connection, where lag starts and what to change</td>
+    <td colspan="3" align="center"><b>Home</b> — one check runs every measurement, step by step</td>
   </tr>
   <tr>
-    <td width="33%"><a href="docs/assets/screenshots/games-beta4.png"><img src="docs/assets/screenshots/games-beta4.png" alt="Games Play with game tiles, the verdict against its tick rate, ping, jitter and loss" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/region-filter-beta4.png"><img src="docs/assets/screenshots/region-filter-beta4.png" alt="Region filter with distance and ping limits and the server list" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/routes-beta4.png"><img src="docs/assets/screenshots/routes-beta4.png" alt="Routes comparing the direct connection with WARP and VPN paths" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/games-tiles.png"><img src="docs/assets/screenshots/games-tiles.png" alt="Games Play with game tiles and the ping, jitter and loss tiles" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/games-map.png"><img src="docs/assets/screenshots/games-map.png" alt="Games Play map with your position" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/games-sessions.png"><img src="docs/assets/screenshots/games-sessions.png" alt="Recorded game sessions and the weekday × hour ping heatmap" width="100%"></a></td>
   </tr>
   <tr>
     <td align="center"><b>Games › Play</b></td>
+    <td align="center"><b>Game map</b></td>
+    <td align="center"><b>Sessions and when ping is worst</b></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="docs/assets/screenshots/region-filter.png"><img src="docs/assets/screenshots/region-filter.png" alt="Region filter map with servers seen in matches and the server list" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/routes.png"><img src="docs/assets/screenshots/routes.png" alt="Routes comparing the connections on this PC to one server" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/devices.png"><img src="docs/assets/screenshots/devices.png" alt="Devices on the home network with the network map" width="100%"></a></td>
+  </tr>
+  <tr>
     <td align="center"><b>Region filter</b></td>
     <td align="center"><b>Routes</b></td>
-  </tr>
-  <tr>
-    <td width="33%"><a href="docs/assets/screenshots/devices-beta4.png"><img src="docs/assets/screenshots/devices-beta4.png" alt="Devices on the home network with the network map" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/bufferbloat-beta4.png"><img src="docs/assets/screenshots/bufferbloat-beta4.png" alt="Bufferbloat grade with what works on this line" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/optimize-presets-beta4.png"><img src="docs/assets/screenshots/optimize-presets-beta4.png" alt="Optimize presets for gaming, streaming and calls" width="100%"></a></td>
-  </tr>
-  <tr>
     <td align="center"><b>Devices</b></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="docs/assets/screenshots/bufferbloat.png"><img src="docs/assets/screenshots/bufferbloat.png" alt="Bufferbloat grade with what works on this line" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/dns-resolvers.png"><img src="docs/assets/screenshots/dns-resolvers.png" alt="DNS resolver benchmark with the verdict" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/optimize-presets.png"><img src="docs/assets/screenshots/optimize-presets.png" alt="Optimize presets for gaming, streaming and calls" width="100%"></a></td>
+  </tr>
+  <tr>
     <td align="center"><b>Bufferbloat</b></td>
+    <td align="center"><b>DNS resolvers</b></td>
     <td align="center"><b>Optimize</b></td>
   </tr>
   <tr>
-    <td width="33%"><a href="docs/assets/screenshots/tuning-plan-beta4.png"><img src="docs/assets/screenshots/tuning-plan-beta4.png" alt="Tuning plan listing driver-advertised NIC properties" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/dns-resolvers-beta4.png"><img src="docs/assets/screenshots/dns-resolvers-beta4.png" alt="DNS resolver benchmark and filtering resolvers" width="100%"></a></td>
-    <td width="33%"><a href="docs/assets/screenshots/host-diagnostics-beta4.png"><img src="docs/assets/screenshots/host-diagnostics-beta4.png" alt="Host diagnostics with per-process TCP connections" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/tuning-plan.png"><img src="docs/assets/screenshots/tuning-plan.png" alt="Tuning plan listing driver-advertised NIC properties" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/history.png"><img src="docs/assets/screenshots/history.png" alt="Diagnostic run history for comparison" width="100%"></a></td>
+    <td width="33%"></td>
   </tr>
   <tr>
     <td align="center"><b>Tuning plan</b></td>
-    <td align="center"><b>DNS resolvers</b></td>
-    <td align="center"><b>Host diagnostics</b></td>
+    <td align="center"><b>History & comparison</b></td>
+    <td></td>
   </tr>
 </table>
+
+Captured in dark mode on a Windows 11 test VM after real measurements. Game sessions, servers and the map position are invented sample data with documentation addresses (203.0.113.0/24, 198.51.100.0/24).
 
 <sub>Captured on 2026-10-30 from the self-contained 0.9.0-alpha.8 Release candidate (<a href="https://github.com/PrimeBuild-pc/SockTuner/commit/851adc89790c0b386776bfd3c121f51f6ece6701">source at 851adc8</a>). Diagnostics are shown before a run; no live settings were changed.</sub>
 
