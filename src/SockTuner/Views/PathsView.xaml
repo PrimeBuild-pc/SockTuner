@@ -7,7 +7,7 @@
                 <StackPanel>
                     <TextBlock Text="Is another route faster today?" FontSize="22" FontWeight="SemiBold"/>
                     <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,0"
-                                    ToolTip="Finds the connections already on this PC (your normal connection, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) and pings the same server through each, taking turns, 30 times. A route wins only if its median is at least 3 ms lower and it is no worse at the slowest 5 % or on loss. SockTuner never turns a VPN on or off: connect it yourself, then compare."/>
+                                    ToolTip="Finds the connections already on this PC (your normal connection, any other line such as Wi-Fi next to Ethernet or a tethered phone, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) and pings the same server through each, taking turns, 30 times. A route wins only if its median is at least 3 ms lower and it is no worse at the slowest 5 % or on loss. SockTuner never turns a VPN on or off: connect it yourself, then compare."/>
                     <WrapPanel Margin="0,12,0,0">
                         <StackPanel Width="260" Margin="0,0,12,8">
                             <TextBlock Text="SERVER" Style="{StaticResource FieldLabelText}"/>

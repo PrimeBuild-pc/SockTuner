@@ -9616,5 +9616,35 @@
   "ru": "Не сообщается",
   "zh-Hans": "未报告",
   "it": "Non riportato"
+ },
+ "Phone or mobile data": {
+  "es": "Teléfono o datos móviles",
+  "ru": "Телефон или мобильные данные",
+  "zh-Hans": "手机或移动数据",
+  "it": "Telefono o dati mobili"
+ },
+ "Wi-Fi": {
+  "es": "Wi-Fi",
+  "ru": "Wi-Fi",
+  "zh-Hans": "Wi-Fi",
+  "it": "Wi-Fi"
+ },
+ "Ethernet": {
+  "es": "Ethernet",
+  "ru": "Ethernet",
+  "zh-Hans": "以太网",
+  "it": "Ethernet"
+ },
+ "Windows sends games over the line with the lowest interface metric: to use {0}, give it a lower metric than {1} (Interfaces page, or the adapter's IPv4 properties).": {
+  "es": "Windows envía los juegos por la línea con la métrica de interfaz más baja: para usar {0}, dale una métrica menor que {1} (página Interfaces o propiedades IPv4 del adaptador).",
+  "ru": "Windows отправляет игровой трафик по линии с наименьшей метрикой интерфейса: чтобы использовать {0}, задайте ему метрику ниже, чем у {1} (страница «Интерфейсы» или свойства IPv4 адаптера).",
+  "zh-Hans": "Windows 通过接口跃点数最低的线路发送游戏流量：要使用 {0}，请将其跃点数设得比 {1} 低（“接口”页面，或适配器的 IPv4 属性）。",
+  "it": "Windows manda i giochi sulla linea con la metrica di interfaccia più bassa: per usare {0}, dagli una metrica più bassa di {1} (pagina Interfacce o proprietà IPv4 dell'adattatore)."
+ },
+ "Finds the connections already on this PC (your normal connection, any other line such as Wi-Fi next to Ethernet or a tethered phone, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) and pings the same server through each, taking turns, 30 times. A route wins only if its median is at least 3 ms lower and it is no worse at the slowest 5 % or on loss. SockTuner never turns a VPN on or off: connect it yourself, then compare.": {
+  "es": "Encuentra las conexiones que ya hay en este PC (tu conexión normal, cualquier otra línea como Wi-Fi junto a Ethernet o un teléfono compartiendo datos, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) y hace ping al mismo servidor por cada una, por turnos, 30 veces. Una ruta gana solo si su mediana es al menos 3 ms menor y no es peor en el 5 % más lento ni en pérdidas. SockTuner nunca activa ni desactiva una VPN: conéctala tú y luego compara.",
+  "ru": "Находит подключения, уже имеющиеся на этом ПК (обычное подключение, любую другую линию, например Wi-Fi рядом с Ethernet или телефон в режиме модема, Cloudflare WARP, WireGuard, Tailscale, ZeroTier), и по очереди 30 раз пингует один и тот же сервер через каждое. Маршрут побеждает, только если его медиана ниже хотя бы на 3 мс и он не хуже по самым медленным 5 % и по потерям. SockTuner никогда не включает и не выключает VPN: подключите его сами, затем сравните.",
+  "zh-Hans": "查找此电脑上已有的连接（你的常规连接、其他线路如以太网旁的 Wi-Fi 或共享网络的手机、Cloudflare WARP、WireGuard、Tailscale、ZeroTier），并通过每条连接轮流 ping 同一台服务器 30 次。只有中位数至少低 3 毫秒、且最慢 5% 和丢包都不更差时，该路线才胜出。SockTuner 从不开启或关闭 VPN：请自行连接，然后再比较。",
+  "it": "Trova le connessioni già presenti su questo PC (la connessione normale, ogni altra linea come il Wi-Fi accanto all'Ethernet o un telefono in tethering, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) e fa ping allo stesso server attraverso ciascuna, a turno, 30 volte. Una rotta vince solo se la sua mediana è più bassa di almeno 3 ms e non è peggiore sul 5 % più lento né sulle perdite. SockTuner non accende né spegne mai una VPN: collegala tu, poi confronta."
  }
 }

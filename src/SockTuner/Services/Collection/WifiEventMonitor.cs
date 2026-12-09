@@ -99,14 +99,12 @@ public sealed class WifiEventMonitor : IDisposable
     {
         try
         {
-            using var socket = new Socket(destination.AddressFamily, SocketType.Dgram, ProtocolType.Udp);
-            socket.Connect(destination, 9);
-            if (socket.LocalEndPoint is not IPEndPoint local) return false;
+            if (AlternatePaths.LocalAddressFor(destination) is not { } local) return false;
             return NetworkInterface.GetAllNetworkInterfaces().Any(adapter =>
                 adapter.NetworkInterfaceType == NetworkInterfaceType.Wireless80211
-                && adapter.GetIPProperties().UnicastAddresses.Any(address => address.Address.Equals(local.Address)));
+                && adapter.GetIPProperties().UnicastAddresses.Any(address => address.Address.Equals(local)));
         }
-        catch (Exception exception) when (exception is SocketException or NetworkInformationException)
+        catch (NetworkInformationException)
         {
             return false;
         }

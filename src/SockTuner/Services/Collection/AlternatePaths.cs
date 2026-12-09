@@ -6,7 +6,7 @@ using SockTuner.Models;
 
 namespace SockTuner.Services.Collection;
 
-public enum PathKind { Direct, Warp, WireGuard, Tailscale, ZeroTier }
+public enum PathKind { Direct, Line, Warp, WireGuard, Tailscale, ZeroTier }
 
 /// <summary>One way out of this PC: the interface and the IPv4 address packets leave from.</summary>
 public sealed record NetworkPath(PathKind Kind, string Name, string Interface, IPAddress Source);
@@ -23,8 +23,8 @@ public sealed record PathMeasurement(NetworkPath Path, ProbeStatistics Statistic
 }
 
 /// <summary>
-/// Finds the paths already on this PC (the physical connection, Cloudflare WARP, WireGuard, Tailscale,
-/// ZeroTier) and pings one target through each by binding the source address, so Windows sends from
+/// Finds the paths already on this PC (the connection Windows uses, any other line with its own gateway
+/// such as Wi-Fi next to Ethernet or a tethered phone, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) and pings one target through each by binding the source address, so Windows sends from
 /// that interface. Installs, starts and stops nothing: a VPN that is off is simply not listed.
 /// </summary>
 public static class AlternatePaths
@@ -41,9 +41,38 @@ public static class AlternatePaths
         return null;
     }
 
-    public static IReadOnlyList<NetworkPath> Detect()
+    /// <summary>A second physical line, named by what the user plugged in.</summary>
+    public static string LineName(NetworkInterfaceType type, string description) =>
+        type is NetworkInterfaceType.Wwanpp or NetworkInterfaceType.Wwanpp2
+            || description.Contains("Remote NDIS", StringComparison.OrdinalIgnoreCase)
+            || description.Contains("Bluetooth", StringComparison.OrdinalIgnoreCase)
+            ? "Phone or mobile data"
+            : type == NetworkInterfaceType.Wireless80211 ? "Wi-Fi" : "Ethernet";
+
+    /// <summary>The local address Windows would send from towards <paramref name="destination"/>; a UDP connect sends nothing.</summary>
+    public static IPAddress? LocalAddressFor(IPAddress destination)
     {
+        try
+        {
+            using var socket = new Socket(destination.AddressFamily, SocketType.Dgram, ProtocolType.Udp);
+            socket.Connect(destination, 9);
+            return (socket.LocalEndPoint as IPEndPoint)?.Address;
+        }
+        catch (SocketException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Every way out. The line Windows picks towards <paramref name="target"/> is <see cref="PathKind.Direct"/>
+    /// (the first line with a gateway when no target is given); other lines with a gateway are <see cref="PathKind.Line"/>.
+    /// </summary>
+    public static IReadOnlyList<NetworkPath> Detect(IPAddress? target = null)
+    {
+        var preferred = target is null ? null : LocalAddressFor(target);
         var paths = new List<NetworkPath>();
+        var lines = new List<(NetworkPath Path, bool Preferred)>();
         foreach (var adapter in NetworkInterface.GetAllNetworkInterfaces())
         {
             if (adapter.OperationalStatus != OperationalStatus.Up || adapter.NetworkInterfaceType == NetworkInterfaceType.Loopback)
@@ -58,12 +87,14 @@ public static class AlternatePaths
             {
                 paths.Add(new NetworkPath(tunnel, Display(tunnel), adapter.Name, source));
             }
-            else if (!paths.Any(path => path.Kind == PathKind.Direct)
-                && properties.GatewayAddresses.Any(item => item.Address.AddressFamily == AddressFamily.InterNetwork && !item.Address.Equals(IPAddress.Any)))
+            else if (properties.GatewayAddresses.Any(item => item.Address.AddressFamily == AddressFamily.InterNetwork && !item.Address.Equals(IPAddress.Any)))
             {
-                paths.Add(new NetworkPath(PathKind.Direct, Display(PathKind.Direct), adapter.Name, source));
+                lines.Add((new NetworkPath(PathKind.Line, LineName(adapter.NetworkInterfaceType, adapter.Description), adapter.Name, source),
+                    properties.UnicastAddresses.Any(item => item.Address.Equals(preferred))));
             }
         }
+        var direct = lines.FindIndex(line => line.Preferred) is var index and >= 0 ? index : 0;
+        paths.AddRange(lines.Select((line, i) => i == direct ? line.Path with { Kind = PathKind.Direct, Name = Display(PathKind.Direct) } : line.Path));
         return [.. paths.OrderBy(path => path.Kind)];
     }
 

@@ -54,4 +54,20 @@ public class AlternatePathTests
 
     [Fact]
     public void OnlyDirectMeansNoWinner() => Assert.Null(PathComparison.Best([Measured(PathKind.Direct, 40, 50)]).Winner);
+
+    [Theory]
+    [InlineData(System.Net.NetworkInformation.NetworkInterfaceType.Ethernet, "Intel(R) Ethernet Controller I225-V", "Ethernet")]
+    [InlineData(System.Net.NetworkInformation.NetworkInterfaceType.Wireless80211, "Intel(R) Wi-Fi 6E AX211 160MHz", "Wi-Fi")]
+    [InlineData(System.Net.NetworkInformation.NetworkInterfaceType.Ethernet, "Remote NDIS based Internet Sharing Device", "Phone or mobile data")]
+    [InlineData(System.Net.NetworkInformation.NetworkInterfaceType.Ethernet, "Bluetooth Device (Personal Area Network)", "Phone or mobile data")]
+    [InlineData(System.Net.NetworkInformation.NetworkInterfaceType.Wwanpp, "Generic Mobile Broadband Adapter", "Phone or mobile data")]
+    public void SecondLinesAreNamedByWhatIsPluggedIn(System.Net.NetworkInformation.NetworkInterfaceType type, string description, string expected) =>
+        Assert.Equal(expected, AlternatePaths.LineName(type, description));
+
+    [Fact]
+    public void AnotherLineCanWinLikeATunnel()
+    {
+        var (winner, gain) = PathComparison.Best([Measured(PathKind.Direct, 40, 60), Measured(PathKind.Line, 12, 20)]);
+        Assert.Equal((PathKind.Line, 28.0), (winner!.Path.Kind, gain));
+    }
 }
