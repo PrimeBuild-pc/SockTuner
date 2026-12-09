@@ -1,6 +1,7 @@
 <UserControl x:Class="SockTuner.Views.WifiDiagnosticsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SockTuner.Views.Controls">
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
         <StackPanel>
             <Grid>
@@ -25,6 +26,19 @@
                             Margin="0,0,0,8" IsEnabled="False"/>
                 </WrapPanel>
             </Grid>
+
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0" Padding="24">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <controls:VerdictRing x:Name="WifiVerdictRing" Title="Not checked yet" Text="Refresh to inspect Wi-Fi."
+                                          Margin="0,0,32,0" VerticalAlignment="Top"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="What to do" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="WifiAdviceText" Text="Nothing yet: refresh to read your Wi-Fi connection." TextWrapping="Wrap" Margin="0,6,0,0"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
 
             <Border x:Name="PermissionCard" Style="{StaticResource Card}" Margin="0,16,0,0" Visibility="Collapsed">
                 <StackPanel>

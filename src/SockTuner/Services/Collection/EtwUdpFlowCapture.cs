@@ -25,6 +25,60 @@ internal static class EtwUdpFlowCapture
         public readonly List<double> Arrivals = [];
     }
 
+    /// <summary>
+    /// Bytes each process sent and received over TCP and UDP during <paramref name="duration"/>:
+    /// "who is using the network right now". Totals only, never addresses or payloads.
+    /// </summary>
+    internal static (IReadOnlyList<AppTrafficSample> Apps, string? Error) CaptureByProcess(TimeSpan duration, CancellationToken cancellationToken)
+    {
+        if (!OperatingSystem.IsWindows() || TraceEventSession.IsElevated() != true)
+            return ([], "Administrator rights are required to see each app's network use.");
+
+        var totals = new Dictionary<int, (long Sent, long Received)>();
+        void Record(int processId, int size, bool received)
+        {
+            var total = totals.GetValueOrDefault(processId);
+            totals[processId] = received ? (total.Sent, total.Received + size) : (total.Sent + size, total.Received);
+        }
+
+        try
+        {
+            using var session = new TraceEventSession(KernelTraceEventParser.KernelSessionName);
+            session.StopOnDispose = true;
+            session.EnableKernelProvider(KernelTraceEventParser.Keywords.NetworkTCPIP);
+            var kernel = session.Source.Kernel;
+            kernel.TcpIpSend += data => Record(data.ProcessID, data.size, false);
+            kernel.TcpIpRecv += data => Record(data.ProcessID, data.size, true);
+            kernel.TcpIpSendIPV6 += data => Record(data.ProcessID, data.size, false);
+            kernel.TcpIpRecvIPV6 += data => Record(data.ProcessID, data.size, true);
+            kernel.UdpIpSend += data => Record(data.ProcessID, data.size, false);
+            kernel.UdpIpRecv += data => Record(data.ProcessID, data.size, true);
+            kernel.UdpIpSendIPV6 += data => Record(data.ProcessID, data.size, false);
+            kernel.UdpIpRecvIPV6 += data => Record(data.ProcessID, data.size, true);
+
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            stop.CancelAfter(duration);
+            using var registration = stop.Token.Register(() => session.Stop());
+            session.Source.Process();
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+        catch (Exception exception) when (exception is UnauthorizedAccessException or InvalidOperationException
+            or System.Runtime.InteropServices.COMException or System.ComponentModel.Win32Exception)
+        {
+            return ([], $"Could not read the network trace: {exception.Message}");
+        }
+
+        return ([.. totals.Select(pair => new AppTrafficSample(pair.Key, ProcessName(pair.Key), pair.Value.Sent, pair.Value.Received, duration.TotalSeconds))], null);
+    }
+
+    private static string ProcessName(int processId)
+    {
+        if (processId == 4) return "System";
+        try { using var process = Process.GetProcessById(processId); return process.ProcessName; }
+        catch (ArgumentException) { return $"PID {processId}"; }
+        catch (InvalidOperationException) { return $"PID {processId}"; }
+    }
+
     internal static (IReadOnlyList<UdpFlowSample> Flows, string? Error) Capture(int processId, TimeSpan duration, CancellationToken cancellationToken)
     {
         if (!OperatingSystem.IsWindows() || TraceEventSession.IsElevated() != true)
@@ -71,4 +125,19 @@ internal static class EtwUdpFlowCapture
         return ([.. flows.Select(pair => new UdpFlowSample(pair.Key.Address, pair.Key.Port, pair.Value.Sent, pair.Value.Received,
             pair.Value.Bytes, (pair.Value.Last - pair.Value.First) / 1000, pair.Value.Arrivals))], null);
     }
+}
+
+/// <summary>One process's network use over a capture: bytes each way and the capture length.</summary>
+public sealed record AppTrafficSample(int ProcessId, string Name, long SentBytes, long ReceivedBytes, double Seconds)
+{
+    public double DownloadMbps => Seconds <= 0 ? 0 : ReceivedBytes * 8 / Seconds / 1_000_000;
+    public double UploadMbps => Seconds <= 0 ? 0 : SentBytes * 8 / Seconds / 1_000_000;
+
+    /// <summary>Several processes of one app (browsers, Windows Update's svchost) add up under one name, busiest first.</summary>
+    public static IReadOnlyList<AppTrafficSample> ByApp(IEnumerable<AppTrafficSample> samples) =>
+        [.. samples.GroupBy(sample => sample.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(group => new AppTrafficSample(group.Count() == 1 ? group.First().ProcessId : 0, group.Key,
+                group.Sum(item => item.SentBytes), group.Sum(item => item.ReceivedBytes), group.First().Seconds))
+            .Where(sample => sample.SentBytes + sample.ReceivedBytes > 0)
+            .OrderByDescending(sample => sample.SentBytes + sample.ReceivedBytes)];
 }

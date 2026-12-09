@@ -964,6 +964,9 @@
 
             <TabItem Header="Home network" AutomationProperties.AutomationId="HomeNetwork" controls:Nav.Glyph="&#xE968;">
                 <TabControl x:Name="HomeNetworkTabs" Style="{StaticResource PivotTabControl}">
+                    <TabItem Header="Devices" AutomationProperties.AutomationId="HomeDevices">
+                        <views:DevicesView x:Name="Devices"/>
+                    </TabItem>
                     <TabItem Header="Wi-Fi diagnostics" AutomationProperties.AutomationId="WifiDiagnostics">
                         <views:WifiDiagnosticsView x:Name="WifiDiagnostics"/>
                     </TabItem>

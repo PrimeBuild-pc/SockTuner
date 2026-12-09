@@ -4,10 +4,41 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
         <StackPanel>
             <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,18,0">
+                        <TextBlock Text="Bufferbloat grade" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="BufferbloatGradeText" Text="Not measured" FontSize="56" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="BufferbloatSummaryText" Text="Latency increase under load is graded on the Waveform scale. It describes queue growth in front of the slowest link, not link speed."
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="What works on this line" FontSize="18" FontWeight="SemiBold"/>
+                        <ContentControl Style="{StaticResource InfoTip}" Content="How this is judged" Margin="0,5,0,0"
+                                        ToolTip="Each activity is checked against published limits on the slowest 5 % of round trips (p95), jitter and loss, once on a quiet line and once while the line is full. Browsing: p95 up to 300 ms, loss up to 2 %. Voice calls: p95 up to 150 ms (ITU-T G.114), jitter up to 30 ms, loss up to 1 %. Video calls: the same plus 4 Mbps each way. 4K streaming: loss up to 2 % and 15 Mbps down. Gaming: the playability verdict for a 64 Hz shooter. ~ means playable but past the comfortable limit; — means not measured."/>
+                        <DataGrid x:Name="ActivityMatrixGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                                  Margin="0,8,0,0" AutomationProperties.Name="What works on this line">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Activity" Binding="{Binding Activity}" Width="*"/>
+                                <DataGridTextColumn Header="Quiet line" Binding="{Binding IdleGlyph}" Width="110"/>
+                                <DataGridTextColumn Header="Line in use" Binding="{Binding LoadedGlyph}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock x:Name="ActivityMatrixEmptyText" Text="Run a measurement or import a result to fill this in."
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
                     <TextBlock Text="Verify router SQM" FontSize="24" FontWeight="SemiBold"/>
-                    <TextBlock Text="Measure before changing the router. Save the result, check the router’s Smart Queue Management setting, then repeat with the same network and traffic."
-                               TextWrapping="Wrap" Margin="0,6,0,10"/>
+                    <TextBlock Text="1. Measure now, then save the result as the baseline." TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    <TextBlock Text="2. In your router, turn on Smart Queue Management (often called SQM, QoS or Smart Queue) and set it a little below the speeds measured here." TextWrapping="Wrap" Margin="0,2,0,0"/>
+                    <TextBlock Text="3. Repeat and compare on the same network and with the same traffic." TextWrapping="Wrap" Margin="0,2,0,10"/>
                     <WrapPanel>
                     <StackPanel Width="250" Margin="0,0,12,12">
                         <TextBlock Text="THROUGHPUT ENDPOINT" Style="{StaticResource FieldLabelText}"/>
@@ -74,15 +105,6 @@
                     </Grid>
                     <TextBlock x:Name="ImportedBufferbloatText" Text="No external result imported."
                                Margin="0,10,0,0" TextWrapping="Wrap"/>
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-                <StackPanel>
-                    <TextBlock Text="Bufferbloat grade" FontSize="18" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="BufferbloatGradeText" Text="Not measured" FontSize="34" FontWeight="Bold" Margin="0,6,0,0"/>
-                    <TextBlock x:Name="BufferbloatSummaryText" Text="Latency increase under load is graded on the Waveform scale. It describes queue growth in front of the slowest link, not link speed."
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
             </Border>
 
