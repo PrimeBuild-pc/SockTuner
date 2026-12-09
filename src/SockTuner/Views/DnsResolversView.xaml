@@ -30,12 +30,12 @@
             </Border>
 
             <ContentControl Style="{StaticResource InfoBar}" Margin="0,12,0,0"
-                            Content="Each resolver is queried directly over UDP port 53, so one that is not configured on this machine can still be measured. This is read-only: no resolver is changed."/>
+                            Content="Read-only: each resolver is asked directly and nothing is changed."/>
 
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
                     <TextBlock Text="Verdict" FontSize="18" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="DnsVerdictText" Text="No benchmark yet." Margin="0,6,0,0" TextWrapping="Wrap" FontSize="15"/>
+                    <TextBlock x:Name="DnsVerdictText" Text="No benchmark yet." Margin="0,6,0,0" TextWrapping="Wrap" FontSize="20" FontWeight="SemiBold"/>
                     <TextBlock x:Name="LastCheckedText" Style="{StaticResource LocalStatusText}" AutomationProperties.LiveSetting="Polite" Margin="0,4,0,0"/>
                 </StackPanel>
             </Border>

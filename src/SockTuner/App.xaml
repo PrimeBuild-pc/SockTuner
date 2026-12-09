@@ -330,23 +330,45 @@
         <!-- "How this works": the paragraph a section used to open with, one hover or focus away.
              Content is the link text, ToolTip the explanation; both are translated as before. -->
         <Style x:Key="InfoTip" TargetType="ContentControl">
-            <Setter Property="Focusable" Value="True"/>
-            <Setter Property="IsTabStop" Value="True"/>
-            <Setter Property="Cursor" Value="Help"/>
-            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsTabStop" Value="False"/>
             <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
-            <Setter Property="ToolTipService.InitialShowDelay" Value="150"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="400"/>
             <Setter Property="ToolTipService.ShowDuration" Value="60000"/>
-            <Setter Property="AutomationProperties.HelpText" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ContentControl">
-                        <StackPanel Orientation="Horizontal" Background="Transparent">
-                            <TextBlock Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13"
-                                       VerticalAlignment="Center" Margin="0,1,6,0"/>
-                            <ContentPresenter VerticalAlignment="Center" TextElement.FontSize="13"/>
-                        </StackPanel>
+                        <Grid>
+                            <controls:ExplainToggle x:Name="Tip" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="0,1" MinWidth="0" MinHeight="0"
+                                                    Foreground="{TemplateBinding Foreground}" FocusVisualStyle="{DynamicResource DefaultControlFocusVisualStyle}"
+                                                    AutomationProperties.Name="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                                                    AutomationProperties.HelpText="{Binding ToolTip, RelativeSource={RelativeSource TemplatedParent}}">
+                                <controls:ExplainToggle.Template>
+                                    <ControlTemplate TargetType="controls:ExplainToggle">
+                                        <Border Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+                                    </ControlTemplate>
+                                </controls:ExplainToggle.Template>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center" Margin="0,1,6,0"/>
+                                    <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" VerticalAlignment="Center" FontSize="13"/>
+                                </StackPanel>
+                            </controls:ExplainToggle>
+                            <Popup x:Name="TipPopup" IsOpen="{Binding IsChecked, ElementName=Tip, Mode=TwoWay}" StaysOpen="False"
+                                   PlacementTarget="{Binding ElementName=Tip}" Placement="Bottom" AllowsTransparency="True" PopupAnimation="Fade">
+                                <Border Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                                        BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,4,0,0" MaxWidth="380">
+                                    <TextBlock Text="{Binding ToolTip, RelativeSource={RelativeSource TemplatedParent}}" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="13"/>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- A click on the open "i" would close the panel and reopen it at once: let it pass to StaysOpen. -->
+                        <Trigger SourceName="TipPopup" Property="IsOpen" Value="True">
+                            <Setter TargetName="Tip" Property="IsHitTestVisible" Value="False"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -529,20 +551,42 @@
         <!-- Components of the redesigned pages (Views/Controls). Theme brushes only, so both themes
              and High Contrast follow; the ring's colour comes from the verdict, never a number. -->
         <Style x:Key="ExplainTip" TargetType="ContentControl">
-            <Setter Property="Focusable" Value="True"/>
-            <Setter Property="IsTabStop" Value="True"/>
-            <Setter Property="Cursor" Value="Help"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsTabStop" Value="False"/>
             <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
-            <Setter Property="ToolTipService.InitialShowDelay" Value="150"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="400"/>
             <Setter Property="ToolTipService.ShowDuration" Value="60000"/>
-            <Setter Property="AutomationProperties.HelpText" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ContentControl">
-                        <TextBlock Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
-                                   Background="Transparent" Padding="4,2"/>
+                        <Grid>
+                            <controls:ExplainToggle x:Name="Tip" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="4,2" MinWidth="0" MinHeight="0"
+                                                    Foreground="{TemplateBinding Foreground}" FocusVisualStyle="{DynamicResource DefaultControlFocusVisualStyle}"
+                                                    AutomationProperties.Name="{Binding (AutomationProperties.Name), RelativeSource={RelativeSource TemplatedParent}}"
+                                                    AutomationProperties.HelpText="{Binding ToolTip, RelativeSource={RelativeSource TemplatedParent}}">
+                                <controls:ExplainToggle.Template>
+                                    <ControlTemplate TargetType="controls:ExplainToggle">
+                                        <Border Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+                                    </ControlTemplate>
+                                </controls:ExplainToggle.Template>
+                                <TextBlock Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"/>
+                            </controls:ExplainToggle>
+                            <Popup x:Name="TipPopup" IsOpen="{Binding IsChecked, ElementName=Tip, Mode=TwoWay}" StaysOpen="False"
+                                   PlacementTarget="{Binding ElementName=Tip}" Placement="Bottom" AllowsTransparency="True" PopupAnimation="Fade">
+                                <Border Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                                        BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,4,0,0" MaxWidth="380">
+                                    <TextBlock Text="{Binding ToolTip, RelativeSource={RelativeSource TemplatedParent}}" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="13"/>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- A click on the open "i" would close the panel and reopen it at once: let it pass to StaysOpen. -->
+                        <Trigger SourceName="TipPopup" Property="IsOpen" Value="True">
+                            <Setter TargetName="Tip" Property="IsHitTestVisible" Value="False"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>

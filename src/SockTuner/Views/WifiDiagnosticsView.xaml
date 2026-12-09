@@ -7,7 +7,7 @@
             <Grid>
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <StackPanel>
-                    <TextBlock Text="Passive Windows WLAN data. Refresh and observation use the Windows cache and never trigger a Wi-Fi scan."
+                    <TextBlock Text="Read from the Windows cache. No Wi-Fi scan is triggered."
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,5,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
                 <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,12,0,0">

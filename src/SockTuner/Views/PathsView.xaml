@@ -41,7 +41,7 @@
             <Border Style="{StaticResource Card}" Margin="0,16,0,0">
                 <StackPanel>
                     <TextBlock Text="Want a route of your own?" FontSize="18" FontWeight="SemiBold"/>
-                    <TextBlock Text="SockTuner does not install or switch any of these. Set one up, connect it, then compare again here."
+                    <TextBlock Text="SockTuner never installs or switches these. Connect one, then compare here."
                                TextWrapping="Wrap" Margin="0,6,0,10"/>
                     <WrapPanel>
                         <Button Content="Cloudflare WARP" Tag="0" Click="OpenGuide_Click" Margin="0,0,8,8"

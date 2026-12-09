@@ -85,7 +85,7 @@ public partial class MainWindow
         _matchPort = _matchRegion = null;
         MatchRegionText.Text = MatchMetricsText.Text = string.Empty;
         MatchStateText.Text = string.IsNullOrWhiteSpace(DiagnosticTargetText.Text)
-            ? Loc.T("No match server detected. Join a match and find a connection, import a capture, or enter a known endpoint below.")
+            ? Loc.T("No match server yet. Join a match, import a capture or enter one below.")
             : Loc.F($"Target entered: {DiagnosticTargetText.Text.Trim()}. Measure to check reachability.");
     }
 
