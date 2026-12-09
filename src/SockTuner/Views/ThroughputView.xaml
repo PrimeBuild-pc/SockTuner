@@ -120,6 +120,23 @@
 
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="One connection or several" FontSize="18" FontWeight="SemiBold"/>
+                            <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,0"
+                                            ToolTip="Downloads the throughput endpoint above with one connection, then with eight, in the selected direction and for the selected seconds each. If eight are much faster, something limits each connection: the server, the provider, or this PC's TCP receive window."/>
+                        </StackPanel>
+                        <Button x:Name="CompareStreamsButton" Grid.Column="1" Content="Compare 1 and 8 connections" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D2;"
+                                Click="CompareStreams_Click" VerticalAlignment="Top"/>
+                    </Grid>
+                    <TextBlock x:Name="StreamScalingText" Text="Check why a single download is slower than the line." Margin="0,10,0,0"
+                               TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
                     <TextBlock Text="Idle versus loaded" FontSize="18" FontWeight="SemiBold"/>
                     <TextBlock x:Name="LoadedLatencyResultText" Text="No run yet." Margin="0,6,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
