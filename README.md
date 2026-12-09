@@ -53,7 +53,7 @@
     <td colspan="3" align="center"><b>Home</b> — a verdict for your connection, where lag starts and what to change</td>
   </tr>
   <tr>
-    <td width="33%"><a href="docs/assets/screenshots/games-beta4.png"><img src="docs/assets/screenshots/games-beta4.png" alt="Games Play with the game picker, the verdict against its tick rate, ping, jitter and loss" width="100%"></a></td>
+    <td width="33%"><a href="docs/assets/screenshots/games-beta4.png"><img src="docs/assets/screenshots/games-beta4.png" alt="Games Play with game tiles, the verdict against its tick rate, ping, jitter and loss" width="100%"></a></td>
     <td width="33%"><a href="docs/assets/screenshots/region-filter-beta4.png"><img src="docs/assets/screenshots/region-filter-beta4.png" alt="Region filter with distance and ping limits and the server list" width="100%"></a></td>
     <td width="33%"><a href="docs/assets/screenshots/routes-beta4.png"><img src="docs/assets/screenshots/routes-beta4.png" alt="Routes comparing the direct connection with WARP and VPN paths" width="100%"></a></td>
   </tr>
