@@ -1,0 +1,1387 @@
+{
+  "archiveKey": "Intel-Wi-Fi-6-AX201-160MHz-23.20.0.4",
+  "vendor": "Intel",
+  "model": "Intel(R) Wi-Fi 6 AX201 160MHz",
+  "isVirtual": false,
+  "driver": {
+    "provider": "Intel",
+    "version": "23.20.0.4",
+    "date": "11-29-2023",
+    "componentId": "PCI\\VEN_8086&DEV_7AF0",
+    "ndisVersion": "6.60",
+    "characteristics": 132
+  },
+  "capturedFrom": {
+    "schemaVersion": 1,
+    "operatingSystem": "Microsoft Windows 11 Pro",
+    "osVersion": "10.0.22631",
+    "sourceReport": "SockTuner-compatibility-344b622e6063436b87a3de536ec27535-1e15637f2961.json"
+  },
+  "adapter": {
+    "id": "00000000-0000-0000-0000-000000000002",
+    "name": "Adapter 2",
+    "description": "Intel(R) Wi-Fi 6 AX201 160MHz",
+    "interfaceType": "Wireless80211",
+    "driver": {
+      "provider": "Intel",
+      "version": "23.20.0.4",
+      "date": "11-29-2023",
+      "componentId": "PCI\\VEN_8086&DEV_7AF0",
+      "ndisVersion": "6.60",
+      "characteristics": 132
+    },
+    "capabilities": [
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "*DeviceSleepOnDisconnect",
+        "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power",
+        "risk": "Medium",
+        "tradeOff": "Controls whether the device sleeps while the link is down.",
+        "areasDisplay": "Power",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "*PacketCoalescing",
+        "displayName": "Unione pacchetti",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+        "areasDisplay": "Latency, Throughput",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "*PMARPOffload",
+        "displayName": "Offload ARP per WoWLAN",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "*PMNSOffload",
+        "displayName": "Offload NS per WoWLAN",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "*PMWiFiRekeyOffload",
+        "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "areasDisplay": "Power, Wake",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "*WakeOnMagicPacket",
+        "displayName": "Magic Packet per riattivazione",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "*WakeOnPattern",
+        "displayName": "Corrispondenza motivo per riattivazione",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "ChannelWidth24",
+        "displayName": "Larghezza canale per 2,4 GHz",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "20 MHz",
+            "display": "20 MHz (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Auto",
+            "display": "Auto (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Throughput, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "ChannelWidth52",
+        "displayName": "Larghezza canale per 5 GHz",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "20 MHz",
+            "display": "20 MHz (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Auto",
+            "display": "Auto (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Throughput, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "CtsToItself",
+        "displayName": "Protezione a modalità mista",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Attivato RTS/CTS",
+            "display": "Attivato RTS/CTS (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "CTS-to-self attivato",
+            "display": "CTS-to-self attivato (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "FatChannelIntolerant",
+        "displayName": "Fat Channel incompatibile",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "IbssTxPower",
+        "displayName": "Potenza di trasmissione",
+        "currentValue": "[redacted]",
+        "defaultValue": "100",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Minimo",
+            "display": "1. Minimo (0)"
+          },
+          {
+            "registryValue": "25",
+            "displayValue": "2. Medio-basso",
+            "display": "2. Medio-basso (25)"
+          },
+          {
+            "registryValue": "50",
+            "displayValue": "3. Medio",
+            "display": "3. Medio (50)"
+          },
+          {
+            "registryValue": "75",
+            "displayValue": "4. Medio-alto",
+            "display": "4. Medio-alto (75)"
+          },
+          {
+            "registryValue": "100",
+            "displayValue": "5. Massimo",
+            "display": "5. Massimo (100)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Transmit power is regulatory-constrained; raising it may be unlawful and increases interference and heat.",
+        "areasDisplay": "Power, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "IEEE11nMode",
+        "displayName": "Modalità wireless 802.11n/ac/ax",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Disattivata",
+            "display": "1. Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "2. 802.11n",
+            "display": "2. 802.11n (1)"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "3. 802.11ac",
+            "display": "3. 802.11ac (2)"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "4. 802.11ax",
+            "display": "4. 802.11ax (3)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "MIMOPowerSaveMode",
+        "displayName": "Modalità risparmio energia MIMO",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "SMPS automatico",
+            "display": "SMPS automatico (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "SMPS statico",
+            "display": "SMPS statico (1)"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "SMPS dinamico",
+            "display": "SMPS dinamico (2)"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Senza SMPS",
+            "display": "Senza SMPS (3)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+        "areasDisplay": "Power, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "RoamAggressiveness",
+        "displayName": "Efficacia roaming",
+        "currentValue": "[redacted]",
+        "defaultValue": "2",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Minimo",
+            "display": "1. Minimo (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "2. Medio-basso",
+            "display": "2. Medio-basso (1)"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "3. Medio",
+            "display": "3. Medio (2)"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "4. Medio-alto",
+            "display": "4. Medio-alto (3)"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "5. Massimo",
+            "display": "5. Massimo (4)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "More aggressive roaming switches access points sooner, which helps while moving and causes needless disconnects while stationary.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "RoamingPreferredBandType",
+        "displayName": "Banda preferita",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Nessuna preferenza",
+            "display": "1. Nessuna preferenza (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "2. Preferenza a banda a 2,4 GHz",
+            "display": "2. Preferenza a banda a 2,4 GHz (1)"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "3. Banda a 5 GHz",
+            "display": "3. Banda a 5 GHz (2)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "ThroughputBoosterEnabled",
+        "displayName": "Incremento del throughput",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Throughput, WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Frame aggregation raises throughput and adds a little latency and retransmission cost.",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "uAPSDSupport",
+        "displayName": "Supporto U-APSD",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+        "rejected": false,
+        "areasDisplay": "Power, WiFiRadio",
+        "riskBadge": "~ Medium",
+        "evidence": "Experimental"
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+        "keyword": "WirelessMode",
+        "displayName": "Modalità wireless 802.11a/b/g",
+        "currentValue": "[redacted]",
+        "defaultValue": "34",
+        "choices": [
+          {
+            "registryValue": "17",
+            "displayValue": "1. 5 GHz 802.11a",
+            "display": "1. 5 GHz 802.11a (17)"
+          },
+          {
+            "registryValue": "0",
+            "displayValue": "2. 2,4 GHz 802311b",
+            "display": "2. 2,4 GHz 802311b (0)"
+          },
+          {
+            "registryValue": "16",
+            "displayValue": "3. 2,4 GHz 802.11g",
+            "display": "3. 2,4 GHz 802.11g (16)"
+          },
+          {
+            "registryValue": "32",
+            "displayValue": "4. 2,4 GHz 802.11b/g",
+            "display": "4. 2,4 GHz 802.11b/g (32)"
+          },
+          {
+            "registryValue": "18",
+            "displayValue": "5. Dual Band 802.11a/g",
+            "display": "5. Dual Band 802.11a/g (18)"
+          },
+          {
+            "registryValue": "34",
+            "displayValue": "6. Dual Band 802.11a/b/g",
+            "display": "6. Dual Band 802.11a/b/g (34)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      }
+    ]
+  },
+  "ndisProperties": [],
+  "capabilities": [
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "*DeviceSleepOnDisconnect",
+      "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power",
+      "risk": "Medium",
+      "tradeOff": "Controls whether the device sleeps while the link is down.",
+      "areasDisplay": "Power",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "*PacketCoalescing",
+      "displayName": "Unione pacchetti",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+      "areasDisplay": "Latency, Throughput",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "*PMARPOffload",
+      "displayName": "Offload ARP per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "*PMNSOffload",
+      "displayName": "Offload NS per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "*PMWiFiRekeyOffload",
+      "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "areasDisplay": "Power, Wake",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "*WakeOnMagicPacket",
+      "displayName": "Magic Packet per riattivazione",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "*WakeOnPattern",
+      "displayName": "Corrispondenza motivo per riattivazione",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "ChannelWidth24",
+      "displayName": "Larghezza canale per 2,4 GHz",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "20 MHz",
+          "display": "20 MHz (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Auto",
+          "display": "Auto (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Throughput, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "ChannelWidth52",
+      "displayName": "Larghezza canale per 5 GHz",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "20 MHz",
+          "display": "20 MHz (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Auto",
+          "display": "Auto (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Throughput, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "CtsToItself",
+      "displayName": "Protezione a modalità mista",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Attivato RTS/CTS",
+          "display": "Attivato RTS/CTS (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "CTS-to-self attivato",
+          "display": "CTS-to-self attivato (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "FatChannelIntolerant",
+      "displayName": "Fat Channel incompatibile",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "IbssTxPower",
+      "displayName": "Potenza di trasmissione",
+      "currentValue": "[redacted]",
+      "defaultValue": "100",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Minimo",
+          "display": "1. Minimo (0)"
+        },
+        {
+          "registryValue": "25",
+          "displayValue": "2. Medio-basso",
+          "display": "2. Medio-basso (25)"
+        },
+        {
+          "registryValue": "50",
+          "displayValue": "3. Medio",
+          "display": "3. Medio (50)"
+        },
+        {
+          "registryValue": "75",
+          "displayValue": "4. Medio-alto",
+          "display": "4. Medio-alto (75)"
+        },
+        {
+          "registryValue": "100",
+          "displayValue": "5. Massimo",
+          "display": "5. Massimo (100)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Transmit power is regulatory-constrained; raising it may be unlawful and increases interference and heat.",
+      "areasDisplay": "Power, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "IEEE11nMode",
+      "displayName": "Modalità wireless 802.11n/ac/ax",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Disattivata",
+          "display": "1. Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "2. 802.11n",
+          "display": "2. 802.11n (1)"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "3. 802.11ac",
+          "display": "3. 802.11ac (2)"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "4. 802.11ax",
+          "display": "4. 802.11ax (3)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "MIMOPowerSaveMode",
+      "displayName": "Modalità risparmio energia MIMO",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "SMPS automatico",
+          "display": "SMPS automatico (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "SMPS statico",
+          "display": "SMPS statico (1)"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "SMPS dinamico",
+          "display": "SMPS dinamico (2)"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Senza SMPS",
+          "display": "Senza SMPS (3)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+      "areasDisplay": "Power, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "RoamAggressiveness",
+      "displayName": "Efficacia roaming",
+      "currentValue": "[redacted]",
+      "defaultValue": "2",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Minimo",
+          "display": "1. Minimo (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "2. Medio-basso",
+          "display": "2. Medio-basso (1)"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "3. Medio",
+          "display": "3. Medio (2)"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "4. Medio-alto",
+          "display": "4. Medio-alto (3)"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "5. Massimo",
+          "display": "5. Massimo (4)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "More aggressive roaming switches access points sooner, which helps while moving and causes needless disconnects while stationary.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "RoamingPreferredBandType",
+      "displayName": "Banda preferita",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Nessuna preferenza",
+          "display": "1. Nessuna preferenza (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "2. Preferenza a banda a 2,4 GHz",
+          "display": "2. Preferenza a banda a 2,4 GHz (1)"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "3. Banda a 5 GHz",
+          "display": "3. Banda a 5 GHz (2)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "ThroughputBoosterEnabled",
+      "displayName": "Incremento del throughput",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Throughput, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Frame aggregation raises throughput and adds a little latency and retransmission cost.",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "uAPSDSupport",
+      "displayName": "Supporto U-APSD",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+      "rejected": false,
+      "areasDisplay": "Power, WiFiRadio",
+      "riskBadge": "~ Medium",
+      "evidence": "Experimental"
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "Intel(R) Wi-Fi 6 AX201 160MHz",
+      "keyword": "WirelessMode",
+      "displayName": "Modalità wireless 802.11a/b/g",
+      "currentValue": "[redacted]",
+      "defaultValue": "34",
+      "choices": [
+        {
+          "registryValue": "17",
+          "displayValue": "1. 5 GHz 802.11a",
+          "display": "1. 5 GHz 802.11a (17)"
+        },
+        {
+          "registryValue": "0",
+          "displayValue": "2. 2,4 GHz 802311b",
+          "display": "2. 2,4 GHz 802311b (0)"
+        },
+        {
+          "registryValue": "16",
+          "displayValue": "3. 2,4 GHz 802.11g",
+          "display": "3. 2,4 GHz 802.11g (16)"
+        },
+        {
+          "registryValue": "32",
+          "displayValue": "4. 2,4 GHz 802.11b/g",
+          "display": "4. 2,4 GHz 802.11b/g (32)"
+        },
+        {
+          "registryValue": "18",
+          "displayValue": "5. Dual Band 802.11a/g",
+          "display": "5. Dual Band 802.11a/g (18)"
+        },
+        {
+          "registryValue": "34",
+          "displayValue": "6. Dual Band 802.11a/b/g",
+          "display": "6. Dual Band 802.11a/b/g (34)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    }
+  ]
+}

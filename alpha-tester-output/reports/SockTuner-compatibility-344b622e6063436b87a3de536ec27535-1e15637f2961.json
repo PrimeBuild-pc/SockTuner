@@ -1,0 +1,1713 @@
+{
+    "schemaVersion":  1,
+    "reportType":  "socktuner.compatibility",
+    "toolVersion":  "collector-script-1.0",
+    "redacted":  true,
+    "privacy":  {
+                    "persistentDeviceIdentifiers":  false,
+                    "networkAddresses":  false,
+                    "exactTimestamps":  false,
+                    "userPaths":  false,
+                    "currentSettingValues":  false
+                },
+    "system":  {
+                   "operatingSystem":  "Microsoft Windows 11 Pro",
+                   "version":  "10.0.22631"
+               },
+    "adapters":  [
+                     {
+                         "id":  "00000000-0000-0000-0000-000000000001",
+                         "name":  "Adapter 1",
+                         "description":  "Intel(R) Ethernet Connection (17) I219-V",
+                         "interfaceType":  "Ethernet",
+                         "driver":  {
+                                        "provider":  "Intel",
+                                        "version":  "12.19.2.45",
+                                        "date":  "1-30-2022",
+                                        "componentId":  "PCI\\VEN_8086\u0026DEV_1A1D",
+                                        "ndisVersion":  "6.85",
+                                        "characteristics":  132
+                                    },
+                         "ndisProperties":  [
+
+                                            ],
+                         "capabilities":  [
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*FlowControl",
+                                                  "displayName":  "Controllo del flusso",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "4",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx abilitata",
+                                                                      "display":  "Tx abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx abilitata",
+                                                                      "display":  "Rx abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx e Tx abilitate",
+                                                                      "display":  "Rx e Tx abilitate (3)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "4",
+                                                                      "displayValue":  "Negoziazione automatica",
+                                                                      "display":  "Negoziazione automatica (4)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*InterruptModeration",
+                                                  "displayName":  "Regolazione di interrupt",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*IPChecksumOffloadIPv4",
+                                                  "displayName":  "Offload di checksum IPv4",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx abilitata",
+                                                                      "display":  "Tx abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx abilitata",
+                                                                      "display":  "Rx abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx e Tx abilitate",
+                                                                      "display":  "Rx e Tx abilitate (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*JumboPacket",
+                                                  "displayName":  "Pacchetti Jumbo",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1514",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  1514,
+                                                  "maximum":  9014,
+                                                  "step":  1,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*LsoV2IPv4",
+                                                  "displayName":  "Large Send Offload V2 (IPv4)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*LsoV2IPv6",
+                                                  "displayName":  "Large Send Offload V2 (IPv6)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*ModernStandbyWoLMagicPacket",
+                                                  "displayName":  "Attivazione da S0ix su Magic Packet",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*PMARPOffload",
+                                                  "displayName":  "Offload del protocollo ARP",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*PMNSOffload",
+                                                  "displayName":  "Offload del protocollo NS",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*PriorityVLANTag",
+                                                  "displayName":  "Priorità pacchetti e VLAN",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Priorità pacchetti e VLAN disattivate",
+                                                                      "display":  "Priorità pacchetti e VLAN disattivate (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Priorità pacchetti attivata",
+                                                                      "display":  "Priorità pacchetti attivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "VLAN abilitata",
+                                                                      "display":  "VLAN abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Priorità pacchetti e VLAN attivate",
+                                                                      "display":  "Priorità pacchetti e VLAN attivate (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*PtpHardwareTimestamp",
+                                                  "displayName":  "Timestamp hardware PTP",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*ReceiveBuffers",
+                                                  "displayName":  "Ricevi buffer",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "256",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  80,
+                                                  "maximum":  2048,
+                                                  "step":  8,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*SelectiveSuspend",
+                                                  "displayName":  "Sospensione selettiva",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*SoftwareTimestamp",
+                                                  "displayName":  "Timestamp software",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tutti i ricevuti",
+                                                                      "display":  "Tutti i ricevuti (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Tutti i trasmessi",
+                                                                      "display":  "Tutti i trasmessi (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Tutti i ricevuti e tutti i trasmessi",
+                                                                      "display":  "Tutti i ricevuti e tutti i trasmessi (3)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "4",
+                                                                      "displayValue":  "Trasmessi con codifica",
+                                                                      "display":  "Trasmessi con codifica (4)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "5",
+                                                                      "displayValue":  "Tutti i ricevuti e i trasmessi con codifica",
+                                                                      "display":  "Tutti i ricevuti e i trasmessi con codifica (5)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*SpeedDuplex",
+                                                  "displayName":  "Velocità e duplex",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Negoziazione automatica",
+                                                                      "display":  "Negoziazione automatica (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "10 Mbps Half Duplex",
+                                                                      "display":  "10 Mbps Half Duplex (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "10 Mbps Full Duplex",
+                                                                      "display":  "10 Mbps Full Duplex (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "100 Mbps Half Duplex",
+                                                                      "display":  "100 Mbps Half Duplex (3)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "4",
+                                                                      "displayValue":  "100 Mbps Full Duplex",
+                                                                      "display":  "100 Mbps Full Duplex (4)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "6",
+                                                                      "displayValue":  "1 Gbps Full Duplex",
+                                                                      "display":  "1 Gbps Full Duplex (6)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*SSIdleTimeout",
+                                                  "displayName":  "Timeout inattività Sospensione selettiva",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "20",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  1,
+                                                  "maximum":  60,
+                                                  "step":  1,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*TCPChecksumOffloadIPv4",
+                                                  "displayName":  "Offload di checksum TCP (IPv4)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx abilitata",
+                                                                      "display":  "Tx abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx abilitata",
+                                                                      "display":  "Rx abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx e Tx abilitate",
+                                                                      "display":  "Rx e Tx abilitate (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*TCPChecksumOffloadIPv6",
+                                                  "displayName":  "Offload di checksum TCP (IPv6)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx abilitata",
+                                                                      "display":  "Tx abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx abilitata",
+                                                                      "display":  "Rx abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx e Tx abilitate",
+                                                                      "display":  "Rx e Tx abilitate (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*TransmitBuffers",
+                                                  "displayName":  "Trasmetti buffer",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "512",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  80,
+                                                  "maximum":  2048,
+                                                  "step":  8,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*UDPChecksumOffloadIPv4",
+                                                  "displayName":  "Offload di checksum UDP (IPv4)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx abilitata",
+                                                                      "display":  "Tx abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx abilitata",
+                                                                      "display":  "Rx abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx e Tx abilitate",
+                                                                      "display":  "Rx e Tx abilitate (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*UDPChecksumOffloadIPv6",
+                                                  "displayName":  "Offload di checksum UDP (IPv6)",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Tx abilitata",
+                                                                      "display":  "Tx abilitata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rx abilitata",
+                                                                      "display":  "Rx abilitata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Rx e Tx abilitate",
+                                                                      "display":  "Rx e Tx abilitate (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*WakeOnMagicPacket",
+                                                  "displayName":  "Attiva su pacchetto Magic",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "*WakeOnPattern",
+                                                  "displayName":  "Attiva su Pattern Match",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "AdaptiveIFS",
+                                                  "displayName":  "Spaziatura adattiva tra frame",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "AutoPowerSaveModeEnabled",
+                                                  "displayName":  "Risparmio batteria velocità collegamento",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "EEELinkAdvertisement",
+                                                  "displayName":  "Ethernet a basso consumo energetico",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivato",
+                                                                      "display":  "Disattivato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivato",
+                                                                      "display":  "Attivato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "EnablePME",
+                                                  "displayName":  "Abilita PME",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "ITR",
+                                                  "displayName":  "Velocità di rallentamento dell\u0027interrupt",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "65535",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "65535",
+                                                                      "displayValue":  "Adattivo",
+                                                                      "display":  "Adattivo (65535)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3600",
+                                                                      "displayValue":  "Estremo",
+                                                                      "display":  "Estremo (3600)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2000",
+                                                                      "displayValue":  "Alto",
+                                                                      "display":  "Alto (2000)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "950",
+                                                                      "displayValue":  "Medio",
+                                                                      "display":  "Medio (950)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "400",
+                                                                      "displayValue":  "Basso",
+                                                                      "display":  "Basso (400)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "200",
+                                                                      "displayValue":  "Minimale",
+                                                                      "display":  "Minimale (200)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivato",
+                                                                      "display":  "Disattivato (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "LinkNegotiationProcess",
+                                                  "displayName":  "Modalità compatibilità switch legacy",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "LogLinkStateEvent",
+                                                  "displayName":  "Registra evento stato del collegamento",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "51",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "51",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (51)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "16",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (16)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "MasterSlave",
+                                                  "displayName":  "Modalità master slave Gigabit",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Rilevamento automatico",
+                                                                      "display":  "Rilevamento automatico (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Imponi modalità master",
+                                                                      "display":  "Imponi modalità master (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Imponi modalità slave",
+                                                                      "display":  "Imponi modalità slave (2)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "NetworkAddress",
+                                                  "displayName":  "Indirizzo amministrato localmente",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "",
+                                                                      "displayValue":  "",
+                                                                      "display":  " ()"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  true
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "ReduceSpeedOnPowerDown",
+                                                  "displayName":  "Riduci velocità allo spegnimento",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "SipsEnabled",
+                                                  "displayName":  "Risparmio energia a sistema inattivo",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "ULPMode",
+                                                  "displayName":  "Usa modalità Ultra Low Power",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "WaitAutoNegComplete",
+                                                  "displayName":  "Attesa per il collegamento",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "2",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivato",
+                                                                      "display":  "Disattivato (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivato",
+                                                                      "display":  "Attivato (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Rilevamento automatico",
+                                                                      "display":  "Rilevamento automatico (2)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000001",
+                                                  "adapterName":  "Adapter 1",
+                                                  "interfaceDescription":  "Intel(R) Ethernet Connection (17) I219-V",
+                                                  "keyword":  "WakeOnLink",
+                                                  "displayName":  "Attiva su impostazioni collegamento",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "Imposto",
+                                                                      "display":  "Imposto (2)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              }
+                                          ]
+                     },
+                     {
+                         "id":  "00000000-0000-0000-0000-000000000002",
+                         "name":  "Adapter 2",
+                         "description":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                         "interfaceType":  "Wireless80211",
+                         "driver":  {
+                                        "provider":  "Intel",
+                                        "version":  "23.20.0.4",
+                                        "date":  "11-29-2023",
+                                        "componentId":  "PCI\\VEN_8086\u0026DEV_7AF0",
+                                        "ndisVersion":  "6.60",
+                                        "characteristics":  132
+                                    },
+                         "ndisProperties":  [
+
+                                            ],
+                         "capabilities":  [
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "*DeviceSleepOnDisconnect",
+                                                  "displayName":  "Sospensione attiva alla disconnessione da WoWLAN",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "*PacketCoalescing",
+                                                  "displayName":  "Unione pacchetti",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "*PMARPOffload",
+                                                  "displayName":  "Offload ARP per WoWLAN",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "*PMNSOffload",
+                                                  "displayName":  "Offload NS per WoWLAN",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "*PMWiFiRekeyOffload",
+                                                  "displayName":  "Rigenerazione delle chiavi GTK per WoWLAN",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "*WakeOnMagicPacket",
+                                                  "displayName":  "Magic Packet per riattivazione",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "*WakeOnPattern",
+                                                  "displayName":  "Corrispondenza motivo per riattivazione",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "ChannelWidth24",
+                                                  "displayName":  "Larghezza canale per 2,4 GHz",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "20 MHz",
+                                                                      "display":  "20 MHz (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Auto",
+                                                                      "display":  "Auto (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "ChannelWidth52",
+                                                  "displayName":  "Larghezza canale per 5 GHz",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "1",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "20 MHz",
+                                                                      "display":  "20 MHz (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Auto",
+                                                                      "display":  "Auto (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "CtsToItself",
+                                                  "displayName":  "Protezione a modalità mista",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Attivato RTS/CTS",
+                                                                      "display":  "Attivato RTS/CTS (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "CTS-to-self attivato",
+                                                                      "display":  "CTS-to-self attivato (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "FatChannelIntolerant",
+                                                  "displayName":  "Fat Channel incompatibile",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "IbssTxPower",
+                                                  "displayName":  "Potenza di trasmissione",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "100",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Minimo",
+                                                                      "display":  "1. Minimo (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "25",
+                                                                      "displayValue":  "2. Medio-basso",
+                                                                      "display":  "2. Medio-basso (25)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "50",
+                                                                      "displayValue":  "3. Medio",
+                                                                      "display":  "3. Medio (50)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "75",
+                                                                      "displayValue":  "4. Medio-alto",
+                                                                      "display":  "4. Medio-alto (75)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "100",
+                                                                      "displayValue":  "5. Massimo",
+                                                                      "display":  "5. Massimo (100)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "IEEE11nMode",
+                                                  "displayName":  "Modalità wireless 802.11n/ac/ax",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "3",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Disattivata",
+                                                                      "display":  "1. Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. 802.11n",
+                                                                      "display":  "2. 802.11n (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "3. 802.11ac",
+                                                                      "display":  "3. 802.11ac (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "4. 802.11ax",
+                                                                      "display":  "4. 802.11ax (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "MIMOPowerSaveMode",
+                                                  "displayName":  "Modalità risparmio energia MIMO",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "SMPS automatico",
+                                                                      "display":  "SMPS automatico (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "SMPS statico",
+                                                                      "display":  "SMPS statico (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "SMPS dinamico",
+                                                                      "display":  "SMPS dinamico (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "Senza SMPS",
+                                                                      "display":  "Senza SMPS (3)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "RoamAggressiveness",
+                                                  "displayName":  "Efficacia roaming",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "2",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Minimo",
+                                                                      "display":  "1. Minimo (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. Medio-basso",
+                                                                      "display":  "2. Medio-basso (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "3. Medio",
+                                                                      "display":  "3. Medio (2)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "3",
+                                                                      "displayValue":  "4. Medio-alto",
+                                                                      "display":  "4. Medio-alto (3)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "4",
+                                                                      "displayValue":  "5. Massimo",
+                                                                      "display":  "5. Massimo (4)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "RoamingPreferredBandType",
+                                                  "displayName":  "Banda preferita",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "1. Nessuna preferenza",
+                                                                      "display":  "1. Nessuna preferenza (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "2. Preferenza a banda a 2,4 GHz",
+                                                                      "display":  "2. Preferenza a banda a 2,4 GHz (1)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "2",
+                                                                      "displayValue":  "3. Banda a 5 GHz",
+                                                                      "display":  "3. Banda a 5 GHz (2)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "ThroughputBoosterEnabled",
+                                                  "displayName":  "Incremento del throughput",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "uAPSDSupport",
+                                                  "displayName":  "Supporto U-APSD",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "0",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "Disattivata",
+                                                                      "display":  "Disattivata (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "1",
+                                                                      "displayValue":  "Attivata",
+                                                                      "display":  "Attivata (1)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              },
+                                              {
+                                                  "adapterId":  "00000000-0000-0000-0000-000000000002",
+                                                  "adapterName":  "Adapter 2",
+                                                  "interfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                  "keyword":  "WirelessMode",
+                                                  "displayName":  "Modalità wireless 802.11a/b/g",
+                                                  "currentValue":  "[redacted]",
+                                                  "defaultValue":  "34",
+                                                  "choices":  [
+                                                                  {
+                                                                      "registryValue":  "17",
+                                                                      "displayValue":  "1. 5 GHz 802.11a",
+                                                                      "display":  "1. 5 GHz 802.11a (17)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "0",
+                                                                      "displayValue":  "2. 2,4 GHz 802311b",
+                                                                      "display":  "2. 2,4 GHz 802311b (0)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "16",
+                                                                      "displayValue":  "3. 2,4 GHz 802.11g",
+                                                                      "display":  "3. 2,4 GHz 802.11g (16)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "32",
+                                                                      "displayValue":  "4. 2,4 GHz 802.11b/g",
+                                                                      "display":  "4. 2,4 GHz 802.11b/g (32)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "18",
+                                                                      "displayValue":  "5. Dual Band 802.11a/g",
+                                                                      "display":  "5. Dual Band 802.11a/g (18)"
+                                                                  },
+                                                                  {
+                                                                      "registryValue":  "34",
+                                                                      "displayValue":  "6. Dual Band 802.11a/b/g",
+                                                                      "display":  "6. Dual Band 802.11a/b/g (34)"
+                                                                  }
+                                                              ],
+                                                  "minimum":  null,
+                                                  "maximum":  null,
+                                                  "step":  null,
+                                                  "registryDataType":  1,
+                                                  "canRemove":  false
+                                              }
+                                          ]
+                     }
+                 ]
+}
