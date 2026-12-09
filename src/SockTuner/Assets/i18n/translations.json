@@ -9988,5 +9988,125 @@
     "ru": "Включите в роутере Smart Queue Management (часто называется SQM, QoS или Smart Queue) и задайте скорость чуть ниже измеренной здесь.",
     "zh-Hans": "在路由器中开启智能队列管理（常称为 SQM、QoS 或 Smart Queue），并将其设为略低于此处测得的速度。",
     "it": "Nel router attiva lo Smart Queue Management (spesso chiamato SQM, QoS o Smart Queue) e impostalo un po' sotto le velocità misurate qui."
+  },
+  "Check your connection": {
+    "es": "Comprueba tu conexión",
+    "it": "Controlla la connessione",
+    "ru": "Проверьте подключение",
+    "zh-Hans": "检查你的连接"
+  },
+  "One check measures ping, DNS, your network and speed.": {
+    "es": "Una sola comprobación mide ping, DNS, tu red y la velocidad.",
+    "it": "Un solo controllo misura ping, DNS, la tua rete e la velocità.",
+    "ru": "Одна проверка измеряет пинг, DNS, вашу сеть и скорость.",
+    "zh-Hans": "一次检查即可测量延迟、DNS、网络和速度。"
+  },
+  "Pick your game": {
+    "es": "Elige tu juego",
+    "it": "Scegli il tuo gioco",
+    "ru": "Выберите игру",
+    "zh-Hans": "选择你的游戏"
+  },
+  "See your game's server on the map and how well it plays.": {
+    "es": "Mira el servidor de tu juego en el mapa y qué tal se juega.",
+    "it": "Vedi sulla mappa il server del gioco e quanto bene si gioca.",
+    "ru": "Сервер игры на карте и насколько хорошо играется.",
+    "zh-Hans": "在地图上查看游戏服务器及其流畅程度。"
+  },
+  "Optimize in a few clicks": {
+    "es": "Optimiza en pocos clics",
+    "it": "Ottimizza in pochi clic",
+    "ru": "Оптимизация в несколько щелчков",
+    "zh-Hans": "几次点击即可优化"
+  },
+  "Presets and a faster DNS, each previewed first and undoable.": {
+    "es": "Ajustes predefinidos y un DNS más rápido, con vista previa y reversibles.",
+    "it": "Preset e un DNS più veloce, ognuno con anteprima e annullabile.",
+    "ru": "Пресеты и более быстрый DNS: с предпросмотром и отменой.",
+    "zh-Hans": "预设和更快的 DNS，均可先预览并可撤销。"
+  },
+  "Open Optimize": {
+    "es": "Abrir Optimizar",
+    "it": "Apri Ottimizza",
+    "ru": "Открыть «Оптимизация»",
+    "zh-Hans": "打开“优化”"
+  },
+  "Look after your home network": {
+    "es": "Cuida tu red doméstica",
+    "it": "Cura la tua rete di casa",
+    "ru": "Следите за домашней сетью",
+    "zh-Hans": "照看你的家庭网络"
+  },
+  "Find devices, check Wi-Fi and see what slows the line.": {
+    "es": "Encuentra dispositivos, revisa el Wi-Fi y descubre qué frena la línea.",
+    "it": "Trova i dispositivi, controlla il Wi-Fi e scopri cosa rallenta la linea.",
+    "ru": "Найдите устройства, проверьте Wi-Fi и узнайте, что тормозит линию.",
+    "zh-Hans": "查找设备、检查 Wi-Fi，看看是什么拖慢了线路。"
+  },
+  "Open Home network": {
+    "es": "Abrir Red doméstica",
+    "it": "Apri Rete di casa",
+    "ru": "Открыть «Домашняя сеть»",
+    "zh-Hans": "打开“家庭网络”"
+  },
+  "Step {0} of {1}": {
+    "es": "Paso {0} de {1}",
+    "it": "Passo {0} di {1}",
+    "ru": "Шаг {0} из {1}",
+    "zh-Hans": "第 {0} 步，共 {1} 步"
+  },
+  "Finish": {
+    "es": "Terminar",
+    "it": "Fine",
+    "ru": "Готово",
+    "zh-Hans": "完成"
+  },
+  "Next": {
+    "es": "Siguiente",
+    "it": "Avanti",
+    "ru": "Далее",
+    "zh-Hans": "下一步"
+  },
+  "Back": {
+    "es": "Atrás",
+    "it": "Indietro",
+    "ru": "Назад",
+    "zh-Hans": "上一步"
+  },
+  "Skip the tour": {
+    "es": "Saltar la guía",
+    "it": "Salta la guida",
+    "ru": "Пропустить обзор",
+    "zh-Hans": "跳过导览"
+  },
+  "Welcome tour": {
+    "es": "Guía de bienvenida",
+    "it": "Guida di benvenuto",
+    "ru": "Обзор возможностей",
+    "zh-Hans": "欢迎导览"
+  },
+  "You can open this tour again from Preferences.": {
+    "es": "Puedes volver a abrir esta guía desde Preferencias.",
+    "it": "Puoi riaprire questa guida dalle Preferenze.",
+    "ru": "Этот обзор можно снова открыть в настройках.",
+    "zh-Hans": "可在“首选项”中再次打开此导览。"
+  },
+  "Show the welcome tour": {
+    "es": "Mostrar la guía de bienvenida",
+    "it": "Mostra la guida di benvenuto",
+    "ru": "Показать обзор",
+    "zh-Hans": "显示欢迎导览"
+  },
+  "The four things SockTuner does, one page each.": {
+    "es": "Las cuatro cosas que hace SockTuner, una página cada una.",
+    "it": "Le quattro cose che fa SockTuner, una pagina ciascuna.",
+    "ru": "Четыре возможности SockTuner, по странице на каждую.",
+    "zh-Hans": "SockTuner 的四项功能，每项一页。"
+  },
+  "Open Games": {
+    "es": "Abrir Juegos",
+    "it": "Apri Giochi",
+    "ru": "Открыть «Игры»",
+    "zh-Hans": "打开“游戏”"
   }
 }

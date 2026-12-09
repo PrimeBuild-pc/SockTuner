@@ -27,6 +27,12 @@ public partial class MainWindow
     private void Window_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {
         var control = e.KeyboardDevice.Modifiers == System.Windows.Input.ModifierKeys.Control;
+        if (e.Key == System.Windows.Input.Key.Escape && WelcomeOverlay.IsVisible)
+        {
+            e.Handled = true;
+            CloseWelcomeTour();
+            return;
+        }
 
         if (e.Key == System.Windows.Input.Key.F5)
         {

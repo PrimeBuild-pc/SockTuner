@@ -102,6 +102,16 @@ public static class SmokePrint {
     [SmokePrint]::Save([IntPtr]$window.Current.NativeWindowHandle, (Join-Path $CaptureDir "$name.png"))
 }
 
+# A first run opens the welcome tour over the window; close it the way a user would.
+$tourDeadline = (Get-Date).AddSeconds(5)
+do { $skip = Find-ById $window 'WelcomeSkipButton'; if (-not $skip) { Start-Sleep -Milliseconds 250 } } until ($skip -or (Get-Date) -gt $tourDeadline)
+if ($skip) {
+    $skip.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Start-Sleep -Milliseconds 400
+    if (Find-ById $window 'WelcomeSkipButton') { throw 'The welcome tour did not close.' }
+    Write-Host 'Welcome tour shown and skipped.'
+}
+
 $advanced = Wait-ById $window 'AdvancedModeCheck'
 if (-not $advanced) { throw 'Advanced mode switch not found.' }
 $toggle = $advanced.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern)
