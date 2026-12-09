@@ -34,12 +34,20 @@ public enum HostActionKind
     /// <c>pnputil /disable-device</c>. Never passes <c>/force</c>, so pnputil itself refuses a device
     /// it considers critical to booting — the guard is Microsoft's own, not re-derived here.
     /// </summary>
-    DisableDevice
+    DisableDevice,
+
+    /// <summary>
+    /// List the UDP flows of one process (<see cref="HostActionRequest.Target"/>, a process id) for
+    /// <see cref="HostActionRequest.DurationSeconds"/> seconds from the kernel network trace: headers
+    /// only, to find a game's match server. Changes nothing.
+    /// </summary>
+    CaptureGameFlows
 }
 
 public sealed record HostActionRequest(Guid RequestId, HostActionKind Kind, int DurationSeconds = 0, string? Target = null);
 public sealed record HostActionResponse(Guid RequestId, bool Success, string? Error,
-    IReadOnlyList<DpcIsrDriverSample> Drivers, DpcIsrCaptureResult? Capture = null);
+    IReadOnlyList<DpcIsrDriverSample> Drivers, DpcIsrCaptureResult? Capture = null,
+    IReadOnlyList<Diagnosis.UdpFlowSample>? Flows = null);
 
 /// <summary>
 /// Launches the same signed executable to run one <see cref="HostActionKind"/> and exchanges a
@@ -153,17 +161,26 @@ internal static class HostActionHost
             request = JsonSerializer.Deserialize<HostActionRequest>(line, Options)
                 ?? throw new InvalidDataException("Host-action request is empty.");
 
-            var (success, error, capture) = await ExecuteAsync(request, cancellationToken);
-            await writer.WriteLineAsync(JsonSerializer.Serialize(
-                new HostActionResponse(request.RequestId, success, error, capture?.Drivers ?? [], capture), Options));
+            HostActionResponse response;
+            if (request.Kind == HostActionKind.CaptureGameFlows)
+            {
+                response = await CaptureGameFlowsAsync(request, cancellationToken);
+            }
+            else
+            {
+                var (success, error, capture) = await ExecuteAsync(request, cancellationToken);
+                response = new HostActionResponse(request.RequestId, success, error, capture?.Drivers ?? [], capture);
+            }
+
+            await writer.WriteLineAsync(JsonSerializer.Serialize(response, Options));
             pipe.WaitForPipeDrain();
 
             // A capture the watchdog gave up on leaves its thread blocked inside a native call that
             // may never return. The response is already sent and flushed above, so there is nothing
             // left for this short-lived, single-purpose process to do — exit immediately rather than
             // leave that thread (and this whole process) stuck around indefinitely.
-            Environment.Exit(success ? 0 : 3);
-            return success ? 0 : 3;
+            Environment.Exit(response.Success ? 0 : 3);
+            return response.Success ? 0 : 3;
         }
         catch (Exception exception) when (exception is IOException or TimeoutException
             or UnauthorizedAccessException or OperationCanceledException or JsonException or InvalidDataException)
@@ -248,6 +265,25 @@ internal static class HostActionHost
 
         var result = await captureTask;
         return (result.Error is null, result.Error, result);
+    }
+
+    /// <summary>Same watchdog reasoning as the DPC/ISR capture: the kernel session start can block.</summary>
+    private static async Task<HostActionResponse> CaptureGameFlowsAsync(HostActionRequest request, CancellationToken cancellationToken)
+    {
+        if (request.DurationSeconds is <= 0 or > 60)
+            throw new InvalidDataException("A UDP flow capture lasts between 1 and 60 seconds.");
+        if (!int.TryParse(request.Target, out var processId) || processId <= 4)
+            throw new InvalidDataException("A game process id is required.");
+
+        var duration = TimeSpan.FromSeconds(request.DurationSeconds);
+        var captureTask = Task.Run(() => EtwUdpFlowCapture.Capture(processId, duration, cancellationToken), cancellationToken);
+        var winner = await Task.WhenAny(captureTask, Task.Delay(duration + TimeSpan.FromSeconds(30), cancellationToken));
+        if (!ReferenceEquals(winner, captureTask))
+            return new(request.RequestId, false, "The network trace did not respond in time — another tool may already be "
+                + "using the system's kernel trace session.", []);
+
+        var (flows, error) = await captureTask;
+        return new(request.RequestId, error is null, error, [], null, flows);
     }
 
     private static async Task<(int ExitCode, string Output)> RunPnputilAsync(string[] arguments, CancellationToken cancellationToken)

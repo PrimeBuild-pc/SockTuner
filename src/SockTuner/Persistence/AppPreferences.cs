@@ -18,7 +18,11 @@ public sealed record UserPreferences(
     bool AdvancedMode = false,
     /// <summary>"System", "Light" or "Dark".</summary>
     string Theme = "System",
-    bool RememberSection = false);
+    bool RememberSection = false,
+    /// <summary>Where the user says they are, picked on the map; null means "estimate from the public IP".</summary>
+    double? MyLatitude = null,
+    double? MyLongitude = null,
+    string? GameId = null);
 
 /// <summary>
 /// Where the window was and how big, so a grid the user widened stays widened. Restored only when

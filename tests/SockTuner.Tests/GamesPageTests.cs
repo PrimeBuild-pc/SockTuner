@@ -1,0 +1,227 @@
+using System.IO;
+using System.Net;
+using System.Windows;
+using SockTuner.Models;
+using SockTuner.Persistence;
+using SockTuner.Services;
+using SockTuner.Services.Diagnosis;
+using SockTuner.Views.Controls;
+
+namespace SockTuner.Tests;
+
+public class GameCatalogTests
+{
+    [Fact]
+    public void ShippedCatalogueCarriesTheSevenStartingTitles()
+    {
+        Assert.Equal(["cs2", "valorant", "fortnite", "call-of-duty", "apex-legends", "league-of-legends", "rocket-league"],
+            GameCatalog.All.Select(game => game.Id));
+        Assert.All(GameCatalog.All, game => Assert.NotNull(game.Profile));
+        Assert.True(GameCatalog.Get("cs2")!.UsesSteamRelay);
+    }
+
+    [Fact]
+    public void DetectsARunningTitleByExecutableName()
+    {
+        var running = GameCatalog.Detect([(10, "explorer"), (42, "League of Legends"), (50, "cs2")]);
+
+        Assert.Equal("league-of-legends", running!.Game.Id);
+        Assert.Equal(42, running.ProcessId);
+        Assert.Null(GameCatalog.Detect([(10, "explorer")]));
+    }
+
+    [Theory]
+    [InlineData("""{"games":[{"id":"x","name":"X","executables":[],"profile":"cs2","protocol":"UDP","ports":[],"regionSelection":"","notes":""}]}""")]
+    [InlineData("""{"games":[{"id":"x","name":"X","executables":["x.exe"],"profile":"nope","protocol":"UDP","ports":[],"regionSelection":"","notes":""}]}""")]
+    [InlineData("""{"games":[{"id":"x","name":"X","executables":["x.exe"],"profile":"cs2","protocol":"UDP","ports":[{"from":9,"to":2}],"regionSelection":"","notes":""}]}""")]
+    [InlineData("""{"nothing":[]}""")]
+    public void RejectsAnEntryThatWouldBreakDetectionOrJudging(string json) =>
+        Assert.Throws<InvalidDataException>(() => GameCatalog.Parse(json));
+
+    [Fact]
+    public void ServerPortsComeFromTheCatalogue()
+    {
+        var cs2 = GameCatalog.Get("cs2")!;
+        Assert.True(cs2.IsServerPort(27020));
+        Assert.False(cs2.IsServerPort(443));
+    }
+}
+
+public class GeoIpDatabaseTests
+{
+    private static GeoIpDatabase Build()
+    {
+        // Two locations; IPv4 ranges start at 0.0.0.0 (unknown) and 1.0.0.0 (Brisbane); IPv6 at 2001::/32.
+        var stream = new MemoryStream();
+        using (var writer = new BinaryWriter(stream, System.Text.Encoding.ASCII, leaveOpen: true))
+        {
+            writer.Write("STGEO1"u8);
+            writer.Write(2); writer.Write(2); writer.Write(1);
+            writer.Write(short.MinValue); writer.Write(short.MinValue); writer.Write("--"u8);
+            writer.Write((short)-275); writer.Write((short)1530); writer.Write("AU"u8);
+            writer.Write(0u); writer.Write(0x01000000u);
+            writer.Write(0); writer.Write(1);
+            writer.Write(0x20010000u);
+            writer.Write(1);
+        }
+
+        stream.Position = 0;
+        return GeoIpDatabase.Read(stream);
+    }
+
+    [Fact]
+    public void LooksUpIPv4AndIPv6Ranges()
+    {
+        var database = Build();
+
+        var location = database.Lookup(IPAddress.Parse("1.0.0.1"))!;
+        Assert.Equal(("AU", -27.5, 153.0), (location.CountryCode, location.Latitude, location.Longitude));
+        Assert.Equal("AU", database.Lookup(IPAddress.Parse("2001:db8::1"))!.CountryCode);
+        Assert.Null(database.Lookup(IPAddress.Parse("0.1.2.3")));
+    }
+
+    [Theory]
+    [InlineData("192.168.1.10")]
+    [InlineData("10.0.0.1")]
+    [InlineData("100.64.1.1")]
+    [InlineData("127.0.0.1")]
+    [InlineData("fe80::1")]
+    public void PrivateAddressesHaveNoLocation(string address)
+    {
+        Assert.True(GeoIpDatabase.IsPrivate(IPAddress.Parse(address)));
+        Assert.Null(Build().Lookup(IPAddress.Parse(address)));
+    }
+
+    [Fact]
+    public void RejectsAForeignFile() =>
+        Assert.Throws<InvalidDataException>(() => GeoIpDatabase.Read(new MemoryStream("NOTGEO123456789"u8.ToArray())));
+
+    [Fact]
+    public void ShippedDatabaseAnswersAKnownRange()
+    {
+        // 1.0.0.0/24 is listed by DB-IP Lite in Queensland, Australia.
+        var location = GeoIpDatabase.Shared.Lookup(IPAddress.Parse("1.0.0.1"))!;
+        Assert.Equal("AU", location.CountryCode);
+        Assert.InRange(location.Latitude, -29, -26);
+    }
+}
+
+public class GameFlowClassifierTests
+{
+    private static UdpFlowSample Flow(string address, int port, int packets, double seconds, double gapMs, double jitterMs = 0) =>
+        new(address, port, packets / 2, packets / 2, packets * 100, seconds,
+            [.. Enumerable.Range(0, packets / 2).Select(index => index * gapMs + (index % 2 == 0 ? 0 : jitterMs))]);
+
+    [Fact]
+    public void PicksTheSteadyTwoWayFlowOverBurstyVoiceAndSparseTelemetry()
+    {
+        var server = Flow("155.133.248.34", 27020, 1200, 10, 15.6);
+        var voice = Flow("35.1.2.3", 50000, 1400, 10, 14, jitterMs: 40);
+        var telemetry = Flow("52.1.2.3", 443, 12, 10, 800);
+
+        var best = GameFlowClassifier.Best([voice, telemetry, server], GameCatalog.Get("cs2"));
+
+        Assert.Equal("155.133.248.34", best!.Flow.RemoteAddress);
+        Assert.True(best.KnownPort);
+    }
+
+    [Fact]
+    public void IgnoresLanAndOneWayFlows()
+    {
+        var lan = Flow("192.168.1.20", 27020, 2000, 10, 10);
+        var oneWay = new UdpFlowSample("8.8.8.8", 27020, 500, 0, 1000, 10, []);
+
+        Assert.Null(GameFlowClassifier.Best([lan, oneWay], GameCatalog.Get("cs2")));
+    }
+
+    [Fact]
+    public void AShortFlowIsNotAMatch() =>
+        Assert.Null(GameFlowClassifier.Best([Flow("1.2.3.4", 27020, 10, 1, 50)], null));
+
+    [Fact]
+    public void RegularityIsTheCoefficientOfVariationOfTheGaps()
+    {
+        Assert.Equal(0, GameFlowClassifier.Regularity([0, 10, 20, 30])!.Value, 6);
+        Assert.Null(GameFlowClassifier.Regularity([0, 10]));
+        Assert.True(GameFlowClassifier.Regularity([0, 1, 50, 51, 100])!.Value > 0.8);
+    }
+}
+
+public class SteamRelayDirectoryTests
+{
+    private const string Sample = """
+        {"revision":1,"pops":{
+          "fra":{"desc":"Frankfurt (Germany)","geo":[8.68,50.11],"relays":[{"ipv4":"155.133.226.75","port_range":[27015,27060]}]},
+          "sto":{"desc":"Stockholm (Sweden)","geo":[18.06,59.33],"relays":[{"ipv4":"162.254.197.36"}]},
+          "nogeo":{"desc":"Nowhere","relays":[{"ipv4":"1.1.1.1"}]}}}
+        """;
+
+    [Fact]
+    public void ReadsPopsWithLongitudeFirstGeo()
+    {
+        var pops = SteamRelayDirectory.Parse(Sample);
+
+        Assert.Equal(2, pops.Count);
+        var frankfurt = SteamRelayDirectory.Find(pops, "155.133.226.75")!;
+        Assert.Equal(("Frankfurt (Germany)", 50.11, 8.68), (frankfurt.Description, frankfurt.Latitude, frankfurt.Longitude));
+        Assert.Null(SteamRelayDirectory.Find(pops, "9.9.9.9"));
+    }
+
+    [Fact]
+    public void RejectsAListWithoutPops() => Assert.Throws<InvalidDataException>(() => SteamRelayDirectory.Parse("{}"));
+}
+
+public class GameSessionStoreTests
+{
+    [Fact]
+    public void SummarisesSamplesAndKeepsNewestFirst()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"socktuner-test-{Guid.NewGuid():N}.json");
+        try
+        {
+            var game = GameCatalog.Get("valorant")!;
+            var start = DateTimeOffset.UnixEpoch;
+            ProbeSample[] samples = [new(start, 20), new(start.AddSeconds(1), 30), new(start.AddSeconds(2), null)];
+            var first = GameSession.From(game, start, start.AddMinutes(30), "1.2.3.4", "Germany (estimated)", samples);
+            GameSessionStore.Add(first, path);
+            GameSessionStore.Add(first with { GameName = "Second" }, path);
+
+            var loaded = GameSessionStore.Load(path);
+            Assert.Equal(["Second", "Valorant"], loaded.Select(session => session.GameName));
+            Assert.Equal((3, 2, 20d, 25d), (first.Sent, first.Received, first.MinimumMs!.Value, first.AverageMs!.Value));
+            Assert.Equal(33.3, first.LossPercent, 1);
+            Assert.Equal(30, first.Duration.TotalMinutes);
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public void CsvQuotesFieldsAndUsesInvariantNumbers()
+    {
+        var session = new GameSession("cs2", "Game, \"quoted\"", DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch.AddMinutes(5),
+            "1.2.3.4", null, 10, 10, 12.25, 14.5, 1.25, 0);
+
+        var csv = GameSessionStore.ToCsv([session]).Split('\n');
+
+        Assert.Equal("\"Game, \"\"quoted\"\"\",1970-01-01 00:00:00,5.0,1.2.3.4,,10,10,12.3,14.5,1.3,0.0", csv[1]);
+    }
+}
+
+public class MapProjectionTests
+{
+    [Fact]
+    public void ProjectsAndUnprojectsTheSamePoint()
+    {
+        var point = MapProjection.Project(45, 9, 720, 290);
+        var (latitude, longitude) = MapProjection.Unproject(point, 720, 290);
+
+        Assert.Equal(new Point(378, 80), point);
+        Assert.Equal(45, latitude, 6);
+        Assert.Equal(9, longitude, 6);
+    }
+
+    [Fact]
+    public void GreatCircleDistanceMatchesAKnownPair() =>
+        // Milan to Frankfurt is about 515 km.
+        Assert.InRange(MapProjection.DistanceKm(45.46, 9.19, 50.11, 8.68), 500, 530);
+}

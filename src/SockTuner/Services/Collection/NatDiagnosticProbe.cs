@@ -48,6 +48,14 @@ public sealed class NatDiagnosticProbe
         }
     }
 
+    /// <summary>The public IPv4 address one STUN server sees; null when it does not answer.</summary>
+    public async Task<IPAddress?> PublicAddressAsync(CancellationToken cancellationToken)
+    {
+        var server = await ResolveAsync(MappingServer, MappingPort, cancellationToken);
+        using var udp = new UdpClient(new IPEndPoint(IPAddress.Any, 0));
+        return (await ExchangeAsync(udp, server, server, changePort: false, cancellationToken))?.Mapped.Address;
+    }
+
     internal Task<NatDiagnosticResult> RunAsync(int localPort, IPEndPoint primary, IPEndPoint secondary,
         CancellationToken cancellationToken) => RunAsync(localPort, primary, [secondary], cancellationToken);
 

@@ -17,6 +17,11 @@
     <Resource Include="Assets\SockTuner.ico" />
     <EmbeddedResource Include="Assets\i18n\translations.json" />
     <EmbeddedResource Include="Assets\verified-adapters.json" />
+    <EmbeddedResource Include="Assets\games.json" />
+    <!-- Named explicitly: MSBuild drops a ".bin.gz" resource from the main assembly otherwise. -->
+    <EmbeddedResource Include="Assets\geo\geoip.bin.gz" LogicalName="SockTuner.Assets.geo.geoip.bin.gz" WithCulture="false" />
+    <EmbeddedResource Include="Assets\geo\world.txt" />
+    <EmbeddedResource Include="Assets\geo\oui.txt.gz" />
     <EmbeddedResource Include="..\..\alpha-tester-output\*.json" LogicalName="Hardware.%(Filename).json" />
     <PackageReference Include="System.Management" Version="11.0.0" />
   </ItemGroup>

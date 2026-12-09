@@ -14,6 +14,7 @@ public static class Sections
     public const string TuningPlan = "TuningPlan";
     public const string Preferences = "Preferences";
     public const string Presets = "Presets";
+    public const string GamesPlay = "GamesPlay";
 
     /// <summary>
     /// The English names the analyzers put in a finding's Section and that older preferences saved.
@@ -22,7 +23,8 @@ public static class Sections
     private static readonly Dictionary<string, string> Names = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Dashboard"] = Home,
-        ["Gaming diagnostics"] = Games,
+        // Findings from the gaming diagnosis open its own pivot, not the Play page in front of it.
+        ["Gaming diagnostics"] = "GamesDiagnosis",
         ["Diagnosis"] = "GamesDiagnosis",
         ["Recommendations"] = Recommendations,
         ["DNS resolvers"] = "DnsResolvers",
@@ -51,7 +53,7 @@ public static class Sections
 
     /// <summary>Every id a TabItem in the main window must carry.</summary>
     public static IReadOnlyCollection<string> All { get; } =
-        [.. Names.Values, Optimize, HomeNetwork, Presets];
+        [.. Names.Values.Distinct(), Games, Optimize, HomeNetwork, Presets, GamesPlay];
 
     /// <summary>An id for a section id or a legacy English name; null when neither is known.</summary>
     public static string? Resolve(string? nameOrId)

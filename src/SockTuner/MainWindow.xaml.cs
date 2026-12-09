@@ -71,6 +71,7 @@ public partial class MainWindow : Window
         MonitorSamplesGrid.ItemsSource = _monitorSamples;
         History.ExportRequested += (_, report) => SaveReport(report, html: true, redact: true);
         ConnectOptimizeCards();
+        ConnectGamesPage();
         if (History.Latest?.Report is { } previousReport)
         {
             ShowDashboardLatency(previousReport.GameTarget, live: false);
