@@ -25,6 +25,7 @@ public partial class NatDiagnosticsView : UserControl
     }
 
     private PeerNatSession? _peerSession;
+    private PeerNatSession? _peerSession6;
     private PairingCode? _hostCode;
     private string? _peerReport;
     private CancellationTokenSource? _peerCancellation;
@@ -128,6 +129,8 @@ public partial class NatDiagnosticsView : UserControl
     {
         _peerSession?.Dispose();
         _peerSession = null;
+        _peerSession6?.Dispose();
+        _peerSession6 = null;
         _hostCode = null;
         MyCodeText.Text = "";
         PeerCopyButton.IsEnabled = PeerRunButton.IsEnabled = false;
@@ -202,6 +205,9 @@ public partial class NatDiagnosticsView : UserControl
             _peerSession = session;
             _hostCode = host;
             var mine = host is null ? session.CreateHostCode(DateTimeOffset.UtcNow.AddMinutes(3)) : session.AcceptHostCode(host);
+            // IPv6 rides along on the same port and secret when this PC has a global address; it is optional on both sides.
+            _peerSession6 = PeerNatSession.OpenIpv6(role, session.LocalPort);
+            if (_peerSession6 is { } six) mine = mine with { Endpoint6 = six.AcceptHostCode(host ?? mine).Endpoint };
             MyCodeText.Text = mine.Format();
             PeerCopyButton.IsEnabled = PeerRunButton.IsEnabled = true;
             PeerStatusText.Text = Loc.T(role == PeerRole.Host
@@ -234,7 +240,10 @@ public partial class NatDiagnosticsView : UserControl
         PeerStatusText.Text = Loc.F($"Waiting for the agreed start at {peer.Start.ToLocalTime():HH:mm:ss}; then about two and a half minutes of testing.");
         try
         {
+            var run6 = _peerSession6 is { } six && peer.Endpoint6 is { } friend6
+                ? six.RunAsync(peer with { Endpoint = friend6 }, _peerCancellation.Token) : null;
             var result = await session.RunAsync(peer, _peerCancellation.Token);
+            if (run6 is not null) result = result with { Ipv6 = await run6 };
             ResultText.Text = Loc.T(PeerNatReading.Of(result));
             var measured = result.Failure == PeerNatFailure.None;
             string Seen(bool value) => Loc.T(measured ? (value ? "Received" : "Nothing received") : "Not measured");
@@ -262,6 +271,8 @@ public partial class NatDiagnosticsView : UserControl
                 new(Loc.T("Packet loss on the path"), result.Quality is { DownloadLossPercent: { } back } lossy
                         ? Loc.F($"{lossy.UploadLossPercent:0.0} % to your friend, {back:0.0} % back") : Loc.T("Not measured"),
                     Loc.T("Lost packets in each direction while measuring. Peer-to-peer games and voice chat use this same kind of path.")),
+                new(Loc.T("IPv6 direct path"), Loc.T(PeerNatReading.Ipv6Reading(result)),
+                    Loc.T("IPv6 usually has no NAT: this shows whether the router's IPv6 firewall lets your friend's packets in. Games that support IPv6 can use this path.")),
                 new(Loc.T("Windows Firewall"), Loc.T("Not checked"),
                     Loc.T("If nothing arrived, security software on this PC may have blocked it; allow SockTuner inbound and retry."))
             };

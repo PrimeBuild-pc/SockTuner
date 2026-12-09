@@ -72,6 +72,35 @@ public sealed class PeerNatSession : IDisposable
         catch { udp.Dispose(); throw; }
     }
 
+    /// <summary>
+    /// The same port on IPv6, when this PC has a global address. Learning it sends nothing: connecting a UDP socket only
+    /// asks Windows which source address it would use. No STUN and no keep-alive, since IPv6 normally has no NAT.
+    /// shortcut: assumes no NPTv6 rewriting the prefix; if a router does, packets just do not arrive and the result says so.
+    /// </summary>
+    public static PeerNatSession? OpenIpv6(PeerRole role, int localPort)
+    {
+        if (!Socket.OSSupportsIPv6) return null;
+        IPAddress address;
+        try
+        {
+            using var route = new Socket(AddressFamily.InterNetworkV6, SocketType.Dgram, ProtocolType.Udp);
+            route.Connect(IPAddress.Parse("2001:4860:4860::8888"), 53);
+            address = ((IPEndPoint)route.LocalEndPoint!).Address;
+        }
+        catch (SocketException) { return null; }
+        if (!PairingCode.IsGlobal6(address.GetAddressBytes())) return null;
+        var udp = new UdpClient(AddressFamily.InterNetworkV6) { ExclusiveAddressUse = true };
+        try { udp.Client.Bind(new IPEndPoint(IPAddress.IPv6Any, localPort)); }
+        catch (SocketException) { udp.Dispose(); return null; }
+        return new(role, udp, new IPEndPoint(address, localPort), null, PeerNatTiming.Default with { Quality = null },
+            TimeProvider.System, false);
+    }
+
+    /// <summary>IPv4: the same public address. IPv6: the same /64, since every PC in a home has its own address.</summary>
+    internal static bool SameNetwork(IPAddress a, IPAddress b) => a.AddressFamily == AddressFamily.InterNetworkV6
+        ? a.GetAddressBytes().AsSpan(0, 8).SequenceEqual(b.GetAddressBytes().AsSpan(0, 8))
+        : a.Equals(b);
+
     public PairingCode CreateHostCode(DateTimeOffset start)
     {
         _secret = RandomNumberGenerator.GetBytes(PairingCode.SecretLength);
@@ -92,7 +121,7 @@ public sealed class PeerNatSession : IDisposable
         PeerNatResult Fail(PeerNatFailure failure, string? detail = null) => new(_role, LocalPort, failure, Detail: detail);
         if (_secret.Length == 0 || !peer.Secret.AsSpan().SequenceEqual(_secret) || peer.Start != _start)
             return Fail(PeerNatFailure.PairingMismatch);
-        if (!_allowSameAddress && peer.Endpoint.Address.Equals(Endpoint.Address)) return Fail(PeerNatFailure.SameNetwork);
+        if (!_allowSameAddress && SameNetwork(peer.Endpoint.Address, Endpoint.Address)) return Fail(PeerNatFailure.SameNetwork);
 
         // Keep the NAT mapping alive until the start, and stop if it moved: the code would then point nowhere.
         for (var remaining = _start - _time.GetUtcNow(); remaining > TimeSpan.Zero; remaining = _start - _time.GetUtcNow())
@@ -140,7 +169,7 @@ public sealed class PeerNatSession : IDisposable
         });
         try
         {
-            using var throwaway = new UdpClient(AddressFamily.InterNetwork);
+            using var throwaway = new UdpClient(_udp.Client.AddressFamily);
             await SendRoundAsync(sendRound, throwaway, peer.Endpoint, _start + step * (sendRound - 1), end.Token);
             await SendRoundAsync(3, _udp, peer.Endpoint, punchStart, end.Token);
             await Task.Delay(_timing.Gap, _time, end.Token);

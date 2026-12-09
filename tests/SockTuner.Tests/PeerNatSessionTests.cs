@@ -123,6 +123,29 @@ public class PeerNatSessionTests
     }
 
     [Fact]
+    public async Task RoundsRunOverIpv6Too()
+    {
+        if (!Socket.OSSupportsIPv6) return;
+        using var hostUdp = new UdpClient(new IPEndPoint(IPAddress.IPv6Loopback, 0));
+        using var guestUdp = new UdpClient(new IPEndPoint(IPAddress.IPv6Loopback, 0));
+        using var host = Session(PeerRole.Host, hostUdp);
+        using var guest = Session(PeerRole.Guest, guestUdp);
+        var hostCode = host.CreateHostCode(Soon(300));
+        var reply = guest.AcceptHostCode(hostCode);
+        var results = await Task.WhenAll(host.RunAsync(reply, CancellationToken.None), guest.RunAsync(hostCode, CancellationToken.None))
+            .WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.All(results, r => Assert.True(r.ColdInbound && r.PunchInbound));
+    }
+
+    [Theory]
+    [InlineData("2a01:4f8:1:2::10", "2a01:4f8:1:2::99", true)]
+    [InlineData("2a01:4f8:1:2::10", "2a01:4f8:1:3::10", false)]
+    [InlineData("203.0.113.7", "203.0.113.7", true)]
+    [InlineData("203.0.113.7", "203.0.113.8", false)]
+    public void SameNetworkMeansSameIpv4OrSameIpv6Prefix(string a, string b, bool same) =>
+        Assert.Equal(same, PeerNatSession.SameNetwork(IPAddress.Parse(a), IPAddress.Parse(b)));
+
+    [Fact]
     public async Task FilterThatDropsColdRoundsStillAllowsPunching()
     {
         var (host, guest) = await Pair(round => round == 3);

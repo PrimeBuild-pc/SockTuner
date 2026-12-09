@@ -11,7 +11,8 @@ public enum PairingError { None, Malformed, Checksum, NotPublic, Expired, TooFar
 /// (it is not encryption) and the UTC start of the test. Parsing is the trust boundary: a code can never
 /// point SockTuner at a private, loopback or multicast address.
 /// </summary>
-public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOffset Start)
+/// <param name="Endpoint6">Optional global IPv6 endpoint; usually no NAT there, only the router's IPv6 firewall.</param>
+public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOffset Start, IPEndPoint? Endpoint6 = null)
 {
     // 128 bits: the secret also keys the packet tags, so it must not be guessable from captured traffic.
     public const int SecretLength = 16;
@@ -19,16 +20,23 @@ public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOff
     private const byte Version = 2;
     private static readonly TimeSpan MaximumLead = TimeSpan.FromMinutes(15);
     private const int PayloadLength = 1 + 4 + 2 + SecretLength + 8;
+    private const int Ipv6Length = 16 + 2;
 
     public string Format()
     {
-        var bytes = new byte[PayloadLength + 2];
+        var length = PayloadLength + (Endpoint6 is null ? 0 : Ipv6Length);
+        var bytes = new byte[length + 2];
         bytes[0] = Version;
         Endpoint.Address.GetAddressBytes().CopyTo(bytes, 1);
         System.Buffers.Binary.BinaryPrimitives.WriteUInt16BigEndian(bytes.AsSpan(5), (ushort)Endpoint.Port);
         Secret.CopyTo(bytes, 7);
         System.Buffers.Binary.BinaryPrimitives.WriteInt64BigEndian(bytes.AsSpan(7 + SecretLength), Start.ToUnixTimeSeconds());
-        SHA256.HashData(bytes.AsSpan(0, PayloadLength))[..2].CopyTo(bytes, PayloadLength);
+        if (Endpoint6 is { } v6)
+        {
+            v6.Address.GetAddressBytes().CopyTo(bytes, PayloadLength);
+            System.Buffers.Binary.BinaryPrimitives.WriteUInt16BigEndian(bytes.AsSpan(PayloadLength + 16), (ushort)v6.Port);
+        }
+        SHA256.HashData(bytes.AsSpan(0, length))[..2].CopyTo(bytes, length);
         return Prefix + Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
     }
 
@@ -45,8 +53,9 @@ public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOff
             bytes = Convert.FromBase64String(base64.PadRight((base64.Length + 3) / 4 * 4, '='));
         }
         catch (FormatException) { return null; }
-        if (bytes.Length != PayloadLength + 2 || bytes[0] != Version) return null;
-        if (!SHA256.HashData(bytes.AsSpan(0, PayloadLength))[..2].AsSpan().SequenceEqual(bytes.AsSpan(PayloadLength)))
+        var length = bytes.Length - 2;
+        if (length is not (PayloadLength or PayloadLength + Ipv6Length) || bytes[0] != Version) return null;
+        if (!SHA256.HashData(bytes.AsSpan(0, length))[..2].AsSpan().SequenceEqual(bytes.AsSpan(length)))
         {
             error = PairingError.Checksum;
             return null;
@@ -59,6 +68,19 @@ public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOff
         {
             error = PairingError.NotPublic;
             return null;
+        }
+        IPEndPoint? endpoint6 = null;
+        if (length > PayloadLength)
+        {
+            var port6 = System.Buffers.Binary.BinaryPrimitives.ReadUInt16BigEndian(bytes.AsSpan(PayloadLength + 16));
+            if (port6 == 0) return null;
+            var address6 = new IPAddress(bytes.AsSpan(PayloadLength, 16));
+            if (!IsGlobal6(address6.GetAddressBytes()))
+            {
+                error = PairingError.NotPublic;
+                return null;
+            }
+            endpoint6 = new IPEndPoint(address6, port6);
         }
         var start = DateTimeOffset.FromUnixTimeSeconds(seconds);
         if (start <= now)
@@ -74,7 +96,7 @@ public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOff
             return null;
         }
         error = PairingError.None;
-        return new PairingCode(new IPEndPoint(address, port), bytes[7..(7 + SecretLength)], start);
+        return new PairingCode(new IPEndPoint(address, port), bytes[7..(7 + SecretLength)], start, endpoint6);
     }
 
     private static bool IsPublic(byte[] a) => !(a[0] is 0 or 10 or 127 or >= 224
@@ -83,6 +105,10 @@ public sealed record PairingCode(IPEndPoint Endpoint, byte[] Secret, DateTimeOff
         || a[0] == 172 && a[1] is >= 16 and <= 31
         || a[0] == 192 && (a[1] == 168 || a[1] == 0 && a[2] == 0)
         || a[0] == 198 && a[1] is 18 or 19);
+
+    /// <summary>Global unicast (2000::/3) outside the documentation prefix 2001:db8::/32.</summary>
+    internal static bool IsGlobal6(byte[] a) => a.Length == 16 && (a[0] & 0xE0) == 0x20
+        && !(a[0] == 0x20 && a[1] == 0x01 && a[2] == 0x0d && a[3] == 0xb8);
 }
 
 public enum PeerRole { Host, Guest }
@@ -96,9 +122,11 @@ public enum PeerNatFailure { None, PortUnavailable, NoStunReply, SameNetwork, Pa
 /// <param name="PunchDelay">From this side's start of round 3 to the first round-3 packet received.</param>
 /// <param name="Quality">Path measured from this side over the punched socket; its Endpoint is a label, never an address.</param>
 /// <param name="QualityDetail">Why the path measurement failed, when it was attempted.</param>
+/// <param name="Ipv6">The same rounds over IPv6, when both codes carried a global IPv6 endpoint.</param>
 public sealed record PeerNatResult(PeerRole Role, int LocalPort, PeerNatFailure Failure, bool ColdInbound = false,
     bool PunchInbound = false, bool PunchSourceMatchesCode = false, string? Detail = null,
-    TimeSpan? ClockOffset = null, TimeSpan? PunchDelay = null, UdpQualityReport? Quality = null, string? QualityDetail = null)
+    TimeSpan? ClockOffset = null, TimeSpan? PunchDelay = null, UdpQualityReport? Quality = null, string? QualityDetail = null,
+    PeerNatResult? Ipv6 = null)
 {
     /// <summary>Rounds are scheduled by each PC's clock; past this the windows may not overlap and the verdict can be wrong.</summary>
     public static readonly TimeSpan ClockTolerance = TimeSpan.FromSeconds(2);
@@ -131,8 +159,19 @@ public static class PeerNatReading
             $"First packet while both sending after: {Seconds(r.PunchDelay)}",
             $"Clock difference incl. one-way delay: {Seconds(r.ClockOffset)}{(r.ClockSkewed ? " (over 2 s: verdict may be wrong)" : "")}",
             $"Path quality: {PathQuality(r)}",
+            $"IPv6 direct path: {Ipv6Reading(r)}",
             "No IP addresses, codes or ports are included.");
     }
+
+    /// <summary>IPv6 usually has no NAT, so this reads the router's IPv6 firewall rather than a NAT type.</summary>
+    public static string Ipv6Reading(PeerNatResult r) => r.Ipv6 switch
+    {
+        null => "Not tested: one of you has no global IPv6 address",
+        { Failure: not PeerNatFailure.None } => "No verdict",
+        { ColdInbound: true } => "Open: unsolicited packets arrive",
+        { PunchInbound: true } => "Works once both send",
+        _ => "Nothing received: blocked by the router's IPv6 firewall or by Windows"
+    };
 
     /// <summary>Round trip, jitter and loss each way, invariant culture: the same text whatever the UI language.</summary>
     public static string PathQuality(PeerNatResult r)

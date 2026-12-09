@@ -74,6 +74,30 @@ public class PeerNatPairingTests
     }
 
     [Fact]
+    public void Ipv6EndpointRoundTripsAndStaysOptional()
+    {
+        var withSix = Sample() with { Endpoint6 = new IPEndPoint(IPAddress.Parse("2a01:4f8::1234"), 3074) };
+        var parsed = PairingCode.Parse(withSix.Format(), Now, out var error);
+        Assert.Equal(PairingError.None, error);
+        Assert.Equal(withSix.Endpoint6, parsed!.Endpoint6);
+        Assert.Null(PairingCode.Parse(Sample().Format(), Now, out _)!.Endpoint6);
+    }
+
+    [Theory]
+    [InlineData("::1")]
+    [InlineData("fe80::1")]
+    [InlineData("fd00::5")]
+    [InlineData("2001:db8::7")]
+    [InlineData("ff02::1")]
+    [InlineData("::ffff:203.0.113.7")]
+    public void NonGlobalIpv6TargetsAreRejected(string ip)
+    {
+        var code = Sample() with { Endpoint6 = new IPEndPoint(IPAddress.Parse(ip), 3074) };
+        Assert.Null(PairingCode.Parse(code.Format(), Now, out var error));
+        Assert.Equal(PairingError.NotPublic, error);
+    }
+
+    [Fact]
     public void FirstVersionCodesAskForTheSameVersion()
     {
         Assert.Null(PairingCode.Parse("STP1-AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0e", Now, out var error));
@@ -141,6 +165,19 @@ public class PeerNatReadingTests
     public void ClockSkewNeedsMoreThanTwoSecondsEitherWay(double? seconds, bool skewed) =>
         Assert.Equal(skewed, new PeerNatResult(PeerRole.Host, 1, PeerNatFailure.None,
             ClockOffset: seconds is { } s ? TimeSpan.FromSeconds(s) : null).ClockSkewed);
+
+    [Fact]
+    public void Ipv6ReadingFollowsWhatArrived()
+    {
+        PeerNatResult With(PeerNatResult? six) => new(PeerRole.Host, 1, PeerNatFailure.None, Ipv6: six);
+        Assert.StartsWith("Not tested", PeerNatReading.Ipv6Reading(With(null)));
+        Assert.StartsWith("Open", PeerNatReading.Ipv6Reading(With(new(PeerRole.Host, 1, PeerNatFailure.None, true, true))));
+        Assert.StartsWith("Works once", PeerNatReading.Ipv6Reading(With(new(PeerRole.Host, 1, PeerNatFailure.None, false, true))));
+        Assert.StartsWith("Nothing received", PeerNatReading.Ipv6Reading(With(new(PeerRole.Host, 1, PeerNatFailure.None))));
+        Assert.Equal("No verdict", PeerNatReading.Ipv6Reading(With(new(PeerRole.Host, 1, PeerNatFailure.SameNetwork))));
+        Assert.Contains("IPv6 direct path: Works once both send",
+            PeerNatReading.Report(With(new(PeerRole.Host, 1, PeerNatFailure.None, false, true)), "x", "y"));
+    }
 
     [Fact]
     public void EveryFailureHasItsOwnText() =>
