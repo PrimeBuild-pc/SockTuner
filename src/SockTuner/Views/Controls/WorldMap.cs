@@ -8,10 +8,11 @@ using SockTuner.Services;
 
 namespace SockTuner.Views.Controls;
 
-public enum MapMarkerKind { Self, Server, Relay }
+public enum MapMarkerKind { Self, Server, Relay, Blocked }
 
 /// <param name="Label">Shown beside the marker, for example "Frankfurt · 18 ms".</param>
-public sealed record MapMarker(double Latitude, double Longitude, string Label, MapMarkerKind Kind);
+/// <param name="Link">Draw a line from "you" to this marker; off when the map lists many servers.</param>
+public sealed record MapMarker(double Latitude, double Longitude, string Label, MapMarkerKind Kind, bool Link = true);
 
 /// <summary>
 /// Equirectangular projection cropped to 85°N–60°S, where people and servers are. Pure arithmetic,
@@ -162,14 +163,19 @@ public sealed class WorldMap : FrameworkElement
             context.DrawEllipse(fill, new Pen(accent, 1.2) { DashStyle = DashStyles.Dash }, centre, radiusX, radiusY);
         }
 
-        foreach (var marker in Markers.Where(marker => marker.Kind != MapMarkerKind.Self && self is not null))
+        foreach (var marker in Markers.Where(marker => marker.Kind != MapMarkerKind.Self && marker.Link && self is not null))
             context.DrawLine(new Pen(accent, 1.5), ToScreen(self!.Latitude, self.Longitude), ToScreen(marker.Latitude, marker.Longitude));
 
         var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
         foreach (var marker in Markers)
         {
             var point = ToScreen(marker.Latitude, marker.Longitude);
-            var markerBrush = marker.Kind == MapMarkerKind.Self ? text : accent;
+            var markerBrush = marker.Kind switch
+            {
+                MapMarkerKind.Self => text,
+                MapMarkerKind.Blocked => Resource("SystemFillColorCriticalBrush", Brushes.IndianRed),
+                _ => accent
+            };
             context.DrawEllipse(markerBrush, new Pen(Resource("SolidBackgroundFillColorBaseBrush", Brushes.White), 2), point, 6, 6);
             if (string.IsNullOrEmpty(marker.Label)) continue;
             var label = new FormattedText(marker.Label, CultureInfo.CurrentUICulture, FlowDirection,

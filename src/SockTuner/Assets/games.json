@@ -1,5 +1,5 @@
 {
-  "_comment": "Community catalogue: add a title by pull request. 'profile' must name a GameProfiles id (the tick rate and its evidence live there). 'ports' are the remote server ports the publisher documents for the game client; they only rank candidate flows, they never decide alone. No logos: titles show their name only.",
+  "_comment": "Community catalogue: add a title by pull request. 'regionFilter' is true only where blocking far servers can change matchmaking: false when the game lets you pick the region yourself or ties it to the account. 'profile' must name a GameProfiles id (the tick rate and its evidence live there). 'ports' are the remote server ports the publisher documents for the game client; they only rank candidate flows, they never decide alone. No logos: titles show their name only.",
   "games": [
     {
       "id": "cs2",
@@ -11,7 +11,8 @@
       "regionSelection": "No region menu. Set the maximum matchmaking ping in the game's settings.",
       "relay": "steam-sdr",
       "steamAppId": 730,
-      "notes": "Official matches run through Valve's Steam Datagram Relay: the address you see is a relay, not the match server."
+      "notes": "Official matches run through Valve's Steam Datagram Relay: the address you see is a relay, not the match server.",
+      "regionFilter": true
     },
     {
       "id": "valorant",
@@ -23,7 +24,8 @@
       "regionSelection": "The region follows your account. Data centres are picked by ping inside it.",
       "relay": null,
       "steamAppId": null,
-      "notes": "Riot carries game traffic over its own backbone; the server address is usually a Riot edge."
+      "notes": "Riot carries game traffic over its own backbone; the server address is usually a Riot edge.",
+      "regionFilter": false
     },
     {
       "id": "fortnite",
@@ -35,7 +37,8 @@
       "regionSelection": "Pick the matchmaking region in Settings › Game. A region filter adds nothing here.",
       "relay": null,
       "steamAppId": null,
-      "notes": "The in-game region list shows its own ping per region."
+      "notes": "The in-game region list shows its own ping per region.",
+      "regionFilter": false
     },
     {
       "id": "call-of-duty",
@@ -47,7 +50,8 @@
       "regionSelection": "No region menu. Matchmaking weighs ping, skill and player count.",
       "relay": null,
       "steamAppId": null,
-      "notes": "The tick rate differs between battle royale and smaller playlists."
+      "notes": "The tick rate differs between battle royale and smaller playlists.",
+      "regionFilter": true
     },
     {
       "id": "apex-legends",
@@ -59,7 +63,8 @@
       "regionSelection": "Choose the data centre on the main menu before you queue.",
       "relay": null,
       "steamAppId": null,
-      "notes": "The data centre list shows ping and packet loss per site."
+      "notes": "The data centre list shows ping and packet loss per site.",
+      "regionFilter": false
     },
     {
       "id": "league-of-legends",
@@ -71,7 +76,8 @@
       "regionSelection": "The server follows your account's region; changing it is an account transfer.",
       "relay": null,
       "steamAppId": null,
-      "notes": "The client (LeagueClient.exe) is separate from the match process listed here."
+      "notes": "The client (LeagueClient.exe) is separate from the match process listed here.",
+      "regionFilter": false
     },
     {
       "id": "rocket-league",
@@ -83,7 +89,8 @@
       "regionSelection": "Tick the regions you accept in the matchmaking screen.",
       "relay": null,
       "steamAppId": null,
-      "notes": "Matchmaking only searches the regions you tick."
+      "notes": "Matchmaking only searches the regions you tick.",
+      "regionFilter": false
     }
   ]
 }
