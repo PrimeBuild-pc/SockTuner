@@ -78,7 +78,8 @@ public sealed record WifiBssInfo(
     bool WpsAdvertised = false,
     WifiPhyKind Phy = WifiPhyKind.Unknown,
     bool HeAdvertised = false,
-    bool EhtAdvertised = false)
+    bool EhtAdvertised = false,
+    DateTimeOffset? LastSeen = null)
 {
     public bool Overlaps(WifiBssInfo other) =>
         Band == other.Band && SpanLowMhz < other.SpanHighMhz && other.SpanLowMhz < SpanHighMhz;
@@ -101,7 +102,8 @@ public sealed record WifiBssInfo(
     public static WifiBssInfo FromFrequency(
         string bssid, string ssid, int frequencyKhz, int widthMhz, int? widthCentreChannel, int rssiDbm,
         int? channelUtilizationPercent = null, WifiSecurityInfo? security = null, bool wpsAdvertised = false,
-        WifiPhyKind phy = WifiPhyKind.Unknown, bool heAdvertised = false, bool ehtAdvertised = false)
+        WifiPhyKind phy = WifiPhyKind.Unknown, bool heAdvertised = false, bool ehtAdvertised = false,
+        DateTimeOffset? lastSeen = null)
     {
         var megahertz = frequencyKhz / 1000;
         var band = ClassifyBand(megahertz);
@@ -115,7 +117,7 @@ public sealed record WifiBssInfo(
             : megahertz;
         return new WifiBssInfo(
             bssid, ssid, band, channel, width, centre - (width / 2), centre + (width / 2), rssiDbm,
-            channelUtilizationPercent, security, wpsAdvertised, phy, heAdvertised, ehtAdvertised);
+            channelUtilizationPercent, security, wpsAdvertised, phy, heAdvertised, ehtAdvertised, lastSeen);
     }
 
     public static WifiBand ClassifyBand(int megahertz) => megahertz switch

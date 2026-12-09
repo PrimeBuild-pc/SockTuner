@@ -9310,5 +9310,47 @@
   "ru": "Сетей в кэше в диапазоне {1}: {0}; {2} перекрывают вашу (оранжевые).",
   "zh-Hans": "{1} 上有 {0} 个缓存的网络；{2} 个与您的网络重叠（橙色）。",
   "it": "{0} reti in cache su {1}; {2} si sovrappongono alla tua (in arancione)."
+ },
+ "Channel {0} is already the least busy of 1, 6 and 11 here.": {
+  "es": "El canal {0} ya es el menos ocupado de 1, 6 y 11 aquí.",
+  "ru": "Канал {0} уже наименее загружен из 1, 6 и 11.",
+  "zh-Hans": "信道 {0} 已是此处 1、6、11 中最空闲的。",
+  "it": "Il canale {0} è già il meno occupato tra 1, 6 e 11 qui."
+ },
+ "Least busy channel for your router: {0} (you are on {1}).": {
+  "es": "Canal menos ocupado para tu router: {0} (estás en el {1}).",
+  "ru": "Наименее загруженный канал для роутера: {0} (сейчас {1}).",
+  "zh-Hans": "路由器最空闲的信道：{0}（当前为 {1}）。",
+  "it": "Canale meno occupato per il router: {0} (ora sei sul {1})."
+ },
+ "Your channels {0} are already the least busy {1} MHz block here.": {
+  "es": "Tus canales {0} ya son el bloque de {1} MHz menos ocupado aquí.",
+  "ru": "Ваши каналы {0} уже наименее загруженный блок {1} МГц.",
+  "zh-Hans": "您的信道 {0} 已是此处最空闲的 {1} MHz 信道块。",
+  "it": "I tuoi canali {0} sono già il blocco da {1} MHz meno occupato qui."
+ },
+ "Least busy {0} MHz block: channels {1}. Pick it on the router if it is offered.": {
+  "es": "Bloque de {0} MHz menos ocupado: canales {1}. Elígelo en el router si lo ofrece.",
+  "ru": "Наименее загруженный блок {0} МГц: каналы {1}. Выберите его в роутере, если он доступен.",
+  "zh-Hans": "最空闲的 {0} MHz 信道块：信道 {1}。如路由器提供，请选择它。",
+  "it": "Blocco da {0} MHz meno occupato: canali {1}. Sceglilo sul router se è disponibile."
+ },
+ "It is a DFS block: the router goes quiet for a minute when it detects radar.": {
+  "es": "Es un bloque DFS: el router se silencia un minuto si detecta un radar.",
+  "ru": "Это блок DFS: при обнаружении радара роутер замолкает на минуту.",
+  "zh-Hans": "这是 DFS 信道块：路由器检测到雷达时会静默约一分钟。",
+  "it": "È un blocco DFS: il router tace per un minuto quando rileva un radar."
+ },
+ "Cached beacons are up to {0} min old: the map may miss recent changes.": {
+  "es": "Las balizas en caché tienen hasta {0} min: el mapa puede no reflejar cambios recientes.",
+  "ru": "Данным в кэше до {0} мин: на карте могут отсутствовать недавние изменения.",
+  "zh-Hans": "缓存的信标最长已有 {0} 分钟：图中可能缺少最近的变化。",
+  "it": "I beacon in cache hanno fino a {0} min: la mappa può non mostrare cambi recenti."
+ },
+ "Cached beacons are {0}–{1} s old.": {
+  "es": "Las balizas en caché tienen entre {0} y {1} s.",
+  "ru": "Возраст данных в кэше: {0}–{1} с.",
+  "zh-Hans": "缓存的信标已有 {0}–{1} 秒。",
+  "it": "I beacon in cache hanno {0}–{1} s."
  }
 }
