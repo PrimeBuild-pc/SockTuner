@@ -73,4 +73,21 @@ public class HomeAndPresetTests
         Assert.False(preview.DropsLink);
         Assert.False(preview.NeedsConfirmation);
     }
+
+    [Fact]
+    public void Action_card_is_a_group_named_after_its_title()
+    {
+        (string? Name, System.Windows.Automation.Peers.AutomationControlType Type)? seen = null;
+        var thread = new Thread(() =>
+        {
+            var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(
+                new SockTuner.Views.Controls.ActionCard { Title = "Gaming: balanced" });
+            seen = (peer.GetName(), peer.GetAutomationControlType());
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+
+        Assert.Equal(("Gaming: balanced", System.Windows.Automation.Peers.AutomationControlType.Group), seen);
+    }
 }
