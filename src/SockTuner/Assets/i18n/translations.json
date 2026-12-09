@@ -8237,12 +8237,6 @@
   "zh-Hans": "如果出现异常，请关闭过滤：一步即可删除所有规则。",
   "it": "Se qualcosa smette di funzionare, disattiva il filtro: rimuove tutte le regole in un solo passo."
  },
- "Deletes settings, history, game sessions, region filter rules, logs, the change audit, downloaded updates and temporary files, then closes SockTuner. Files you saved elsewhere are kept.": {
-  "es": "Elimina ajustes, historial, sesiones de juego, reglas del filtro de región, registros, la auditoría de cambios, actualizaciones descargadas y archivos temporales, y cierra SockTuner. Se conservan los archivos que guardaste en otro lugar.",
-  "ru": "Удаляет настройки, историю, игровые сеансы, правила фильтра регионов, журналы, аудит изменений, загруженные обновления и временные файлы, затем закрывает SockTuner. Файлы, сохранённые в других местах, остаются.",
-  "zh-Hans": "删除设置、历史、游戏会话、地区过滤规则、日志、更改审计、已下载的更新和临时文件，然后关闭 SockTuner。你保存到其他位置的文件会保留。",
-  "it": "Elimina impostazioni, storico, sessioni di gioco, regole del filtro regione, log, registro delle modifiche, aggiornamenti scaricati e file temporanei, poi chiude SockTuner. I file salvati altrove restano."
- },
  "Allowed by you": {
   "es": "Permitido por ti",
   "ru": "Разрешено вами",
@@ -8410,5 +8404,341 @@
   "ru": "Выкл.",
   "zh-Hans": "关闭",
   "it": "Disattivato"
+ },
+ "Devices": {
+  "es": "Dispositivos",
+  "ru": "Устройства",
+  "zh-Hans": "设备",
+  "it": "Dispositivi"
+ },
+ "Devices on your network": {
+  "es": "Dispositivos en tu red",
+  "ru": "Устройства в вашей сети",
+  "zh-Hans": "网络中的设备",
+  "it": "Dispositivi nella tua rete"
+ },
+ "Asks every address of your local /24 who is there (an ARP request, 16 at a time), then looks up names by reverse DNS and NetBIOS. The maker comes from the bundled IEEE list. Phones that randomise their address show no maker. Nothing leaves your network and nothing is changed. Names you give stay on this PC and are never put in a report.": {
+  "es": "Pregunta a cada dirección de tu /24 local quién está ahí (una petición ARP, 16 a la vez) y luego busca los nombres por DNS inverso y NetBIOS. El fabricante sale de la lista IEEE incluida. Los teléfonos que aleatorizan su dirección no muestran fabricante. Nada sale de tu red y no se cambia nada. Los nombres que pongas se quedan en este PC y nunca entran en un informe.",
+  "ru": "Опрашивает каждый адрес вашей локальной /24 (ARP-запрос, по 16 одновременно), затем ищет имена через обратный DNS и NetBIOS. Производитель берётся из встроенного списка IEEE. Телефоны со случайным адресом показываются без производителя. Ничего не покидает вашу сеть и ничего не меняется. Заданные вами имена остаются на этом ПК и никогда не попадают в отчёт.",
+  "zh-Hans": "向本地 /24 中的每个地址询问是否有设备（ARP 请求，每次 16 个），然后通过反向 DNS 和 NetBIOS 查找名称。制造商来自内置的 IEEE 列表。随机化地址的手机不显示制造商。不会有任何数据离开你的网络，也不会更改任何内容。你设置的名称只保存在本机，绝不会写入报告。",
+  "it": "Chiede a ogni indirizzo della tua /24 locale chi c'è (una richiesta ARP, 16 alla volta), poi cerca i nomi con DNS inverso e NetBIOS. Il produttore viene dall'elenco IEEE incluso. I telefoni che rendono casuale il proprio indirizzo non mostrano il produttore. Nulla esce dalla tua rete e nulla viene modificato. I nomi che assegni restano su questo PC e non finiscono mai in un report."
+ },
+ "Find devices": {
+  "es": "Buscar dispositivos",
+  "ru": "Найти устройства",
+  "zh-Hans": "查找设备",
+  "it": "Trova dispositivi"
+ },
+ "Nothing is scanned until you ask.": {
+  "es": "No se analiza nada hasta que lo pidas.",
+  "ru": "Ничего не сканируется, пока вы не попросите.",
+  "zh-Hans": "在你要求之前不会扫描任何内容。",
+  "it": "Nulla viene analizzato finché non lo chiedi."
+ },
+ "Network map": {
+  "es": "Mapa de la red",
+  "ru": "Карта сети",
+  "zh-Hans": "网络地图",
+  "it": "Mappa della rete"
+ },
+ "Name (double-click to rename)": {
+  "es": "Nombre (doble clic para renombrar)",
+  "ru": "Имя (дважды щёлкните, чтобы переименовать)",
+  "zh-Hans": "名称（双击可重命名）",
+  "it": "Nome (doppio clic per rinominare)"
+ },
+ "Maker": {
+  "es": "Fabricante",
+  "ru": "Производитель",
+  "zh-Hans": "制造商",
+  "it": "Produttore"
+ },
+ "MAC": {
+  "es": "MAC",
+  "ru": "MAC",
+  "zh-Hans": "MAC",
+  "it": "MAC"
+ },
+ "Who is using the network right now": {
+  "es": "Quién está usando la red ahora",
+  "ru": "Кто сейчас использует сеть",
+  "zh-Hans": "现在谁在使用网络",
+  "it": "Chi sta usando la rete adesso"
+ },
+ "Counts the bytes each app on this PC sends and receives for 10 seconds, from the Windows kernel network trace. Needs administrator rights. Only totals are read, never addresses or contents. Other devices on the network are not seen.": {
+  "es": "Cuenta durante 10 segundos los bytes que cada aplicación de este PC envía y recibe, a partir de la traza de red del kernel de Windows. Necesita permisos de administrador. Solo se leen totales, nunca direcciones ni contenidos. Los demás dispositivos de la red no se ven.",
+  "ru": "В течение 10 секунд считает байты, которые каждое приложение на этом ПК отправляет и получает, по сетевой трассировке ядра Windows. Нужны права администратора. Читаются только итоги, никогда адреса или содержимое. Другие устройства сети не видны.",
+  "zh-Hans": "根据 Windows 内核网络跟踪，统计本机每个应用 10 秒内收发的字节数。需要管理员权限。只读取总量，绝不读取地址或内容。看不到网络中的其他设备。",
+  "it": "Conta per 10 secondi i byte che ogni app di questo PC invia e riceve, dalla traccia di rete del kernel di Windows. Servono i diritti di amministratore. Si leggono solo i totali, mai indirizzi o contenuti. Gli altri dispositivi della rete non si vedono."
+ },
+ "Measure for 10 s": {
+  "es": "Medir 10 s",
+  "ru": "Измерить 10 с",
+  "zh-Hans": "测量 10 秒",
+  "it": "Misura per 10 s"
+ },
+ "Not measured yet.": {
+  "es": "Aún sin medir.",
+  "ru": "Ещё не измерено.",
+  "zh-Hans": "尚未测量。",
+  "it": "Non ancora misurato."
+ },
+ "Network use by app": {
+  "es": "Uso de la red por aplicación",
+  "ru": "Использование сети по приложениям",
+  "zh-Hans": "各应用的网络使用",
+  "it": "Uso della rete per app"
+ },
+ "App": {
+  "es": "Aplicación",
+  "ru": "Приложение",
+  "zh-Hans": "应用",
+  "it": "App"
+ },
+ "Download (Mbps)": {
+  "es": "Descarga (Mbps)",
+  "ru": "Загрузка (Мбит/с)",
+  "zh-Hans": "下载 (Mbps)",
+  "it": "Download (Mbps)"
+ },
+ "Upload (Mbps)": {
+  "es": "Subida (Mbps)",
+  "ru": "Отдача (Мбит/с)",
+  "zh-Hans": "上传 (Mbps)",
+  "it": "Upload (Mbps)"
+ },
+ "Unknown maker": {
+  "es": "Fabricante desconocido",
+  "ru": "Неизвестный производитель",
+  "zh-Hans": "未知制造商",
+  "it": "Produttore sconosciuto"
+ },
+ "This PC": {
+  "es": "Este PC",
+  "ru": "Этот ПК",
+  "zh-Hans": "此电脑",
+  "it": "Questo PC"
+ },
+ "Router": {
+  "es": "Router",
+  "ru": "Роутер",
+  "zh-Hans": "路由器",
+  "it": "Router"
+ },
+ "Unnamed device": {
+  "es": "Dispositivo sin nombre",
+  "ru": "Устройство без имени",
+  "zh-Hans": "未命名设备",
+  "it": "Dispositivo senza nome"
+ },
+ "Looking for devices…": {
+  "es": "Buscando dispositivos…",
+  "ru": "Поиск устройств…",
+  "zh-Hans": "正在查找设备…",
+  "it": "Ricerca dei dispositivi…"
+ },
+ "No local network with a router was found.": {
+  "es": "No se encontró ninguna red local con router.",
+  "ru": "Локальная сеть с роутером не найдена.",
+  "zh-Hans": "未找到带路由器的本地网络。",
+  "it": "Nessuna rete locale con router trovata."
+ },
+ "Internet": {
+  "es": "Internet",
+  "ru": "Интернет",
+  "zh-Hans": "互联网",
+  "it": "Internet"
+ },
+ "Counting each app's traffic for 10 seconds…": {
+  "es": "Contando el tráfico de cada aplicación durante 10 segundos…",
+  "ru": "Подсчёт трафика каждого приложения в течение 10 секунд…",
+  "zh-Hans": "正在统计每个应用 10 秒内的流量…",
+  "it": "Conteggio del traffico di ogni app per 10 secondi…"
+ },
+ "No app used the network during those 10 seconds.": {
+  "es": "Ninguna aplicación usó la red en esos 10 segundos.",
+  "ru": "За эти 10 секунд ни одно приложение не использовало сеть.",
+  "zh-Hans": "这 10 秒内没有应用使用网络。",
+  "it": "Nessuna app ha usato la rete in quei 10 secondi."
+ },
+ "Looking for devices… {0} of 254 addresses": {
+  "es": "Buscando dispositivos… {0} de 254 direcciones",
+  "ru": "Поиск устройств… {0} из 254 адресов",
+  "zh-Hans": "正在查找设备… 已检查 {0}/254 个地址",
+  "it": "Ricerca dei dispositivi… {0} di 254 indirizzi"
+ },
+ "{0} devices answered. Devices that sleep or ignore ARP may be missing.": {
+  "es": "Respondieron {0} dispositivos. Pueden faltar los que están en reposo o ignoran ARP.",
+  "ru": "Ответили устройства: {0}. Спящие или игнорирующие ARP устройства могут отсутствовать.",
+  "zh-Hans": "{0} 台设备已响应。处于休眠或忽略 ARP 的设备可能未列出。",
+  "it": "Hanno risposto {0} dispositivi. Possono mancare quelli in sospensione o che ignorano ARP."
+ },
+ "The device scan failed: {0}": {
+  "es": "La búsqueda de dispositivos falló: {0}",
+  "ru": "Поиск устройств не удался: {0}",
+  "zh-Hans": "设备扫描失败：{0}",
+  "it": "La ricerca dei dispositivi non è riuscita: {0}"
+ },
+ "The name could not be saved: {0}": {
+  "es": "No se pudo guardar el nombre: {0}",
+  "ru": "Не удалось сохранить имя: {0}",
+  "zh-Hans": "无法保存名称：{0}",
+  "it": "Impossibile salvare il nome: {0}"
+ },
+ "The measurement failed: {0}": {
+  "es": "La medición falló: {0}",
+  "ru": "Измерение не удалось: {0}",
+  "zh-Hans": "测量失败：{0}",
+  "it": "La misura non è riuscita: {0}"
+ },
+ "Busiest: {0}, {1:0.0} Mbps down and {2:0.0} Mbps up.": {
+  "es": "Más activo: {0}, {1:0.0} Mbps de bajada y {2:0.0} Mbps de subida.",
+  "ru": "Самое активное: {0}, {1:0.0} Мбит/с загрузка и {2:0.0} Мбит/с отдача.",
+  "zh-Hans": "最繁忙：{0}，下载 {1:0.0} Mbps，上传 {2:0.0} Mbps。",
+  "it": "Il più attivo: {0}, {1:0.0} Mbps in download e {2:0.0} Mbps in upload."
+ },
+ "What works on this line": {
+  "es": "Qué funciona en esta línea",
+  "ru": "Что работает на этой линии",
+  "zh-Hans": "这条线路能做什么",
+  "it": "Cosa funziona su questa linea"
+ },
+ "How this is judged": {
+  "es": "Cómo se valora",
+  "ru": "Как это оценивается",
+  "zh-Hans": "判断方式",
+  "it": "Come viene giudicato"
+ },
+ "Each activity is checked against published limits on the slowest 5 % of round trips (p95), jitter and loss, once on a quiet line and once while the line is full. Browsing: p95 up to 300 ms, loss up to 2 %. Voice calls: p95 up to 150 ms (ITU-T G.114), jitter up to 30 ms, loss up to 1 %. Video calls: the same plus 4 Mbps each way. 4K streaming: loss up to 2 % and 15 Mbps down. Gaming: the playability verdict for a 64 Hz shooter. ~ means playable but past the comfortable limit; — means not measured.": {
+  "es": "Cada actividad se compara con límites publicados sobre el 5 % más lento de los viajes de ida y vuelta (p95), el jitter y la pérdida, una vez con la línea tranquila y otra con la línea llena. Navegación: p95 hasta 300 ms, pérdida hasta 2 %. Llamadas de voz: p95 hasta 150 ms (ITU-T G.114), jitter hasta 30 ms, pérdida hasta 1 %. Videollamadas: lo mismo más 4 Mbps en cada sentido. Streaming 4K: pérdida hasta 2 % y 15 Mbps de bajada. Juegos: el veredicto de jugabilidad para un shooter de 64 Hz. ~ significa jugable pero por encima del límite cómodo; — significa no medido.",
+  "ru": "Каждое занятие сравнивается с опубликованными пределами для самых медленных 5 % задержек (p95), джиттера и потерь — один раз на свободной линии и один раз на загруженной. Веб-сёрфинг: p95 до 300 мс, потери до 2 %. Голосовые звонки: p95 до 150 мс (ITU-T G.114), джиттер до 30 мс, потери до 1 %. Видеозвонки: то же плюс 4 Мбит/с в каждую сторону. 4K-стриминг: потери до 2 % и 15 Мбит/с на загрузку. Игры: оценка играбельности для шутера 64 Гц. ~ — играбельно, но за пределом комфорта; — — не измерено.",
+  "zh-Hans": "每项活动都按已公布的限值检查最慢 5% 往返时间 (p95)、抖动和丢包，分别在线路空闲和线路满载时各检查一次。浏览：p95 不超过 300 ms，丢包不超过 2%。语音通话：p95 不超过 150 ms (ITU-T G.114)，抖动不超过 30 ms，丢包不超过 1%。视频通话：同上，另需双向各 4 Mbps。4K 流媒体：丢包不超过 2%，下载 15 Mbps。游戏：64 Hz 射击游戏的可玩性结论。~ 表示可玩但超出舒适限值；— 表示未测量。",
+  "it": "Ogni attività è confrontata con limiti pubblicati sul 5 % più lento dei round trip (p95), sul jitter e sulla perdita, una volta con la linea libera e una con la linea piena. Navigazione: p95 fino a 300 ms, perdita fino al 2 %. Chiamate vocali: p95 fino a 150 ms (ITU-T G.114), jitter fino a 30 ms, perdita fino all'1 %. Videochiamate: gli stessi più 4 Mbps in ogni direzione. Streaming 4K: perdita fino al 2 % e 15 Mbps in download. Gioco: il giudizio di giocabilità per uno sparatutto a 64 Hz. ~ significa giocabile ma oltre il limite comodo; — significa non misurato."
+ },
+ "Activity": {
+  "es": "Actividad",
+  "ru": "Занятие",
+  "zh-Hans": "活动",
+  "it": "Attività"
+ },
+ "Quiet line": {
+  "es": "Línea tranquila",
+  "ru": "Свободная линия",
+  "zh-Hans": "线路空闲",
+  "it": "Linea libera"
+ },
+ "Line in use": {
+  "es": "Línea en uso",
+  "ru": "Линия занята",
+  "zh-Hans": "线路使用中",
+  "it": "Linea in uso"
+ },
+ "Run a measurement or import a result to fill this in.": {
+  "es": "Haz una medición o importa un resultado para rellenar esto.",
+  "ru": "Выполните измерение или импортируйте результат, чтобы заполнить таблицу.",
+  "zh-Hans": "运行一次测量或导入结果即可填写此表。",
+  "it": "Esegui una misura o importa un risultato per compilare questa tabella."
+ },
+ "1. Measure now, then save the result as the baseline.": {
+  "es": "1. Mide ahora y guarda el resultado como referencia.",
+  "ru": "1. Выполните измерение и сохраните результат как базовый.",
+  "zh-Hans": "1. 现在测量，然后将结果保存为基线。",
+  "it": "1. Misura ora, poi salva il risultato come riferimento."
+ },
+ "2. In your router, turn on Smart Queue Management (often called SQM, QoS or Smart Queue) and set it a little below the speeds measured here.": {
+  "es": "2. En tu router, activa Smart Queue Management (a menudo llamado SQM, QoS o Smart Queue) y ajústalo un poco por debajo de las velocidades medidas aquí.",
+  "ru": "2. Включите в роутере Smart Queue Management (часто называется SQM, QoS или Smart Queue) и задайте скорость чуть ниже измеренной здесь.",
+  "zh-Hans": "2. 在路由器中开启智能队列管理（常称为 SQM、QoS 或 Smart Queue），并将其设为略低于此处测得的速度。",
+  "it": "2. Nel router attiva lo Smart Queue Management (spesso chiamato SQM, QoS o Smart Queue) e impostalo un po' sotto le velocità misurate qui."
+ },
+ "3. Repeat and compare on the same network and with the same traffic.": {
+  "es": "3. Repite y compara en la misma red y con el mismo tráfico.",
+  "ru": "3. Повторите и сравните в той же сети и при том же трафике.",
+  "zh-Hans": "3. 在同一网络、同样流量下重复测量并比较。",
+  "it": "3. Ripeti e confronta sulla stessa rete e con lo stesso traffico."
+ },
+ "Details: test with a friend (optional)": {
+  "es": "Detalles: prueba con un amigo (opcional)",
+  "ru": "Подробности: проверка с другом (необязательно)",
+  "zh-Hans": "详情：与朋友一起测试（可选）",
+  "it": "Dettagli: prova con un amico (facoltativa)"
+ },
+ "Test with a friend": {
+  "es": "Prueba con un amigo",
+  "ru": "Проверка с другом",
+  "zh-Hans": "与朋友一起测试",
+  "it": "Prova con un amico"
+ },
+ "Nothing yet: refresh to read your Wi-Fi connection.": {
+  "es": "Nada todavía: actualiza para leer tu conexión Wi-Fi.",
+  "ru": "Пока ничего: обновите, чтобы прочитать подключение Wi-Fi.",
+  "zh-Hans": "暂无内容：刷新以读取 Wi-Fi 连接。",
+  "it": "Ancora niente: aggiorna per leggere la connessione Wi-Fi."
+ },
+ "Good for gaming": {
+  "es": "Buena para jugar",
+  "ru": "Подходит для игр",
+  "zh-Hans": "适合游戏",
+  "it": "Buona per giocare"
+ },
+ "Could cause spikes": {
+  "es": "Puede causar picos",
+  "ru": "Может вызывать скачки",
+  "zh-Hans": "可能导致延迟尖峰",
+  "it": "Può causare picchi"
+ },
+ "Likely causing problems": {
+  "es": "Probablemente causa problemas",
+  "ru": "Вероятно, вызывает проблемы",
+  "zh-Hans": "很可能造成问题",
+  "it": "Probabilmente causa problemi"
+ },
+ "Not enough data": {
+  "es": "Datos insuficientes",
+  "ru": "Недостаточно данных",
+  "zh-Hans": "数据不足",
+  "it": "Dati insufficienti"
+ },
+ "Nothing to change: signal, channel and band look fine for gaming.": {
+  "es": "Nada que cambiar: señal, canal y banda están bien para jugar.",
+  "ru": "Ничего менять не нужно: сигнал, канал и диапазон подходят для игр.",
+  "zh-Hans": "无需更改：信号、信道和频段都适合游戏。",
+  "it": "Niente da cambiare: segnale, canale e banda vanno bene per giocare."
+ },
+ "Browsing": {
+  "es": "Navegación",
+  "ru": "Веб-сёрфинг",
+  "zh-Hans": "浏览",
+  "it": "Navigazione"
+ },
+ "Voice calls": {
+  "es": "Llamadas de voz",
+  "ru": "Голосовые звонки",
+  "zh-Hans": "语音通话",
+  "it": "Chiamate vocali"
+ },
+ "Video calls": {
+  "es": "Videollamadas",
+  "ru": "Видеозвонки",
+  "zh-Hans": "视频通话",
+  "it": "Videochiamate"
+ },
+ "4K streaming": {
+  "es": "Streaming 4K",
+  "ru": "4K-стриминг",
+  "zh-Hans": "4K 流媒体",
+  "it": "Streaming 4K"
+ },
+ "Gaming": {
+  "es": "Juegos",
+  "ru": "Игры",
+  "zh-Hans": "游戏",
+  "it": "Gioco"
+ },
+ "Deletes settings, history, game sessions, device names, region filter rules, logs, the change audit, downloaded updates and temporary files, then closes SockTuner. Files you saved elsewhere are kept.": {
+  "es": "Elimina ajustes, historial, sesiones de juego, nombres de dispositivos, reglas del filtro de región, registros, la auditoría de cambios, actualizaciones descargadas y archivos temporales, y cierra SockTuner. Se conservan los archivos que guardaste en otro lugar.",
+  "ru": "Удаляет настройки, историю, игровые сеансы, имена устройств, правила фильтра регионов, журналы, аудит изменений, загруженные обновления и временные файлы, затем закрывает SockTuner. Файлы, сохранённые в других местах, остаются.",
+  "zh-Hans": "删除设置、历史、游戏会话、设备名称、地区过滤规则、日志、更改审计、已下载的更新和临时文件，然后关闭 SockTuner。你保存到其他位置的文件会保留。",
+  "it": "Elimina impostazioni, storico, sessioni di gioco, nomi dei dispositivi, regole del filtro regione, log, registro delle modifiche, aggiornamenti scaricati e file temporanei, poi chiude SockTuner. I file salvati altrove restano."
  }
 }

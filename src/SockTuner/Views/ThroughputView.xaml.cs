@@ -161,6 +161,7 @@ public partial class ThroughputView : UserControl
             }
 
             ShowLoadedLatency(result, utilization, _lastSqmRun is not null);
+            ShowActivityMatrix(LastDownload, LastUpload);
             ShowSqmGuidance(result);
             if (baseline is not null) ShowSqmComparison(baseline, repeated);
             SetStatus(Loc.T("Measurement complete."));
@@ -390,9 +391,17 @@ public partial class ThroughputView : UserControl
         lines.AddRange(report.Notes.Select(note => $"• {note}"));
         ImportedBufferbloatText.Text = string.Join(Environment.NewLine, lines);
         BufferbloatGradeText.Text = derived;
+        ShowActivityMatrix(report.Download, report.Upload);
         BufferbloatSummaryText.Text =
             Loc.F($"Imported from {report.SourceDisplay}. Latency increase under load is graded on the Waveform scale; "
             + $"it describes queue growth in front of the slowest link, not link speed.");
+    }
+
+    private void ShowActivityMatrix(LoadedLatencyResult? download, LoadedLatencyResult? upload)
+    {
+        var rows = ActivityMatrix.Assess(download, upload).Select(row => row with { Activity = Loc.T(row.Activity) }).ToList();
+        ActivityMatrixGrid.ItemsSource = rows;
+        ActivityMatrixEmptyText.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void RecommendFromImport_Click(object sender, RoutedEventArgs e) =>

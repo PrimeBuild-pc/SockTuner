@@ -6,6 +6,8 @@ using SockTuner.Services;
 using SockTuner.Services.Collection;
 using SockTuner.Services.Diagnosis;
 
+using SockTuner.Views.Controls;
+
 namespace SockTuner.Views;
 
 public partial class WifiDiagnosticsView : UserControl
@@ -214,6 +216,22 @@ public partial class WifiDiagnosticsView : UserControl
             && report.Findings.Count == 0
             ? Visibility.Visible
             : Visibility.Collapsed;
+
+        (WifiVerdictRing.Verdict, WifiVerdictRing.Title) = report.Verdict switch
+        {
+            WifiDiagnosticVerdict.Healthy => (VerdictLevel.Good, Loc.T("Good for gaming")),
+            WifiDiagnosticVerdict.AtRisk => (VerdictLevel.Borderline, Loc.T("Could cause spikes")),
+            WifiDiagnosticVerdict.Degraded => (VerdictLevel.Unplayable, Loc.T("Likely causing problems")),
+            _ => (VerdictLevel.Unknown, Loc.T("Not enough data"))
+        };
+        WifiVerdictRing.Text = report.Radio?.ConnectedBss is { } connected
+            ? $"{connected.BandDisplay} · {report.Radio.SignalDisplay}"
+            : Loc.T("No active Wi-Fi connection.");
+        WifiAdviceText.Text = report.Findings.FirstOrDefault()?.Action is { Length: > 0 } action
+            ? action
+            : report.Verdict == WifiDiagnosticVerdict.Healthy
+                ? Loc.T("Nothing to change: signal, channel and band look fine for gaming.")
+                : report.Summary;
 
         VerdictText.Foreground = report.Verdict switch
         {

@@ -47,13 +47,19 @@ public enum HostActionKind
     /// Delete every Windows Firewall rule in SockTuner's region filter group: the full removal's
     /// clean-up, run before the change audit is deleted. Touches no rule outside that group.
     /// </summary>
-    RemoveRegionFilterRules
+    RemoveRegionFilterRules,
+
+    /// <summary>
+    /// Total bytes each process sent and received for <see cref="HostActionRequest.DurationSeconds"/>
+    /// seconds, from the kernel network trace: per-app bandwidth. Changes nothing.
+    /// </summary>
+    CaptureAppTraffic
 }
 
 public sealed record HostActionRequest(Guid RequestId, HostActionKind Kind, int DurationSeconds = 0, string? Target = null);
 public sealed record HostActionResponse(Guid RequestId, bool Success, string? Error,
     IReadOnlyList<DpcIsrDriverSample> Drivers, DpcIsrCaptureResult? Capture = null,
-    IReadOnlyList<Diagnosis.UdpFlowSample>? Flows = null);
+    IReadOnlyList<Diagnosis.UdpFlowSample>? Flows = null, IReadOnlyList<AppTrafficSample>? Apps = null);
 
 /// <summary>
 /// Launches the same signed executable to run one <see cref="HostActionKind"/> and exchanges a
@@ -171,6 +177,10 @@ internal static class HostActionHost
             if (request.Kind == HostActionKind.CaptureGameFlows)
             {
                 response = await CaptureGameFlowsAsync(request, cancellationToken);
+            }
+            else if (request.Kind == HostActionKind.CaptureAppTraffic)
+            {
+                response = await CaptureAppTrafficAsync(request, cancellationToken);
             }
             else
             {
@@ -296,6 +306,22 @@ internal static class HostActionHost
 
         var (flows, error) = await captureTask;
         return new(request.RequestId, error is null, error, [], null, flows);
+    }
+
+    private static async Task<HostActionResponse> CaptureAppTrafficAsync(HostActionRequest request, CancellationToken cancellationToken)
+    {
+        if (request.DurationSeconds is <= 0 or > 60)
+            throw new InvalidDataException("A network use capture lasts between 1 and 60 seconds.");
+
+        var duration = TimeSpan.FromSeconds(request.DurationSeconds);
+        var captureTask = Task.Run(() => EtwUdpFlowCapture.CaptureByProcess(duration, cancellationToken), cancellationToken);
+        var winner = await Task.WhenAny(captureTask, Task.Delay(duration + TimeSpan.FromSeconds(30), cancellationToken));
+        if (!ReferenceEquals(winner, captureTask))
+            return new(request.RequestId, false, "The network trace did not respond in time — another tool may already be "
+                + "using the system's kernel trace session.", []);
+
+        var (apps, error) = await captureTask;
+        return new(request.RequestId, error is null, error, [], null, null, apps);
     }
 
     private static async Task<(int ExitCode, string Output)> RunPnputilAsync(string[] arguments, CancellationToken cancellationToken)

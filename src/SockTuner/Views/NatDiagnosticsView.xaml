@@ -39,7 +39,29 @@
             </Border>
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
-                    <TextBlock Text="Test with a friend (optional)" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ResultText" Text="No UDP test yet." TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"
+                               AutomationProperties.LiveSetting="Polite"/>
+                    <DataGrid x:Name="EvidenceGrid" AutoGenerateColumns="False" Style="{StaticResource ResultGrid}" Margin="0,12,0,0"
+                              RowHeight="NaN" MinRowHeight="40" AutomationProperties.Name="NAT observations and limits">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Observation" Binding="{Binding Observation}" Width="*" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="1.4*" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="What this means" Binding="{Binding Meaning}" Width="2.5*" ElementStyle="{StaticResource WrapCellText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Expander Header="What this result does not tell you" Margin="0,12,0,0" AutomationProperties.Name="Limits of this result">
+                        <StackPanel Margin="0,4,0,0">
+                    <TextBlock Text="This is SockTuner's socket, not the game's executable. Windows application rules, VPN routing, other devices and game protocols may differ. Port lists do not prove which local ports the game uses. Only the selected UDP port is tested; TCP and IPv6 are not measured."
+                               TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    <TextBlock Text="An alternate-port reply is not proof of Full Cone NAT: other source IPs are not tested. Timeouts are not proof of a closed port. This test does not measure ping or certify an Open / Moderate / Strict game NAT label."
+                               TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <Expander Header="Details: test with a friend (optional)" AutomationProperties.Name="Test with a friend">
+                <StackPanel Margin="0,8,0,0">
                     <TextBlock Text="Needs a friend running SockTuner. It shows what a game's own NAT check sees."
                                TextWrapping="Wrap" Margin="0,8,0,12"/>
                     <WrapPanel>
@@ -68,28 +90,7 @@
                         </StackPanel>
                     </Expander>
                 </StackPanel>
-            </Border>
-            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
-                <StackPanel>
-                    <TextBlock x:Name="ResultText" Text="No UDP test yet." TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"
-                               AutomationProperties.LiveSetting="Polite"/>
-                    <DataGrid x:Name="EvidenceGrid" AutoGenerateColumns="False" Style="{StaticResource ResultGrid}" Margin="0,12,0,0"
-                              RowHeight="NaN" MinRowHeight="40" AutomationProperties.Name="NAT observations and limits">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Observation" Binding="{Binding Observation}" Width="*" ElementStyle="{StaticResource WrapCellText}"/>
-                            <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="1.4*" ElementStyle="{StaticResource WrapCellText}"/>
-                            <DataGridTextColumn Header="What this means" Binding="{Binding Meaning}" Width="2.5*" ElementStyle="{StaticResource WrapCellText}"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                    <Expander Header="What this result does not tell you" Margin="0,12,0,0" AutomationProperties.Name="Limits of this result">
-                        <StackPanel Margin="0,4,0,0">
-                    <TextBlock Text="This is SockTuner's socket, not the game's executable. Windows application rules, VPN routing, other devices and game protocols may differ. Port lists do not prove which local ports the game uses. Only the selected UDP port is tested; TCP and IPv6 are not measured."
-                               TextWrapping="Wrap" Margin="0,12,0,0"/>
-                    <TextBlock Text="An alternate-port reply is not proof of Full Cone NAT: other source IPs are not tested. Timeouts are not proof of a closed port. This test does not measure ping or certify an Open / Moderate / Strict game NAT label."
-                               TextWrapping="Wrap" Margin="0,8,0,0"/>
-                        </StackPanel>
-                    </Expander>
-                </StackPanel>
+                </Expander>
             </Border>
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
