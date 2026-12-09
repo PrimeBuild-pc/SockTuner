@@ -36,16 +36,19 @@ public partial class DevicesView : UserControl
         : device.IsGateway ? Loc.T("Router")
         : device.HostName ?? Loc.T("Unnamed device");
 
-    private async void ScanDevices_Click(object sender, RoutedEventArgs e)
+    private async void ScanDevices_Click(object sender, RoutedEventArgs e) => await ScanAsync(CancellationToken.None);
+
+    /// <summary>Finds the devices and draws the map; true when the scan finished. Home's single check awaits it.</summary>
+    public async Task<bool> ScanAsync(CancellationToken cancellationToken)
     {
-        if (_busy) return;
+        if (_busy) return false;
         _busy = true;
         ScanDevicesButton.IsEnabled = AppTrafficButton.IsEnabled = false;
         DevicesStatusText.Text = Loc.T("Looking for devices…");
         try
         {
             var progress = new Progress<int>(done => DevicesStatusText.Text = Loc.F($"Looking for devices… {done} of 254 addresses"));
-            var devices = await LocalNetworkScanner.ScanAsync(progress, CancellationToken.None);
+            var devices = await LocalNetworkScanner.ScanAsync(progress, cancellationToken);
             var names = DeviceNameStore.Load();
             var rows = devices.Select(device => new DeviceRow(device, DisplayName(device, names))).ToList();
             DevicesGrid.ItemsSource = rows;
@@ -54,6 +57,12 @@ public partial class DevicesView : UserControl
                 ? Loc.T("No local network with a router was found.")
                 : Loc.F($"{devices.Count} devices answered. Devices that sleep or ignore ARP may be missing.");
             StatusChanged?.Invoke(this, $"Device scan: {devices.Count} devices");
+            LastCheckedText.Text = Loc.F($"Last checked at {DateTime.Now:HH:mm}.");
+            return true;
+        }
+        catch (OperationCanceledException)
+        {
+            DevicesStatusText.Text = Loc.T("The device scan was cancelled.");
         }
         catch (Exception exception) when (exception is IOException or InvalidDataException or InvalidOperationException
             or System.Net.Sockets.SocketException)
@@ -65,6 +74,8 @@ public partial class DevicesView : UserControl
             _busy = false;
             ScanDevicesButton.IsEnabled = AppTrafficButton.IsEnabled = true;
         }
+
+        return false;
     }
 
     private void ShowMap(IEnumerable<DeviceRow> rows)

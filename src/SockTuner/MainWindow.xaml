@@ -104,11 +104,26 @@
                                     <WrapPanel Margin="0,18,0,0">
                                         <Button x:Name="QuickCheckButton" Content="Check my connection" ContentTemplate="{StaticResource IconContent}"
                                                 Tag="&#xE768;" Click="QuickCheck_Click" Style="{StaticResource PrimaryButton}" MinHeight="44" Padding="20,6" Margin="0,0,8,0"/>
-                                        <Button Content="Cancel" Click="CancelDiagnostic_Click" IsEnabled="{Binding IsEnabled, ElementName=CancelDiagnosticButton}" MinHeight="44" Margin="0,0,8,0"/>
+                                        <Button x:Name="FullCheckCancelButton" Content="Cancel" Click="FullCheckCancel_Click" IsEnabled="False" MinHeight="44" Margin="0,0,8,0"/>
                                         <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="What the check does"
-                                                        ToolTip="The diagnosis sends a bounded set of small ICMP probes and a TCP connection to a public reference. It reads system and driver information. Bandwidth tests and privileged captures are separate optional steps. You do not need to identify the problem first."/>
+                                                        ToolTip="One check after another: small ICMP probes and a TCP connection to a public reference, the route and DNS, a DNS resolver benchmark, an ARP sweep of your local network, the Wi-Fi radio when you are on Wi-Fi, and, if ticked, a download and upload to speed.cloudflare.com while ping is measured. Measurements that need administrator rights stay separate."/>
                                         <views:BusySpinner x:Name="QuickCheckSpinner" Width="32" Height="32" Visibility="Collapsed" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                     </WrapPanel>
+                                    <CheckBox x:Name="FullCheckSpeedCheckBox" Content="Include a speed test" IsChecked="True" Margin="0,10,0,0"
+                                              ToolTip="Downloads and uploads for about a minute to grade bufferbloat and measure speed"/>
+                                    <ItemsControl x:Name="FullCheckStepsList" Visibility="Collapsed" Margin="0,10,0,0" Focusable="False"
+                                                  AutomationProperties.Name="Check progress">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" Margin="0,2" AutomationProperties.Name="{Binding Name}">
+                                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Width="22" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Title}" Width="220" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding State}" Width="90" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
                                     <TextBlock x:Name="QuickCheckStatusText" Text="Test your connection." TextWrapping="Wrap" Margin="0,8,0,0"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
                                     <Border Background="{DynamicResource SubtleFillColorSecondaryBrush}" CornerRadius="6" Padding="14,10" Margin="0,16,0,0">
@@ -573,6 +588,7 @@
                                 <Button x:Name="CancelDiagnosticButton" Content="Cancel" ContentTemplate="{StaticResource IconContent}" Tag="&#xE711;" Click="CancelDiagnostic_Click"
                                         VerticalAlignment="Bottom" Margin="0,0,0,12" IsEnabled="False"/>
                                                             </WrapPanel>
+                                <TextBlock x:Name="DiagnosisLastCheckedText" Style="{StaticResource LocalStatusText}" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8"/>
                                 <Expander Header="Advanced options" AutomationProperties.Name="Advanced diagnostic options">
                                     <WrapPanel Margin="0,8,0,0">
                                 <StackPanel Width="140" Margin="0,0,12,12">

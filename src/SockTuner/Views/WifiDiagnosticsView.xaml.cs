@@ -93,6 +93,7 @@ public partial class WifiDiagnosticsView : UserControl
             ObservationUpdated?.Invoke(this, []);
             ShowAvailability(_inventory);
             RebuildReport();
+            LastCheckedText.Text = Loc.F($"Last checked at {DateTime.Now:HH:mm}.");
             var selected = InterfaceComboBox.SelectedItem as WifiRadioInfo;
             SetStatus(_inventory.Radios.Count == 0
                 ? _inventory.Error ?? Loc.T("No Wi-Fi radio was found.")

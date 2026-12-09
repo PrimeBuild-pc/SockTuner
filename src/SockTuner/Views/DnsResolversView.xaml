@@ -36,6 +36,7 @@
                 <StackPanel>
                     <TextBlock Text="Verdict" FontSize="18" FontWeight="SemiBold"/>
                     <TextBlock x:Name="DnsVerdictText" Text="No benchmark yet." Margin="0,6,0,0" TextWrapping="Wrap" FontSize="15"/>
+                    <TextBlock x:Name="LastCheckedText" Style="{StaticResource LocalStatusText}" AutomationProperties.LiveSetting="Polite" Margin="0,4,0,0"/>
                 </StackPanel>
             </Border>
 

@@ -15,6 +15,7 @@
                         <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Height="76" Margin="0,6,0,0">
                             <TextBlock x:Name="BufferbloatGradeText" Text="Not measured" FontSize="56" FontWeight="Bold"/>
                         </Viewbox>
+                        <TextBlock x:Name="LastCheckedText" Style="{StaticResource LocalStatusText}" AutomationProperties.LiveSetting="Polite" Margin="0,2,0,0"/>
                         <TextBlock x:Name="BufferbloatSummaryText" Text="Latency increase under load is graded on the Waveform scale. It describes queue growth in front of the slowest link, not link speed."
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
                     </StackPanel>

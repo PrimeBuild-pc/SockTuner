@@ -59,25 +59,29 @@ public partial class DnsResolversView : UserControl
     }
 
     /// <summary>The view's own benchmark, for the Optimize card that offers the same flow.</summary>
-    public void RunBenchmark() => RunDnsBenchmark_Click(this, new RoutedEventArgs());
+    public void RunBenchmark() => _ = RunBenchmarkAsync();
 
     public void ApplyFastest() => ApplyBestDns_Click(this, new RoutedEventArgs());
 
     public void RestoreAutomatic() => RevertDns_Click(this, new RoutedEventArgs());
 
-    private async void RunDnsBenchmark_Click(object sender, RoutedEventArgs e)
+    private async void RunDnsBenchmark_Click(object sender, RoutedEventArgs e) => await RunBenchmarkAsync();
+
+    /// <summary>Runs the benchmark; true when every resolver was measured. Home's single check awaits it.</summary>
+    public async Task<bool> RunBenchmarkAsync()
     {
+        if (!RunDnsBenchmarkButton.IsEnabled) return false;
         if (!int.TryParse(DnsRoundsText.Text.Trim(), out var rounds) || rounds is < 1 or > 10)
         {
             SetStatus(Loc.T("Queries per name must be between 1 and 10."));
-            return;
+            return false;
         }
 
         var candidates = BuildResolverCandidates();
         if (candidates.Count == 0)
         {
             SetStatus(Loc.T("No resolver to measure."));
-            return;
+            return false;
         }
 
         _dnsBenchmarkCancellation?.Dispose();
@@ -87,6 +91,7 @@ public partial class DnsResolversView : UserControl
         CancelDnsBenchmarkButton.IsEnabled = true;
         DnsVerdictText.Text = Loc.T("Measuring\u2026");
         DnsResolverGrid.ItemsSource = null;
+        _lastDnsReport = null;
         SetStatus(Loc.F($"Benchmarking {candidates.Count} resolver(s)\u2026"));
         AppLog.Write("dns.benchmark_started", $"Resolvers={candidates.Count}; Rounds={rounds}.");
 
@@ -105,6 +110,7 @@ public partial class DnsResolversView : UserControl
                 .ToArray();
             DnsVerdictText.Text = report.Verdict;
             _lastDnsReport = report;
+            LastCheckedText.Text = Loc.F($"Last checked at {DateTime.Now:HH:mm}.");
             ApplyBestDnsButton.IsEnabled = WorthApplying(report);
             SetStatus(Loc.T("Resolver benchmark complete."));
             AppLog.Write("dns.benchmark_completed", report.Verdict);
@@ -133,6 +139,8 @@ public partial class DnsResolversView : UserControl
             RunDnsBenchmarkButton.IsEnabled = true;
             CancelDnsBenchmarkButton.IsEnabled = false;
         }
+
+        return _lastDnsReport is not null;
     }
 
     /// <summary>
