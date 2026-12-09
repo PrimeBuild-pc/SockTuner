@@ -237,6 +237,13 @@ public static class UiTranslator
                 Walk(dependency);
     }
 
+    /// <summary>Translates a control's own text property in place, unless it is bound: that shows data, not UI text.</summary>
+    public static void Local(DependencyObject node, DependencyProperty property)
+    {
+        if (!HasBinding(node, property) && node.GetValue(property) is string { Length: > 0 } text)
+            node.SetValue(property, Loc.T(text));
+    }
+
     /// <summary>A bound TextBlock shows data, not UI text, and overwriting it would clear the binding.</summary>
     private static bool HasBinding(DependencyObject node, DependencyProperty property) =>
         System.Windows.Data.BindingOperations.GetBindingBase(node, property) is not null;

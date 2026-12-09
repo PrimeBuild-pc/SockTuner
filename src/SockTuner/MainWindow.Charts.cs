@@ -21,6 +21,8 @@ public partial class MainWindow
 {
     private void ShowDashboardLatency(ProbeStatistics statistics, bool live)
     {
+        var selected = DiagnosticGameComboBox.SelectedItem as GameProfile ?? _gameProfiles[0];
+        ShowHomeMetrics(statistics, live ? selected : (_lastReport ?? History.Latest?.Report)?.Game ?? selected);
         var values = statistics.Samples.Select(sample => sample.RoundTripTimeMs).ToArray();
         DrawChart(DashboardLatencyCanvas, values, (Brush)FindResource("AccentFillColorDefaultBrush"));
         AddLossMarkers(DashboardLatencyCanvas, values);

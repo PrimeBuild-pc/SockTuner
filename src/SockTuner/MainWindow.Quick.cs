@@ -18,7 +18,7 @@ public partial class MainWindow
     {
         QuickCheckStatusText.Text = _lastCheckAt is not { } at ? Loc.T("Test your connection.")
             : DiagnosticTargetText.Text.Trim() == "1.1.1.1"
-                ? Loc.F($"Checked at {at:HH:mm} against a public server. Enter your game's server in Gaming diagnostics for a precise check.")
+                ? Loc.F($"Checked at {at:HH:mm} against a public server. Enter your game's server in Games for a precise check.")
                 : Loc.F($"Checked at {at:HH:mm}.");
         QuickPlayStatusText.Text = _lastReport is null ? Loc.T("Not checked yet.") : Loc.T("Repeat after a change to check its effect.");
     }

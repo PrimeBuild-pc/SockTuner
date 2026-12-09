@@ -198,13 +198,21 @@ public partial class TuningPlanView : UserControl
     /// Fills the plan below from a preset for the selected adapter, then runs the dry run. Nothing is written:
     /// the same preview, typed confirmation and consent still stand between this and Apply.
     /// </summary>
-    private async void LoadUseCase_Click(object sender, RoutedEventArgs e)
+    private async void LoadUseCase_Click(object sender, RoutedEventArgs e) => await LoadUseCaseAsync();
+
+    /// <summary>
+    /// The same as Load preset, for a preset card elsewhere: selects <paramref name="profileId"/> when given.
+    /// True when a dry-run plan is ready for <see cref="ApplyAsync"/>; the outcome is in the status either way.
+    /// </summary>
+    public async Task<bool> LoadUseCaseAsync(string? profileId = null)
     {
+        if (profileId is not null)
+            UseCaseComboBox.SelectedItem = UseCaseProfiles.All.FirstOrDefault(item => item.Id == profileId);
         if (UseCaseComboBox.SelectedItem is not UseCaseProfile profile
             || AdapterComboBox.SelectedItem is not AdapterInfo adapter || !Guid.TryParse(adapter.Id, out var adapterId))
         {
             SetStatus(Loc.T("Select an adapter first."));
-            return;
+            return false;
         }
 
         LoadUseCaseButton.IsEnabled = false;
@@ -217,13 +225,14 @@ public partial class TuningPlanView : UserControl
             if (!action.AppliesLocally)
             {
                 SetStatus(Loc.T("Nothing to change: this adapter already matches the preset."));
-                return;
+                return false;
             }
 
             var accepted = Propose(action.Changes);
             SetStatus(Loc.F($"{accepted} change(s) from {profile.LocalizedDisplayName} are in the plan. Review the preview, then press Apply.")
                 + (SelectedAdapterIsUnverified ? " " + Loc.T("Generic preset: this adapter is not verified.") : string.Empty));
             await PreviewAsync();
+            return _preparedPlan is { Changes.Count: > 0 };
         }
         finally { LoadUseCaseButton.IsEnabled = true; }
     }
@@ -460,35 +469,49 @@ public partial class TuningPlanView : UserControl
         }
     }
 
-    private async void Apply_Click(object sender, RoutedEventArgs e)
+    private async void Apply_Click(object sender, RoutedEventArgs e) => await ApplyAsync(ConfirmationText.Text);
+
+    /// <summary>The dry-run plan Apply would write, for a compact preview elsewhere. Null until previewed.</summary>
+    public ChangePlan? PreparedPlan => _preparedPlan;
+
+    /// <summary>The word a high-risk, experimental or remote plan needs typed before it is applied.</summary>
+    public static string ConfirmationKeyword => ConfirmationWord;
+
+    public AdapterInfo? SelectedAdapter => AdapterComboBox.SelectedItem as AdapterInfo;
+
+    /// <summary>
+    /// Applies the previewed plan: the same typed confirmation, consent, experimental warning and
+    /// elevated worker whichever surface asks. True only when the worker reports success.
+    /// </summary>
+    public async Task<bool> ApplyAsync(string confirmation)
     {
         if (_preparedPlan is not { Changes.Count: > 0 } plan)
         {
             InvalidatePlan("Build a preview before applying.");
-            return;
+            return false;
         }
 
         var remoteWarning = RemoteSessionGuard.WarningFor(plan.Changes);
         if ((plan.Changes.Any(change => change.RequiresExplicitConfirmation) || remoteWarning is not null)
-            && !string.Equals(ConfirmationText.Text.Trim(), ConfirmationWord, StringComparison.Ordinal))
+            && !string.Equals(confirmation.Trim(), ConfirmationWord, StringComparison.Ordinal))
         {
             SetStatus(remoteWarning is null
                 ? Loc.F($"This plan contains high-risk or experimental changes; type {ConfirmationWord} to confirm.")
                 : Loc.F($"{remoteWarning} Type {ConfirmationWord} to confirm anyway."));
-            return;
+            return false;
         }
 
-        if (!EnsureWriteConsent()) return;
+        if (!EnsureWriteConsent()) return false;
 
         if (plan.Changes.Any(change => change.Definition.Evidence == EvidenceLevel.Experimental || change.Source == ChangeSource.ExperimentalProfile)
             && MessageBox.Show(Loc.T("This plan includes experimental settings or templates not fully tested on this hardware/driver. Supported values do not guarantee better performance. Record a baseline, repeat the same test after applying, and roll back if worse. Continue?"),
                 Loc.T("Experimental settings"), MessageBoxButton.YesNo, MessageBoxImage.Warning,
-                MessageBoxResult.No) != MessageBoxResult.Yes) return;
+                MessageBoxResult.No) != MessageBoxResult.Yes) return false;
 
         var request = ElevatedChange.Request(WorkerOperationKind.Apply, plan.Changes.Select(change =>
             ElevatedChange.Operation(change.Address.SettingId, change.Address.TargetId, change.Before, change.After, change.Source)));
 
-        await RunWorkerAsync(request, "Apply");
+        return await RunWorkerAsync(request, "Apply");
     }
 
     private async void Rollback_Click(object sender, RoutedEventArgs e)
@@ -588,9 +611,13 @@ public partial class TuningPlanView : UserControl
         SetStatus(status);
     }
 
+    /// <summary>Every plan status line, so a preset card can show the same words as the plan.</summary>
+    public event EventHandler<string>? StatusChanged;
+
     private void SetStatus(string value)
     {
         PlanStatusText.Text = value;
+        StatusChanged?.Invoke(this, value);
         var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.FromElement(PlanStatusText)
             ?? new System.Windows.Automation.Peers.FrameworkElementAutomationPeer(PlanStatusText);
         peer.RaiseAutomationEvent(System.Windows.Automation.Peers.AutomationEvents.LiveRegionChanged);

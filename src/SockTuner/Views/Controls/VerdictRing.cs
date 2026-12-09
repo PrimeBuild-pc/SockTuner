@@ -28,10 +28,13 @@ public sealed class VerdictRing : Control, ITranslatable
 
     public string Text { get => (string)GetValue(TextProperty); set => SetValue(TextProperty, value); }
 
+    protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+        new SummaryAutomationPeer(this, () => $"{Title}. {Text}");
+
     public void Translate()
     {
-        Title = Loc.T(Title);
-        Text = Loc.T(Text);
+        UiTranslator.Local(this, TitleProperty);
+        UiTranslator.Local(this, TextProperty);
     }
 
     /// <summary>

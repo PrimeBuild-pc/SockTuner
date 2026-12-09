@@ -35,9 +35,12 @@ public sealed class MetricTile : Control, ITranslatable
 
     public IReadOnlyList<double?>? Trend { get => (IReadOnlyList<double?>?)GetValue(TrendProperty); set => SetValue(TrendProperty, value); }
 
+    protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+        new SummaryAutomationPeer(this, () => $"{Title}: {Value} {Unit}. {Text}");
+
     public void Translate()
     {
-        Title = Loc.T(Title);
-        Text = Loc.T(Text);
+        UiTranslator.Local(this, TitleProperty);
+        UiTranslator.Local(this, TextProperty);
     }
 }
