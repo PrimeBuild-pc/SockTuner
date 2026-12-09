@@ -70,41 +70,62 @@ public partial class ThroughputView : UserControl
 
     private async void RunThroughput_Click(object sender, RoutedEventArgs e) => await RunThroughputAsync();
 
-    private async Task RunThroughputAsync(SqmRun? baseline = null)
+    /// <summary>Speed and bufferbloat for Home's single check, both directions on a public speed-test host
+    /// unless the user entered a host of their own; true when every run completed.</summary>
+    public async Task<bool> RunFullCheckAsync(string latencyTarget)
     {
-        if (!RunThroughputButton.IsEnabled) return;
+        if (string.IsNullOrWhiteSpace(LoadedLatencyTargetText.Text)) LoadedLatencyTargetText.Text = latencyTarget;
+        if (!string.IsNullOrWhiteSpace(ThroughputEndpointText.Text)) return await RunThroughputAsync();
+        // shortcut: one GET per stream and Cloudflare caps a GET near 100 MB, so 8 streams for 10 s
+        // read at most ~630 Mbps; looping the GET in ThroughputProbe would lift the cap.
+        ThroughputStreamsText.Text = ThroughputProbe.MaximumStreams.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        ThroughputEndpointText.Text = PublicDownloadUrl;
+        ThroughputDirectionComboBox.SelectedItem = TransferDirection.Download;
+        if (!await RunThroughputAsync()) return false;
+        ThroughputEndpointText.Text = PublicUploadUrl;
+        ThroughputDirectionComboBox.SelectedItem = TransferDirection.Upload;
+        return await RunThroughputAsync();
+    }
+
+    internal const string PublicDownloadUrl = "https://speed.cloudflare.com/__down?bytes=99000000";
+    internal const string PublicUploadUrl = "https://speed.cloudflare.com/__up";
+
+    private async Task<bool> RunThroughputAsync(SqmRun? baseline = null)
+    {
+        if (!RunThroughputButton.IsEnabled) return false;
+        var completed = false;
         var endpoint = ThroughputEndpointText.Text.Trim();
         var latencyTarget = LoadedLatencyTargetText.Text.Trim();
         if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(latencyTarget))
         {
             SetStatus(Loc.T("Enter both a throughput endpoint and a latency target."));
-            return;
+            return false;
         }
 
         if (!int.TryParse(ThroughputStreamsText.Text.Trim(), out var streams)
             || streams < 1 || streams > ThroughputProbe.MaximumStreams)
         {
             SetStatus(Loc.F($"Streams must be between 1 and {ThroughputProbe.MaximumStreams}."));
-            return;
+            return false;
         }
 
         if (!int.TryParse(ThroughputSecondsText.Text.Trim(), out var seconds)
             || seconds < 1 || seconds > ThroughputProbe.MaximumDuration.TotalSeconds)
         {
             SetStatus(Loc.F($"Seconds per phase must be between 1 and {ThroughputProbe.MaximumDuration.TotalSeconds:0}."));
-            return;
+            return false;
         }
 
         if (ThroughputDirectionComboBox.SelectedItem is not TransferDirection direction)
         {
             SetStatus(Loc.T("Select a transfer direction."));
-            return;
+            return false;
         }
 
         if (!Uri.TryCreate(endpoint, UriKind.Absolute, out var transferUri) || transferUri.Scheme is not ("http" or "https"))
         {
             SetStatus(Loc.T("Enter an HTTP or HTTPS throughput URL."));
-            return;
+            return false;
         }
 
         _lastSqmRun = null;
@@ -166,6 +187,8 @@ public partial class ThroughputView : UserControl
             ShowSqmGuidance(result);
             if (baseline is not null) ShowSqmComparison(baseline, repeated);
             SetStatus(Loc.T("Measurement complete."));
+            LastCheckedText.Text = Loc.F($"Last checked at {DateTime.Now:HH:mm}.");
+            completed = result.Load.Error is null && result.Load.Bytes > 0;
             AppLog.Write("throughput.completed", result.Summary);
         }
         catch (OperationCanceledException)
@@ -186,6 +209,8 @@ public partial class ThroughputView : UserControl
         {
             SetThroughputBusy(false);
         }
+
+        return completed;
     }
 
     private async void CompareStreams_Click(object sender, RoutedEventArgs e)

@@ -49,6 +49,7 @@
                 </StackPanel>
             </Border>
 
+            <TextBlock x:Name="LastCheckedText" Style="{StaticResource LocalStatusText}" AutomationProperties.LiveSetting="Polite" Margin="4,12,0,0"/>
             <TextBlock x:Name="StatusText" Text="Refresh to inspect Wi-Fi."
                        Style="{StaticResource LocalStatusText}" Margin="4,12,0,0"
                        AutomationProperties.LiveSetting="Polite"/>

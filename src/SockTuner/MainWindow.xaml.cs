@@ -569,6 +569,7 @@ public partial class MainWindow : Window
             StatusText.Text = Loc.F($"Diagnosis completed at {DateTimeOffset.Now:HH:mm:ss}");
             WriteLog("diagnostic.completed", $"Target={report.RequestedTarget}; Duration={report.Duration.TotalSeconds:0.0}s; Findings={report.Findings.Count}.");
             _lastCheckAt = report.StartedAt;
+            DiagnosisLastCheckedText.Text = Loc.F($"Last checked at {DateTime.Now:HH:mm}.");
         }
         catch (OperationCanceledException)
         {
@@ -612,7 +613,7 @@ public partial class MainWindow : Window
         _diagnosticRunning = isBusy;
         SetBusy(isBusy);
         QuickCheckSpinner.Visibility = isBusy ? Visibility.Visible : Visibility.Collapsed;
-        QuickCheckButton.IsEnabled = !isBusy;
+        QuickCheckButton.IsEnabled = !isBusy && _fullCheckCancellation is null;
         QuickPresetButton.IsEnabled = !isBusy;
         TuningPlan.IsEnabled = Recommendations.IsEnabled = DnsResolvers.IsEnabled = Interfaces.IsEnabled
             = InterruptAffinity.IsEnabled = HostDiagnostics.IsEnabled = !isBusy;
@@ -638,6 +639,7 @@ public partial class MainWindow : Window
             = InterruptAffinity.IsEnabled = HostDiagnostics.IsEnabled = !measuring;
         QuickCheckButton.IsEnabled = QuickPresetButton.IsEnabled = QuickRestartButton.IsEnabled
             = RunDiagnosticButton.IsEnabled = !measuring;
+        QuickCheckButton.IsEnabled &= _fullCheckCancellation is null;
         UndoLastChangeButton.IsEnabled = !measuring && TuningPlan.CanUndoLastChange;
         ReRunDiagnosticButton.IsEnabled = !measuring && _baselineBeforeApply is not null;
         UdpQuality.IsEnabled = !_diagnosticRunning && !_throughputRunning;

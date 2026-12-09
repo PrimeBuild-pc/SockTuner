@@ -22,6 +22,7 @@
 
             <TextBlock x:Name="DevicesStatusText" Text="Nothing is scanned until you ask." TextWrapping="Wrap"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="4,12,0,0"/>
+            <TextBlock x:Name="LastCheckedText" Style="{StaticResource LocalStatusText}" AutomationProperties.LiveSetting="Polite" Margin="4,2,0,0"/>
 
             <Border Style="{StaticResource Card}" Margin="0,10,0,0">
                 <controls:NetworkMap x:Name="DeviceMap" AutomationProperties.Name="Network map"/>
