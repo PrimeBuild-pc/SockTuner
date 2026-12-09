@@ -12,6 +12,7 @@ public static class SettingCatalog
     private const string DnsCacheParameters = @"SYSTEM\CurrentControlSet\Services\Dnscache\Parameters";
     // The Group Policy QoS Packet Scheduler node writes here; pacer.sys is the scheduler driver.
     private const string PschedPolicy = @"SOFTWARE\Policies\Microsoft\Windows\Psched";
+    private const string DeliveryOptimizationPolicy = @"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization";
 
     public static IReadOnlyList<SettingDefinition> All { get; } =
     [
@@ -277,7 +278,23 @@ public static class SettingCatalog
             RegistryValueKind.DWord,
             0,
             4294967295,
-            EvidenceNote: "The value name is present in pacer.sys alongside NonBestEffortLimit, so the same driver reads it.")
+            EvidenceNote: "The value name is present in pacer.sys alongside NonBestEffortLimit, so the same driver reads it."),
+        new(
+            "delivery-optimization.background-bandwidth",
+            "Windows Update background download limit (%)",
+            "Background downloads",
+            SettingScope.System,
+            EvidenceLevel.Documented,
+            ChangeRisk.Low,
+            "Service restart",
+            "Caps the share of the available download bandwidth Delivery Optimization (Windows Update, Store) may use for background downloads. This is the Group Policy \"Maximum Background Download Bandwidth (percentage)\" setting.",
+            "Updates download more slowly while the cap is set. Absent, Windows adjusts the background share by itself.",
+            DeliveryOptimizationPolicy,
+            "DOPercentageMaxBackgroundBandwidth",
+            RegistryValueKind.DWord,
+            0,
+            100,
+            EvidenceNote: "Documented in the Policy CSP as DeliveryOptimization/DOPercentageMaxBackgroundBandwidth (0-100, 0 meaning dynamically adjusted); the Delivery Optimization service (dosvc) reads it from this policy key."),
     ];
 
     private static readonly IReadOnlyDictionary<string, SettingDefinition> ById =

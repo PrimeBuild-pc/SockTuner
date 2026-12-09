@@ -80,6 +80,9 @@ public partial class MainWindow
             && GeoFilterStore.Load(closed.Game.Id).TurnOffWhenGameCloses
             && FirewallRuleStore.ExistingRuleNames().Contains(FirewallRuleSpecification.NameFor(closed.Game.Id)))
             _ = TurnOffRegionFilterAsync();
+        // Once, on the tick the capped game closes; a declined prompt leaves "Remove the cap" for a retry.
+        if (_updatesLimit is { } limit && _runningGame is { } ended && ended.Game.Id == limit.GameId && running?.ProcessId != ended.ProcessId)
+            _ = RestoreUpdatesLimitAsync();
 
         _runningGame = running;
         if (running is not null && _gameSession is null && !_gameBusy && SelectedGame?.Id != running.Game.Id)
@@ -252,6 +255,7 @@ public partial class MainWindow
         }
 
         GameStatusText.Text = Loc.F($"Server {_gameServer} · {_gameRegion ?? Loc.T("location unknown")}.");
+        ShowGameExtras(statistics, null);
     }
 
     private static string CountryName(string code)
@@ -352,7 +356,9 @@ public partial class MainWindow
             {
                 var statistics = await NetworkDiagnosticService.ProbeAsync("Game session", server.Address.ToString(), burst, session.Token);
                 samples.AddRange(statistics.Samples);
-                ShowGameMeasurement(game, ProbeStatistics.Calculate("Game session", server.Address.ToString(), samples.TakeLast(120).ToArray()));
+                var recent = ProbeStatistics.Calculate("Game session", server.Address.ToString(), samples.TakeLast(120).ToArray());
+                ShowGameMeasurement(game, recent);
+                ShowGameExtras(recent, statistics);
                 await Task.Delay(TimeSpan.FromSeconds(5), session.Token);
             }
         }
@@ -379,6 +385,10 @@ public partial class MainWindow
     private void ShowGameSessions(IReadOnlyList<GameSession> sessions)
     {
         GameSessionsGrid.ItemsSource = sessions;
+        PingHeatmapChart.Cells = PingHeatmap.Build(sessions);
+        PingHeatmapText.Text = PingHeatmap.Extremes(PingHeatmapChart.Cells) is { } extremes && extremes is ((var worstDay, var worstHour, var worstMs), (var bestDay, var bestHour, var bestMs))
+            ? Loc.F($"Slowest: {PingHeatmap.DayName(worstDay)} around {worstHour:00}:00, {worstMs:0} ms. Fastest: {PingHeatmap.DayName(bestDay)} around {bestHour:00}:00, {bestMs:0} ms.")
+            : Loc.T("Record a few sessions at different times to see a pattern.");
         if (sessions.FirstOrDefault() is not { } last) return;
         LastSessionCard.Text = Loc.F($"{last.GameName} · {last.Started:g} · {last.Duration.TotalMinutes:0} min");
         LastSessionCard.Status = last.AverageMs is { } average
