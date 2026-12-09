@@ -203,6 +203,7 @@ public partial class MainWindow
             _serverMarker = location is null ? null : new(location.Latitude, location.Longitude, _gameRegion!, MapMarkerKind.Server);
         }
 
+        Paths.SetServer(server.Address, _gameRegion);
         GameStatusText.Text = Loc.F($"Server {server} · {_gameRegion ?? Loc.T("location unknown")}. Measuring…")
             + (game.UsesSteamRelay && relay is null ? " " + Loc.T("This is a Valve relay: use “Name the Valve relay” to see its city.") : string.Empty);
         await EnsureMyLocationAsync();

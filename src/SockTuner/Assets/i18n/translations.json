@@ -8740,5 +8740,215 @@
   "ru": "Удаляет настройки, историю, игровые сеансы, имена устройств, правила фильтра регионов, журналы, аудит изменений, загруженные обновления и временные файлы, затем закрывает SockTuner. Файлы, сохранённые в других местах, остаются.",
   "zh-Hans": "删除设置、历史、游戏会话、设备名称、地区过滤规则、日志、更改审计、已下载的更新和临时文件，然后关闭 SockTuner。你保存到其他位置的文件会保留。",
   "it": "Elimina impostazioni, storico, sessioni di gioco, nomi dei dispositivi, regole del filtro regione, log, registro delle modifiche, aggiornamenti scaricati e file temporanei, poi chiude SockTuner. I file salvati altrove restano."
+ },
+ "Routes": {
+  "es": "Rutas",
+  "ru": "Маршруты",
+  "zh-Hans": "路径",
+  "it": "Percorsi"
+ },
+ "Route": {
+  "es": "Ruta",
+  "ru": "Маршрут",
+  "zh-Hans": "路径",
+  "it": "Percorso"
+ },
+ "Direct": {
+  "es": "Directa",
+  "ru": "Напрямую",
+  "zh-Hans": "直连",
+  "it": "Diretta"
+ },
+ "P95": {
+  "es": "P95",
+  "ru": "P95",
+  "zh-Hans": "P95",
+  "it": "P95"
+ },
+ "Loss": {
+  "es": "Pérdida",
+  "ru": "Потери",
+  "zh-Hans": "丢包",
+  "it": "Perdita"
+ },
+ "SERVER": {
+  "es": "SERVIDOR",
+  "ru": "СЕРВЕР",
+  "zh-Hans": "服务器",
+  "it": "SERVER"
+ },
+ "IP address or host name": {
+  "es": "Dirección IP o nombre de host",
+  "ru": "IP-адрес или имя хоста",
+  "zh-Hans": "IP 地址或主机名",
+  "it": "Indirizzo IP o nome host"
+ },
+ "Is another route faster today?": {
+  "es": "¿Hay hoy una ruta más rápida?",
+  "ru": "Есть ли сегодня маршрут быстрее?",
+  "zh-Hans": "今天有更快的路径吗？",
+  "it": "Oggi c'è un percorso più veloce?"
+ },
+ "Finds the connections already on this PC (your normal connection, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) and pings the same server through each, taking turns, 30 times. A route wins only if its median is at least 3 ms lower and it is no worse at the slowest 5 % or on loss. SockTuner never turns a VPN on or off: connect it yourself, then compare.": {
+  "es": "Busca las conexiones que ya hay en este PC (tu conexión normal, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) y hace ping al mismo servidor por cada una, por turnos, 30 veces. Una ruta gana solo si su mediana es al menos 3 ms menor y no es peor en el 5 % más lento ni en pérdida. SockTuner nunca activa ni desactiva una VPN: conéctala tú y luego compara.",
+  "ru": "Находит подключения, уже имеющиеся на этом ПК (обычное подключение, Cloudflare WARP, WireGuard, Tailscale, ZeroTier), и пингует один и тот же сервер через каждое по очереди 30 раз. Маршрут выигрывает, только если его медиана ниже минимум на 3 мс и он не хуже по самым медленным 5 % и по потерям. SockTuner никогда не включает и не выключает VPN: подключите её сами, затем сравните.",
+  "zh-Hans": "查找本机已有的连接（你的常规连接、Cloudflare WARP、WireGuard、Tailscale、ZeroTier），并通过每条连接轮流 ping 同一服务器 30 次。只有中位数至少低 3 ms，且最慢 5% 和丢包都不更差时，路径才胜出。SockTuner 绝不会开启或关闭 VPN：请自行连接后再比较。",
+  "it": "Trova le connessioni già presenti su questo PC (la connessione normale, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) e fa ping allo stesso server attraverso ciascuna, a turno, 30 volte. Un percorso vince solo se la sua mediana è più bassa di almeno 3 ms e non è peggiore sul 5 % più lento né sulla perdita. SockTuner non attiva né disattiva mai una VPN: collegala tu, poi confronta."
+ },
+ "Server to compare": {
+  "es": "Servidor que comparar",
+  "ru": "Сервер для сравнения",
+  "zh-Hans": "要比较的服务器",
+  "it": "Server da confrontare"
+ },
+ "Compare routes": {
+  "es": "Comparar rutas",
+  "ru": "Сравнить маршруты",
+  "zh-Hans": "比较路径",
+  "it": "Confronta i percorsi"
+ },
+ "The game server found in Play is filled in for you.": {
+  "es": "El servidor de juego encontrado en Jugar se rellena por ti.",
+  "ru": "Игровой сервер, найденный в разделе «Игра», подставляется автоматически.",
+  "zh-Hans": "在“游戏”中找到的游戏服务器会自动填入。",
+  "it": "Il server di gioco trovato in Gioca viene inserito per te."
+ },
+ "Not compared yet.": {
+  "es": "Aún sin comparar.",
+  "ru": "Ещё не сравнивалось.",
+  "zh-Hans": "尚未比较。",
+  "it": "Non ancora confrontato."
+ },
+ "Routes compared": {
+  "es": "Rutas comparadas",
+  "ru": "Сравнённые маршруты",
+  "zh-Hans": "已比较的路径",
+  "it": "Percorsi confrontati"
+ },
+ "Want a route of your own?": {
+  "es": "¿Quieres una ruta propia?",
+  "ru": "Нужен собственный маршрут?",
+  "zh-Hans": "想要自己的路径吗？",
+  "it": "Vuoi un percorso tuo?"
+ },
+ "SockTuner does not install or switch any of these. Set one up, connect it, then compare again here.": {
+  "es": "SockTuner no instala ni cambia ninguno de estos. Configura uno, conéctalo y vuelve a comparar aquí.",
+  "ru": "SockTuner ничего из этого не устанавливает и не переключает. Настройте один вариант, подключите его и снова сравните здесь.",
+  "zh-Hans": "SockTuner 不会安装或切换其中任何一项。设置并连接一个后，再回到这里比较。",
+  "it": "SockTuner non installa né attiva nessuno di questi. Configurane uno, collegalo, poi confronta di nuovo qui."
+ },
+ "Cloudflare WARP": {
+  "es": "Cloudflare WARP",
+  "ru": "Cloudflare WARP",
+  "zh-Hans": "Cloudflare WARP",
+  "it": "Cloudflare WARP"
+ },
+ "Free app from Cloudflare. Sometimes takes a shorter route to a game server, sometimes a longer one.": {
+  "es": "Aplicación gratuita de Cloudflare. A veces toma una ruta más corta hacia el servidor de juego, a veces una más larga.",
+  "ru": "Бесплатное приложение Cloudflare. Иногда даёт более короткий маршрут до игрового сервера, иногда более длинный.",
+  "zh-Hans": "Cloudflare 的免费应用。有时到游戏服务器的路径更短，有时更长。",
+  "it": "App gratuita di Cloudflare. A volte prende un percorso più breve verso il server di gioco, a volte uno più lungo."
+ },
+ "Tailscale exit node on a friend's PC": {
+  "es": "Nodo de salida de Tailscale en el PC de un amigo",
+  "ru": "Выходной узел Tailscale на ПК друга",
+  "zh-Hans": "朋友电脑上的 Tailscale 出口节点",
+  "it": "Exit node Tailscale sul PC di un amico"
+ },
+ "Route your traffic out through a friend's connection, for example one closer to the servers.": {
+  "es": "Saca tu tráfico por la conexión de un amigo, por ejemplo una más cercana a los servidores.",
+  "ru": "Направьте трафик через подключение друга, например более близкое к серверам.",
+  "zh-Hans": "让你的流量经由朋友的连接出去，例如离服务器更近的连接。",
+  "it": "Fai uscire il tuo traffico dalla connessione di un amico, per esempio una più vicina ai server."
+ },
+ "Oracle Cloud Always Free": {
+  "es": "Oracle Cloud Always Free",
+  "ru": "Oracle Cloud Always Free",
+  "zh-Hans": "Oracle Cloud Always Free",
+  "it": "Oracle Cloud Always Free"
+ },
+ "A free virtual machine in a data centre near the servers, to run WireGuard on.": {
+  "es": "Una máquina virtual gratuita en un centro de datos cercano a los servidores, para ejecutar WireGuard.",
+  "ru": "Бесплатная виртуальная машина в дата-центре рядом с серверами, чтобы запустить на ней WireGuard.",
+  "zh-Hans": "位于服务器附近数据中心的免费虚拟机，可在上面运行 WireGuard。",
+  "it": "Una macchina virtuale gratuita in un data center vicino ai server, su cui far girare WireGuard."
+ },
+ "WireGuard quick start": {
+  "es": "Inicio rápido de WireGuard",
+  "ru": "Быстрый старт WireGuard",
+  "zh-Hans": "WireGuard 快速入门",
+  "it": "Guida rapida WireGuard"
+ },
+ "The official guide to setting up a WireGuard tunnel.": {
+  "es": "La guía oficial para configurar un túnel WireGuard.",
+  "ru": "Официальное руководство по настройке туннеля WireGuard.",
+  "zh-Hans": "设置 WireGuard 隧道的官方指南。",
+  "it": "La guida ufficiale per configurare un tunnel WireGuard."
+ },
+ "Enter a server address, or find the game server in Play first.": {
+  "es": "Escribe la dirección de un servidor o busca antes el servidor de juego en Jugar.",
+  "ru": "Введите адрес сервера или сначала найдите игровой сервер в разделе «Игра».",
+  "zh-Hans": "输入服务器地址，或先在“游戏”中查找游戏服务器。",
+  "it": "Inserisci l'indirizzo di un server, o trova prima il server di gioco in Gioca."
+ },
+ "Routes can be compared to an IPv4 server only.": {
+  "es": "Las rutas solo se pueden comparar hacia un servidor IPv4.",
+  "ru": "Маршруты можно сравнивать только до IPv4-сервера.",
+  "zh-Hans": "只能比较到 IPv4 服务器的路径。",
+  "it": "I percorsi si possono confrontare solo verso un server IPv4."
+ },
+ "No connection found.": {
+  "es": "No se encontró ninguna conexión.",
+  "ru": "Подключение не найдено.",
+  "zh-Hans": "未找到连接。",
+  "it": "Nessuna connessione trovata."
+ },
+ "Only your normal connection is up: nothing to compare yet.": {
+  "es": "Solo está activa tu conexión normal: aún no hay nada que comparar.",
+  "ru": "Активно только обычное подключение: сравнивать пока не с чем.",
+  "zh-Hans": "只有常规连接处于活动状态：暂无可比较的内容。",
+  "it": "È attiva solo la connessione normale: per ora non c'è nulla da confrontare."
+ },
+ "Comparing…": {
+  "es": "Comparando…",
+  "ru": "Сравнение…",
+  "zh-Hans": "正在比较…",
+  "it": "Confronto in corso…"
+ },
+ "No route is better than your normal connection today.": {
+  "es": "Hoy ninguna ruta es mejor que tu conexión normal.",
+  "ru": "Сегодня ни один маршрут не лучше обычного подключения.",
+  "zh-Hans": "今天没有比常规连接更好的路径。",
+  "it": "Oggi nessun percorso è migliore della connessione normale."
+ },
+ "That host name could not be found.": {
+  "es": "No se encontró ese nombre de host.",
+  "ru": "Это имя хоста не найдено.",
+  "zh-Hans": "找不到该主机名。",
+  "it": "Nome host non trovato."
+ },
+ "Round {0} of {1}…": {
+  "es": "Ronda {0} de {1}…",
+  "ru": "Раунд {0} из {1}…",
+  "zh-Hans": "第 {0}/{1} 轮…",
+  "it": "Giro {0} di {1}…"
+ },
+ "{0} pings per route to {1}, taking turns.": {
+  "es": "{0} pings por ruta a {1}, por turnos.",
+  "ru": "{0} пингов на маршрут до {1}, по очереди.",
+  "zh-Hans": "每条路径轮流向 {1} 发送 {0} 次 ping。",
+  "it": "{0} ping per percorso verso {1}, a turno."
+ },
+ "Today {0} is {1:0} ms faster towards {2}.": {
+  "es": "Hoy {0} es {1:0} ms más rápida hacia {2}.",
+  "ru": "Сегодня {0} быстрее на {1:0} мс до {2}.",
+  "zh-Hans": "今天 {0} 到 {2} 快 {1:0} ms。",
+  "it": "Oggi {0} è {1:0} ms più veloce verso {2}."
+ },
+ "Your normal connection did not answer; {0} did.": {
+  "es": "Tu conexión normal no respondió; {0} sí.",
+  "ru": "Обычное подключение не ответило, а {0} ответил.",
+  "zh-Hans": "常规连接没有响应；{0} 有响应。",
+  "it": "La connessione normale non ha risposto; {0} sì."
  }
 }
