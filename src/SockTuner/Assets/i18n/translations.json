@@ -9646,5 +9646,77 @@
   "ru": "Находит подключения, уже имеющиеся на этом ПК (обычное подключение, любую другую линию, например Wi-Fi рядом с Ethernet или телефон в режиме модема, Cloudflare WARP, WireGuard, Tailscale, ZeroTier), и по очереди 30 раз пингует один и тот же сервер через каждое. Маршрут побеждает, только если его медиана ниже хотя бы на 3 мс и он не хуже по самым медленным 5 % и по потерям. SockTuner никогда не включает и не выключает VPN: подключите его сами, затем сравните.",
   "zh-Hans": "查找此电脑上已有的连接（你的常规连接、其他线路如以太网旁的 Wi-Fi 或共享网络的手机、Cloudflare WARP、WireGuard、Tailscale、ZeroTier），并通过每条连接轮流 ping 同一台服务器 30 次。只有中位数至少低 3 毫秒、且最慢 5% 和丢包都不更差时，该路线才胜出。SockTuner 从不开启或关闭 VPN：请自行连接，然后再比较。",
   "it": "Trova le connessioni già presenti su questo PC (la connessione normale, ogni altra linea come il Wi-Fi accanto all'Ethernet o un telefono in tethering, Cloudflare WARP, WireGuard, Tailscale, ZeroTier) e fa ping allo stesso server attraverso ciascuna, a turno, 30 volte. Una rotta vince solo se la sua mediana è più bassa di almeno 3 ms e non è peggiore sul 5 % più lento né sulle perdite. SockTuner non accende né spegne mai una VPN: collegala tu, poi confronta."
+ },
+ "Does your resolver tell the truth?": {
+  "es": "¿Tu resolvedor dice la verdad?",
+  "ru": "Говорит ли ваш DNS-сервер правду?",
+  "zh-Hans": "你的解析器说实话吗？",
+  "it": "Il tuo resolver dice la verità?"
+ },
+ "Asks each resolver in use two questions, once. A made-up name must come back \"no such name\": an address instead means typos are sent to the provider's own page, which can also break games and launchers that rely on that answer. dnssec-failed.org is signed wrongly on purpose: a resolver that checks DNSSEC refuses it, one that answers it does not check signatures.": {
+  "es": "Hace a cada resolvedor en uso dos preguntas, una vez. Un nombre inventado debe devolver \"no existe ese nombre\": si devuelve una dirección, los errores de escritura se envían a una página del proveedor, lo que también puede romper juegos y lanzadores que dependen de esa respuesta. dnssec-failed.org está mal firmado a propósito: un resolvedor que comprueba DNSSEC lo rechaza; uno que lo responde no comprueba firmas.",
+  "ru": "Задаёт каждому используемому DNS-серверу два вопроса, по одному разу. На выдуманное имя должен прийти ответ «такого имени нет»: если вместо этого приходит адрес, опечатки отправляются на страницу провайдера, что может ломать игры и лаунчеры, полагающиеся на этот ответ. dnssec-failed.org намеренно подписан неверно: сервер, проверяющий DNSSEC, отказывает в ответе, а отвечающий на него подписи не проверяет.",
+  "zh-Hans": "向每个正在使用的解析器各问两个问题，各一次。一个虚构的名称必须返回“不存在该名称”：如果返回了地址，说明拼写错误会被导向运营商自己的页面，这也可能导致依赖该应答的游戏和启动器出错。dnssec-failed.org 故意使用了错误签名：检查 DNSSEC 的解析器会拒绝它，会应答它的解析器则不检查签名。",
+  "it": "Fa a ogni resolver in uso due domande, una volta. Un nome inventato deve tornare \"nome inesistente\": un indirizzo invece significa che gli errori di battitura finiscono su una pagina del provider, cosa che può anche rompere giochi e launcher che si basano su quella risposta. dnssec-failed.org è firmato male di proposito: un resolver che controlla DNSSEC lo rifiuta, uno che risponde non controlla le firme."
+ },
+ "Check resolvers in use": {
+  "es": "Comprobar resolvedores en uso",
+  "ru": "Проверить используемые DNS-серверы",
+  "zh-Hans": "检查正在使用的解析器",
+  "it": "Controlla i resolver in uso"
+ },
+ "No IPv4 resolver is in use on a connected adapter.": {
+  "es": "No hay ningún resolvedor IPv4 en uso en un adaptador conectado.",
+  "ru": "На подключённых адаптерах не используется ни один DNS-сервер IPv4.",
+  "zh-Hans": "已连接的适配器上没有正在使用的 IPv4 解析器。",
+  "it": "Nessun resolver IPv4 in uso su un adattatore collegato."
+ },
+ "Checking…": {
+  "es": "Comprobando…",
+  "ru": "Проверка…",
+  "zh-Hans": "正在检查…",
+  "it": "Controllo in corso…"
+ },
+ "sends made-up names to an address instead of saying they do not exist (NXDOMAIN redirection); pick another resolver above": {
+  "es": "envía los nombres inventados a una dirección en lugar de decir que no existen (redirección NXDOMAIN); elige otro resolvedor arriba",
+  "ru": "отвечает адресом на выдуманные имена вместо «такого имени нет» (перенаправление NXDOMAIN); выберите другой DNS-сервер выше",
+  "zh-Hans": "把虚构的名称指向某个地址，而不是告知其不存在（NXDOMAIN 重定向）；请在上方选择其他解析器",
+  "it": "manda i nomi inventati a un indirizzo invece di dire che non esistono (reindirizzamento NXDOMAIN); scegli un altro resolver qui sopra"
+ },
+ "says made-up names do not exist, as it should": {
+  "es": "dice que los nombres inventados no existen, como debe",
+  "ru": "сообщает, что выдуманных имён нет, как и должно быть",
+  "zh-Hans": "正确地告知虚构名称不存在",
+  "it": "dice che i nomi inventati non esistono, come deve"
+ },
+ "did not answer the made-up name": {
+  "es": "no respondió al nombre inventado",
+  "ru": "не ответил на выдуманное имя",
+  "zh-Hans": "没有应答虚构的名称",
+  "it": "non ha risposto al nome inventato"
+ },
+ "checks DNSSEC signatures": {
+  "es": "comprueba las firmas DNSSEC",
+  "ru": "проверяет подписи DNSSEC",
+  "zh-Hans": "会检查 DNSSEC 签名",
+  "it": "controlla le firme DNSSEC"
+ },
+ "does not check DNSSEC signatures": {
+  "es": "no comprueba las firmas DNSSEC",
+  "ru": "не проверяет подписи DNSSEC",
+  "zh-Hans": "不检查 DNSSEC 签名",
+  "it": "non controlla le firme DNSSEC"
+ },
+ "gave no clear DNSSEC answer": {
+  "es": "no dio una respuesta DNSSEC clara",
+  "ru": "не дал однозначного ответа по DNSSEC",
+  "zh-Hans": "没有给出明确的 DNSSEC 应答",
+  "it": "non ha dato una risposta DNSSEC chiara"
+ },
+ "{0}: {1}; {2}.": {
+  "es": "{0}: {1}; {2}.",
+  "ru": "{0}: {1}; {2}.",
+  "zh-Hans": "{0}：{1}；{2}。",
+  "it": "{0}: {1}; {2}."
  }
 }
