@@ -138,10 +138,16 @@ public static class WifiRadioAnalyzer
         // Partial overlap is the worse case: two radios on the same channel take turns, two radios
         // half a channel apart cannot hear each other well enough to take turns at all.
         var severe = audible.Length >= 4 || partial >= 2;
-        var action = bss.Band == WifiBand.TwoPointFourGhz
-            ? Recommend24(radio, bss)
-            : "Move the access point to a channel with no overlapping neighbour in this band. Which channels are legal "
-                + "depends on the regulatory domain and on DFS, so pick from what the router offers.";
+        var action = bss.Band switch
+        {
+            WifiBand.TwoPointFourGhz => Recommend24(radio, bss),
+            WifiBand.FiveGhz when RankFiveGhzBlocks(radio) is [{ Current: false } best, ..] =>
+                $"Move the access point to channels {best.FirstChannel}–{best.LastChannel}, the least busy {best.WidthMhz} MHz "
+                    + "block this radio can hear" + (best.Dfs ? " (a DFS block: the router goes quiet for a minute when it detects radar)" : string.Empty)
+                    + ". Legal channels depend on the country, so pick from what the router offers.",
+            _ => "Move the access point to a channel with no overlapping neighbour in this band. Which channels are legal "
+                + "depends on the regulatory domain and on DFS, so pick from what the router offers."
+        };
 
         return new DiagnosticFinding(
             DiagnosticScope.Lan,
@@ -186,6 +192,64 @@ public static class WifiRadioAnalyzer
         return (best.Channel, best.Channel == bss.Channel);
     }
 
+    private static readonly int[] FiveGhz20 =
+        [36, 40, 44, 48, 52, 56, 60, 64, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 149, 153, 157, 161, 165];
+
+    /// <summary>
+    /// 5 GHz channel blocks at the connected width (capped at 80 MHz), least busy first. The ranking
+    /// only orders what the radio can hear; which blocks are legal depends on the country, so callers
+    /// tell the user to pick the best one the router offers rather than naming a mandatory channel.
+    /// Empty unless the radio is connected on 5 GHz.
+    /// </summary>
+    public static IReadOnlyList<WifiChannelBlock> RankFiveGhzBlocks(WifiRadioInfo radio)
+    {
+        if (radio.ConnectedBss is not { Band: WifiBand.FiveGhz } bss)
+        {
+            return [];
+        }
+
+        var width = bss.ChannelWidthMhz >= 80 ? 80 : bss.ChannelWidthMhz >= 40 ? 40 : 20;
+        var perBlock = width / 20;
+        var others = radio.Neighbours
+            .Where(neighbour => neighbour.Band == WifiBand.FiveGhz)
+            .Where(neighbour => !string.Equals(neighbour.Bssid, bss.Bssid, StringComparison.OrdinalIgnoreCase))
+            .Where(neighbour => neighbour.RssiDbm >= AudibleNeighbourRssiDbm)
+            .ToArray();
+
+        // Blocks are aligned on 36 and 149 the way the standard bonds them; 165 has no partner.
+        var blocks = new List<WifiChannelBlock>();
+        foreach (var start in new[] { 36, 52, 100, 116, 132, 149 })
+        {
+            for (var first = start; first < start + 16; first += width / 5)
+            {
+                var channels = Enumerable.Range(0, perBlock).Select(index => first + (index * 4)).ToArray();
+                if (!channels.All(FiveGhz20.Contains)) continue;
+                var low = WifiBssInfo.FrequencyFor(WifiBand.FiveGhz, channels[0]) - 10;
+                var high = WifiBssInfo.FrequencyFor(WifiBand.FiveGhz, channels[^1]) + 10;
+                var load = others
+                    .Where(neighbour => neighbour.SpanLowMhz < high && low < neighbour.SpanHighMhz)
+                    .Sum(neighbour => Math.Max(0, neighbour.RssiDbm + 95));
+                blocks.Add(new WifiChannelBlock(
+                    channels[0], channels[^1], width, channels[0] is >= 52 and <= 144, load, channels.Contains(bss.Channel)));
+            }
+        }
+
+        if (width == 20)
+        {
+            var load = others.Where(neighbour => neighbour.SpanLowMhz < 5835 && 5815 < neighbour.SpanHighMhz)
+                .Sum(neighbour => Math.Max(0, neighbour.RssiDbm + 95));
+            blocks.Add(new WifiChannelBlock(165, 165, 20, false, load, bss.Channel == 165));
+        }
+
+        // Ties keep the current block (moving costs a reconnect) and prefer non-DFS blocks.
+        return blocks
+            .OrderBy(block => block.Load)
+            .ThenBy(block => block.Current ? 0 : 1)
+            .ThenBy(block => block.Dfs ? 1 : 0)
+            .ThenBy(block => block.FirstChannel)
+            .ToArray();
+    }
+
     private static string Recommend24(WifiRadioInfo radio, WifiBssInfo bss)
     {
         if (RecommendChannel(radio) is not { } best)
@@ -211,4 +275,10 @@ public static class WifiRadioAnalyzer
             .Where(neighbour => neighbour.SpanLowMhz < centre + 10 && centre - 10 < neighbour.SpanHighMhz)
             .Sum(neighbour => Math.Max(0, neighbour.RssiDbm + 95));
     }
+}
+
+/// <summary>A run of adjacent 5 GHz channels at one width, with the airtime pressure heard on it.</summary>
+public sealed record WifiChannelBlock(int FirstChannel, int LastChannel, int WidthMhz, bool Dfs, int Load, bool Current)
+{
+    public string Display => FirstChannel == LastChannel ? $"{FirstChannel}" : $"{FirstChannel}–{LastChannel}";
 }
