@@ -220,7 +220,8 @@ internal static class WindowsWifiInventory
                     parsed.WpsAdvertised,
                     MapPhy(entry.PhyType),
                     parsed.HeAdvertised,
-                    parsed.EhtAdvertised));
+                    parsed.EhtAdvertised,
+                    HostTime(entry.HostTimestamp)));
             }
 
             return new(entries, null, false);
@@ -229,6 +230,17 @@ internal static class WindowsWifiInventory
         {
             WlanFreeMemory(listPointer);
         }
+    }
+
+    /// <summary>
+    /// When the radio last heard the beacon, as the host clock recorded it (FILETIME). Drivers that leave
+    /// it at zero or report a nonsense value get null rather than a fake age.
+    /// </summary>
+    internal static DateTimeOffset? HostTime(ulong fileTime)
+    {
+        if (fileTime == 0 || fileTime > (ulong)DateTime.MaxValue.ToFileTimeUtc()) return null;
+        var seen = new DateTimeOffset(DateTime.FromFileTimeUtc((long)fileTime));
+        return seen.Year < 2000 || seen > DateTimeOffset.Now.AddMinutes(5) ? null : seen;
     }
 
     private static CapabilityRead ReadCapability(nint handle, Guid interfaceGuid)

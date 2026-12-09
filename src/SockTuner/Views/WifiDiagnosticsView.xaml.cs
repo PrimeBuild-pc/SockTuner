@@ -261,7 +261,7 @@ public partial class WifiDiagnosticsView : UserControl
                 + $"Connection mode {radio.ConnectionMode} · radio {radio.RadioStateDisplay}{Environment.NewLine}"
                 + $"Supported PHY: {string.Join(", ", radio.SupportedPhys ?? [])}{Environment.NewLine}"
                 + $"Beacon flags: HE {radio.ConnectedBss?.HeAdvertised == true}, EHT {radio.ConnectedBss?.EhtAdvertised == true}, WPS {radio.ConnectedBss?.WpsAdvertised == true}{Environment.NewLine}"
-                + "Nearby data source: cached Windows BSS list; age is not reported by the API."
+                + "Nearby data source: cached Windows BSS list, aged from the driver's host timestamps where reported."
                 + (radio.Error is null ? string.Empty : Environment.NewLine + "Partial data: " + radio.Error);
         }
     }
@@ -318,6 +318,47 @@ public partial class WifiDiagnosticsView : UserControl
         SpectrumSummaryText.Text = summary;
         SpectrumChart.Summary = summary;
         SpectrumChart.Show(inBand, band, connected?.Bssid);
+
+        var advice = radio is null || connected is null ? null : ChannelAdvice(radio, connected);
+        ChannelAdviceText.Text = advice ?? string.Empty;
+        ChannelAdviceText.Visibility = advice is null ? Visibility.Collapsed : Visibility.Visible;
+
+        var age = BeaconAge(inBand, _inventory?.CapturedAt ?? DateTimeOffset.Now);
+        BeaconAgeText.Text = age ?? string.Empty;
+        BeaconAgeText.Visibility = age is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private static string? ChannelAdvice(WifiRadioInfo radio, WifiBssInfo connected)
+    {
+        if (connected.Band == WifiBand.TwoPointFourGhz && WifiRadioAnalyzer.RecommendChannel(radio) is { } channel)
+        {
+            return channel.AlreadyBest
+                ? Loc.F($"Channel {connected.Channel} is already the least busy of 1, 6 and 11 here.")
+                : Loc.F($"Least busy channel for your router: {channel.Channel} (you are on {connected.Channel}).");
+        }
+
+        if (WifiRadioAnalyzer.RankFiveGhzBlocks(radio) is not [var best, ..]) return null;
+        if (best.Current)
+        {
+            return Loc.F($"Your channels {best.Display} are already the least busy {best.WidthMhz} MHz block here.");
+        }
+
+        var text = Loc.F($"Least busy {best.WidthMhz} MHz block: channels {best.Display}. Pick it on the router if it is offered.");
+        return best.Dfs
+            ? text + " " + Loc.T("It is a DFS block: the router goes quiet for a minute when it detects radar.")
+            : text;
+    }
+
+    /// <summary>How old the cached beacons are; null when the driver does not stamp them.</summary>
+    internal static string? BeaconAge(IEnumerable<WifiBssInfo> networks, DateTimeOffset capturedAt)
+    {
+        var ages = networks.Select(item => item.LastSeen).OfType<DateTimeOffset>()
+            .Select(seen => Math.Max(0, (capturedAt - seen).TotalSeconds)).ToArray();
+        if (ages.Length == 0) return null;
+        var (newest, oldest) = ((int)ages.Min(), (int)ages.Max());
+        return oldest > 120
+            ? Loc.F($"Cached beacons are up to {oldest / 60} min old: the map may miss recent changes.")
+            : Loc.F($"Cached beacons are {newest}–{oldest} s old.");
     }
 
     private static bool SameBss(WifiBssInfo first, WifiBssInfo second) =>
