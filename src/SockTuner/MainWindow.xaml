@@ -1059,12 +1059,12 @@
                                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel>
                                             <TextBlock Text="Undo" FontSize="20" FontWeight="SemiBold"/>
-                                            <TextBlock x:Name="RecoverySummaryText" Text="No successful change is waiting to be undone."
+                                            <TextBlock x:Name="RecoverySummaryText" Text="No change is waiting to be undone."
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,12,0"/>
                                             <TextBlock x:Name="WorkflowWriteStateText" Foreground="{DynamicResource SystemFillColorCautionBrush}" TextWrapping="Wrap" Margin="0,6,12,0"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <Button x:Name="UndoLastChangeButton" Content="Undo last successful change" ContentTemplate="{StaticResource IconContent}" Tag="&#xE7A7;"
+                                            <Button x:Name="UndoLastChangeButton" Content="Undo last change" ContentTemplate="{StaticResource IconContent}" Tag="&#xE7A7;"
                                                     Click="UndoLastChange_Click" IsEnabled="False" Margin="0,0,8,0"/>
                                             <Button Content="Check for drift" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D9;" Click="DashboardCheckDrift_Click" Margin="0,0,8,0"/>
                                             <Button Content="Open recovery history" ContentTemplate="{StaticResource IconContent}" Tag="&#xE81C;" Click="OpenTuningPlan_Click"/>

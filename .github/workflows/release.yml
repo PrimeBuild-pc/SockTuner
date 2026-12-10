@@ -206,9 +206,16 @@ jobs:
           VERSION: ${{ needs.build-release.outputs.version }}
         run: |
           $archive = "SockTuner-$env:VERSION-win-x64.zip"
-          foreach ($required in @('SockTuner.exe', 'UdpResponder/SockTuner.UdpResponder.exe', 'UdpResponder/README.md', 'RELEASE-NOTES.md', 'CHANGELOG.md', 'LICENSE')) {
+          $packageFiles = @('SockTuner.exe', 'UdpResponder/SockTuner.UdpResponder.exe', 'UdpResponder/README.md', 'RELEASE-NOTES.md', 'CHANGELOG.md', 'LICENSE')
+          foreach ($required in $packageFiles) {
             if (-not (Test-Path -LiteralPath (Join-Path artifacts/SockTuner $required))) { throw "Missing release file: $required" }
           }
+          if (Test-Path -LiteralPath artifacts/SockTuner/UNSIGNED-BUILD.txt) { $packageFiles += 'UNSIGNED-BUILD.txt' }
+          $manifest = @('SockTuner portable package 1') + @(foreach ($file in $packageFiles) {
+            $fileHash = (Get-FileHash -LiteralPath (Join-Path artifacts/SockTuner $file) -Algorithm SHA256).Hash
+            "$fileHash  $($file.Replace('/', '\'))"
+          })
+          $manifest | Set-Content -LiteralPath artifacts/SockTuner/SockTuner-package.sha256 -Encoding ascii
           Compress-Archive -Path artifacts/SockTuner/* -DestinationPath "artifacts/$archive"
           $hash = (Get-FileHash "artifacts/$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $archive" | Set-Content "artifacts/$archive.sha256"

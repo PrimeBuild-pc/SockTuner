@@ -941,7 +941,7 @@ public partial class MainWindow : Window
 
     private async void UndoLastChange_Click(object sender, RoutedEventArgs e)
     {
-        await TuningPlan.UndoLatestSuccessfulChangeAsync();
+        await TuningPlan.UndoLatestChangeAsync();
         ShowRecoveryState();
     }
 

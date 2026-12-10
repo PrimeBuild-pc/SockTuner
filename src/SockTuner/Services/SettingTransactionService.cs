@@ -82,7 +82,12 @@ public sealed class SettingTransactionService
         return new ChangePlan(DateTimeOffset.Now, changes);
     }
 
-    public async Task<ApplyResult> ApplyAsync(ChangePlan plan, ISettingStore store, CancellationToken cancellationToken)
+    public Task<ApplyResult> ApplyAsync(ChangePlan plan, ISettingStore store, CancellationToken cancellationToken) =>
+        ApplyAsync(plan, store, cancellationToken, null, false);
+
+    internal async Task<ApplyResult> ApplyAsync(
+        ChangePlan plan, ISettingStore store, CancellationToken cancellationToken,
+        Action<SettingSnapshot>? beforeWrite, bool allowAlreadyRestored)
     {
         var changes = ValidateAndCanonicalize(plan);
         var snapshot = new SettingSnapshot(Guid.NewGuid(), DateTimeOffset.Now, changes, false);
@@ -95,11 +100,13 @@ public sealed class SettingTransactionService
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var current = await store.ReadAsync(change.Address, cancellationToken);
+                if (allowAlreadyRestored && current == change.After) continue;
                 if (current != change.Before)
                 {
                     throw new InvalidOperationException($"Stale plan: {change.Definition.Title} changed after preview.");
                 }
 
+                beforeWrite?.Invoke(snapshot with { Changes = [.. applied, change] });
                 applied.Add(change);
                 await store.WriteAsync(change.Address, change.After, cancellationToken);
                 var verified = await store.ReadAsync(change.Address, cancellationToken);
@@ -109,7 +116,11 @@ public sealed class SettingTransactionService
                 }
             }
 
-            return new ApplyResult(true, snapshot with { AppliedSuccessfully = true }, null, []);
+            return new ApplyResult(true, snapshot with
+            {
+                AppliedSuccessfully = true,
+                Changes = allowAlreadyRestored ? applied.ToArray() : changes
+            }, null, []);
         }
         catch (Exception exception)
         {

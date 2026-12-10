@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Security.Cryptography;
 using System.Text;
 using SockTuner.Persistence;
 
@@ -21,28 +22,68 @@ public sealed class AppDataRemovalTests : IDisposable
         Write(publisher, @"SockTuner\TransactionAudit\a.json");
         Write(sharedPublisher, @"SockTuner\Settings\preferences.json");
         Write(sharedPublisher, @"ThreadPilot\settings.json");
-        Write(temp, "socktuner-dpcisr-1.etl");
-        Write(temp, @"socktuner-dir\x.tmp");
+        Write(temp, $"socktuner-dpcisr-{Guid.NewGuid():N}.etl");
+        Write(temp, "socktuner-my-report.json");
         Write(temp, "other-app.tmp");
         Write(temp, Path.Combine(".net", "SockTuner", "abc", "SockTuner.dll"));
         Write(temp, Path.Combine(".net", "SockTuner.UdpResponder", "def", "native.dll"));
-        foreach (var file in AppDataRemoval.PackageFiles)
+        var files = new[] { "SockTuner.exe", "LICENSE", "CHANGELOG.md", @"UdpResponder\README.md" };
+        foreach (var file in files)
         {
             Write(program, file);
             Write(sharedProgram, file);
         }
+        WriteManifest(program, files);
+        WriteManifest(sharedProgram, files);
 
         Write(sharedProgram, "my-report.json");
+        File.WriteAllText(Path.Combine(sharedProgram, "LICENSE"), "License for an unrelated project");
 
-        Run(AppDataRemoval.BuildScript(int.MaxValue, publisher, temp, program));
-        Run(AppDataRemoval.BuildScript(int.MaxValue, sharedPublisher, temp, sharedProgram));
+        var dedicated = Run(AppDataRemoval.BuildScript(int.MaxValue, publisher, temp, program,
+            Hash(program, "SockTuner.exe")));
+        Assert.True(dedicated.ExitCode == 0, dedicated.Error);
+        var shared = Run(AppDataRemoval.BuildScript(int.MaxValue, sharedPublisher, temp, sharedProgram,
+            Hash(sharedProgram, "SockTuner.exe")));
+        Assert.Equal(1, shared.ExitCode);
+        Assert.Contains("LICENSE", shared.Error);
 
-        Assert.False(Directory.Exists(publisher));
+        Assert.Empty(Directory.GetFileSystemEntries(publisher));
         Assert.False(Directory.Exists(Path.Combine(sharedPublisher, "SockTuner")));
         Assert.True(File.Exists(Path.Combine(sharedPublisher, @"ThreadPilot\settings.json")));
-        Assert.Equal(["other-app.tmp"], Directory.GetFileSystemEntries(temp).Select(Path.GetFileName));
-        Assert.False(Directory.Exists(program));
-        Assert.Equal(["my-report.json"], Directory.GetFileSystemEntries(sharedProgram).Select(Path.GetFileName));
+        Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(temp, ".net")));
+        Assert.Equal([".net", "other-app.tmp", "socktuner-my-report.json"], Directory.GetFileSystemEntries(temp)
+            .Select(Path.GetFileName).Order(StringComparer.Ordinal));
+        Assert.Empty(Directory.GetFileSystemEntries(program));
+        Assert.Equal(["LICENSE", "my-report.json"], Directory.GetFileSystemEntries(sharedProgram)
+            .Select(Path.GetFileName).Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void ScriptKeepsUnverifiedOrLockedFilesAndReportsThem()
+    {
+        var temp = Directory.CreateDirectory(Path.Combine(_root, "Temp")).FullName;
+        var publisher = Path.Combine(_root, "Local", "PrimeBuild");
+        var program = Path.Combine(_root, "Downloads");
+        Write(program, "SockTuner.exe");
+        Write(program, "CHANGELOG.md");
+        var script = AppDataRemoval.BuildScript(int.MaxValue, publisher, temp, program, Hash(program, "SockTuner.exe"));
+
+        var changelog = Path.Combine(program, "CHANGELOG.md");
+        WriteManifest(program, ["CHANGELOG.md"]);
+        using (File.Open(changelog, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            var result = Run(script);
+            Assert.Equal(1, result.ExitCode);
+            Assert.Contains("CHANGELOG.md", result.Error);
+            Assert.True(File.Exists(Path.Combine(program, "SockTuner.exe")));
+        }
+
+        File.Delete(Path.Combine(program, AppDataRemoval.PackageManifest));
+        var legacy = Run(script);
+        Assert.Equal(1, legacy.ExitCode);
+        Assert.Contains("could not be verified", legacy.Error);
+        Assert.True(File.Exists(changelog));
+        Assert.False(File.Exists(Path.Combine(program, "SockTuner.exe")));
     }
 
     [Fact]
@@ -66,14 +107,23 @@ public sealed class AppDataRemovalTests : IDisposable
         File.WriteAllText(path, "x");
     }
 
-    private static void Run(string script)
+    private static void WriteManifest(string directory, string[] files) => File.WriteAllLines(
+        Path.Combine(directory, AppDataRemoval.PackageManifest),
+        ["SockTuner portable package 1", .. files.Select(file => $"{Hash(directory, file)}  {file}")]);
+
+    private static string Hash(string directory, string file) =>
+        Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(directory, file))));
+
+    private static (int ExitCode, string Error) Run(string script)
     {
         var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
         using var process = Process.Start(new ProcessStartInfo("powershell.exe", $"-NoProfile -NonInteractive -EncodedCommand {encoded}")
         {
             UseShellExecute = false,
+            RedirectStandardError = true,
             CreateNoWindow = true
         })!;
         Assert.True(process.WaitForExit(60_000));
+        return (process.ExitCode, process.StandardError.ReadToEnd());
     }
 }

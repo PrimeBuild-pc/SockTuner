@@ -32,7 +32,7 @@ public sealed class TransactionAuditStoreTests : IDisposable
     public void SaveRollback_RecordsFailureAndBoundsHistory()
     {
         var store = new TransactionAuditStore(_directory);
-        store.SaveApply(Result(success: true), maximumEntries: 2);
+        store.SaveApply(Result(success: false), maximumEntries: 2);
         store.SaveApply(Result(success: false), maximumEntries: 2);
 
         var saved = store.SaveRollback(Result(success: true).Snapshot, ["verification failed"], maximumEntries: 2);
@@ -44,10 +44,30 @@ public sealed class TransactionAuditStoreTests : IDisposable
     }
 
     [Fact]
+    public void TrimKeepsAppliesStillReversibleAndDoesNotBringBackAnUndoneApply()
+    {
+        var store = new TransactionAuditStore(_directory);
+        var apply = store.SaveApply(Result(success: true));
+        for (var index = 0; index < 4; index++) store.SaveApply(Result(success: false), maximumEntries: 2);
+
+        Assert.Equal(apply.Id, TransactionAuditStore.FindLatestReversibleApply(store.Load())?.Id);
+        Assert.True(store.NeedsRemovalWarning());
+
+        var snapshot = Result(success: true).Snapshot;
+        var change = Assert.Single(snapshot.Changes);
+        var inverse = change with { Before = change.After, After = change.Before };
+        store.SaveRollback(snapshot with { Changes = [inverse] }, [], maximumEntries: 1, undoOf: apply.Id);
+        store.SaveApply(Result(success: false), maximumEntries: 1);
+
+        Assert.False(store.NeedsRemovalWarning());
+        Assert.DoesNotContain(store.Load(), entry => entry.Id == apply.Id);
+    }
+
+    [Fact]
     public void SaveApply_DoesNotReportFailureAfterCurrentEntryWasCommitted()
     {
         var store = new TransactionAuditStore(_directory);
-        var first = store.SaveApply(Result(success: true));
+        var first = store.SaveApply(Result(success: false));
         var firstPath = Path.Combine(_directory, $"{first.Id:N}.json");
         File.SetAttributes(firstPath, FileAttributes.ReadOnly);
         try

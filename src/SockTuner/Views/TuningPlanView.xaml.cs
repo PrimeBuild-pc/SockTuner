@@ -121,9 +121,13 @@ public partial class TuningPlanView : UserControl
 
     public bool CanUndoLastChange => LatestReversibleApply() is not null;
 
-    public string RecoverySummary => LatestReversibleApply() is { } entry
-        ? Loc.F($"Last reversible change: {entry.RecordedAt:g} · {entry.Changes.Count} setting(s).")
-        : Loc.T("No successful change is waiting to be undone.");
+    public string RecoverySummary => LatestReversibleApply() switch
+    {
+        { Outcome: TransactionAuditOutcome.ApplyPending } entry =>
+            Loc.F($"Interrupted change: {entry.RecordedAt:g} · {entry.Changes.Count} setting(s) to check."),
+        { } entry => Loc.F($"Last reversible change: {entry.RecordedAt:g} · {entry.Changes.Count} setting(s)."),
+        null => Loc.T("No change is waiting to be undone.")
+    };
 
     public void SetAdapters(IReadOnlyList<AdapterInfo> adapters)
     {
@@ -523,21 +527,21 @@ public partial class TuningPlanView : UserControl
             return;
         }
 
-        if (entry.Outcome != TransactionAuditOutcome.ApplySucceeded)
+        if (!TransactionAuditStore.IsReversibleApply(entry, _auditStore.Load()))
         {
-            SetStatus(Loc.T("Only a successful apply can be rolled back."));
+            SetStatus(Loc.T("This operation is no longer available for Undo."));
             return;
         }
 
         await RollbackAsync(entry);
     }
 
-    public async Task<bool> UndoLatestSuccessfulChangeAsync()
+    public async Task<bool> UndoLatestChangeAsync()
     {
         var entry = LatestReversibleApply();
         if (entry is null)
         {
-            SetStatus(Loc.T("No successful change is waiting to be undone."));
+            SetStatus(Loc.T("No change is waiting to be undone."));
             return false;
         }
 
@@ -552,7 +556,7 @@ public partial class TuningPlanView : UserControl
         var settingIds = entry.Changes.Select(change => change.SettingId).Distinct().ToArray();
         var settings = string.Join(", ", settingIds.Take(5)) + (settingIds.Length > 5 ? ", …" : string.Empty);
         if (MessageBox.Show(
-                Loc.F($"Undo the successful change from {entry.RecordedAt:g} ({entry.Changes.Count} setting(s))? Settings: {settings}. Recovery can restart affected adapters and briefly interrupt connectivity."),
+                Loc.F($"Undo the operation from {entry.RecordedAt:g} ({entry.Changes.Count} setting(s))? Settings: {settings}. Recovery can restart affected adapters and briefly interrupt connectivity."),
                 Loc.T("Confirm rollback"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning,
@@ -570,7 +574,8 @@ public partial class TuningPlanView : UserControl
                 change.TargetId,
                 new StoredSettingValue(change.After.Exists, change.After.Value),
                 new StoredSettingValue(change.Before.Exists, change.Before.Value),
-                ChangeSource.Recovery)));
+                ChangeSource.Recovery))) with
+        { UndoOf = entry.Id };
 
         return await RunWorkerAsync(request, "Rollback");
     }

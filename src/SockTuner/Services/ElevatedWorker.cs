@@ -32,7 +32,8 @@ public sealed record ElevatedWorkerRequest(
     [property: JsonRequired] int SchemaVersion,
     [property: JsonRequired] Guid RequestId,
     [property: JsonRequired] WorkerOperationKind Operation,
-    [property: JsonRequired] IReadOnlyList<WorkerSettingOperation> Changes);
+    [property: JsonRequired] IReadOnlyList<WorkerSettingOperation> Changes,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? UndoOf = null);
 
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record ElevatedWorkerResponse(int SchemaVersion, Guid RequestId, bool Success, string Status);
@@ -139,7 +140,8 @@ internal static class ElevatedWorker
     {
         if (request.SchemaVersion != SchemaVersion || request.RequestId == Guid.Empty
             || request.Operation == WorkerOperationKind.Unknown || !Enum.IsDefined(request.Operation)
-            || request.Changes is not { Count: > 0 and <= 100 })
+            || request.Changes is not { Count: > 0 and <= 100 }
+            || request.UndoOf == Guid.Empty || (request.UndoOf is not null && request.Operation != WorkerOperationKind.Rollback))
         {
             throw new InvalidDataException("Worker request envelope is invalid.");
         }
@@ -205,23 +207,31 @@ internal static class ElevatedWorker
                 change.Source);
         }).ToArray());
         var transactions = new SettingTransactionService(resolve);
-        var result = await transactions.ApplyAsync(plan, store, cancellationToken);
+        using var workerLock = auditStore.LockWorker();
+        var applying = request.Operation == WorkerOperationKind.Apply;
+        if (request.UndoOf is { } undoOf && !auditStore.CanRestore(undoOf, request.Changes))
+            throw new InvalidOperationException("The selected operation is no longer available for Undo.");
+
+        var result = await transactions.ApplyAsync(plan, store, cancellationToken,
+            applying ? auditStore.SavePending : null, allowAlreadyRestored: request.UndoOf is not null);
         try
         {
-            if (request.Operation == WorkerOperationKind.Apply)
+            if (applying)
             {
-                auditStore.SaveApply(result);
+                // A failed compensation leaves the before-write record available for recovery.
+                if (result.RollbackErrors.Count == 0) auditStore.SaveApply(result);
             }
             else
             {
-                auditStore.SaveRollback(result.Snapshot, result.Success ? [] : [result.Error ?? "Rollback failed."]);
+                auditStore.SaveRollback(result.Snapshot with { Changes = plan.Changes },
+                    result.Success ? [] : [result.Error ?? "Rollback failed."], undoOf: request.UndoOf);
             }
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException
                                           or JsonException or InvalidDataException or ArgumentException
                                           or InvalidOperationException or KeyNotFoundException)
         {
-            var compensationErrors = result.Success
+            var compensationErrors = result.Success && result.Snapshot.Changes.Count > 0
                 ? await transactions.RollbackAsync(result.Snapshot, store, CancellationToken.None)
                 : result.RollbackErrors;
             var compensation = compensationErrors.Count == 0

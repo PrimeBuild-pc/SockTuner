@@ -106,9 +106,9 @@ public partial class PreferencesView : UserControl
     private async void RemoveData_Click(object sender, RoutedEventArgs e)
     {
         // Undo needs the audit, so warn before it goes while a change is still applied.
-        if (TransactionAuditStore.FindLatestReversibleApply(new TransactionAuditStore().Load()) is not null
+        if (new TransactionAuditStore().NeedsRemovalWarning()
             && MessageBox.Show(
-                Loc.T("Some setting changes made by SockTuner are still applied. Undo them in Tuning plan first: once the change audit is deleted, SockTuner can no longer restore them. Remove the data anyway?"),
+                Loc.T("SockTuner may have changes that still need to be restored. Check Undo in Tuning plan first. Deleting the change audit removes the information needed for recovery. Remove the data anyway?"),
                 Loc.T("Remove SockTuner"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning) != MessageBoxResult.Yes)
@@ -148,7 +148,8 @@ public partial class PreferencesView : UserControl
         {
             AppDataRemoval.Start(includeProgramFiles: answer == MessageBoxResult.Yes);
         }
-        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException)
+        catch (Exception exception) when (exception is System.ComponentModel.Win32Exception or InvalidOperationException
+                                          or System.IO.IOException or UnauthorizedAccessException)
         {
             StatusChanged?.Invoke(this, Loc.T("Could not start the removal: ") + exception.Message);
             return;

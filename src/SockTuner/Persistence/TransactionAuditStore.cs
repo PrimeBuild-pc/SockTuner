@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using SockTuner.Models;
+using SockTuner.Services;
 
 namespace SockTuner.Persistence;
 
@@ -11,7 +12,8 @@ public enum TransactionAuditOutcome
     ApplySucceeded,
     ApplyFailed,
     RollbackSucceeded,
-    RollbackFailed
+    RollbackFailed,
+    ApplyPending
 }
 
 public sealed record AuditStoredValue(
@@ -32,7 +34,8 @@ public sealed record TransactionAuditEntry(
     [property: JsonRequired] TransactionAuditOutcome Outcome,
     [property: JsonRequired] Guid SnapshotId,
     [property: JsonRequired] IReadOnlyList<AuditedSettingChange> Changes,
-    [property: JsonRequired] string? Error);
+    [property: JsonRequired] string? Error,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? UndoOf = null);
 
 public sealed class TransactionAuditStore
 {
@@ -76,30 +79,75 @@ public sealed class TransactionAuditStore
         return new TransactionAuditStore(fullPath);
     }
 
+    internal FileStream LockWorker()
+    {
+        Directory.CreateDirectory(_directory);
+        return new FileStream(Path.Combine(_directory, ".worker.lock"), FileMode.OpenOrCreate,
+            FileAccess.ReadWrite, FileShare.None);
+    }
+
+    internal void SavePending(SettingSnapshot snapshot) => Write(Create(
+        TransactionAuditOutcome.ApplyPending, snapshot, null, snapshot.Id));
+
     public TransactionAuditEntry SaveApply(ApplyResult result, int maximumEntries = 100) => Save(
         result.Success ? TransactionAuditOutcome.ApplySucceeded : TransactionAuditOutcome.ApplyFailed,
         result.Snapshot,
         result.Error,
-        maximumEntries);
+        maximumEntries, result.Snapshot.Id);
 
     public TransactionAuditEntry SaveRollback(
         SettingSnapshot snapshot,
         IReadOnlyList<string> errors,
-        int maximumEntries = 100) => Save(
+        int maximumEntries = 100,
+        Guid? undoOf = null) => Save(
             errors.Count == 0 ? TransactionAuditOutcome.RollbackSucceeded : TransactionAuditOutcome.RollbackFailed,
             snapshot,
             errors.Count == 0 ? null : string.Join("; ", errors),
-            maximumEntries);
+        maximumEntries, Guid.NewGuid(), undoOf);
 
     public static TransactionAuditEntry? FindLatestReversibleApply(
         IEnumerable<TransactionAuditEntry> entries)
     {
-        ArgumentNullException.ThrowIfNull(entries);
-        var ordered = entries.OrderByDescending(entry => entry.RecordedAt).ToArray();
-        return ordered.FirstOrDefault(apply => apply.Outcome == TransactionAuditOutcome.ApplySucceeded
-            && !ordered.Any(rollback => rollback.RecordedAt > apply.RecordedAt
-                && rollback.Outcome == TransactionAuditOutcome.RollbackSucceeded
-                && Inverts(apply, rollback)));
+        var ordered = entries.OrderBy(entry => entry.RecordedAt).ToArray();
+        var undone = FindUndoneApplies(ordered);
+        return ordered.LastOrDefault(entry => CanUndo(entry) && !undone.ContainsKey(entry.Id));
+    }
+
+    internal static bool CanUndo(TransactionAuditEntry entry) =>
+        entry.Outcome is TransactionAuditOutcome.ApplySucceeded or TransactionAuditOutcome.ApplyPending;
+
+    internal static bool IsReversibleApply(TransactionAuditEntry entry, IReadOnlyList<TransactionAuditEntry> entries) =>
+        entries.Any(item => item.Id == entry.Id && CanUndo(item))
+        && !FindUndoneApplies(entries.OrderBy(item => item.RecordedAt)).ContainsKey(entry.Id);
+
+    internal bool CanRestore(Guid id, IReadOnlyList<WorkerSettingOperation> changes)
+    {
+        var entries = Load();
+        var entry = entries.FirstOrDefault(item => item.Id == id);
+        return entry is not null && IsReversibleApply(entry, entries)
+            && entry.Changes.Count == changes.Count && entry.Changes.All(change => changes.Any(candidate =>
+                string.Equals(candidate.SettingId, change.SettingId, StringComparison.Ordinal)
+                && string.Equals(candidate.TargetId, change.TargetId, StringComparison.OrdinalIgnoreCase)
+                && candidate.Expected == new WorkerStoredValue(change.After.Exists, change.After.Value)
+                && candidate.Desired == new WorkerStoredValue(change.Before.Exists, change.Before.Value)));
+    }
+
+    internal bool NeedsRemovalWarning()
+    {
+        try
+        {
+            var entries = Directory.GetFiles(_directory, "*.json").Select(TryLoad).ToArray();
+            return entries.Any(entry => entry is null)
+                || FindLatestReversibleApply(entries.OfType<TransactionAuditEntry>()) is not null;
+        }
+        catch (DirectoryNotFoundException)
+        {
+            return false;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return true;
+        }
     }
 
     public IReadOnlyList<TransactionAuditEntry> Load()
@@ -119,6 +167,24 @@ public sealed class TransactionAuditStore
         }
     }
 
+    private static Dictionary<Guid, Guid> FindUndoneApplies(IEnumerable<TransactionAuditEntry> ordered)
+    {
+        var active = new List<TransactionAuditEntry>();
+        var undone = new Dictionary<Guid, Guid>();
+        foreach (var entry in ordered)
+        {
+            if (CanUndo(entry)) active.Add(entry);
+            if (entry.Outcome != TransactionAuditOutcome.RollbackSucceeded) continue;
+
+            var index = active.FindLastIndex(apply => (entry.UndoOf is null || entry.UndoOf == apply.Id)
+                && Inverts(apply, entry));
+            if (index < 0) continue;
+            undone.Add(active[index].Id, entry.Id);
+            active.RemoveAt(index);
+        }
+        return undone;
+    }
+
     private static bool Inverts(TransactionAuditEntry apply, TransactionAuditEntry rollback) =>
         apply.Changes.Count == rollback.Changes.Count
         && apply.Changes.All(change => rollback.Changes.Any(candidate =>
@@ -131,12 +197,35 @@ public sealed class TransactionAuditStore
         TransactionAuditOutcome outcome,
         SettingSnapshot snapshot,
         string? error,
-        int maximumEntries)
+        int maximumEntries,
+        Guid id,
+        Guid? undoOf = null)
     {
         maximumEntries = Math.Clamp(maximumEntries, 1, 1000);
-        var entry = new TransactionAuditEntry(
+        var entry = Create(outcome, snapshot, error, id, undoOf);
+        Write(entry);
+
+        var history = Load();
+        var undone = FindUndoneApplies(history.Reverse());
+        var rollbackToApply = undone.ToDictionary(pair => pair.Value, pair => pair.Key);
+        foreach (var old in history.Skip(maximumEntries).Reverse())
+        {
+            if (CanUndo(old) && !undone.ContainsKey(old.Id)) continue;
+            try
+            {
+                // If a completed apply cannot be deleted, it still needs its rollback record.
+                if (!rollbackToApply.TryGetValue(old.Id, out var applyId) || !File.Exists(PathFor(applyId)))
+                    File.Delete(PathFor(old.Id));
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException) { }
+        }
+        return entry;
+    }
+
+    private static TransactionAuditEntry Create(TransactionAuditOutcome outcome, SettingSnapshot snapshot,
+        string? error, Guid id, Guid? undoOf = null) => new(
             SchemaVersion,
-            Guid.NewGuid(),
+            id,
             DateTimeOffset.Now,
             outcome,
             snapshot.Id,
@@ -146,33 +235,35 @@ public sealed class TransactionAuditStore
                 new AuditStoredValue(change.Before.Exists, change.Before.Value),
                 new AuditStoredValue(change.After.Exists, change.After.Value),
                 change.Source)).ToArray(),
-            error);
+            error, undoOf);
+
+    private void Write(TransactionAuditEntry entry)
+    {
         Validate(entry);
         Directory.CreateDirectory(_directory);
         var path = PathFor(entry.Id);
-        var temporaryPath = $"{path}.tmp";
+        var temporaryPath = Path.Combine(_directory, $"{Guid.NewGuid():N}.tmp");
         try
         {
-            File.WriteAllText(temporaryPath, JsonSerializer.Serialize(entry, Options));
-            File.Move(temporaryPath, path);
+            using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                JsonSerializer.Serialize(stream, entry, Options);
+                stream.Flush(flushToDisk: true);
+            }
+            File.Move(temporaryPath, path, overwrite: true);
         }
         finally
         {
             if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
         }
-        foreach (var old in Load().Skip(maximumEntries))
-        {
-            try { File.Delete(PathFor(old.Id)); }
-            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException) { }
-        }
-        return entry;
     }
 
     private TransactionAuditEntry? TryLoad(string path)
     {
         try
         {
-            var entry = JsonSerializer.Deserialize<TransactionAuditEntry>(File.ReadAllText(path), Options);
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+            var entry = JsonSerializer.Deserialize<TransactionAuditEntry>(stream, Options);
             if (entry is null || !Guid.TryParseExact(Path.GetFileNameWithoutExtension(path), "N", out var fileId)
                 || entry.Id != fileId)
             {
@@ -198,7 +289,7 @@ public sealed class TransactionAuditStore
         if (entry.SchemaVersion != SchemaVersion || entry.Id == Guid.Empty || entry.SnapshotId == Guid.Empty
             || entry.RecordedAt == default
             || entry.Outcome == TransactionAuditOutcome.Unknown || !Enum.IsDefined(entry.Outcome)
-            || entry.Changes is not { Count: > 0 and <= 100 })
+            || entry.Changes is not { Count: > 0 and <= 100 } || entry.UndoOf == Guid.Empty)
         {
             throw new InvalidDataException("Transaction audit envelope is invalid.");
         }

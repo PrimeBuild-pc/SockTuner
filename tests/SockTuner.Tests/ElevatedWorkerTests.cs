@@ -103,7 +103,7 @@ public sealed class ElevatedWorkerTests
     }
 
     [Fact]
-    public async Task Execute_AuditFailureCompensatesVerifiedMutation()
+    public async Task Execute_UnavailableAuditPreventsAnyWrite()
     {
         var definition = SettingCatalog.Get("mmcss.system-responsiveness");
         var address = definition.ResolveAddress(null);
@@ -111,14 +111,14 @@ public sealed class ElevatedWorkerTests
         var file = Path.GetTempFileName();
         try
         {
-            var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => ElevatedWorker.ExecuteAsync(
+            await Assert.ThrowsAnyAsync<IOException>(() => ElevatedWorker.ExecuteAsync(
                 new(ElevatedWorker.SchemaVersion, Guid.NewGuid(), WorkerOperationKind.Apply,
                     [new(definition.Id, null, new(true, "20"), new(true, "30"), ChangeSource.Manual)]),
                 store,
                 new TransactionAuditStore(file),
                 CancellationToken.None));
 
-            Assert.Contains("restored", exception.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(0, store.WriteCount);
             Assert.Equal(new StoredSettingValue(true, "20"), store.Values[address]);
         }
         finally
@@ -128,7 +128,7 @@ public sealed class ElevatedWorkerTests
     }
 
     [Fact]
-    public async Task Execute_ReportsFailedInternalRollbackWhenAuditAlsoFails()
+    public async Task Execute_KeepsPendingAuditWhenInternalRollbackFailsAndUndoCanResume()
     {
         var responsiveness = SettingCatalog.Get("mmcss.system-responsiveness");
         var responsivenessAddress = responsiveness.ResolveAddress(null);
@@ -143,27 +143,48 @@ public sealed class ElevatedWorkerTests
             },
             FailWriteNumbers = { 2, 3 }
         };
-        var file = Path.GetTempFileName();
+        var directory = Path.Combine(Path.GetTempPath(), $"socktuner-worker-audit-{Guid.NewGuid():N}");
+        var audit = new TransactionAuditStore(directory);
         try
         {
-            var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => ElevatedWorker.ExecuteAsync(
+            store.BeforeFirstWrite = () => Assert.Equal(TransactionAuditOutcome.ApplyPending, Assert.Single(audit.Load()).Outcome);
+            var result = await ElevatedWorker.ExecuteAsync(
                 new(ElevatedWorker.SchemaVersion, Guid.NewGuid(), WorkerOperationKind.Apply,
                 [
                     new(responsiveness.Id, null, new(true, "20"), new(true, "30"), ChangeSource.Manual),
                     new(throttling.Id, null, new(true, "10"), new(true, "20"), ChangeSource.Manual)
                 ]),
                 store,
-                new TransactionAuditStore(file),
-                CancellationToken.None));
+                audit,
+                CancellationToken.None);
 
-            Assert.Contains("Compensation errors", exception.Message, StringComparison.Ordinal);
-            Assert.Contains("Injected write failure", exception.Message, StringComparison.Ordinal);
+            Assert.False(result.Success);
+            Assert.Contains("Injected write failure", result.Error, StringComparison.Ordinal);
+            var pending = Assert.Single(audit.Load());
+            Assert.Equal(TransactionAuditOutcome.ApplyPending, pending.Outcome);
+            Assert.True(audit.NeedsRemovalWarning());
+
+            var undo = new ElevatedWorkerRequest(ElevatedWorker.SchemaVersion, Guid.NewGuid(), WorkerOperationKind.Rollback,
+                pending.Changes.Select(change => new WorkerSettingOperation(change.SettingId, change.TargetId,
+                    new(change.After.Exists, change.After.Value), new(change.Before.Exists, change.Before.Value),
+                    ChangeSource.Recovery)).ToArray(), pending.Id);
+            // Part of the operation has already been restored. The other value now has external drift.
+            store.Values[throttlingAddress] = new(true, "30");
+            var refused = await ElevatedWorker.ExecuteAsync(undo, store, audit, CancellationToken.None);
+            Assert.False(refused.Success);
+            Assert.Equal(new StoredSettingValue(true, "30"), store.Values[throttlingAddress]);
+            Assert.True(audit.NeedsRemovalWarning());
+
+            store.Values[throttlingAddress] = new(true, "20");
+            var recovered = await ElevatedWorker.ExecuteAsync(undo, store, audit, CancellationToken.None);
+            Assert.True(recovered.Success);
             Assert.Equal(new StoredSettingValue(true, "20"), store.Values[responsivenessAddress]);
-            Assert.Equal(new StoredSettingValue(true, "20"), store.Values[throttlingAddress]);
+            Assert.Equal(new StoredSettingValue(true, "10"), store.Values[throttlingAddress]);
+            Assert.False(audit.NeedsRemovalWarning());
         }
         finally
         {
-            File.Delete(file);
+            if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true);
         }
     }
 
@@ -257,6 +278,8 @@ public sealed class ElevatedWorkerTests
         private int _writeCount;
         public Dictionary<SettingAddress, StoredSettingValue> Values { get; } = [];
         public HashSet<int> FailWriteNumbers { get; } = [];
+        public int WriteCount => _writeCount;
+        public Action? BeforeFirstWrite { get; set; }
 
         public Task<StoredSettingValue> ReadAsync(SettingAddress address, CancellationToken cancellationToken)
         {
@@ -267,7 +290,8 @@ public sealed class ElevatedWorkerTests
         public Task WriteAsync(SettingAddress address, StoredSettingValue value, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (FailWriteNumbers.Contains(++_writeCount)) throw new InvalidOperationException("Injected write failure");
+            if (++_writeCount == 1) BeforeFirstWrite?.Invoke();
+            if (FailWriteNumbers.Contains(_writeCount)) throw new InvalidOperationException("Injected write failure");
             if (value.Exists) Values[address] = value;
             else Values.Remove(address);
             return Task.CompletedTask;
