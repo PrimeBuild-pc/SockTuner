@@ -43,6 +43,36 @@ public sealed class DiagnosticReportExporterTests
     }
 
     [Fact]
+    public void SupportReportIncludesMeasurementsAndKnownEventCountsWithoutFreeText()
+    {
+        var snapshot = new NetworkSnapshot(new("Windows", "10.0.26100.1", "PRIVATE-MACHINE", 8, false, DateTimeOffset.UtcNow),
+            [], [], "PRIVATE-ROUTE");
+        var report = Report() with
+        {
+            RequestedTarget = "https://user:pass@secret.example/PRIVATE-PATH?token=TOKEN",
+            ProcessConnections = [new(42, "PRIVATE-PROCESS", 2, 1)]
+        };
+        var json = SupportReportExporter.Serialize(snapshot, report,
+        [
+            """{"eventName":"diagnostic.completed","message":"https://user:pass@secret.example/PRIVATE-PATH?token=TOKEN"}""",
+            """{"eventName":"diagnostic.completed","message":"C:\\Users\\PRIVATE-MACHINE"}""",
+            """{"eventName":"PRIVATE-UNKNOWN","message":"do not copy"}""",
+            """{"eventName":123}""",
+            """["PRIVATE-MALFORMED"]""",
+            "{partial"
+        ]);
+        using var document = JsonDocument.Parse(json);
+        var root = document.RootElement;
+        var events = root.GetProperty("recentLogEvents");
+        Assert.Single(events.EnumerateObject());
+        Assert.Equal(2, events.GetProperty("diagnostic.completed").GetInt32());
+        Assert.Equal("10.0.26100.1", root.GetProperty("osVersion").GetString());
+        Assert.Equal(10, root.GetProperty("diagnostic").GetProperty("endpoint").GetProperty("medianMs").GetDouble());
+        foreach (var secret in new[] { "https://", "user:pass", "secret.example", "PRIVATE-", "TOKEN", "203.0.113.8", "SECRET-SSID", "aa:bb:cc:dd:ee:ff", "message", "timestamp" })
+            Assert.DoesNotContain(secret, json, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void TheExportCarriesTheTickRateItWasJudgedAgainstAndTheThresholdsThatFollowFromIt()
     {
         // A report sent to a provider has to say what "playable" meant, or the grade is just the

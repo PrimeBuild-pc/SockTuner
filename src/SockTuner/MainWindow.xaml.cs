@@ -138,6 +138,8 @@ public partial class MainWindow : Window
             ShowRecoveryState();
         };
         RestoreWindowGeometry();
+        SourceInitialized += (_, _) => FitCurrentWorkArea();
+        DpiChanged += (_, _) => Dispatcher.BeginInvoke(FitCurrentWorkArea);
         Closing += (_, _) =>
         {
             CancelActiveWork();
@@ -213,6 +215,17 @@ public partial class MainWindow : Window
         Width = geometry.Width;
         Height = geometry.Height;
         if (geometry.Maximized) WindowState = WindowState.Maximized;
+    }
+
+    private void FitCurrentWorkArea()
+    {
+        if (WindowState != WindowState.Normal || PresentationSource.FromVisual(this)?.CompositionTarget is not { } target) return;
+        var screen = System.Windows.Forms.Screen.FromHandle(new System.Windows.Interop.WindowInteropHelper(this).Handle);
+        var area = screen.WorkingArea;
+        var transform = target.TransformFromDevice;
+        var available = transform.Transform(new Vector(area.Width, area.Height));
+        Width = Math.Min(Width, Math.Max(MinWidth, available.X));
+        Height = Math.Min(Height, Math.Max(MinHeight, available.Y));
     }
 
     /// <summary>

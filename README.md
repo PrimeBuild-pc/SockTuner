@@ -190,6 +190,8 @@ signed by the same publisher, so it becomes available once releases are signed.
 
 ## Help improve hardware compatibility
 
+For general troubleshooting, choose **Export → Export support report…**. The preview shows the exact JSON you can save. It includes adapter types, counts and recent diagnostic timings, plus counts for selected app log events. It excludes device and network names, addresses, file paths and log messages.
+
 SockTuner exposes only settings the installed NIC driver actually advertises, so it needs reports from
 real hardware — especially **Intel I219/I225/I226**, **Realtek RTL8111/RTL8125**, **Killer/Qualcomm**,
 **Broadcom** and **Marvell** adapters, and any machine on **Windows 10**.

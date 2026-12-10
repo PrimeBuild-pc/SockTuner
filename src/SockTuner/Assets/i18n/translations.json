@@ -1,4 +1,28 @@
 {
+  "Export support report…": {
+    "es": "Exportar informe de soporte…",
+    "ru": "Экспортировать отчёт для поддержки…",
+    "zh-Hans": "导出支持报告…",
+    "it": "Esporta report per il supporto…"
+  },
+  "Refresh inventory before exporting a support report.": {
+    "es": "Actualiza el inventario antes de exportar un informe de soporte.",
+    "ru": "Обновите данные сети перед экспортом отчёта для поддержки.",
+    "zh-Hans": "导出支持报告前，请先刷新网络清单。",
+    "it": "Aggiorna l’inventario prima di esportare un report per il supporto."
+  },
+  "Review support report": {
+    "es": "Revisar el informe de soporte",
+    "ru": "Просмотр отчёта для поддержки",
+    "zh-Hans": "预览支持报告",
+    "it": "Esamina il report per il supporto"
+  },
+  "Support report could not be prepared: {0}": {
+    "es": "No se pudo preparar el informe de soporte: {0}",
+    "ru": "Не удалось подготовить отчёт для поддержки: {0}",
+    "zh-Hans": "无法生成支持报告：{0}",
+    "it": "Impossibile preparare il report per il supporto: {0}"
+  },
   "Streaming and upload": {
     "es": "Streaming y subida",
     "ru": "Стриминг и отдача",

@@ -48,23 +48,34 @@ public partial class MainWindow
             return;
         }
 
-        SaveSnapshot(redact: false);
+        SaveInventoryExport(SnapshotExporter.Serialize(_snapshot, redact: false), "snapshot");
     }
 
-    private void ExportSupportSnapshot_Click(object sender, RoutedEventArgs e)
+    private async void ExportSupportReport_Click(object sender, RoutedEventArgs e)
     {
-        if (_snapshot is null)
+        if (_snapshot is not { } snapshot)
         {
-            StatusText.Text = Loc.T("Refresh inventory before exporting a support snapshot.");
+            StatusText.Text = Loc.T("Refresh inventory before exporting a support report.");
             return;
         }
 
-        SaveSnapshot(redact: true);
+        var diagnostic = _lastReport;
+        ExportMenuButton.IsEnabled = false;
+        try
+        {
+            var report = await Task.Run(() => SupportReportExporter.Serialize(snapshot, diagnostic, AppLog.ReadRecentLines()));
+            if (new CompatibilityReportPreviewWindow(report, "Review support report") { Owner = this }.ShowDialog() == true)
+                SaveInventoryExport(report, "support");
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            StatusText.Text = Loc.F($"Support report could not be prepared: {exception.Message}");
+        }
+        finally { ExportMenuButton.IsEnabled = true; }
     }
 
-    private void SaveSnapshot(bool redact)
+    private void SaveInventoryExport(string content, string kind)
     {
-        var kind = redact ? "support" : "snapshot";
         var dialog = new SaveFileDialog
         {
             Filter = Loc.T("SockTuner JSON snapshot (*.json)|*.json"),
@@ -79,9 +90,9 @@ public partial class MainWindow
 
         try
         {
-            File.WriteAllText(dialog.FileName, SnapshotExporter.Serialize(_snapshot!, redact));
-            StatusText.Text = Loc.F($"{(redact ? Loc.T("Redacted support snapshot") : Loc.T("Snapshot"))} exported to {dialog.FileName}.");
-            WriteLog(redact ? "support_snapshot.exported" : "snapshot.exported", System.IO.Path.GetFileName(dialog.FileName));
+            File.WriteAllText(dialog.FileName, content);
+            StatusText.Text = Loc.F($"Report exported to {dialog.FileName}.");
+            WriteLog(kind == "support" ? "support_report.exported" : "snapshot.exported", System.IO.Path.GetFileName(dialog.FileName));
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {

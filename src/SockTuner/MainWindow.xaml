@@ -3,10 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:SockTuner.Views"
         xmlns:controls="clr-namespace:SockTuner.Views.Controls"
-        Title="SockTuner" Icon="Assets/SockTuner.ico" Height="820" Width="1320" MinHeight="680" MinWidth="1040"
+        xmlns:persistence="clr-namespace:SockTuner.Persistence"
+        Title="SockTuner" Icon="Assets/SockTuner.ico" Height="820" Width="1320"
+        MinHeight="{x:Static persistence:WindowGeometry.MinimumHeight}" MinWidth="{x:Static persistence:WindowGeometry.MinimumWidth}"
         WindowStartupLocation="CenterScreen" Style="{StaticResource AppWindowStyle}"
         UseLayoutRounding="True" SnapsToDevicePixels="True" PreviewKeyDown="Window_PreviewKeyDown">
     <Grid>
+    <Grid x:Name="MainContent">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -46,7 +49,7 @@
                     <Button.ContextMenu>
                         <ContextMenu>
                             <MenuItem Header="Export snapshot…" Click="ExportSnapshot_Click"/>
-                            <MenuItem Header="Export support snapshot…" Click="ExportSupportSnapshot_Click"/>
+                            <MenuItem Header="Export support report…" Click="ExportSupportReport_Click"/>
                             <MenuItem Header="Create compatibility report…" Click="CreateCompatibilityReport_Click"/>
                             <MenuItem Header="Export logs…" Click="ExportLogs_Click"/>
                         </ContextMenu>
@@ -119,12 +122,18 @@
                                                   AutomationProperties.Name="Check progress">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <StackPanel Orientation="Horizontal" Margin="0,2" AutomationProperties.Name="{Binding Name}">
-                                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Width="22" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{Binding Title}" Width="220" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{Binding State}" Width="90" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
-                                                </StackPanel>
+                                                <Grid Margin="0,2" AutomationProperties.Name="{Binding Name}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="22"/><ColumnDefinition/><ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Title}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding State}" Margin="8,0,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Detail}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                                                </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
@@ -1505,17 +1514,19 @@
             <TextBlock x:Name="LogStatusText" Grid.Column="2" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,0,18,0"/>
             <TextBlock x:Name="ReleaseVersionText" Grid.Column="3" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="11"/>
         </Grid>
-        <!-- Welcome tour: over the window, not a separate window, so nothing waits on it. -->
-        <Border x:Name="WelcomeOverlay" Grid.RowSpan="4" Visibility="Collapsed" Background="#99000000"
-                KeyboardNavigation.TabNavigation="Cycle" AutomationProperties.AutomationId="WelcomeTour" AutomationProperties.Name="Welcome tour">
-            <Border Style="{StaticResource Card}" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" Width="540" Padding="28"
-                    HorizontalAlignment="Center" VerticalAlignment="Center">
+    </Grid>
+        <Border x:Name="WelcomeOverlay" Visibility="Collapsed" Background="#99000000"
+                KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Contained"
+                AutomationProperties.AutomationId="WelcomeTour" AutomationProperties.Name="Welcome tour">
+            <Border Style="{StaticResource Card}" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" MaxWidth="540" Margin="16" Padding="24"
+                    VerticalAlignment="Center">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                 <StackPanel>
                     <TextBlock x:Name="WelcomeProgressText" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="WelcomeGlyph" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="36" Margin="0,14,0,0"
                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                    <TextBlock x:Name="WelcomeTitleText" FontSize="24" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                    <TextBlock x:Name="WelcomeBodyText" FontSize="15" TextWrapping="Wrap" Margin="0,6,0,20" AutomationProperties.LiveSetting="Polite"/>
+                    <TextBlock x:Name="WelcomeTitleText" FontSize="24" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                    <TextBlock x:Name="WelcomeBodyText" FontSize="15" TextWrapping="Wrap" Margin="0,6,0,20"/>
                     <WrapPanel>
                         <Button x:Name="WelcomeActionButton" Style="{StaticResource PrimaryButton}" Click="WelcomeAction_Click" Margin="0,0,8,8" MinHeight="36"/>
                         <Button x:Name="WelcomeBackButton" Content="Back" Click="WelcomeBack_Click" Margin="0,0,8,8" MinHeight="36"/>
@@ -1526,6 +1537,7 @@
                     <TextBlock Text="You can open this tour again from Preferences." FontSize="12" Margin="0,8,0,0"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
+                </ScrollViewer>
             </Border>
         </Border>
     </Grid>

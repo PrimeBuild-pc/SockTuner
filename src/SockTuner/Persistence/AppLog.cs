@@ -74,6 +74,33 @@ public static class AppLog
         }
     }
 
+    internal static IEnumerable<string> ReadRecentLines()
+    {
+        const int bytesPerLog = 2 * 1024 * 1024;
+        foreach (var path in new[] { PreviousPath, CurrentPath })
+        {
+            if (!File.Exists(path)) continue;
+            StreamReader reader;
+            lock (Sync)
+            {
+                FileStream stream;
+                try { stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete); }
+                catch (FileNotFoundException) { continue; }
+                reader = new StreamReader(stream, Encoding.UTF8);
+            }
+
+            using (reader)
+            {
+                if (reader.BaseStream.Length > bytesPerLog)
+                {
+                    reader.BaseStream.Seek(-bytesPerLog, SeekOrigin.End);
+                    reader.ReadLine();
+                }
+                while (reader.ReadLine() is { } line) yield return line;
+            }
+        }
+    }
+
     internal static void Export(string current, string previous, string destination)
     {
         var sources = new[] { previous, current }.Where(File.Exists).ToArray();

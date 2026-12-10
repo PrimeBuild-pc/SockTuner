@@ -34,8 +34,8 @@ public sealed record UserPreferences(
 public sealed record WindowGeometry(double Left, double Top, double Width, double Height, bool Maximized)
 {
     /// <summary>The window's own minimums, kept here so a corrupted file cannot shrink it away.</summary>
-    public const double MinimumWidth = 1040;
-    public const double MinimumHeight = 680;
+    public const double MinimumWidth = 760;
+    public const double MinimumHeight = 440;
 
     public bool FitsWithin(double virtualLeft, double virtualTop, double virtualWidth, double virtualHeight)
     {
