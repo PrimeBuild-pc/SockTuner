@@ -12,7 +12,7 @@
   <a href="https://github.com/PrimeBuild-pc/SockTuner/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/SockTuner/ci.yml?branch=main&amp;style=plastic&amp;logo=githubactions&amp;label=CI"></a>
   <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/SockTuner?include_prereleases&amp;style=plastic&amp;logo=github&amp;label=release"></a>
   <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads-pre/PrimeBuild-pc/SockTuner/total?style=plastic&amp;logo=github&amp;label=downloads"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea44f?style=plastic"></a>
+  <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/badge/license-GPLv3-2ea44f?style=plastic"></a>
   <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
   <img alt=".NET 10 LTS" src="https://img.shields.io/badge/.NET-10%20LTS-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
 </p>
@@ -254,8 +254,10 @@ SockTuner is free and open source. If it helps you, you can support its developm
 
 ## License
 
-[MIT](LICENSE). Compatibility reports and bug reports are welcome through the GitHub issue forms; see
+Copyright (C) 2026 PrimeBuild. Licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only), provided without warranty. Versions released under the MIT License remain available under those terms. Compatibility reports and bug reports are welcome through the GitHub issue forms; see
 [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+Names and logos are not covered by the license: see the [trademark policy](docs/legal/TRADEMARK.md).
 
 Bundled data: IP geolocation by [DB-IP.com](https://db-ip.com) (CC BY 4.0), country outlines from
 [Natural Earth](https://www.naturalearthdata.com) (public domain), device makers from the IEEE OUI registry.
