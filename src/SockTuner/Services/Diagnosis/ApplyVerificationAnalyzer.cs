@@ -29,10 +29,16 @@ public sealed record VerifiedMetric(
     double NoiseFloor,
     string Unit)
 {
+    public (double Min, double Max)? BeforeRange { get; init; }
+    public (double Min, double Max)? AfterRange { get; init; }
+
     public double? Delta => Before is { } before && After is { } after ? after - before : null;
 
     /// <summary>True when the movement is larger than what this measurement can resolve.</summary>
-    public bool IsSignificant => Delta is { } delta && Math.Abs(delta) > NoiseFloor;
+    public bool IsSignificant => Delta is { } delta && Math.Abs(delta) > NoiseFloor && !RangesOverlap;
+
+    private bool RangesOverlap => BeforeRange is { } before && AfterRange is { } after
+        && before.Min <= after.Max && after.Min <= before.Max;
 
     /// <summary>Lower is better for every metric this analyzer handles.</summary>
     public bool Improved => IsSignificant && Delta < 0;
@@ -42,6 +48,9 @@ public sealed record VerifiedMetric(
     public string Display => (Before, After) switch
     {
         (null, _) or (_, null) => $"{Name}: not measured in both runs",
+        var (before, after) when BeforeRange is { } left && AfterRange is { } right =>
+            $"{before:0.0} [{left.Min:0.0}–{left.Max:0.0}] → {after:0.0} [{right.Min:0.0}–{right.Max:0.0}] {Unit}"
+            + (IsSignificant ? $" ({Delta:+0.0;-0.0} {Unit})" : $" (threshold {NoiseFloor:0.0} {Unit})"),
         var (before, after) => $"{Name}: {before:0.0} → {after:0.0} {Unit} "
             + (IsSignificant
                 ? $"({Delta:+0.0;-0.0} {Unit})"
@@ -49,7 +58,7 @@ public sealed record VerifiedMetric(
     };
 
     public string VerdictBadge => !IsSignificant
-        ? $"{Badges.Unknown} No change"
+        ? $"{Badges.Unknown} {(BeforeRange.HasValue ? "Inconclusive" : "No change")}"
         : Improved ? $"{Badges.Good} Better" : $"{Badges.Bad} Worse";
 }
 
@@ -92,6 +101,59 @@ public static class ApplyVerificationAnalyzer
 {
     /// <summary>Windows times an ICMP round trip to the millisecond, so less than one means nothing.</summary>
     public const double IcmpResolutionMs = 1.0;
+    internal const int RequiredRuns = 3;
+
+    internal static bool IsComparableRepeat(GamingDiagnosticReport baseline, GamingDiagnosticReport repeat) =>
+        Verify(baseline, repeat).Outcome != ApplyOutcome.NotComparable && baseline.Game == repeat.Game;
+
+    internal static ApplyVerification CompareRepeated(
+        IReadOnlyList<GamingDiagnosticReport> before, IReadOnlyList<GamingDiagnosticReport> after)
+    {
+        if (before.Count < RequiredRuns || after.Count < RequiredRuns
+            || before.Concat(after).Any(report => !IsComparableRepeat(before[0], report)))
+            return new(ApplyOutcome.NotComparable, "Insufficient comparable runs",
+                "Each side needs three completed runs with the same target, adapter, profile, load and confirmed conditions.", []);
+
+        var baseline = before.Select(report => report.GameTarget).ToArray();
+        var changed = after.Select(report => report.GameTarget).ToArray();
+        var combined = baseline.Concat(changed).ToArray();
+        var timingFloor = Math.Max(IcmpResolutionMs, combined.Max(probe => probe.WindowedJitterMs ?? probe.JitterMs ?? 0));
+        var metrics = new VerifiedMetric[]
+        {
+            Metric("Median round trip", probe => probe.MedianMs, timingFloor, "ms"),
+            Metric("95th percentile", probe => probe.P95Ms, timingFloor, "ms"),
+            Metric("Jitter", probe => probe.JitterMs, timingFloor, "ms"),
+            Metric("No reply", probe => probe.LossPercent, combined.Max(LossFloor), "%")
+        };
+        var result = FromMetrics(metrics);
+        const string explanation = "Each row shows the median and observed range. A difference must exceed the measurement floor and the spread within each group. The two ranges must stay apart.";
+        return result with
+        {
+            Headline = result.Outcome switch
+            {
+                ApplyOutcome.Improved => "Measured improvement",
+                ApplyOutcome.Worse => "Measured regression",
+                ApplyOutcome.Mixed => "Mixed results",
+                _ => "Inconclusive"
+            },
+            Detail = explanation
+        };
+
+        VerifiedMetric Metric(string name, Func<ProbeStatistics, double?> select, double floor, string unit)
+        {
+            var left = baseline.Select(select).OfType<double>().Order().ToArray();
+            var right = changed.Select(select).OfType<double>().Order().ToArray();
+            if (left.Length != baseline.Length || right.Length != changed.Length)
+                return new(name, null, null, floor, unit);
+            return new(name, Median(left), Median(right), Math.Max(floor, Math.Max(left[^1] - left[0], right[^1] - right[0])), unit)
+            {
+                BeforeRange = (left[0], left[^1]),
+                AfterRange = (right[0], right[^1])
+            };
+        }
+
+        static double Median(double[] values) => (values[(values.Length - 1) / 2] + values[values.Length / 2]) / 2;
+    }
 
     public static ApplyVerification Verify(GamingDiagnosticReport baseline, GamingDiagnosticReport after)
     {

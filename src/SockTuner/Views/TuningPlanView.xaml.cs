@@ -118,7 +118,7 @@ public partial class TuningPlanView : UserControl
     }
 
     /// <summary>Raised when a change was applied or rolled back, so the shell can re-inventory.</summary>
-    public event EventHandler? Applied;
+    internal event EventHandler<Guid?>? Applied;
 
     public bool CanUndoLastChange => LatestReversibleApply() is not null;
 
@@ -611,6 +611,8 @@ public partial class TuningPlanView : UserControl
         return await RunWorkerAsync(request, "Rollback", refreshPlan);
     }
 
+    internal IReadOnlyList<TransactionAuditEntry> ReadAuditHistory() => _auditStore.Load();
+
     private bool _workerBusy;
 
     private async Task<bool> RunWorkerAsync(ElevatedWorkerRequest request, string operation, bool refreshPlan)
@@ -636,7 +638,7 @@ public partial class TuningPlanView : UserControl
                 LoadCapabilities();
             }
 
-            if (response?.Success == true && refreshPlan) Applied?.Invoke(this, EventArgs.Empty);
+            if (response?.Success == true && refreshPlan) Applied?.Invoke(this, response.AppliedTransactionId);
             return response?.Success == true;
         }
         finally

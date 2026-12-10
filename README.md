@@ -162,11 +162,10 @@ be re-enabled from Device Manager. Neither action runs automatically.
 
 SockTuner never invents a value or a range. Uncharacterised NIC properties are read-only.
 
-**Did it help?** repeats the exact baseline profile and resolved target, checks adapter, address,
-gateway, link speed and Wi-Fi association, and asks you to restore the same external conditions.
-Fewer than ten endpoint replies, changed conditions, or legacy reports without interface context yield
-insufficient data. Changes below the measurement's noise floor show no demonstrated difference;
-mixed results remain a trade-off. The audit history offers exact-value rollback for reversible actions.
+**Measure a change** collects three baseline runs before you apply one setting in the tuning plan.
+Keep the window open to repeat the series under the same conditions. The comparison shows the median
+and range for each metric and treats overlapping ranges or differences below the measurement floor as
+inconclusive. The audit history offers exact-value rollback for reversible actions.
 See [diagnosis method and verification](docs/AUTOMATIC-DIAGNOSIS.md).
 
 ## Getting started

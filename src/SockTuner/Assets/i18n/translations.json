@@ -1,4 +1,130 @@
 {
+  "Measure a change": {
+    "es": "Medir un cambio",
+    "ru": "Измерить эффект изменения",
+    "zh-Hans": "测量设置变更的影响",
+    "it": "Misura una modifica"
+  },
+  "Measure baseline": {
+    "es": "Medir la referencia",
+    "ru": "Измерить исходное состояние",
+    "zh-Hans": "测量基线",
+    "it": "Misura il riferimento"
+  },
+  "Open tuning plan": {
+    "es": "Abrir el plan de ajustes",
+    "ru": "Открыть план настройки",
+    "zh-Hans": "打开调优计划",
+    "it": "Apri il piano di tuning"
+  },
+  "Measure a baseline, apply one setting, then repeat. Keep this window open for the comparison.": {
+    "es": "Mide la referencia, aplica un ajuste y repite. Mantén abierta esta ventana para comparar.",
+    "ru": "Измерьте исходные показатели, примените одну настройку и повторите замеры. Оставьте это окно открытым.",
+    "zh-Hans": "先测量基线，再应用一项设置并重复测量。比较完成前请保持此窗口打开。",
+    "it": "Misura il riferimento, applica una sola impostazione e ripeti. Tieni aperta questa finestra durante il confronto."
+  },
+  "Apply one setting in the tuning plan, then return here to measure again. Keep the same network and background traffic.": {
+    "es": "Aplica un ajuste en el plan y vuelve aquí para repetir la medición. Mantén la misma red y el mismo tráfico de fondo.",
+    "ru": "Примените одну настройку в плане и вернитесь к повторному замеру. Сохраните ту же сеть и фоновый трафик.",
+    "zh-Hans": "在调优计划中应用一项设置，然后返回此处重新测量。请保持网络与后台流量一致。",
+    "it": "Applica una sola impostazione nel piano di tuning, poi torna qui per misurare di nuovo. Mantieni la stessa rete e lo stesso traffico in background."
+  },
+  "Ready to measure the change": {
+    "es": "Todo listo para medir el cambio",
+    "ru": "Можно измерить эффект изменения",
+    "zh-Hans": "可以测量变更后的结果",
+    "it": "Misura dopo la modifica disponibile"
+  },
+  "Measured improvement": {
+    "es": "Mejora medida",
+    "ru": "Зафиксировано улучшение",
+    "zh-Hans": "测得改善",
+    "it": "Miglioramento misurato"
+  },
+  "Measured regression": {
+    "es": "Empeoramiento medido",
+    "ru": "Зафиксировано ухудшение",
+    "zh-Hans": "测得退化",
+    "it": "Peggioramento misurato"
+  },
+  "Mixed results": {
+    "es": "Resultados mixtos",
+    "ru": "Смешанные результаты",
+    "zh-Hans": "结果有好有坏",
+    "it": "Risultati misti"
+  },
+  "Inconclusive": {
+    "es": "No concluyente",
+    "ru": "Результат неопределён",
+    "zh-Hans": "无法得出结论",
+    "it": "Risultato non conclusivo"
+  },
+  "Measuring run {0} of {1}…": {
+    "es": "Medición {0} de {1}…",
+    "ru": "Замер {0} из {1}…",
+    "zh-Hans": "正在进行第 {0} 次测量，共 {1} 次…",
+    "it": "Misura {0} di {1} in corso…"
+  },
+  "Keep the network and background traffic steady. Cancel stops the series.": {
+    "es": "Mantén estables la red y el tráfico de fondo. Cancelar detiene la serie.",
+    "ru": "Сохраните ту же сеть и фоновый трафик. Отмена останавливает серию.",
+    "zh-Hans": "保持网络和后台流量稳定。取消会停止整组测量。",
+    "it": "Mantieni stabili la rete e il traffico in background. Annulla interrompe l’intera serie."
+  },
+  "The series did not produce comparable measurements.": {
+    "es": "La serie no produjo mediciones comparables.",
+    "ru": "Серия не дала сопоставимых результатов.",
+    "zh-Hans": "这组测量没有得到可比较的结果。",
+    "it": "La serie non ha prodotto misure confrontabili."
+  },
+  "Check the diagnosis status. Each run needs the same route and at least ten endpoint replies.": {
+    "es": "Revisa el estado del diagnóstico. Cada medición requiere la misma ruta y al menos diez respuestas del destino.",
+    "ru": "Проверьте состояние диагностики. Для каждого замера нужны одинаковый маршрут и не менее десяти ответов узла.",
+    "zh-Hans": "请检查诊断状态。每次测量都需要相同的路由和至少十次目标响应。",
+    "it": "Controlla lo stato della diagnosi. Ogni misura richiede la stessa tratta e almeno dieci risposte dalla destinazione."
+  },
+  "The app will run three diagnoses. Keep the same network, target, Wi-Fi position and background traffic throughout. Continue?": {
+    "es": "Se harán tres diagnósticos. Mantén durante todos la misma red, destino, posición respecto al Wi-Fi y tráfico de fondo. ¿Continuar?",
+    "ru": "Будут выполнены три диагностики. Сохраните ту же сеть, узел, положение относительно Wi-Fi и фоновый трафик. Продолжить?",
+    "zh-Hans": "应用将运行三次诊断。请全程保持相同的网络、目标、Wi-Fi 位置和后台流量。继续吗？",
+    "it": "L’app eseguirà tre diagnosi. Mantieni la stessa rete, destinazione, posizione Wi-Fi e lo stesso traffico in background per tutta la serie. Continuare?"
+  },
+  "The settings changed outside this comparison.": {
+    "es": "La configuración cambió fuera de esta comparación.",
+    "ru": "Настройки изменились вне этого сравнения.",
+    "zh-Hans": "设置在本次比较流程之外发生了变化。",
+    "it": "Le impostazioni sono cambiate al di fuori di questo confronto."
+  },
+  "Insufficient comparable runs": {
+    "es": "Mediciones comparables insuficientes",
+    "ru": "Недостаточно сопоставимых замеров",
+    "zh-Hans": "可比较的测量次数不足",
+    "it": "Misure confrontabili insufficienti"
+  },
+  "Each side needs three completed runs with the same target, adapter, profile, load and confirmed conditions.": {
+    "es": "Se necesitan tres mediciones completas por grupo con el mismo destino, adaptador, perfil, carga y condiciones confirmadas.",
+    "ru": "Для каждой группы нужны три завершённых замера при одинаковых узле, адаптере, профиле, нагрузке и подтверждённых условиях.",
+    "zh-Hans": "每组需要三次已完成的测量，且目标、适配器、配置、负载及确认的条件相同。",
+    "it": "Servono tre misure complete per gruppo, con la stessa destinazione, scheda, profilo, carico e condizioni confermate."
+  },
+  "Each row shows the median and observed range. A difference must exceed the measurement floor and the spread within each group. The two ranges must stay apart.": {
+    "es": "Cada fila muestra la mediana y el rango observado. La diferencia debe superar la resolución y la variación de cada grupo. Los rangos deben estar separados.",
+    "ru": "В строках показаны медиана и наблюдаемый диапазон. Разница должна превышать порог измерения и разброс каждой группы. Диапазоны должны быть раздельными.",
+    "zh-Hans": "每行显示中位数和观测范围。差异必须超过测量阈值及组内波动范围。两组范围必须分开。",
+    "it": "Ogni riga mostra la mediana e l’intervallo osservato. La differenza deve superare la risoluzione e la variabilità di ciascun gruppo. Gli intervalli devono essere distinti."
+  },
+  "Open the tuning plan to undo the change.": {
+    "es": "Abre el plan de ajustes para deshacer el cambio.",
+    "ru": "Чтобы отменить изменение, откройте план настройки.",
+    "zh-Hans": "打开调优计划以撤销变更。",
+    "it": "Apri il piano di tuning per annullare la modifica."
+  },
+  "One check measures ping, DNS and your network. You can choose a speed test from Home.": {
+    "es": "La comprobación mide el ping, el DNS y tu red. Puedes elegir una prueba de velocidad en Inicio.",
+    "ru": "Проверка измеряет задержку, DNS и состояние сети. Тест скорости можно выбрать на главной странице.",
+    "zh-Hans": "一次检查即可测量延迟、DNS 和网络状态。可以在主页选择测速。",
+    "it": "Un controllo misura ping, DNS e rete. Puoi scegliere uno speed test dalla Home."
+  },
   "Export support report…": {
     "es": "Exportar informe de soporte…",
     "ru": "Экспортировать отчёт для поддержки…",

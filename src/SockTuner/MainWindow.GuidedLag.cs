@@ -165,6 +165,7 @@ public partial class MainWindow
     {
         MoreDiagnosticTools.IsExpanded = true;
         VerificationActions.BringIntoView();
-        ReRunDiagnosticButton.Focus();
+        if (ReRunDiagnosticButton.IsEnabled) ReRunDiagnosticButton.Focus();
+        else CollectBaselineButton.Focus();
     }
 }

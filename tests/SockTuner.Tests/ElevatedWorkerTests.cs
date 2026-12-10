@@ -39,8 +39,9 @@ public sealed class ElevatedWorkerTests
             Assert.Equal(0, exitCode);
             Assert.True(response.Success);
             Assert.Equal(new StoredSettingValue(true, "30"), store.Values[address]);
-            Assert.Equal(TransactionAuditOutcome.ApplySucceeded,
-                Assert.Single(new TransactionAuditStore(directory).Load()).Outcome);
+            var applied = Assert.Single(new TransactionAuditStore(directory).Load());
+            Assert.Equal(TransactionAuditOutcome.ApplySucceeded, applied.Outcome);
+            Assert.Equal(applied.Id, response.AppliedTransactionId);
         }
         finally
         {

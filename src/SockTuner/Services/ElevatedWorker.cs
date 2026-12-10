@@ -36,7 +36,8 @@ public sealed record ElevatedWorkerRequest(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? UndoOf = null);
 
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
-public sealed record ElevatedWorkerResponse(int SchemaVersion, Guid RequestId, bool Success, string Status);
+public sealed record ElevatedWorkerResponse(int SchemaVersion, Guid RequestId, bool Success, string Status,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] Guid? AppliedTransactionId = null);
 
 internal static class ElevatedWorker
 {
@@ -80,7 +81,8 @@ internal static class ElevatedWorker
             var status = result.Success
                 ? "Typed operation applied and verified." + await RestartAsync(effectiveStore, cancellationToken)
                 : result.Error ?? "Typed operation failed.";
-            await WriteAsync(output, new(SchemaVersion, request.RequestId, result.Success, status));
+            await WriteAsync(output, new(SchemaVersion, request.RequestId, result.Success, status,
+                result.Success && request.Operation == WorkerOperationKind.Apply ? result.Snapshot.Id : null));
             return result.Success ? 0 : 3;
         }
         catch (Exception exception) when (exception is JsonException or InvalidDataException

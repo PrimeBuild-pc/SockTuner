@@ -712,7 +712,7 @@
                                     <Button x:Name="OpenLagRecommendationsButton" Content="Review recommendations" Click="OpenLagRecommendations_Click"
                                             IsEnabled="False" Margin="0,0,8,6"/>
                                     <Button Content="Check latency under load" Click="OpenLagLoad_Click" Margin="0,0,8,6"/>
-                                    <Button x:Name="GuidedCompareButton" Content="Verify applied change" Click="OpenLagComparison_Click" IsEnabled="False" Margin="0,0,8,6"/>
+                                    <Button x:Name="GuidedCompareButton" Content="Measure a change" Click="OpenLagComparison_Click" Margin="0,0,8,6"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -746,24 +746,18 @@
                             <StackPanel>
                         <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                             <StackPanel>
-                                <Grid x:Name="VerificationActions">
-                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <StackPanel>
-                                        <TextBlock Text="Did the change help?" FontSize="18" FontWeight="SemiBold"/>
-                                        <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,0"
-                                                        ToolTip="Applying a setting proves nothing on its own. Run a diagnosis, apply a plan, then re-run this identical diagnosis: the two are compared against what this path can actually resolve, so a difference smaller than the measurement's own noise is reported as no difference rather than as a win."/>
-                                    </StackPanel>
-                                    <Button x:Name="ReRunDiagnosticButton" Grid.Column="1" Content="Re-run and compare" ContentTemplate="{StaticResource IconContent}" Tag="&#xE895;"
-                                            Click="ReRunAndCompare_Click" IsEnabled="False" VerticalAlignment="Top"
-                                            Margin="0,0,8,0" Style="{StaticResource PrimaryButton}"
-                                            ToolTip="Repeats the diagnosis with exactly the parameters of the baseline run"/>
-                                    <Button x:Name="ClearBaselineButton" Grid.Column="2" Content="Forget baseline" ContentTemplate="{StaticResource IconContent}" Tag="&#xE74D;"
-                                            Click="ClearBaseline_Click" IsEnabled="False" VerticalAlignment="Top"/>
-                                </Grid>
+                                <TextBlock Text="Did the change help?" FontSize="18" FontWeight="SemiBold"/>
+                                <WrapPanel x:Name="VerificationActions" Margin="0,8,0,0">
+                                    <Button x:Name="CollectBaselineButton" Content="Measure baseline" Click="CollectBaseline_Click" Margin="0,0,8,6"/>
+                                    <Button x:Name="ReRunDiagnosticButton" Content="Re-run and compare" ContentTemplate="{StaticResource IconContent}" Tag="&#xE895;"
+                                            Click="ReRunAndCompare_Click" IsEnabled="False" Margin="0,0,8,6" Style="{StaticResource PrimaryButton}"/>
+                                    <Button x:Name="ClearBaselineButton" Content="Forget baseline" Click="ClearBaseline_Click" IsEnabled="False" Margin="0,0,8,6"/>
+                                    <Button Content="Open tuning plan" Click="OpenTuningPlan_Click" Margin="0,0,8,6"/>
+                                </WrapPanel>
                                 <TextBlock x:Name="VerificationHeadlineText" Text="No baseline yet."
-                                           FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                                           FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
                                 <TextBlock x:Name="VerificationDetailText"
-                                           Text="Run a diagnosis, then apply a plan. The run from before the change becomes the baseline automatically."
+                                           Text="Measure a baseline, apply one setting, then repeat. Keep this window open for the comparison."
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                 <DataGrid x:Name="VerificationGrid" AutoGenerateColumns="False" Margin="0,12,0,0"
                                           MaxHeight="200" RowHeight="NaN" MinRowHeight="36"

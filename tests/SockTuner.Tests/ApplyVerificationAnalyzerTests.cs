@@ -31,6 +31,38 @@ public sealed class ApplyVerificationAnalyzerTests
     }
 
     [Fact]
+    public void RepeatedComparisonImprovesOnlyWhenTheRangesStayApart()
+    {
+        var baseline = Series(50, 51, 52);
+        var result = ApplyVerificationAnalyzer.CompareRepeated(baseline, Series(39, 40, 41));
+
+        Assert.Equal(ApplyOutcome.Improved, result.Outcome);
+        var roundTrip = result.Metrics[0];
+        Assert.Equal(51, roundTrip.Before);
+        Assert.Equal((50d, 52d), roundTrip.BeforeRange);
+        Assert.Equal((39d, 41d), roundTrip.AfterRange);
+        Assert.True(roundTrip.IsSignificant);
+
+        var overlap = ApplyVerificationAnalyzer.CompareRepeated(Series(10, 11, 110), Series(60, 130, 160));
+        Assert.Equal(ApplyOutcome.NoMeasurableChange, overlap.Outcome);
+        Assert.False(overlap.Metrics[0].IsSignificant);
+    }
+
+    [Fact]
+    public void RepeatedComparisonRejectsIncompleteBatchesAndRouteChanges()
+    {
+        var baseline = Series(25, 26, 27);
+        var after = Series(42, 43, 44);
+        Assert.True(ApplyVerificationAnalyzer.CompareRepeated(baseline, after).SuggestsRollback);
+        Assert.Equal(ApplyOutcome.NotComparable, ApplyVerificationAnalyzer.CompareRepeated(baseline, after[..2]).Outcome);
+        after[1] = after[1] with { Interface = after[1].Interface! with { AdapterId = "another-adapter" } };
+        Assert.Equal(ApplyOutcome.NotComparable, ApplyVerificationAnalyzer.CompareRepeated(baseline, after).Outcome);
+    }
+
+    private static GamingDiagnosticReport[] Series(params double[] values) =>
+        [.. values.Select(value => Report(Probe(value, value + 5, 0, 0)))];
+
+    [Fact]
     public void RunsWithDifferentParametersAreRefusedRatherThanCompared()
     {
         var verification = ApplyVerificationAnalyzer.Verify(
