@@ -257,6 +257,8 @@ SockTuner is free and open source. If it helps you, you can support its developm
 Copyright (C) 2026 PrimeBuild. Licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only), provided without warranty. Versions released under the MIT License remain available under those terms. Compatibility reports and bug reports are welcome through the GitHub issue forms; see
 [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
+Names and logos are not covered by the license: see the [trademark policy](docs/legal/TRADEMARK.md).
+
 Bundled data: IP geolocation by [DB-IP.com](https://db-ip.com) (CC BY 4.0), country outlines from
 [Natural Earth](https://www.naturalearthdata.com) (public domain), device makers from the IEEE OUI registry.
 `tools/build-geodata.py` rebuilds them before a release.
