@@ -30,7 +30,8 @@ public enum ChangeSource
     Manual,
     Profile,
     Recovery,
-    ExperimentalProfile
+    ExperimentalProfile,
+    TemporaryGameLimit
 }
 
 /// <summary>

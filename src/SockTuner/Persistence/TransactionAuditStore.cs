@@ -106,11 +106,12 @@ public sealed class TransactionAuditStore
         maximumEntries, Guid.NewGuid(), undoOf);
 
     public static TransactionAuditEntry? FindLatestReversibleApply(
-        IEnumerable<TransactionAuditEntry> entries)
+        IEnumerable<TransactionAuditEntry> entries, Func<TransactionAuditEntry, bool>? matches = null)
     {
         var ordered = entries.OrderBy(entry => entry.RecordedAt).ToArray();
         var undone = FindUndoneApplies(ordered);
-        return ordered.LastOrDefault(entry => CanUndo(entry) && !undone.ContainsKey(entry.Id));
+        return ordered.LastOrDefault(entry =>
+            CanUndo(entry) && !undone.ContainsKey(entry.Id) && (matches?.Invoke(entry) ?? true));
     }
 
     internal static bool CanUndo(TransactionAuditEntry entry) =>

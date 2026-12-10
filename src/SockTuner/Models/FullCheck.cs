@@ -65,4 +65,52 @@ public static class FullCheckPlan
     public static IReadOnlyList<FullCheckRow> Cancel(IReadOnlyList<FullCheckRow> rows) =>
         [.. rows.Select(row => row.State is FullCheckState.Running or FullCheckState.Waiting
             ? row with { State = FullCheckState.Cancelled, Detail = string.Empty } : row)];
+
+    internal static async Task RunAsync(bool includeSpeed, Func<FullCheckStep, CancellationToken, Task<bool>> measure,
+        Func<bool?> connectionUsesWifi, Action<IReadOnlyList<FullCheckRow>> report,
+        Action<FullCheckStep, Exception> logFailure, CancellationToken token)
+    {
+        var rows = Start();
+        report(rows);
+        bool? onWifi = null;
+        try
+        {
+            foreach (var step in Enum.GetValues<FullCheckStep>())
+            {
+                token.ThrowIfCancellationRequested();
+                if (SkipReason(step, onWifi, includeSpeed) is { } reason)
+                {
+                    SetStep(step, FullCheckState.Skipped, reason);
+                    continue;
+                }
+
+                SetStep(step, FullCheckState.Running);
+                var ok = false;
+                try
+                {
+                    ok = await measure(step, token);
+                    if (ok && step == FullCheckStep.Connection) onWifi = connectionUsesWifi();
+                }
+                catch (Exception exception) when (exception is not OperationCanceledException || !token.IsCancellationRequested)
+                {
+                    ok = false;
+                    logFailure(step, exception);
+                }
+
+                token.ThrowIfCancellationRequested();
+                SetStep(step, ok ? FullCheckState.Done : FullCheckState.Failed,
+                    ok ? string.Empty : "Did not finish: open its page for the reason.");
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            report(Cancel(rows));
+        }
+
+        void SetStep(FullCheckStep step, FullCheckState state, string detail = "")
+        {
+            rows = With(rows, step, state, detail);
+            report(rows);
+        }
+    }
 }

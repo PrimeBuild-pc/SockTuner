@@ -10162,5 +10162,47 @@
     "it": "3. Premi Registra la sessione per salvare ping, jitter e perdita di questa partita.",
     "ru": "3. Нажмите «Записать сеанс», чтобы сохранить пинг, джиттер и потери матча.",
     "zh-Hans": "3. 点击“记录会话”以保存本局的延迟、抖动和丢包。"
+  },
+  "The requested Windows Update limit is already set.": {
+    "es": "El límite de Windows Update solicitado ya está configurado.",
+    "it": "Il limite richiesto per Windows Update è già impostato.",
+    "ru": "Запрошенное ограничение Центра обновления Windows уже установлено.",
+    "zh-Hans": "Windows 更新已设为所请求的限速。"
+  },
+  "A temporary Windows Update limit is waiting for recovery. Restore the previous setting here.": {
+    "es": "Hay un límite temporal de Windows Update pendiente de restauración. Restaura aquí el ajuste anterior.",
+    "it": "Un limite temporaneo di Windows Update è in attesa di ripristino. Qui puoi ripristinare l’impostazione precedente.",
+    "ru": "Временное ограничение Центра обновления Windows ожидает восстановления. Здесь можно вернуть предыдущую настройку.",
+    "zh-Hans": "Windows 更新的临时限速待恢复。可在此恢复之前的设置。"
+  },
+  "Include a speed test to speed.cloudflare.com (up to 800 MB download, plus upload)": {
+    "es": "Incluir prueba de velocidad en speed.cloudflare.com (hasta 800 MB de descarga, más subida)",
+    "it": "Includi uno speed test su speed.cloudflare.com (fino a 800 MB di download, più l’upload)",
+    "ru": "Проверить скорость через speed.cloudflare.com (до 800 МБ на скачивание, плюс отправка)",
+    "zh-Hans": "使用 speed.cloudflare.com 测速（下载最多 800 MB，另有上传流量）"
+  },
+  "TCP template reported by Windows transport filters: {0}.": {
+    "es": "Plantilla TCP indicada por los filtros de transporte de Windows: {0}.",
+    "it": "Template TCP indicato dai filtri di trasporto di Windows: {0}.",
+    "ru": "Шаблон TCP по данным транспортных фильтров Windows: {0}.",
+    "zh-Hans": "Windows 传输筛选器报告的 TCP 模板：{0}。"
+  },
+  "Windows transport filters could not be read. TCP advice needs a verified template. Windows reported: {0}": {
+    "es": "No se pudo leer los filtros de transporte de Windows. Las recomendaciones TCP requieren una plantilla verificada. Mensaje de Windows: {0}",
+    "it": "Impossibile leggere i filtri di trasporto di Windows. I suggerimenti TCP richiedono un template verificato. Messaggio di Windows: {0}",
+    "ru": "Не удалось прочитать транспортные фильтры Windows. Для советов по TCP нужно подтвердить шаблон. Сообщение Windows: {0}",
+    "zh-Hans": "无法读取 Windows 传输筛选器。TCP 建议需要已验证的模板。Windows 报告：{0}"
+  },
+  "Windows selects the TCP template automatically. TCP advice needs a verified template.": {
+    "es": "Windows selecciona automáticamente la plantilla TCP. Las recomendaciones TCP requieren una plantilla verificada.",
+    "it": "Windows sceglie automaticamente il template TCP. I suggerimenti TCP richiedono un template verificato.",
+    "ru": "Windows выбирает шаблон TCP автоматически. Для советов по TCP нужно подтвердить шаблон.",
+    "zh-Hans": "Windows 会自动选择 TCP 模板。TCP 建议需要已验证的模板。"
+  },
+  "No ordinary-traffic TCP template was reported by Windows transport filters. TCP advice needs a verified template.": {
+    "es": "Los filtros de transporte de Windows no indican una plantilla TCP para el tráfico habitual. Las recomendaciones TCP requieren una plantilla verificada.",
+    "it": "I filtri di trasporto di Windows non indicano un template TCP per il traffico ordinario. I suggerimenti TCP richiedono un template verificato.",
+    "ru": "Транспортные фильтры Windows не указали шаблон TCP для обычного трафика. Для советов по TCP нужно подтвердить шаблон.",
+    "zh-Hans": "Windows 传输筛选器未报告常规流量的 TCP 模板。TCP 建议需要已验证的模板。"
   }
 }

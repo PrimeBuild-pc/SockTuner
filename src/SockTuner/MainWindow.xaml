@@ -112,8 +112,9 @@
                                                         ToolTip="One check after another: small ICMP probes and a TCP connection to a public reference, the route and DNS, a DNS resolver benchmark, an ARP sweep of your local network, the Wi-Fi radio when you are on Wi-Fi, and, if ticked, a download and upload to speed.cloudflare.com while ping is measured. Measurements that need administrator rights stay separate."/>
                                         <views:BusySpinner x:Name="QuickCheckSpinner" Width="32" Height="32" Visibility="Collapsed" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                     </WrapPanel>
-                                    <CheckBox x:Name="FullCheckSpeedCheckBox" Content="Include a speed test" IsChecked="True" Margin="0,10,0,0"
-                                              ToolTip="Downloads and uploads for about a minute to grade bufferbloat and measure speed"/>
+                                    <CheckBox x:Name="FullCheckSpeedCheckBox" IsChecked="False" Margin="0,10,0,0">
+                                        <TextBlock Text="Include a speed test to speed.cloudflare.com (up to 800 MB download, plus upload)" TextWrapping="Wrap"/>
+                                    </CheckBox>
                                     <ItemsControl x:Name="FullCheckStepsList" Visibility="Collapsed" Margin="0,10,0,0" Focusable="False"
                                                   AutomationProperties.Name="Check progress">
                                         <ItemsControl.ItemTemplate>

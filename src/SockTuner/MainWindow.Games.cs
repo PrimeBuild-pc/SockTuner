@@ -66,12 +66,14 @@ public partial class MainWindow
     private void WatchRunningGame()
     {
         RunningGame? running;
+        (int Id, string ProcessName)[] processes;
         try
         {
-            running = GameCatalog.Detect(Process.GetProcesses().Select(process =>
+            processes = Process.GetProcesses().Select(process =>
             {
                 using (process) return (process.Id, process.ProcessName);
-            }));
+            }).ToArray();
+            running = GameCatalog.Detect(processes);
         }
         catch (InvalidOperationException) { return; }
 
@@ -83,11 +85,13 @@ public partial class MainWindow
             && GeoFilterStore.Load(closed.Game.Id).TurnOffWhenGameCloses
             && FirewallRuleStore.ExistingRuleNames().Contains(FirewallRuleSpecification.NameFor(closed.Game.Id)))
             _ = TurnOffRegionFilterAsync();
-        // Once, on the tick the capped game closes; a declined prompt leaves "Remove the cap" for a retry.
-        if (_updatesLimit is { } limit && _runningGame is { } ended && ended.Game.Id == limit.GameId && running?.ProcessId != ended.ProcessId)
-            _ = RestoreUpdatesLimitAsync();
-
         _runningGame = running;
+        // Ask for elevation once when the capped process closes. The journal keeps a declined restore available.
+        if (!_updatesLimitBusy && _updatesLimitProcessId is { } capped && !processes.Any(process => process.Id == capped))
+        {
+            _updatesLimitProcessId = null;
+            _ = RestoreUpdatesLimitAsync(confirm: false);
+        }
         if (running is not null && GameIcons.Remember(running.Game, running.ProcessId)) GamePicker.Items.Refresh();
         if (running is not null && _gameSession is null && !_gameBusy && SelectedGame?.Id != running.Game.Id)
             GamePicker.SelectedItem = running.Game;

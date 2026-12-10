@@ -37,12 +37,12 @@ public partial class MainWindow
         if (!_preferences.WelcomeTourSeen) _preferences = AppPreferences.Update(preferences => preferences with { WelcomeTourSeen = true });
     }
 
-    private void WelcomeAction_Click(object sender, RoutedEventArgs e)
+    private async void WelcomeAction_Click(object sender, RoutedEventArgs e)
     {
         var step = WelcomeTour.Steps[_welcomeStep];
         CloseWelcomeTour();
         SelectTab(step.Section ?? Sections.Home);
-        if (step.Section is null) QuickCheck_Click(QuickCheckButton, e);
+        if (step.Section is null) await RunHomeCheckAsync(includeSpeed: false);
     }
 
     private void WelcomeBack_Click(object sender, RoutedEventArgs e)

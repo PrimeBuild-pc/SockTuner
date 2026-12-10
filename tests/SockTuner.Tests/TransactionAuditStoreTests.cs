@@ -138,6 +138,26 @@ public sealed class TransactionAuditStoreTests : IDisposable
         Assert.Null(TransactionAuditStore.FindLatestReversibleApply([oldApply, rollback]));
     }
 
+    [Fact]
+    public void TemporaryCapLookupSelectsItsPendingApplyEvenWithNewerChangesAndHidesItAfterUndo()
+    {
+        var start = DateTimeOffset.Parse("2026-09-26T10:00:00Z");
+        var original = Entry(TransactionAuditOutcome.ApplyPending, start, "20", "10");
+        var cap = original with { Changes = [original.Changes[0] with { Source = ChangeSource.TemporaryGameLimit }] };
+        var other = Entry(TransactionAuditOutcome.ApplySucceeded, start.AddMinutes(1), "10", "15");
+        var rollback = Entry(TransactionAuditOutcome.RollbackSucceeded, start.AddMinutes(2), "10", "20")
+            with
+        {
+            UndoOf = cap.Id
+        };
+
+        static bool IsTemporaryCap(TransactionAuditEntry entry) => entry.Changes is [var change]
+            && change.Source == ChangeSource.TemporaryGameLimit;
+
+        Assert.Equal(cap.Id, TransactionAuditStore.FindLatestReversibleApply([other, cap], IsTemporaryCap)?.Id);
+        Assert.Null(TransactionAuditStore.FindLatestReversibleApply([other, cap, rollback], IsTemporaryCap));
+    }
+
     private static TransactionAuditEntry Entry(
         TransactionAuditOutcome outcome, DateTimeOffset time, string before, string after) => new(
         2, Guid.NewGuid(), time, outcome, Guid.NewGuid(),

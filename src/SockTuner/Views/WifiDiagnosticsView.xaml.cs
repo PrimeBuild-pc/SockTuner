@@ -72,7 +72,7 @@ public partial class WifiDiagnosticsView : UserControl
 
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();
 
-    public async Task RefreshAsync()
+    public async Task<bool> RefreshAsync()
     {
         _refreshCancellation?.Cancel();
         var refreshCancellation = new CancellationTokenSource();
@@ -100,6 +100,7 @@ public partial class WifiDiagnosticsView : UserControl
                 : selected?.Error is { Length: > 0 } error
                     ? Loc.F($"Passive Wi-Fi data is partial: {error}")
                     : Loc.F($"Passive Wi-Fi data refreshed at {_inventory.CapturedAt:HH:mm:ss}. Windows may return cached beacons."));
+            return LatestReport is not null;
         }
         catch (OperationCanceledException)
         {
@@ -118,6 +119,7 @@ public partial class WifiDiagnosticsView : UserControl
                 if (!_unloaded) SetBusy(false);
             }
         }
+        return false;
     }
 
     private void Interface_SelectionChanged(object sender, SelectionChangedEventArgs e)

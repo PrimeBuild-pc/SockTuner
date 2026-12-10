@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Net;
 using System.Net.Sockets;
+using System.Security.Cryptography;
 using System.Text;
 using SockTuner.Models;
 
@@ -168,33 +169,32 @@ public sealed class DnsBenchmarkProbe
 
     /// <summary>
     /// Sends one A query and returns the round trip in milliseconds, or null when nothing valid came
-    /// back before the timeout. Only replies whose transaction id matches are counted.
+    /// back before the timeout. A connected UDP socket accepts datagrams from the selected resolver only.
     /// </summary>
     private static async Task<double?> QueryAsync(
         IPAddress server, string hostname, TimeSpan timeout, CancellationToken cancellationToken)
     {
         using var socket = new Socket(server.AddressFamily, SocketType.Dgram, ProtocolType.Udp);
-        var transactionId = (ushort)Random.Shared.Next(1, ushort.MaxValue);
+        var transactionId = (ushort)RandomNumberGenerator.GetInt32(1 << 16);
         var query = BuildQuery(transactionId, hostname);
-        var endpoint = new IPEndPoint(server, DnsPort);
 
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         deadline.CancelAfter(timeout);
 
-        var startedAt = System.Diagnostics.Stopwatch.GetTimestamp();
         try
         {
-            await socket.SendToAsync(query, SocketFlags.None, endpoint, deadline.Token);
-            var buffer = new byte[512];
-            var received = await socket.ReceiveFromAsync(buffer, SocketFlags.None, endpoint, deadline.Token);
-            var elapsed = System.Diagnostics.Stopwatch.GetElapsedTime(startedAt).TotalMilliseconds;
-
-            if (received.ReceivedBytes < 4) return null;
-            if (BinaryPrimitives.ReadUInt16BigEndian(buffer) != transactionId) return null;
-
-            // Low four bits of the second flags byte are the response code; anything other than 0
-            // means the resolver answered but did not resolve, which is not a usable sample.
-            return (buffer[3] & 0x0F) == 0 ? elapsed : null;
+            socket.Connect(new IPEndPoint(server, DnsPort));
+            var startedAt = System.Diagnostics.Stopwatch.GetTimestamp();
+            await socket.SendAsync(query, SocketFlags.None, deadline.Token);
+            // Without EDNS the requested UDP reply limit is 512 bytes. Keep an extra byte to detect oversize data.
+            var buffer = new byte[513];
+            while (true)
+            {
+                var received = await socket.ReceiveAsync(buffer, SocketFlags.None, deadline.Token);
+                var elapsed = System.Diagnostics.Stopwatch.GetElapsedTime(startedAt).TotalMilliseconds;
+                if (IsUsableResponse(buffer.AsSpan(0, received), transactionId, hostname))
+                    return elapsed;
+            }
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
@@ -204,6 +204,43 @@ public sealed class DnsBenchmarkProbe
         {
             return null;
         }
+    }
+
+    internal static bool IsUsableResponse(ReadOnlySpan<byte> packet, ushort transactionId, string hostname)
+    {
+        const int headerSize = 12;
+        if (packet.Length is < headerSize or > 512 || BinaryPrimitives.ReadUInt16BigEndian(packet) != transactionId)
+            return false;
+
+        // Standard successful response with no truncation and the original question (RFC 1035 and RFC 5452).
+        var flags = BinaryPrimitives.ReadUInt16BigEndian(packet[2..]);
+        if ((flags & 0xFA0F) != 0x8000 || BinaryPrimitives.ReadUInt16BigEndian(packet[4..]) != 1)
+            return false;
+
+        var offset = headerSize;
+        if (!string.Equals(MdnsDiscovery.ReadName(packet, ref offset), hostname.TrimEnd('.'), StringComparison.OrdinalIgnoreCase)
+            || packet.Length - offset < 4 || BinaryPrimitives.ReadUInt32BigEndian(packet[offset..]) != 0x00010001)
+            return false;
+        offset += 4;
+
+        var answers = BinaryPrimitives.ReadUInt16BigEndian(packet[6..]);
+        var recordCount = answers + BinaryPrimitives.ReadUInt16BigEndian(packet[8..])
+            + BinaryPrimitives.ReadUInt16BigEndian(packet[10..]);
+        var answered = false;
+        for (var index = 0; index < recordCount; index++)
+        {
+            if (MdnsDiscovery.ReadName(packet, ref offset) is null || packet.Length - offset < 10)
+                return false;
+
+            var typeAndClass = BinaryPrimitives.ReadUInt32BigEndian(packet[offset..]);
+            var length = BinaryPrimitives.ReadUInt16BigEndian(packet[(offset + 8)..]);
+            offset += 10;
+            if (packet.Length - offset < length) return false;
+            if (index < answers && typeAndClass == 0x00010001 && length == 4) answered = true;
+            offset += length;
+        }
+
+        return answered && offset == packet.Length;
     }
 
     internal static byte[] BuildQuery(ushort transactionId, string hostname)

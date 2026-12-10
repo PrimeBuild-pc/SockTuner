@@ -50,7 +50,7 @@
     <td colspan="3"><a href="docs/assets/screenshots/home.png"><img src="docs/assets/screenshots/home.png" alt="Home after the complete check: verdict, ping, stability, packet loss and each step done" width="100%"></a></td>
   </tr>
   <tr>
-    <td colspan="3" align="center"><b>Home</b> — one check runs every measurement, step by step</td>
+    <td colspan="3" align="center"><b>Home</b> — connection checks with an optional speed test</td>
   </tr>
   <tr>
     <td width="33%"><a href="docs/assets/screenshots/games-tiles.png"><img src="docs/assets/screenshots/games-tiles.png" alt="Games Play with game tiles and the ping, jitter and loss tiles" width="100%"></a></td>
@@ -136,8 +136,9 @@ to you.
 
 Start with **Home → Check my connection**. No symptom questionnaire or server address is required.
 Windows selects the interface used to reach the public reference; SockTuner shows that choice, driver,
-observations, uncertainty and suggested next steps. Optional traffic tests and privileged captures stay
-separate. **Review suggested actions** offers individual unchecked changes derived from that run;
+observations, uncertainty and suggested next steps. The check measures DNS without applying a resolver.
+The speed test is off by default. Enabling it sends download and upload traffic to
+`speed.cloudflare.com` (up to 800 MB of downloads, plus uploads). **Review suggested actions** offers individual unchecked changes derived from that run;
 leaving all unchecked is a valid result. A manual use-case profile remains an explicit advanced choice.
 
 1. **Choose** the relevant measured actions. Ordinary NIC writes require an archived physical model,

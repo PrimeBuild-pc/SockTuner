@@ -38,6 +38,51 @@ public sealed class FullCheckTests
         Assert.Equal("x", cancelled[1].Detail);
     }
 
+    [Fact]
+    public async Task AFailedConnectionDoesNotReuseAnOldRouteOrStopLaterSteps()
+    {
+        IReadOnlyList<FullCheckRow> rows = [];
+        var failures = new List<FullCheckStep>();
+        await FullCheckPlan.RunAsync(
+            includeSpeed: false,
+            (step, _) => step == FullCheckStep.Connection
+                ? Task.FromException<bool>(new InvalidOperationException("connection failed"))
+                : Task.FromResult(true),
+            () => throw new InvalidOperationException("a stale route must not be used"),
+            result => rows = result,
+            (step, _) => failures.Add(step),
+            CancellationToken.None);
+
+        Assert.Equal([FullCheckStep.Connection], failures);
+        Assert.Equal([FullCheckState.Failed, FullCheckState.Done, FullCheckState.Done,
+            FullCheckState.Done, FullCheckState.Skipped], rows.Select(row => row.State));
+    }
+
+    [Fact]
+    public async Task CancellingInADnsMeasurementPreservesOnlyFinishedSteps()
+    {
+        using var stop = new CancellationTokenSource();
+        IReadOnlyList<FullCheckRow> rows = [];
+        var executed = new List<FullCheckStep>();
+        await FullCheckPlan.RunAsync(
+            includeSpeed: true,
+            (step, token) =>
+            {
+                executed.Add(step);
+                if (step == FullCheckStep.DnsResolvers) stop.Cancel();
+                token.ThrowIfCancellationRequested();
+                return Task.FromResult(true);
+            },
+            () => false,
+            result => rows = result,
+            (_, _) => Assert.Fail("cancelled measurement reported as an error"),
+            stop.Token);
+
+        Assert.Equal([FullCheckStep.Connection, FullCheckStep.DnsResolvers], executed);
+        Assert.Equal([FullCheckState.Done, FullCheckState.Cancelled, FullCheckState.Cancelled,
+            FullCheckState.Cancelled, FullCheckState.Cancelled], rows.Select(row => row.State));
+    }
+
     [Theory]
     [InlineData("es")]
     [InlineData("it")]

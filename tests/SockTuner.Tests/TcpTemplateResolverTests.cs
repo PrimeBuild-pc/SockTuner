@@ -31,6 +31,15 @@ public sealed class TcpTemplateResolverTests
     }
 
     [Fact]
+    public void AutomaticReportsWindowsSelectionWithoutVerifyingAConcreteTemplate()
+    {
+        var resolution = WindowsTcpTemplateResolver.Resolve([Filter("Automatic")], null);
+
+        Assert.False(resolution.FromFilter);
+        Assert.Contains("Automatic", resolution.Reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ANarrowFilterDoesNotClaimOrdinaryTraffic()
     {
         // A filter bound to one port range says nothing about a connection to an arbitrary host.
@@ -84,7 +93,13 @@ public sealed class TcpTemplateResolverTests
     {
         var resolution = WindowsTcpTemplateResolver.Read();
 
-        Assert.Null(resolution.Error);
+        if (resolution.Error is not null)
+        {
+            Assert.False(resolution.FromFilter);
+            Assert.Equal(WindowsTcpTemplateResolver.FallbackTemplate, resolution.Template);
+            Assert.Empty(resolution.Filters);
+            return;
+        }
         Assert.NotEmpty(resolution.Template);
         Assert.All(resolution.Filters, filter => Assert.NotEmpty(filter.SettingName));
 

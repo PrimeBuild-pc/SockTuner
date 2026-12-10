@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -447,10 +448,7 @@ public partial class TuningPlanView : UserControl
         try
         {
             // Preview reads through a read-only store: nothing here can write.
-            var store = new CompositeSettingStore(
-                WindowsRegistrySettingStore.CreateReadOnly(), new CimAdapterSettingStore());
-            var transactions = new SettingTransactionService(DeviceResolver());
-            _preparedPlan = await transactions.PrepareAsync(requests, store, CancellationToken.None);
+            _preparedPlan = await PreparePlanAsync(requests);
             PlanPreviewGrid.ItemsSource = _preparedPlan.Changes;
 
             // A remote session makes any link-dropping change worth a deliberate act, even one the
@@ -476,6 +474,34 @@ public partial class TuningPlanView : UserControl
 
     private async void Apply_Click(object sender, RoutedEventArgs e) => await ApplyAsync(ConfirmationText.Text);
 
+    private Task<ChangePlan> PreparePlanAsync(IReadOnlyList<ChangeRequest> requests) =>
+        new SettingTransactionService(DeviceResolver()).PrepareAsync(requests,
+            new CompositeSettingStore(WindowsRegistrySettingStore.CreateReadOnly(), new CimAdapterSettingStore()),
+            CancellationToken.None);
+
+    internal async Task<bool> ApplyTemporaryChangeAsync(ChangeRequest change, Action<string> showStatus)
+    {
+        ChangePlan plan;
+        try
+        {
+            plan = await PreparePlanAsync([change]);
+        }
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or KeyNotFoundException
+                                          or IOException or UnauthorizedAccessException)
+        {
+            showStatus(Loc.F($"Preview refused: {exception.Message}"));
+            return false;
+        }
+
+        if (plan.Changes.Count == 0)
+        {
+            showStatus(Loc.T("The requested Windows Update limit is already set."));
+            return false;
+        }
+
+        return await ApplyPlanAsync(plan, string.Empty, refreshPlan: false);
+    }
+
     /// <summary>The dry-run plan Apply would write, for a compact preview elsewhere. Null until previewed.</summary>
     public ChangePlan? PreparedPlan => _preparedPlan;
 
@@ -496,6 +522,11 @@ public partial class TuningPlanView : UserControl
             return false;
         }
 
+        return await ApplyPlanAsync(plan, confirmation, refreshPlan: true);
+    }
+
+    private async Task<bool> ApplyPlanAsync(ChangePlan plan, string confirmation, bool refreshPlan)
+    {
         var remoteWarning = RemoteSessionGuard.WarningFor(plan.Changes);
         if ((plan.Changes.Any(change => change.RequiresExplicitConfirmation) || remoteWarning is not null)
             && !string.Equals(confirmation.Trim(), ConfirmationWord, StringComparison.Ordinal))
@@ -516,7 +547,7 @@ public partial class TuningPlanView : UserControl
         var request = ElevatedChange.Request(WorkerOperationKind.Apply, plan.Changes.Select(change =>
             ElevatedChange.Operation(change.Address.SettingId, change.Address.TargetId, change.Before, change.After, change.Source)));
 
-        return await RunWorkerAsync(request, "Apply");
+        return await RunWorkerAsync(request, "Apply", refreshPlan);
     }
 
     private async void Rollback_Click(object sender, RoutedEventArgs e)
@@ -524,12 +555,6 @@ public partial class TuningPlanView : UserControl
         if (TransactionAuditGrid.SelectedItem is not TransactionAuditEntry entry)
         {
             SetStatus(Loc.T("Select an audit entry to roll back."));
-            return;
-        }
-
-        if (!TransactionAuditStore.IsReversibleApply(entry, _auditStore.Load()))
-        {
-            SetStatus(Loc.T("This operation is no longer available for Undo."));
             return;
         }
 
@@ -548,19 +573,25 @@ public partial class TuningPlanView : UserControl
         return await RollbackAsync(entry);
     }
 
-    private TransactionAuditEntry? LatestReversibleApply() =>
-        TransactionAuditStore.FindLatestReversibleApply(_auditStore.Load());
+    internal TransactionAuditEntry? LatestReversibleApply(Func<TransactionAuditEntry, bool>? matches = null) =>
+        TransactionAuditStore.FindLatestReversibleApply(_auditStore.Load(), matches);
 
-    private async Task<bool> RollbackAsync(TransactionAuditEntry entry)
+    internal async Task<bool> RollbackAsync(TransactionAuditEntry entry, bool confirm = true, bool refreshPlan = true)
     {
+        if (!TransactionAuditStore.IsReversibleApply(entry, _auditStore.Load()))
+        {
+            SetStatus(Loc.T("This operation is no longer available for Undo."));
+            return false;
+        }
+
         var settingIds = entry.Changes.Select(change => change.SettingId).Distinct().ToArray();
         var settings = string.Join(", ", settingIds.Take(5)) + (settingIds.Length > 5 ? ", …" : string.Empty);
-        if (MessageBox.Show(
+        if ((confirm && MessageBox.Show(
                 Loc.F($"Undo the operation from {entry.RecordedAt:g} ({entry.Changes.Count} setting(s))? Settings: {settings}. Recovery can restart affected adapters and briefly interrupt connectivity."),
                 Loc.T("Confirm rollback"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning,
-                MessageBoxResult.No) != MessageBoxResult.Yes
+                MessageBoxResult.No) != MessageBoxResult.Yes)
             || !EnsureWriteConsent())
         {
             return false;
@@ -577,26 +608,42 @@ public partial class TuningPlanView : UserControl
                 ChangeSource.Recovery))) with
         { UndoOf = entry.Id };
 
-        return await RunWorkerAsync(request, "Rollback");
+        return await RunWorkerAsync(request, "Rollback", refreshPlan);
     }
 
-    private async Task<bool> RunWorkerAsync(ElevatedWorkerRequest request, string operation)
+    private bool _workerBusy;
+
+    private async Task<bool> RunWorkerAsync(ElevatedWorkerRequest request, string operation, bool refreshPlan)
     {
+        if (_workerBusy) return false;
+        _workerBusy = true;
         SetStatus(Loc.F($"{operation} requested. Approve the Windows elevation prompt to continue…"));
         ApplyButton.IsEnabled = false;
-        var response = await ElevatedChange.RunAsync(
-            _worker.ExecuteAsync, request, $"tuning.{operation.ToLowerInvariant()}", SetStatus,
-            message => Loc.F($"{operation} failed: {message}"));
-        if (response is not null) SetStatus($"{operation}: {response.Status}");
+        try
+        {
+            var response = await ElevatedChange.RunAsync(
+                _worker.ExecuteAsync, request, $"tuning.{operation.ToLowerInvariant()}", SetStatus,
+                message => Loc.F($"{operation} failed: {message}"));
+            if (response is not null) SetStatus($"{operation}: {response.Status}");
 
-        _preparedPlan = null;
-        PlanPreviewGrid.ItemsSource = null;
-        ConfirmationText.Text = string.Empty;
-        ConfirmationText.IsEnabled = false;
-        RefreshAuditHistory();
-        LoadCapabilities();
-        if (response?.Success == true) Applied?.Invoke(this, EventArgs.Empty);
-        return response?.Success == true;
+            RefreshAuditHistory();
+            if (refreshPlan)
+            {
+                _preparedPlan = null;
+                PlanPreviewGrid.ItemsSource = null;
+                ConfirmationText.Text = string.Empty;
+                ConfirmationText.IsEnabled = false;
+                LoadCapabilities();
+            }
+
+            if (response?.Success == true && refreshPlan) Applied?.Invoke(this, EventArgs.Empty);
+            return response?.Success == true;
+        }
+        finally
+        {
+            _workerBusy = false;
+            ApplyButton.IsEnabled = _preparedPlan is { Changes.Count: > 0 };
+        }
     }
 
     private bool EnsureWriteConsent()

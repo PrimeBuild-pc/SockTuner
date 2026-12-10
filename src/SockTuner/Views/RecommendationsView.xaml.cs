@@ -87,9 +87,10 @@ public partial class RecommendationsView : UserControl
             var adapterId = adapter is not null && Guid.TryParse(adapter.Id, out var parsed) ? parsed : (Guid?)null;
 
             // WMI and registry reads: slow enough to freeze the window if done on its thread.
-            var (capabilities, globals) = await Task.Run(() => (
+            var (capabilities, globals, template) = await Task.Run(() => (
                 WindowsAdapterCapabilityInventory.Read().Capabilities,
-                WindowsGlobalSettingInventory.Read().Capabilities));
+                WindowsGlobalSettingInventory.Read().Capabilities,
+                diagnosisOnly ? null : WindowsTcpTemplateResolver.Read()));
 
             // The receive-window advice is computed from this path, so it is only offered when a
             // throughput run actually measured one.
@@ -108,7 +109,8 @@ public partial class RecommendationsView : UserControl
                 capabilities,
                 report?.PathMtu is { State: PathMtuState.IcmpBlackHole, Mtu: { } mtu } ? mtu : null,
                 globals,
-                path,
+                template?.FromFilter == true ? path : null,
+                TcpTemplate: template?.Template ?? WindowsTcpTemplateResolver.FallbackTemplate,
                 AdapterWriteAllowed: adapterId is { } selected && capabilities.Any(item => item.AdapterId == selected && item.CanWrite));
 
             var findings = (report?.Findings ?? [])
@@ -157,7 +159,8 @@ public partial class RecommendationsView : UserControl
                 Loc.F($"{actions.Count} action(s) from {basis}: {local} this machine can make, "
                 + $"{actions.Count - local} belonging elsewhere. Adapter: {adapter?.Name ?? "none selected"}.")
                 + (local == 0 ? " No local change is justified by this run; leaving everything unchanged is a valid result." : string.Empty)
-                + (adapterId is { } current ? " " + capabilities.FirstOrDefault(item => item.AdapterId == current && item.WriteRestriction is not null)?.WriteRestriction : string.Empty);
+                + (adapterId is { } current ? " " + capabilities.FirstOrDefault(item => item.AdapterId == current && item.WriteRestriction is not null)?.WriteRestriction : string.Empty)
+                + (path is not null && template is not null ? Environment.NewLine + DescribeTcpTemplate(template) : string.Empty);
             AppLog.Write("recommendations.built", $"Actions={actions.Count}; Local={local}; Imported={report is null}.");
         }
         catch (Exception exception)
@@ -165,6 +168,18 @@ public partial class RecommendationsView : UserControl
             RecommendationSummaryText.Text = Loc.F($"Recommendations could not be built: {exception.Message}");
             AppLog.Write("recommendations.failed", exception.Message);
         }
+    }
+
+    private static string DescribeTcpTemplate(TcpTemplateResolution template)
+    {
+        if (template.FromFilter)
+            return Loc.F($"TCP template reported by Windows transport filters: {template.Template}.");
+        if (template.Error is not null)
+            return Loc.F($"Windows transport filters could not be read. TCP advice needs a verified template. Windows reported: {template.Error}");
+        if (template.Filters.Any(filter => filter.CoversOrdinaryTraffic
+            && filter.SettingName.Equals("Automatic", StringComparison.OrdinalIgnoreCase)))
+            return Loc.T("Windows selects the TCP template automatically. TCP advice needs a verified template.");
+        return Loc.T("No ordinary-traffic TCP template was reported by Windows transport filters. TCP advice needs a verified template.");
     }
 
     private WifiRadioInfo? ShowWifiRadio()

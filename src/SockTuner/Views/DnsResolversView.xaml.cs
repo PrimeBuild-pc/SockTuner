@@ -68,7 +68,7 @@ public partial class DnsResolversView : UserControl
     private async void RunDnsBenchmark_Click(object sender, RoutedEventArgs e) => await RunBenchmarkAsync();
 
     /// <summary>Runs the benchmark; true when every resolver was measured. Home's single check awaits it.</summary>
-    public async Task<bool> RunBenchmarkAsync()
+    public async Task<bool> RunBenchmarkAsync(bool allowAutoApply = true)
     {
         if (!RunDnsBenchmarkButton.IsEnabled) return false;
         if (!int.TryParse(DnsRoundsText.Text.Trim(), out var rounds) || rounds is < 1 or > 10)
@@ -115,7 +115,7 @@ public partial class DnsResolversView : UserControl
             SetStatus(Loc.T("Resolver benchmark complete."));
             AppLog.Write("dns.benchmark_completed", report.Verdict);
 
-            if (DnsAutoApplyCheck.IsChecked == true && WorthApplying(report))
+            if (allowAutoApply && DnsAutoApplyCheck.IsChecked == true && WorthApplying(report))
             {
                 DnsApplyStatusText.Text = Loc.T("A worthwhile resolver was found; applying automatically\u2026");
                 await ApplyDnsAsync(report.Fastest!.Resolver.Address);
