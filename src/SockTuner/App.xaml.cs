@@ -11,6 +11,10 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        // Standalone commands own the exit code, even when their dialog is the last WPF window.
+        if (e.Args.Length > 0)
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
         if (e.Args.Length == 3
             && string.Equals(e.Args[0], UpdateInstaller.Argument, StringComparison.Ordinal)
             && int.TryParse(e.Args[1], out var parentProcessId))
