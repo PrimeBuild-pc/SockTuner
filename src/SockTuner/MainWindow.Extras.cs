@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -26,6 +27,7 @@ public partial class MainWindow
     private TransactionAuditEntry? _updatesLimit;
     private int? _updatesLimitProcessId;
     private bool _updatesLimitBusy;
+    private bool _closeAfterUpdatesLimit;
 
     private void ConnectExtras()
     {
@@ -153,8 +155,7 @@ public partial class MainWindow
         }
         finally
         {
-            _updatesLimitBusy = false;
-            LimitUpdatesButton.IsEnabled = true;
+            CompleteUpdatesLimitOperation();
         }
         WatchRunningGame();
     }
@@ -174,9 +175,37 @@ public partial class MainWindow
         }
         finally
         {
-            _updatesLimitBusy = false;
-            LimitUpdatesButton.IsEnabled = true;
+            CompleteUpdatesLimitOperation();
         }
+    }
+
+    private void CloseWithUpdatesLimit(object? sender, CancelEventArgs args)
+    {
+        if (_updatesLimitBusy || (_updatesLimitProcessId is not null && _updatesLimit is not null))
+        {
+            args.Cancel = true;
+            _closeAfterUpdatesLimit = true;
+            if (!_updatesLimitBusy)
+            {
+                // A declined elevation leaves this operation in the journal for recovery at next launch.
+                _updatesLimitProcessId = null;
+                _ = RestoreUpdatesLimitAsync(confirm: false);
+            }
+            return;
+        }
+
+        CancelActiveWork();
+        SaveWindowGeometry();
+    }
+
+    private void CompleteUpdatesLimitOperation()
+    {
+        _updatesLimitBusy = false;
+        LimitUpdatesButton.IsEnabled = true;
+        if (!_closeAfterUpdatesLimit) return;
+
+        _closeAfterUpdatesLimit = false;
+        Dispatcher.BeginInvoke(Close);
     }
 
     private void RefreshUpdatesLimit()

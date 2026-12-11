@@ -139,11 +139,7 @@ public partial class MainWindow : Window
         RestoreWindowGeometry();
         SourceInitialized += (_, _) => FitCurrentWorkArea();
         DpiChanged += (_, _) => Dispatcher.BeginInvoke(FitCurrentWorkArea);
-        Closing += (_, _) =>
-        {
-            CancelActiveWork();
-            SaveWindowGeometry();
-        };
+        Closing += CloseWithUpdatesLimit;
         Loaded += async (_, _) =>
         {
             await RefreshInventoryAsync();
@@ -401,7 +397,11 @@ public partial class MainWindow : Window
     /// </summary>
     private async Task RunDiagnosticAsync(bool conditionsConfirmed = false)
     {
-        if (_diagnosticCancellation is not null && !RunDiagnosticButton.IsEnabled) return;
+        if (_diagnosticRunning || _udpQualityRunning || _throughputRunning
+            || (_verificationRunning && !conditionsConfirmed))
+        {
+            return;
+        }
         var target = DiagnosticTargetText.Text.Trim();
         if (string.IsNullOrWhiteSpace(target))
         {
