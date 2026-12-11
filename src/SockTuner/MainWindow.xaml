@@ -694,7 +694,7 @@
                                 </StackPanel>
                                 <StackPanel Width="260" Margin="0,0,12,12" VerticalAlignment="Bottom">
                                     <CheckBox x:Name="CaptureDpcIsrCheckBox" Content="Also capture driver interrupt activity (DPC/ISR)"
-                                              ToolTip="Measures which driver held the CPU longest during this check, the same figure LatencyMon reports. Needs administrator rights — a UAC prompt appears on this run only."
+                                              ToolTip="Measures which driver held the CPU longest during this check, the same figure LatencyMon reports. Needs administrator rights."
                                               AutomationProperties.Name="Capture driver interrupt activity"/>
                                 </StackPanel>
                                     </WrapPanel>

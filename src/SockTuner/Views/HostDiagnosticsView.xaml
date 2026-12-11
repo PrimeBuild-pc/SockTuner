@@ -4,7 +4,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
         <StackPanel>
             <ContentControl Style="{StaticResource InfoBar}"
-                            Content="Analysis runs with your network check. Driver cleanup is separate from latency diagnosis; every change requires your choice and administrator approval."/>
+                            Content="Analysis runs with your network check. Driver cleanup is separate from latency diagnosis. Confirm each cleanup action in SockTuner."/>
 
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>

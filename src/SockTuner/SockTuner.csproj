@@ -11,6 +11,7 @@
     <!-- TraceEvent locates KernelTraceControl beside its extracted managed assembly. -->
     <IncludeAllContentForSelfExtract Condition="'$(PublishSingleFile)' == 'true'">true</IncludeAllContentForSelfExtract>
     <ApplicationIcon>Assets\SockTuner.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>

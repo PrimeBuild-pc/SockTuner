@@ -619,7 +619,7 @@ public partial class TuningPlanView : UserControl
     {
         if (_workerBusy) return false;
         _workerBusy = true;
-        SetStatus(Loc.F($"{operation} requested. Approve the Windows elevation prompt to continue…"));
+        SetStatus(Loc.T("Working…"));
         ApplyButton.IsEnabled = false;
         try
         {

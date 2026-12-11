@@ -15,11 +15,14 @@ public sealed class HostWorkerStartupTests
         var name = $"SockTuner-{Guid.NewGuid():N}";
         using var pipe = new NamedPipeServerStream(name, PipeDirection.InOut, 1,
             PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
-        var start = new ProcessStartInfo(Path.Combine(AppContext.BaseDirectory, "SockTuner.exe"))
+        // Exercise the managed WPF worker entry point without requiring an interactive UAC prompt.
+        var dotnet = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet";
+        var start = new ProcessStartInfo(dotnet)
         {
             UseShellExecute = false,
             CreateNoWindow = true
         };
+        start.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "SockTuner.dll"));
         start.ArgumentList.Add("--host-action");
         start.ArgumentList.Add(name);
         using var process = Process.Start(start)!;

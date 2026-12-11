@@ -288,7 +288,7 @@ public partial class DnsResolversView : UserControl
             var request = ElevatedChange.Request(WorkerOperationKind.Apply,
                 [ElevatedChange.Operation(address.SettingId, address.TargetId, before, after, ChangeSource.Manual)]);
 
-            DnsApplyStatusText.Text = Loc.T("Approve the Windows elevation prompt to continue\u2026");
+            DnsApplyStatusText.Text = Loc.T("Working…");
             AppLog.Write("dns.apply_requested", $"Adapter={adapter.Name}; To={after.Value}");
             var response = await ElevatedChange.RunAsync(
                 _dnsWorker.ExecuteAsync, request, "dns.apply", status => DnsApplyStatusText.Text = status, Failed);

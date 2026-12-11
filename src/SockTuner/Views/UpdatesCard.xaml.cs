@@ -131,8 +131,9 @@ public partial class UpdatesCard : UserControl
         try
         {
             var prepared = await _updates.PrepareAsync(release, currentExecutable, cancellation.Token);
-            var start = new ProcessStartInfo(prepared.ExecutablePath) { UseShellExecute = true };
-            if (AppUpdateService.InstallationNeedsElevation(currentExecutable)) start.Verb = "runas";
+            var start = AppUpdateService.InstallationNeedsElevation(currentExecutable)
+                ? WindowsElevation.StartInfo(prepared.ExecutablePath)
+                : new ProcessStartInfo(prepared.ExecutablePath) { UseShellExecute = true };
             start.ArgumentList.Add(UpdateInstaller.Argument);
             start.ArgumentList.Add(Environment.ProcessId.ToString());
             start.ArgumentList.Add(currentExecutable);

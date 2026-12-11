@@ -80,7 +80,7 @@ public sealed class ElevatedWorkerClient
     {
         var executable = Environment.ProcessPath
             ?? throw new InvalidOperationException("The SockTuner executable path is unavailable.");
-        var startInfo = new ProcessStartInfo(executable) { UseShellExecute = true, Verb = "runas" };
+        var startInfo = WindowsElevation.StartInfo(executable);
         startInfo.ArgumentList.Add(WorkerArgument);
         startInfo.ArgumentList.Add(pipeName);
         // This user's audit folder, which an elevation as another administrator would not find.
