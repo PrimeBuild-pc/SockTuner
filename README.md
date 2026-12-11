@@ -177,9 +177,10 @@ UDP responder are self-contained executables: no separate .NET runtime installat
    [Releases](https://github.com/PrimeBuild-pc/SockTuner/releases) and extract it.
 2. Preview builds are not code-signed yet, so SmartScreen will warn on first launch. Check the archive
    against the `.sha256` file published next to it before running it.
-3. Start `SockTuner.exe` as a normal user. It only reads until you accept the live-changes notice
-   (shown at the first write, or from **Preferences → Live network changes**); each write then asks
-   for elevation on its own.
+3. Start `SockTuner.exe` and approve the Windows UAC prompt at launch. System actions use that
+   session’s administrator permissions. Live network writes still require the in-app notice
+   (shown at the first write, or from **Preferences → Live network changes**) and the applicable
+   action confirmation.
 4. For UDP quality, enable Advanced mode and run `UdpResponder/SockTuner.UdpResponder.exe` on a
    second computer using the included README. The app does not create firewall rules or install a service.
 

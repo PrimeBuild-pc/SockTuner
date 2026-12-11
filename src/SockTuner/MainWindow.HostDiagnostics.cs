@@ -143,7 +143,7 @@ public partial class MainWindow
 
             var request = ElevatedChange.Request(WorkerOperationKind.Apply,
                 [ElevatedChange.Operation(address.SettingId, address.TargetId, before, desired, ChangeSource.Profile)]);
-            HostDiagnostics.SetAffinityStatus(Loc.T("Approve the Windows elevation prompt to continue…"));
+            HostDiagnostics.SetAffinityStatus(Loc.T("Working…"));
             var response = await ElevatedChange.RunAsync(
                 _hostDiagnosticsWorker.ExecuteAsync, request, "dpcisr.affinity_apply", HostDiagnostics.SetAffinityStatus,
                 message => Loc.F($"Interrupt affinity change failed: {message}"));
@@ -187,7 +187,7 @@ public partial class MainWindow
             return;
         }
 
-        HostDiagnostics.SetUninstallStatus(Loc.T("Approve the Windows elevation prompt to continue…"));
+        HostDiagnostics.SetUninstallStatus(Loc.T("Working…"));
         try
         {
             var response = await _hostActionClient.ExecuteAsync(
@@ -226,7 +226,7 @@ public partial class MainWindow
             return;
         }
 
-        HostDiagnostics.SetDisableStatus(Loc.T("Approve the Windows elevation prompt to continue…"));
+        HostDiagnostics.SetDisableStatus(Loc.T("Working…"));
         try
         {
             var response = await _hostActionClient.ExecuteAsync(

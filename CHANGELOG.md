@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-beta.7
+
+- Request administrator privileges once when SockTuner starts. Administrative actions use the existing privileges.
+- Keep the full DPC/ISR checkbox label readable when the diagnosis window is narrow.
+- Simplify the Tuning Plan, use the SockTuner theme for dialogs, and link host diagnostics to related network tools.
+
 ## 0.9.0-beta.6
 
 - Update the Windows management library to System.Management 11.0.1.

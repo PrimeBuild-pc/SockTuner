@@ -815,11 +815,11 @@
     "zh-Hans": "打开 Driver Store Explorer (RAPR)",
     "it": "Apri Driver Store Explorer (RAPR)"
   },
-  "Analysis runs with your network check. Driver cleanup is separate from latency diagnosis; every change requires your choice and administrator approval.": {
-    "es": "El análisis se ejecuta con la prueba de red. La limpieza de controladores es independiente del diagnóstico de latencia; cada cambio requiere tu elección y aprobación de administrador.",
-    "ru": "Анализ выполняется вместе с проверкой сети. Очистка драйверов не связана с диагностикой задержек; каждое изменение требует вашего выбора и подтверждения администратора.",
-    "zh-Hans": "分析随网络检查运行。驱动程序清理独立于延迟诊断；每项更改都需要您选择并获得管理员批准。",
-    "it": "L'analisi viene eseguita con il controllo di rete. La pulizia dei driver è separata dalla diagnosi della latenza; ogni modifica richiede la tua scelta e l'approvazione dell'amministratore."
+  "Analysis runs with your network check. Driver cleanup is separate from latency diagnosis. Confirm each cleanup action in SockTuner.": {
+    "es": "El análisis se ejecuta con la prueba de red. La limpieza de controladores es independiente del diagnóstico de latencia. Confirma cada acción de limpieza en SockTuner.",
+    "ru": "Анализ выполняется вместе с проверкой сети. Очистка драйверов не связана с диагностикой задержек. Подтверждайте каждое действие по очистке в SockTuner.",
+    "zh-Hans": "分析随网络检查运行。驱动程序清理独立于延迟诊断。请在 SockTuner 中确认每项清理操作。",
+    "it": "L'analisi viene eseguita con il controllo di rete. La pulizia dei driver è separata dalla diagnosi della latenza. Conferma ogni operazione di pulizia in SockTuner."
   },
   "Measures driver activity and latency together in repeated windows after a short baseline. A single spike, missing replies or ambiguous device mapping cannot enable an action. Repeated co-occurrence is not proof of causation. Needs administrator rights.": {
     "es": "Tras una breve medición inicial, mide simultáneamente la actividad de los controladores y la latencia en varios intervalos. Un pico aislado, respuestas ausentes o una asociación ambigua con un dispositivo no permiten proponer acciones. La coincidencia repetida no demuestra causalidad. Requiere permisos de administrador.",
@@ -2897,11 +2897,11 @@
     "zh-Hans": "此操作已无法撤销。",
     "it": "Questa operazione non può più essere annullata."
   },
-  "Only acts when the gain is above the noise floor. Still asks for elevation, and every change is snapshotted.": {
-    "es": "Solo actúa cuando la ganancia supera el nivel de ruido. Sigue pidiendo elevación, y cada cambio queda en una instantánea.",
-    "ru": "Действует только когда выигрыш выше уровня шума. Всё равно запрашивает повышение прав, и каждое изменение сохраняется в снимке.",
-    "zh-Hans": "只有当收益高于噪声水平时才会动作。仍会请求提升权限，且每次更改都会创建快照。",
-    "it": "Agisce solo quando il guadagno è sopra il rumore di fondo. Chiede comunque l'elevazione, e ogni modifica viene salvata in snapshot."
+  "Only acts when the gain is above the noise floor. Every change is snapshotted.": {
+    "es": "Solo actúa cuando la ganancia supera el nivel de ruido. Cada cambio queda en una instantánea.",
+    "ru": "Действует только когда выигрыш выше уровня шума. Каждое изменение сохраняется в снимке.",
+    "zh-Hans": "只有当收益高于噪声水平时才会动作。每次更改都会创建快照。",
+    "it": "Agisce solo quando il guadagno è sopra il rumore di fondo. Ogni modifica viene salvata in snapshot."
   },
   "Only devices with an override": {
     "es": "Solo dispositivos con una anulación",
@@ -6665,11 +6665,11 @@
     "zh-Hans": "同时捕获驱动程序中断活动 (DPC/ISR)",
     "it": "Acquisisci anche l'attività degli interrupt dei driver (DPC/ISR)"
   },
-  "Measures which driver held the CPU longest during this check, the same figure LatencyMon reports. Needs administrator rights — a UAC prompt appears on this run only.": {
-    "es": "Mide qué controlador ocupó la CPU durante más tiempo en esta comprobación, la misma cifra que reporta LatencyMon. Requiere derechos de administrador: solo aparecerá un aviso de UAC en esta ejecución.",
-    "ru": "Измеряет, какой драйвер дольше всего занимал ЦП во время этой проверки — тот же показатель, который сообщает LatencyMon. Требуются права администратора: запрос UAC появится только для этого запуска.",
-    "zh-Hans": "测量在本次检查中哪个驱动程序占用 CPU 时间最长，与 LatencyMon 报告的数值相同。需要管理员权限——仅在本次运行时会出现 UAC 提示。",
-    "it": "Misura quale driver ha occupato più a lungo la CPU durante questo controllo, lo stesso valore riportato da LatencyMon. Richiede i diritti di amministratore — compare una richiesta UAC solo per questa esecuzione."
+  "Measures which driver held the CPU longest during this check, the same figure LatencyMon reports. Needs administrator rights.": {
+    "es": "Mide qué controlador ocupó la CPU durante más tiempo en esta comprobación, la misma cifra que reporta LatencyMon. Requiere derechos de administrador.",
+    "ru": "Измеряет, какой драйвер дольше всего занимал ЦП во время этой проверки — тот же показатель, который сообщает LatencyMon. Требуются права администратора.",
+    "zh-Hans": "测量在本次检查中哪个驱动程序占用 CPU 时间最长，与 LatencyMon 报告的数值相同。需要管理员权限。",
+    "it": "Misura quale driver ha occupato più a lungo la CPU durante questo controllo, lo stesso valore riportato da LatencyMon. Richiede i diritti di amministratore."
   },
   "Capture driver interrupt activity": {
     "es": "Capturar actividad de interrupciones del controlador",

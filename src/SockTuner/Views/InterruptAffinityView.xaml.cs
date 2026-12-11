@@ -209,7 +209,7 @@ public partial class InterruptAffinityView : UserControl
             var request = ElevatedChange.Request(WorkerOperationKind.Apply,
                 [ElevatedChange.Operation(address.SettingId, address.TargetId, before, desired, ChangeSource.Manual)]);
 
-            IrqStatusText.Text = Loc.T("Approve the Windows elevation prompt to continue\u2026");
+            IrqStatusText.Text = Loc.T("Working…");
             AppLog.Write("irq.apply_requested",
                 $"Device={device.FriendlyName}; To={(desired.Exists ? desired.Value : "default")}");
             var response = await ElevatedChange.RunAsync(
