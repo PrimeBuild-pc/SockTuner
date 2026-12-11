@@ -49,7 +49,7 @@ public partial class UdpQualityView : UserControl
     private async void Repeat_Click(object sender, RoutedEventArgs e)
     {
         if (_baseline is not { } baseline || _cancellation is not null) return;
-        if (MessageBox.Show(Loc.T("Restore the same background traffic, network, Wi-Fi position and access point as the UDP baseline. Have you restored those conditions? This comparison does not certify a preset."),
+        if (AppMessageBox.Show(Loc.T("Restore the same background traffic, network, Wi-Fi position and access point as the UDP baseline. Have you restored those conditions? This comparison does not certify a preset."),
             Loc.T("Repeat under the same conditions"), MessageBoxButton.YesNo, MessageBoxImage.Information,
             MessageBoxResult.No) != MessageBoxResult.Yes) return;
         var endpoint = System.Net.IPEndPoint.Parse(baseline.Endpoint);

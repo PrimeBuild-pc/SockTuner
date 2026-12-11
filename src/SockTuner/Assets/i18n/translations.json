@@ -1211,6 +1211,24 @@
     "zh-Hans": "请先生成建议。",
     "it": "Genera prima i consigli."
   },
+  "Yes": {
+    "es": "Sí",
+    "ru": "Да",
+    "zh-Hans": "是",
+    "it": "Sì"
+  },
+  "No": {
+    "es": "No",
+    "ru": "Нет",
+    "zh-Hans": "否",
+    "it": "No"
+  },
+  "OK": {
+    "es": "Aceptar",
+    "ru": "ОК",
+    "zh-Hans": "确定",
+    "it": "OK"
+  },
   "Cancel": {
     "es": "Cancelar",
     "ru": "Отмена",

@@ -107,7 +107,7 @@ public partial class PreferencesView : UserControl
     {
         // Undo needs the audit, so warn before it goes while a change is still applied.
         if (new TransactionAuditStore().NeedsRemovalWarning()
-            && MessageBox.Show(
+            && AppMessageBox.Show(
                 Loc.T("SockTuner may have changes that still need to be restored. Check Undo in Tuning plan first. Deleting the change audit removes the information needed for recovery. Remove the data anyway?"),
                 Loc.T("Remove SockTuner"),
                 MessageBoxButton.YesNo,
@@ -116,7 +116,7 @@ public partial class PreferencesView : UserControl
             return;
         }
 
-        var answer = MessageBox.Show(
+        var answer = AppMessageBox.Show(
             Loc.T("SockTuner will close and delete its settings, history, logs, change audit, downloaded updates and temporary files. Also delete the SockTuner program files from this folder?"),
             Loc.T("Remove SockTuner"),
             MessageBoxButton.YesNoCancel,
@@ -138,7 +138,7 @@ public partial class PreferencesView : UserControl
                 StatusChanged?.Invoke(this, exception.Message);
             }
 
-            if (!removed && MessageBox.Show(
+            if (!removed && AppMessageBox.Show(
                     Loc.T("The region filter rules could not be removed. You can delete the \"SockTuner GeoFilter\" group in Windows Defender Firewall later. Remove the data anyway?"),
                     Loc.T("Remove SockTuner"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
                 return;
@@ -169,7 +169,7 @@ public partial class PreferencesView : UserControl
             return;
         }
 
-        if (MessageBox.Show(
+        if (AppMessageBox.Show(
                 Loc.T("The report includes adapter model, driver version and supported setting constraints. It excludes all current values, persistent device IDs, addresses, paths, machine name and exact timestamps. Save it for review?"),
                 Loc.T("Create compatibility report"),
                 MessageBoxButton.YesNo,
