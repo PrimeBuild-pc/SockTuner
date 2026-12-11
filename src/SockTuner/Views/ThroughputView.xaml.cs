@@ -385,7 +385,7 @@ public partial class ThroughputView : UserControl
     private async void RepeatSqm_Click(object sender, RoutedEventArgs e)
     {
         if (_sqmBaseline is not { } baseline) return;
-        if (MessageBox.Show(Window.GetWindow(this),
+        if (AppMessageBox.Show(Window.GetWindow(this),
                 Loc.T("Keep the same network, router uplink, Wi-Fi position and background traffic. Repeat the transfer now?"),
                 Loc.T("Repeat under the same conditions"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 

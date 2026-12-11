@@ -2,6 +2,7 @@ using System.Windows;
 using SockTuner.Models;
 using SockTuner.Services;
 using SockTuner.Services.Diagnosis;
+using SockTuner.Views;
 
 namespace SockTuner;
 
@@ -125,7 +126,7 @@ public partial class MainWindow
     private void QuickRestart_Click(object sender, RoutedEventArgs e)
     {
         var arguments = _restartScheduled ? "/a" : "/r /t 30 /c \"SockTuner: restarting to finish applying network changes\"";
-        if (!_restartScheduled && MessageBox.Show(
+        if (!_restartScheduled && AppMessageBox.Show(
                 Loc.T("Windows will restart in 30 seconds. Save your work first. Restart now?"),
                 Loc.T("Restart Windows"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
         try

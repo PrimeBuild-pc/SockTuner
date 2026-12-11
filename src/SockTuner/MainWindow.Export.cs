@@ -39,7 +39,7 @@ public partial class MainWindow
             return;
         }
 
-        if (MessageBox.Show(
+        if (AppMessageBox.Show(
                 Loc.T("The snapshot contains machine, network profile names/IDs, adapter, binding component, address, route, DNS, driver, and Winsock provider identifiers. Export it anyway?"),
                 Loc.T("Export diagnostic snapshot"),
                 MessageBoxButton.YesNo,
@@ -122,7 +122,7 @@ public partial class MainWindow
 
     private void SaveReport(GamingDiagnosticReport report, bool html, bool redact)
     {
-        if (!redact && MessageBox.Show(
+        if (!redact && AppMessageBox.Show(
                 Loc.T("The full report contains diagnostic targets, addresses, routes, adapter identifiers, Wi-Fi network names/BSSIDs, and error details. Export it anyway?"),
                 Loc.T("Export full diagnostic report"),
                 MessageBoxButton.YesNo,
@@ -158,7 +158,7 @@ public partial class MainWindow
 
     private void ExportLogs_Click(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show(
+        if (AppMessageBox.Show(
                 Loc.T("Logs can contain diagnostic targets and local file paths. Export them anyway?"),
                 Loc.T("Export application logs"),
                 MessageBoxButton.YesNo,

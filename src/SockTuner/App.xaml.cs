@@ -2,6 +2,7 @@ using System.IO;
 using System.Windows;
 using SockTuner.Persistence;
 using SockTuner.Services;
+using SockTuner.Views;
 
 namespace SockTuner;
 
@@ -10,6 +11,10 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        // Standalone commands own the exit code, even when their dialog is the last WPF window.
+        if (e.Args.Length > 0)
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
         if (e.Args.Length == 3
             && string.Equals(e.Args[0], UpdateInstaller.Argument, StringComparison.Ordinal)
             && int.TryParse(e.Args[1], out var parentProcessId))
@@ -17,7 +22,7 @@ public partial class App : Application
             var result = UpdateInstaller.Apply(parentProcessId, e.Args[2]);
             if (!result.Success)
             {
-                MessageBox.Show(
+                AppMessageBox.Show(
                     $"The update could not be installed.{Environment.NewLine}{Environment.NewLine}{result.Error}",
                     "SockTuner update",
                     MessageBoxButton.OK,
@@ -71,13 +76,18 @@ public partial class App : Application
         // otherwise close the window without a trace. Log it, say so, keep running.
         DispatcherUnhandledException += (_, args) =>
         {
-            AppLog.Write("app.unhandled", args.Exception.ToString());
-            MessageBox.Show(
-                Loc.F($"Something went wrong: {args.Exception.Message} The details were written to the log."),
-                "SockTuner",
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
             args.Handled = true;
+            AppLog.Write("app.unhandled", args.Exception.ToString());
+            var message = Loc.F($"Something went wrong: {args.Exception.Message} The details were written to the log.");
+            try
+            {
+                AppMessageBox.Show(message, "SockTuner", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch (Exception dialogError)
+            {
+                AppLog.Write("app.error_dialog", dialogError.ToString());
+                MessageBox.Show(message, "SockTuner", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         };
 
         MainWindow = new MainWindow();
@@ -103,7 +113,7 @@ public partial class App : Application
     {
         if (!string.Equals(Environment.GetEnvironmentVariable(VerifyTcpWritesGate), "1", StringComparison.Ordinal))
         {
-            MessageBox.Show(
+            AppMessageBox.Show(
                 $"This mode writes to the live TCP stack and is for a disposable VM only." + Environment.NewLine + Environment.NewLine
                 + $"Set {VerifyTcpWritesGate}=1 in the guest to arm it.",
                 "SockTuner write verification",
@@ -129,7 +139,7 @@ public partial class App : Application
                 Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
                 $"socktuner-tcp-write-verification-{DateTime.Now:yyyyMMdd-HHmmss}.json");
             File.WriteAllText(path, SnapshotExporter.SerializeTcpWriteVerification(report));
-            MessageBox.Show(
+            AppMessageBox.Show(
                 $"{report.Verdict}" + Environment.NewLine + Environment.NewLine + "Report saved to:" + Environment.NewLine + path,
                 "SockTuner write verification",
                 MessageBoxButton.OK,
@@ -138,7 +148,7 @@ public partial class App : Application
         }
         catch (Exception exception)
         {
-            MessageBox.Show(
+            AppMessageBox.Show(
                 $"Write verification failed: {exception.Message}",
                 "SockTuner write verification",
                 MessageBoxButton.OK,
@@ -230,7 +240,7 @@ public partial class App : Application
             }
         }
 
-        MessageBox.Show(message, title, MessageBoxButton.OK, severity);
+        AppMessageBox.Show(message, title, MessageBoxButton.OK, severity);
     }
 
     private const int AttachParentProcess = -1;

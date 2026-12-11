@@ -21,6 +21,12 @@ public partial class HostDiagnosticsView : UserControl
 
     public HostDiagnosticsView() => InitializeComponent();
 
+    public event EventHandler? OpenDiagnosisRequested;
+
+    private void OpenDiagnosis_Click(object sender, RoutedEventArgs e) => OpenDiagnosisRequested?.Invoke(this, EventArgs.Empty);
+
+    public void ShowDpcIsrNotRun() => DpcIsrFindingText.Text = Loc.T("Capture not run.");
+
     public void SetProcessConnections(IReadOnlyList<ProcessConnectionSummary> summaries, string? error)
     {
         ProcessConnectionsGrid.ItemsSource = summaries;

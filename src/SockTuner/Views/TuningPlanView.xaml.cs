@@ -204,7 +204,11 @@ public partial class TuningPlanView : UserControl
     /// Fills the plan below from a preset for the selected adapter, then runs the dry run. Nothing is written:
     /// the same preview, typed confirmation and consent still stand between this and Apply.
     /// </summary>
-    private async void LoadUseCase_Click(object sender, RoutedEventArgs e) => await LoadUseCaseAsync();
+    private async void LoadUseCase_Click(object sender, RoutedEventArgs e)
+    {
+        await LoadUseCaseAsync();
+        PlanStatusText.BringIntoView();
+    }
 
     /// <summary>
     /// The same as Load preset, for a preset card elsewhere: selects <paramref name="profileId"/> when given.
@@ -298,6 +302,12 @@ public partial class TuningPlanView : UserControl
     /// </summary>
     private void CheckDrift_Click(object sender, RoutedEventArgs e) => CheckForDrift();
 
+    internal void ShowRecoveryHistory()
+    {
+        RecoveryHistory.IsExpanded = true;
+        Dispatcher.InvokeAsync(RecoveryHistory.BringIntoView, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
     public void CheckForDrift()
     {
         try
@@ -345,20 +355,18 @@ public partial class TuningPlanView : UserControl
     private void ShowVerification()
     {
         var verification = AdapterComboBox.SelectedItem is AdapterInfo adapter ? AdapterVerificationCatalog.For(adapter) : AdapterVerification.NotApplicable;
-        VerificationBadge.Visibility = VerificationHintText.Visibility = verification == AdapterVerification.NotApplicable ? Visibility.Collapsed : Visibility.Visible;
-        ReportAdapterButton.Visibility = verification == AdapterVerification.Unverified ? Visibility.Visible : Visibility.Collapsed;
+        VerificationBadge.Visibility = verification == AdapterVerification.NotApplicable ? Visibility.Collapsed : Visibility.Visible;
+        ReportAdapterButton.Visibility = VerificationHintText.Visibility =
+            verification == AdapterVerification.Unverified ? Visibility.Visible : Visibility.Collapsed;
         var verified = verification == AdapterVerification.Verified;
         VerificationBadgeText.Text = Loc.T(verified ? "Verified adapter" : "Adapter not verified");
         var brush = (System.Windows.Media.Brush)FindResource(verified ? "SystemFillColorSuccessBrush" : "SystemFillColorCautionBrush");
         VerificationBadgeText.Foreground = VerificationBadge.BorderBrush = brush;
-        VerificationHintText.Text = Loc.T(verified
-            ? "This adapter model is in SockTuner's hardware list."
-            : "This adapter is not verified. Selected experimental templates may be offered when the live driver advertises valid values; other properties remain read-only. Create a compatibility report in Preferences.");
+        VerificationHintText.Text = Loc.T("The preset may include experimental changes for this adapter.");
     }
 
     private void Preset_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        PresetDescriptionText.Text = (PresetComboBox.SelectedItem as TuningPreset)?.Description ?? string.Empty;
         ApplyPresetFilter();
     }
 
@@ -370,12 +378,11 @@ public partial class TuningPlanView : UserControl
     {
         if (CapabilityGrid.SelectedItem is not CapabilityRow row)
         {
-            CapabilityDetailHeadingText.Text = Loc.T("Select a property");
-            CapabilityDetailText.Text =
-                Loc.T("Its keyword, what it trades against, and everything the driver will accept are shown here.");
+            CapabilityDetail.Visibility = Visibility.Collapsed;
             return;
         }
 
+        CapabilityDetail.Visibility = Visibility.Visible;
         var capability = row.Capability;
         CapabilityDetailHeadingText.Text =
             Loc.F($"{capability.DisplayName}  ·  {capability.Keyword}  ·  {capability.Risk} risk  ·  {capability.AreasDisplay}");
@@ -390,7 +397,8 @@ public partial class TuningPlanView : UserControl
         _capabilities = result.Capabilities;
         _capabilityError = result.Error;
         ApplyPresetFilter();
-        InvalidatePlan("Capabilities reloaded; rebuild the preview before applying.");
+        if (_preparedPlan is not null)
+            InvalidatePlan("Capabilities reloaded; rebuild the preview before applying.");
     }
 
     private void ApplyPresetFilter()
@@ -430,7 +438,11 @@ public partial class TuningPlanView : UserControl
             : $"Proposals discarded, including {devices} queued device change(s).");
     }
 
-    private async void Preview_Click(object sender, RoutedEventArgs e) => await PreviewAsync();
+    private async void Preview_Click(object sender, RoutedEventArgs e)
+    {
+        await PreviewAsync();
+        PlanStatusText.BringIntoView();
+    }
 
     /// <summary>The same dry run as the Preview button; applying is still the separate, confirmed step.</summary>
     public async Task PreviewAsync()
@@ -450,19 +462,18 @@ public partial class TuningPlanView : UserControl
             // Preview reads through a read-only store: nothing here can write.
             _preparedPlan = await PreparePlanAsync(requests);
             PlanPreviewGrid.ItemsSource = _preparedPlan.Changes;
+            if (PlanPreviewGrid.HasItems) PlanPreviewGrid.SelectedIndex = 0;
 
             // A remote session makes any link-dropping change worth a deliberate act, even one the
             // plan would otherwise apply on a single click: the cost of being wrong is the machine.
-            var needsConfirmation = _preparedPlan.Changes.Any(change => change.RequiresExplicitConfirmation)
-                || RemoteSessionGuard.WarningFor(_preparedPlan.Changes) is not null;
+            var remote = RemoteSessionGuard.WarningFor(_preparedPlan.Changes);
+            var needsConfirmation = _preparedPlan.Changes.Any(change => change.RequiresExplicitConfirmation) || remote is not null;
             ConfirmationText.IsEnabled = needsConfirmation;
             ConfirmationText.Text = string.Empty;
             ApplyButton.IsEnabled = _preparedPlan.Changes.Count > 0;
-            var remote = RemoteSessionGuard.WarningFor(_preparedPlan.Changes);
             SetStatus(
                 Loc.F($"Dry run at {_preparedPlan.CreatedAt:T}: {_preparedPlan.Changes.Count} effective change(s). "
                 + $"Applying restarts each affected adapter, which briefly drops its link.")
-                + (needsConfirmation ? Loc.F($" Type {ConfirmationWord} to confirm high-risk or experimental changes.") : string.Empty)
                 + (remote is null ? string.Empty : Environment.NewLine + remote));
         }
         catch (Exception exception) when (exception is ArgumentException or InvalidOperationException
@@ -540,7 +551,7 @@ public partial class TuningPlanView : UserControl
         if (!EnsureWriteConsent()) return false;
 
         if (plan.Changes.Any(change => change.Definition.Evidence == EvidenceLevel.Experimental || change.Source == ChangeSource.ExperimentalProfile)
-            && MessageBox.Show(Loc.T("This plan includes experimental settings or templates not fully tested on this hardware/driver. Supported values do not guarantee better performance. Record a baseline, repeat the same test after applying, and roll back if worse. Continue?"),
+            && AppMessageBox.Show(Loc.T("This plan includes experimental settings or templates not fully tested on this hardware/driver. Supported values do not guarantee better performance. Record a baseline, repeat the same test after applying, and roll back if worse. Continue?"),
                 Loc.T("Experimental settings"), MessageBoxButton.YesNo, MessageBoxImage.Warning,
                 MessageBoxResult.No) != MessageBoxResult.Yes) return false;
 
@@ -558,7 +569,12 @@ public partial class TuningPlanView : UserControl
             return;
         }
 
-        await RollbackAsync(entry);
+        RollbackStatusText.Text = string.Empty;
+        StatusChanged += ShowRollbackStatus;
+        try { await RollbackAsync(entry); }
+        finally { StatusChanged -= ShowRollbackStatus; }
+
+        void ShowRollbackStatus(object? sender, string value) => RollbackStatusText.Text = value;
     }
 
     public async Task<bool> UndoLatestChangeAsync()
@@ -586,7 +602,7 @@ public partial class TuningPlanView : UserControl
 
         var settingIds = entry.Changes.Select(change => change.SettingId).Distinct().ToArray();
         var settings = string.Join(", ", settingIds.Take(5)) + (settingIds.Length > 5 ? ", …" : string.Empty);
-        if ((confirm && MessageBox.Show(
+        if ((confirm && AppMessageBox.Show(
                 Loc.F($"Undo the operation from {entry.RecordedAt:g} ({entry.Changes.Count} setting(s))? Settings: {settings}. Recovery can restart affected adapters and briefly interrupt connectivity."),
                 Loc.T("Confirm rollback"),
                 MessageBoxButton.YesNo,
@@ -655,7 +671,14 @@ public partial class TuningPlanView : UserControl
         return false;
     }
 
-    private void RefreshAuditHistory() => TransactionAuditGrid.ItemsSource = _auditStore.Load();
+    private void RefreshAuditHistory()
+    {
+        var entries = _auditStore.Load();
+        TransactionAuditGrid.ItemsSource = entries;
+        AuditSummaryText.Text = Loc.T(entries.Count == 0
+            ? "No transactions recorded."
+            : "Select an applied entry to restore its previous values.");
+    }
 
     private void InvalidatePlan(string status)
     {

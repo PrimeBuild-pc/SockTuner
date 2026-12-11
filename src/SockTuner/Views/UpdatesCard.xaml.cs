@@ -112,7 +112,7 @@ public partial class UpdatesCard : UserControl
         var notes = string.IsNullOrWhiteSpace(release.Notes)
             ? string.Empty
             : Environment.NewLine + Environment.NewLine + release.Notes[..Math.Min(release.Notes.Length, 1200)];
-        if (MessageBox.Show(
+        if (AppMessageBox.Show(
                 Loc.F($"Download and install SockTuner {release.Version}? The app will restart after verifying the archive checksum and Authenticode signature.{notes}"),
                 Loc.T("Install SockTuner update"),
                 MessageBoxButton.YesNo,

@@ -105,7 +105,7 @@ public partial class HistoryView : UserControl
             return;
         }
 
-        if (MessageBox.Show(
+        if (AppMessageBox.Show(
                 Loc.F($"Delete {selected.Length} selected diagnostic run(s)? This cannot be undone."),
                 Loc.T("Delete diagnostic history"),
                 MessageBoxButton.YesNo,
