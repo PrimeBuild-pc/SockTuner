@@ -15,7 +15,7 @@ namespace SockTuner;
 /// </summary>
 public partial class MainWindow
 {
-    private const string UpdatesLimitSetting = "delivery-optimization.background-bandwidth";
+    private const string UpdatesLimitSetting = SettingCatalog.DeliveryOptimizationBackgroundBandwidth;
     private const string UpdatesLimitPercent = "10";
 
     private Window? _overlay;

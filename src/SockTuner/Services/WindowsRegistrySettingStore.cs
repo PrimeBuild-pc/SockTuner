@@ -20,11 +20,16 @@ public sealed class WindowsRegistrySettingStore : ISettingStore
             .Where(definition => definition.Evidence != EvidenceLevel.Blocked)
             .Select(definition => definition.Id),
         StringComparer.Ordinal);
+    private readonly RegistryKey _root;
     private readonly bool _allowWrites;
 
-    private WindowsRegistrySettingStore(bool allowWrites) => _allowWrites = allowWrites;
+    internal WindowsRegistrySettingStore(RegistryKey root, bool allowWrites)
+    {
+        _root = root;
+        _allowWrites = allowWrites;
+    }
 
-    public static WindowsRegistrySettingStore CreateReadOnly() => new(false);
+    public static WindowsRegistrySettingStore CreateReadOnly() => new(Registry.LocalMachine, false);
 
     /// <summary>
     /// Creates the writable store. Elevation is the real boundary here; the user-facing alpha
@@ -43,14 +48,14 @@ public sealed class WindowsRegistrySettingStore : ISettingStore
             throw new UnauthorizedAccessException("Administrator rights are required for live registry changes.");
         }
 
-        return new(true);
+        return new(Registry.LocalMachine, true);
     }
 
     public Task<StoredSettingValue> ReadAsync(SettingAddress address, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         EnsureAllowed(address, null);
-        using var key = Registry.LocalMachine.OpenSubKey(address.RegistryPath, writable: false);
+        using var key = _root.OpenSubKey(address.RegistryPath, writable: false);
         var raw = key?.GetValue(address.ValueName, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
         if (raw is null)
         {
@@ -77,8 +82,20 @@ public sealed class WindowsRegistrySettingStore : ISettingStore
         }
 
         EnsureWritable(address);
-        using var key = Registry.LocalMachine.OpenSubKey(address.RegistryPath, writable: true)
-            ?? throw new InvalidOperationException($"Registry key does not exist: HKLM\\{address.RegistryPath}");
+        // Windows only provisions this policy key once a policy is configured. It is shared
+        // with other Delivery Optimization settings, so restoration removes just our value.
+        var deliveryOptimization = address.SettingId == SettingCatalog.DeliveryOptimizationBackgroundBandwidth;
+        using var key = deliveryOptimization && value.Exists
+            ? _root.CreateSubKey(address.RegistryPath, writable: true)
+            : _root.OpenSubKey(address.RegistryPath, writable: true);
+        if (key is null)
+        {
+            if (deliveryOptimization && !value.Exists)
+                return Task.CompletedTask;
+
+            throw new InvalidOperationException($"Registry key does not exist: HKLM\\{address.RegistryPath}");
+        }
+
         if (value.Exists)
         {
             if (!SettingDefinition.TryParseCanonical(value.Value, out var number))
