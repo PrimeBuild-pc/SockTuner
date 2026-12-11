@@ -564,6 +564,10 @@ public partial class MainWindow : Window
                 StatusText.Text = Loc.T("Capturing driver interrupt activity (DPC/ISR)…");
                 report = report with { DpcIsr = await ShowDpcIsrResultAsync(report, _diagnosticCancellation.Token) };
             }
+            else
+            {
+                HostDiagnostics.ShowDpcIsrNotRun();
+            }
 
             _lastReport = report;
             ShowMatchResult(report);
@@ -852,6 +856,10 @@ public partial class MainWindow : Window
         .ToArray();
 
     private void OpenTuningPlan_Click(object sender, RoutedEventArgs e) => SelectTab(Sections.TuningPlan);
+
+    private void OpenHostDiagnosis_Click(object? sender, EventArgs e) => SelectTab(Sections.GamesDiagnosis);
+
+    private void OpenDnsResolvers_Click(object sender, RoutedEventArgs e) => SelectTab(Sections.DnsResolvers);
 
     private void OpenRecoveryHistory_Click(object sender, RoutedEventArgs e) => OpenTuningRecovery();
 

@@ -1119,7 +1119,7 @@
             </TabItem>
 
             <TabItem Header="Host diagnostics" AutomationProperties.AutomationId="HostDiagnostics" controls:Nav.Glyph="&#xE9D9;">
-                <views:HostDiagnosticsView x:Name="HostDiagnostics"/>
+                <views:HostDiagnosticsView x:Name="HostDiagnostics" OpenDiagnosisRequested="OpenHostDiagnosis_Click"/>
             </TabItem>
 
             <TabItem Header="UDP quality" AutomationProperties.AutomationId="UdpQuality" controls:Nav.Glyph="&#xE9D2;">
@@ -1176,7 +1176,7 @@
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="220"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <StackPanel>
-                                    <TextBlock Text="Driver-advertised NDIS properties" FontSize="22" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Driver-advertised NDIS properties" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="NdisSummaryText" Text="Reading native driver metadata…"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,5,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
@@ -1184,8 +1184,12 @@
                                          Style="{StaticResource PlaceholderBox}" Tag="Filter keywords"
                                          TextChanged="NdisFilter_TextChanged"
                                          AutomationProperties.Name="Filter NDIS properties"/>
-                                <Button Grid.Column="2" Content="Copy as text" ContentTemplate="{StaticResource IconContent}" Tag="&#xE8C8;" Click="CopyNdisProperty_Click" VerticalAlignment="Bottom"
-                                        ToolTip="Copies the selected property as tab-separated text"/>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                                    <Button Content="Copy as text" ContentTemplate="{StaticResource IconContent}" Tag="&#xE8C8;" Click="CopyNdisProperty_Click" Margin="0,0,8,0"
+                                            ToolTip="Copies the selected property as tab-separated text"/>
+                                    <Button Content="Open tuning plan" ContentTemplate="{StaticResource IconContent}" Tag="&#xE72A;"
+                                            AutomationProperties.AutomationId="OpenTuningPlanFromNdisButton" Click="OpenTuningPlan_Click"/>
+                                </StackPanel>
                             </Grid>
                             <DataGrid x:Name="NdisPropertiesGrid" SelectionChanged="InventoryGrid_SelectionChanged" Grid.Row="2" AutoGenerateColumns="False" AlternationCount="2">
                                 <DataGrid.Columns>
@@ -1225,11 +1229,16 @@
                                     <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="120" ElementStyle="{StaticResource WrapCellText}"/>
                                 </DataGrid.Columns>
                             </DataGrid>
-                            <StackPanel Grid.Row="4">
-                                <TextBlock Text="Interface addressing and metrics" FontSize="18" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="InterfaceSummaryText" Text="Reading native interface metrics…"
-                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
-                            </StackPanel>
+                            <DockPanel Grid.Row="4">
+                                <Button DockPanel.Dock="Right" Content="Open DNS resolvers" ContentTemplate="{StaticResource IconContent}"
+                                        Tag="&#xE72A;" AutomationProperties.AutomationId="OpenDnsResolversButton"
+                                        Click="OpenDnsResolvers_Click" VerticalAlignment="Bottom" Margin="12,0,0,0"/>
+                                <StackPanel>
+                                    <TextBlock Text="Interface addressing and metrics" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="InterfaceSummaryText" Text="Reading native interface metrics…"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DockPanel>
                             <DataGrid x:Name="DnsInterfacesGrid" SelectionChanged="InventoryGrid_SelectionChanged" Grid.Row="6" AutoGenerateColumns="False" AlternationCount="2">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Adapter" Binding="{Binding Name}" Width="150" ElementStyle="{StaticResource WrapCellText}"/>
