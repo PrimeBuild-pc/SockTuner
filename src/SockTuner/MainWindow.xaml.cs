@@ -853,6 +853,8 @@ public partial class MainWindow : Window
 
     private void OpenTuningPlan_Click(object sender, RoutedEventArgs e) => SelectTab(Sections.TuningPlan);
 
+    private void OpenRecoveryHistory_Click(object sender, RoutedEventArgs e) => OpenTuningRecovery();
+
     private async void UndoLastChange_Click(object sender, RoutedEventArgs e)
     {
         await TuningPlan.UndoLatestChangeAsync();
@@ -862,7 +864,13 @@ public partial class MainWindow : Window
     private void DashboardCheckDrift_Click(object sender, RoutedEventArgs e)
     {
         TuningPlan.CheckForDrift();
+        OpenTuningRecovery();
+    }
+
+    private void OpenTuningRecovery()
+    {
         SelectTab(Sections.TuningPlan);
+        TuningPlan.ShowRecoveryHistory();
     }
 
     private void ShowRecoveryState()
