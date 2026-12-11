@@ -1,4 +1,58 @@
 {
+  "Allow live changes": {
+    "es": "Permitir cambios en la red",
+    "ru": "Разрешить изменения сети",
+    "zh-Hans": "允许修改网络设置",
+    "it": "Consenti modifiche alla rete"
+  },
+  "Preview preset": {
+    "es": "Previsualizar ajuste predefinido",
+    "ru": "Предпросмотр профиля",
+    "zh-Hans": "预览预设",
+    "it": "Anteprima preset"
+  },
+  "Manual settings": {
+    "es": "Ajustes manuales",
+    "ru": "Ручные настройки",
+    "zh-Hans": "手动设置",
+    "it": "Impostazioni manuali"
+  },
+  "Review changes": {
+    "es": "Revisar cambios",
+    "ru": "Проверка изменений",
+    "zh-Hans": "检查更改",
+    "it": "Rivedi le modifiche"
+  },
+  "Plan preview": {
+    "es": "Vista previa del plan",
+    "ru": "Предпросмотр плана",
+    "zh-Hans": "计划预览",
+    "it": "Anteprima del piano"
+  },
+  "History and recovery": {
+    "es": "Historial y restauración",
+    "ru": "История и восстановление",
+    "zh-Hans": "历史记录与恢复",
+    "it": "Cronologia e ripristino"
+  },
+  "The preset may include experimental changes for this adapter.": {
+    "es": "El ajuste predefinido puede incluir cambios experimentales para este adaptador.",
+    "ru": "Профиль может включать экспериментальные изменения для этого адаптера.",
+    "zh-Hans": "此预设可能包含适用于此适配器的实验性更改。",
+    "it": "Il preset può includere modifiche sperimentali per questa scheda."
+  },
+  "No transactions recorded.": {
+    "es": "No hay operaciones registradas.",
+    "ru": "Операций пока нет.",
+    "zh-Hans": "暂无操作记录。",
+    "it": "Nessuna operazione registrata."
+  },
+  "Select an applied entry to restore its previous values.": {
+    "es": "Selecciona un cambio aplicado para restaurar sus valores anteriores.",
+    "ru": "Выберите применённую операцию, чтобы восстановить предыдущие значения.",
+    "zh-Hans": "选择已应用的操作以恢复之前的值。",
+    "it": "Seleziona un'operazione applicata per ripristinare i valori precedenti."
+  },
   "Measure a change": {
     "es": "Medir un cambio",
     "ru": "Измерить эффект изменения",

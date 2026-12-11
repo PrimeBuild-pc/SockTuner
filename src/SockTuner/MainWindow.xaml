@@ -1071,7 +1071,7 @@
                                             <Button x:Name="UndoLastChangeButton" Content="Undo last change" ContentTemplate="{StaticResource IconContent}" Tag="&#xE7A7;"
                                                     Click="UndoLastChange_Click" IsEnabled="False" Margin="0,0,8,0"/>
                                             <Button Content="Check for drift" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D9;" Click="DashboardCheckDrift_Click" Margin="0,0,8,0"/>
-                                            <Button Content="Open recovery history" ContentTemplate="{StaticResource IconContent}" Tag="&#xE81C;" Click="OpenTuningPlan_Click"/>
+                                            <Button Content="Open recovery history" ContentTemplate="{StaticResource IconContent}" Tag="&#xE81C;" Click="OpenRecoveryHistory_Click"/>
                                         </WrapPanel>
                                     </Grid>
                                 </Border>
