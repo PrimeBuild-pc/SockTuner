@@ -30,7 +30,10 @@ public partial class MainWindow
     /// Home's one check: every measurement that needs no administrator rights, one after another, each
     /// filling its own page so that page shows the result without scanning again.
     /// </summary>
-    private async void QuickCheck_Click(object sender, RoutedEventArgs e)
+    private async void QuickCheck_Click(object sender, RoutedEventArgs e) =>
+        await RunHomeCheckAsync(FullCheckSpeedCheckBox.IsChecked == true);
+
+    private async Task RunHomeCheckAsync(bool includeSpeed)
     {
         if (!RunDiagnosticButton.IsEnabled || _fullCheckCancellation is not null) return;
         using var cancellation = new CancellationTokenSource();
@@ -38,32 +41,15 @@ public partial class MainWindow
         QuickCheckButton.IsEnabled = false;
         FullCheckCancelButton.IsEnabled = true;
         FullCheckSpeedCheckBox.IsEnabled = false;
-        var includeSpeed = FullCheckSpeedCheckBox.IsChecked == true;
-        ShowFullCheck(FullCheckPlan.Start());
         FullCheckStepsList.Visibility = Visibility.Visible;
-        bool? onWifi = null;
         try
         {
-            foreach (var step in Enum.GetValues<FullCheckStep>())
-            {
-                if (cancellation.IsCancellationRequested) break;
-                if (FullCheckPlan.SkipReason(step, onWifi, includeSpeed) is { } reason)
-                {
-                    ShowFullCheck(FullCheckPlan.With(_fullCheckRows, step, FullCheckState.Skipped, Loc.T(reason)));
-                    continue;
-                }
-
-                ShowFullCheck(FullCheckPlan.With(_fullCheckRows, step, FullCheckState.Running));
-                var ok = await RunFullCheckStepAsync(step, cancellation.Token);
-                if (step == FullCheckStep.Connection) onWifi = _lastReport?.Interface?.WifiBssid is not null;
-                if (cancellation.IsCancellationRequested) break;
-                ShowFullCheck(FullCheckPlan.With(_fullCheckRows, step, ok ? FullCheckState.Done : FullCheckState.Failed,
-                    ok ? string.Empty : Loc.T("Did not finish: open its page for the reason.")));
-            }
+            await FullCheckPlan.RunAsync(includeSpeed, RunFullCheckStepAsync,
+                () => _lastReport?.Interface is { } route ? route.WifiBssid is not null : null, ShowFullCheck,
+                (step, exception) => WriteLog("fullcheck.step_failed", $"{step}: {exception.Message}"), cancellation.Token);
         }
         finally
         {
-            if (cancellation.IsCancellationRequested) ShowFullCheck(FullCheckPlan.Cancel(_fullCheckRows));
             _fullCheckCancellation = null;
             FullCheckCancelButton.IsEnabled = false;
             FullCheckSpeedCheckBox.IsEnabled = true;
@@ -92,18 +78,16 @@ public partial class MainWindow
                 }
             case FullCheckStep.DnsResolvers:
                 using (token.Register(DnsResolvers.CancelActiveWork))
-                    return await DnsResolvers.RunBenchmarkAsync();
+                    return await DnsResolvers.RunBenchmarkAsync(allowAutoApply: false);
             case FullCheckStep.Devices:
                 return await Devices.ScanAsync(token);
             case FullCheckStep.Wifi:
                 using (token.Register(WifiDiagnostics.CancelActiveWork))
-                {
-                    await WifiDiagnostics.RefreshAsync();
-                    return WifiDiagnostics.LatestReport is not null;
-                }
+                    return await WifiDiagnostics.RefreshAsync();
+            case FullCheckStep.Speed:
+                return await Throughput.RunFullCheckAsync("1.1.1.1", token);
             default:
-                using (token.Register(Throughput.CancelActiveWork))
-                    return await Throughput.RunFullCheckAsync(DiagnosticTargetText.Text.Trim());
+                throw new ArgumentOutOfRangeException(nameof(step));
         }
     }
 
@@ -115,7 +99,7 @@ public partial class MainWindow
             row.Glyph,
             Title = Loc.T(row.Title),
             State = Loc.T(row.State.ToString()),
-            row.Detail,
+            Detail = Loc.T(row.Detail),
             Name = $"{Loc.T(row.Title)}: {Loc.T(row.State.ToString())}"
         }).ToArray();
     }

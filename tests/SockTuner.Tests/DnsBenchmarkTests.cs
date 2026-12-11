@@ -107,6 +107,30 @@ public sealed class DnsBenchmarkTests
     }
 
     [Fact]
+    public void OnlyACompleteAnswerMatchingTheQuestionCounts()
+    {
+        const ushort id = 0x1234;
+        const string host = "example.com";
+        var query = DnsBenchmarkProbe.BuildQuery(id, host);
+        byte[] response = [.. query, 0xC0, 0x0C, 0, 1, 0, 1, 0, 0, 0, 5, 0, 4, 192, 0, 2, 1];
+        response[2] = 0x81;
+        response[3] = 0x80;
+        response[7] = 1;
+
+        Assert.True(DnsBenchmarkProbe.IsUsableResponse(response, id, "Example.COM."));
+        Assert.False(DnsBenchmarkProbe.IsUsableResponse(response, 0x1235, host));
+        Assert.False(DnsBenchmarkProbe.IsUsableResponse(response, id, "example.net"));
+        Assert.False(DnsBenchmarkProbe.IsUsableResponse(response.AsSpan(0, response.Length - 1), id, host));
+        Assert.False(DnsBenchmarkProbe.IsUsableResponse(query, id, host));
+
+        response[2] = 0x83;
+        Assert.False(DnsBenchmarkProbe.IsUsableResponse(response, id, host));
+        response[2] = 0x81;
+        response[26] = 28;
+        Assert.False(DnsBenchmarkProbe.IsUsableResponse(response, id, host));
+    }
+
+    [Fact]
     public void TheMedianOfAnEvenNumberOfSamplesIsTheMidpoint()
     {
         Assert.Equal(15, DnsBenchmarkProbe.Median([10, 10, 20, 20]));

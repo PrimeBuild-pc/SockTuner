@@ -70,21 +70,18 @@ public partial class ThroughputView : UserControl
 
     private async void RunThroughput_Click(object sender, RoutedEventArgs e) => await RunThroughputAsync();
 
-    /// <summary>Speed and bufferbloat for Home's single check, both directions on a public speed-test host
-    /// unless the user entered a host of their own; true when every run completed.</summary>
-    public async Task<bool> RunFullCheckAsync(string latencyTarget)
+    /// <summary>Runs both directions using the destination and volume shown on Home.</summary>
+    public async Task<bool> RunFullCheckAsync(string latencyTarget, CancellationToken token)
     {
-        if (string.IsNullOrWhiteSpace(LoadedLatencyTargetText.Text)) LoadedLatencyTargetText.Text = latencyTarget;
-        if (!string.IsNullOrWhiteSpace(ThroughputEndpointText.Text)) return await RunThroughputAsync();
-        // shortcut: one GET per stream and Cloudflare caps a GET near 100 MB, so 8 streams for 10 s
-        // read at most ~630 Mbps; looping the GET in ThroughputProbe would lift the cap.
-        ThroughputStreamsText.Text = ThroughputProbe.MaximumStreams.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        ThroughputEndpointText.Text = PublicDownloadUrl;
-        ThroughputDirectionComboBox.SelectedItem = TransferDirection.Download;
-        if (!await RunThroughputAsync()) return false;
-        ThroughputEndpointText.Text = PublicUploadUrl;
-        ThroughputDirectionComboBox.SelectedItem = TransferDirection.Upload;
-        return await RunThroughputAsync();
+        const int seconds = 10;
+        using var cancelTransfer = token.Register(CancelActiveWork);
+        token.ThrowIfCancellationRequested();
+        var download = await RunThroughputAsync(new Uri(PublicDownloadUrl), latencyTarget, TransferDirection.Download,
+            ThroughputProbe.MaximumStreams, seconds);
+        token.ThrowIfCancellationRequested();
+        var upload = await RunThroughputAsync(new Uri(PublicUploadUrl), latencyTarget, TransferDirection.Upload,
+            ThroughputProbe.MaximumStreams, seconds);
+        return download && upload;
     }
 
     internal const string PublicDownloadUrl = "https://speed.cloudflare.com/__down?bytes=99000000";
@@ -93,7 +90,6 @@ public partial class ThroughputView : UserControl
     private async Task<bool> RunThroughputAsync(SqmRun? baseline = null)
     {
         if (!RunThroughputButton.IsEnabled) return false;
-        var completed = false;
         var endpoint = ThroughputEndpointText.Text.Trim();
         var latencyTarget = LoadedLatencyTargetText.Text.Trim();
         if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(latencyTarget))
@@ -128,6 +124,15 @@ public partial class ThroughputView : UserControl
             return false;
         }
 
+        return await RunThroughputAsync(transferUri, latencyTarget, direction, streams, seconds, baseline);
+    }
+
+    private async Task<bool> RunThroughputAsync(Uri transferUri, string latencyTarget, TransferDirection direction,
+        int streams, int seconds, SqmRun? baseline = null)
+    {
+        if (!RunThroughputButton.IsEnabled) return false;
+        var endpoint = transferUri.OriginalString;
+        var completed = false;
         _lastSqmRun = null;
         SqmComparisonText.Text = string.Empty;
         SqmGuidanceText.Text = string.Empty;

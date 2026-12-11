@@ -32,7 +32,7 @@ public sealed class TransactionAuditStoreTests : IDisposable
     public void SaveRollback_RecordsFailureAndBoundsHistory()
     {
         var store = new TransactionAuditStore(_directory);
-        store.SaveApply(Result(success: true), maximumEntries: 2);
+        store.SaveApply(Result(success: false), maximumEntries: 2);
         store.SaveApply(Result(success: false), maximumEntries: 2);
 
         var saved = store.SaveRollback(Result(success: true).Snapshot, ["verification failed"], maximumEntries: 2);
@@ -44,10 +44,30 @@ public sealed class TransactionAuditStoreTests : IDisposable
     }
 
     [Fact]
+    public void TrimKeepsAppliesStillReversibleAndDoesNotBringBackAnUndoneApply()
+    {
+        var store = new TransactionAuditStore(_directory);
+        var apply = store.SaveApply(Result(success: true));
+        for (var index = 0; index < 4; index++) store.SaveApply(Result(success: false), maximumEntries: 2);
+
+        Assert.Equal(apply.Id, TransactionAuditStore.FindLatestReversibleApply(store.Load())?.Id);
+        Assert.True(store.NeedsRemovalWarning());
+
+        var snapshot = Result(success: true).Snapshot;
+        var change = Assert.Single(snapshot.Changes);
+        var inverse = change with { Before = change.After, After = change.Before };
+        store.SaveRollback(snapshot with { Changes = [inverse] }, [], maximumEntries: 1, undoOf: apply.Id);
+        store.SaveApply(Result(success: false), maximumEntries: 1);
+
+        Assert.False(store.NeedsRemovalWarning());
+        Assert.DoesNotContain(store.Load(), entry => entry.Id == apply.Id);
+    }
+
+    [Fact]
     public void SaveApply_DoesNotReportFailureAfterCurrentEntryWasCommitted()
     {
         var store = new TransactionAuditStore(_directory);
-        var first = store.SaveApply(Result(success: true));
+        var first = store.SaveApply(Result(success: false));
         var firstPath = Path.Combine(_directory, $"{first.Id:N}.json");
         File.SetAttributes(firstPath, FileAttributes.ReadOnly);
         try
@@ -116,6 +136,26 @@ public sealed class TransactionAuditStoreTests : IDisposable
         Assert.Equal(latestApply.Id,
             TransactionAuditStore.FindLatestReversibleApply([oldApply, rollback, latestApply])?.Id);
         Assert.Null(TransactionAuditStore.FindLatestReversibleApply([oldApply, rollback]));
+    }
+
+    [Fact]
+    public void TemporaryCapLookupSelectsItsPendingApplyEvenWithNewerChangesAndHidesItAfterUndo()
+    {
+        var start = DateTimeOffset.Parse("2026-09-26T10:00:00Z");
+        var original = Entry(TransactionAuditOutcome.ApplyPending, start, "20", "10");
+        var cap = original with { Changes = [original.Changes[0] with { Source = ChangeSource.TemporaryGameLimit }] };
+        var other = Entry(TransactionAuditOutcome.ApplySucceeded, start.AddMinutes(1), "10", "15");
+        var rollback = Entry(TransactionAuditOutcome.RollbackSucceeded, start.AddMinutes(2), "10", "20")
+            with
+        {
+            UndoOf = cap.Id
+        };
+
+        static bool IsTemporaryCap(TransactionAuditEntry entry) => entry.Changes is [var change]
+            && change.Source == ChangeSource.TemporaryGameLimit;
+
+        Assert.Equal(cap.Id, TransactionAuditStore.FindLatestReversibleApply([other, cap], IsTemporaryCap)?.Id);
+        Assert.Null(TransactionAuditStore.FindLatestReversibleApply([other, cap, rollback], IsTemporaryCap));
     }
 
     private static TransactionAuditEntry Entry(

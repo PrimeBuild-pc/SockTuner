@@ -13,6 +13,7 @@ public static class SettingCatalog
     // The Group Policy QoS Packet Scheduler node writes here; pacer.sys is the scheduler driver.
     private const string PschedPolicy = @"SOFTWARE\Policies\Microsoft\Windows\Psched";
     private const string DeliveryOptimizationPolicy = @"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization";
+    internal const string DeliveryOptimizationBackgroundBandwidth = "delivery-optimization.background-bandwidth";
 
     public static IReadOnlyList<SettingDefinition> All { get; } =
     [
@@ -280,7 +281,7 @@ public static class SettingCatalog
             4294967295,
             EvidenceNote: "The value name is present in pacer.sys alongside NonBestEffortLimit, so the same driver reads it."),
         new(
-            "delivery-optimization.background-bandwidth",
+            DeliveryOptimizationBackgroundBandwidth,
             "Windows Update background download limit (%)",
             "Background downloads",
             SettingScope.System,

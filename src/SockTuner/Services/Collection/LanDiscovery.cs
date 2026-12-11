@@ -242,7 +242,7 @@ public static class MdnsDiscovery
     }
 
     /// <summary>A DNS name with compression pointers followed (at most 16 jumps); null when malformed.</summary>
-    internal static string? ReadName(byte[] packet, ref int offset)
+    internal static string? ReadName(ReadOnlySpan<byte> packet, ref int offset)
     {
         var labels = new List<string>();
         var position = offset;
@@ -268,7 +268,7 @@ public static class MdnsDiscovery
             }
 
             if ((length & 0xC0) != 0 || position + 1 + length > packet.Length) return null;
-            labels.Add(Encoding.UTF8.GetString(packet, position + 1, length));
+            labels.Add(Encoding.UTF8.GetString(packet.Slice(position + 1, length)));
             position += 1 + length;
         }
 

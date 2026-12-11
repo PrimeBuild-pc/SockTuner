@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0-beta.5
+
+- Preserve Undo across interrupted changes and recoveries. Portable removal checks the package manifest before deleting program files and protects outstanding Undo records.
+- Keep Home diagnostics read-only, let the user choose whether to run a speed test, reject invalid DNS replies, and explain when the active Windows TCP template is inferred.
+- Track the temporary Windows Update limit in the change history and restore it without overwriting an external policy change. The limit can now be applied on systems that do not yet have a Delivery Optimization policy key.
+- Keep keyboard focus in the welcome tour, show match measurements in the current game session, and preview a redacted support report before exporting.
+- Compare one setting change across three measurements before and three after. Show when normal variation makes the result inconclusive.
+
 ## 0.9.0-beta.3
 
 - Show a likely lag location and the next step in Gaming diagnostics. Link directly to the audited before/after verification after a local change.

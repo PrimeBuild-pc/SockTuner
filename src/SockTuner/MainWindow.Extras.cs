@@ -1,10 +1,10 @@
-using System.Globalization;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using Microsoft.Win32;
 using SockTuner.Models;
+using SockTuner.Persistence;
 using SockTuner.Services;
 using SockTuner.Services.Diagnosis;
 
@@ -16,7 +16,7 @@ namespace SockTuner;
 /// </summary>
 public partial class MainWindow
 {
-    private const string UpdatesLimitSetting = "delivery-optimization.background-bandwidth";
+    private const string UpdatesLimitSetting = SettingCatalog.DeliveryOptimizationBackgroundBandwidth;
     private const string UpdatesLimitPercent = "10";
 
     private Window? _overlay;
@@ -24,8 +24,10 @@ public partial class MainWindow
     private System.Windows.Forms.NotifyIcon? _tray;
     private DateTimeOffset _lastGameAlert = DateTimeOffset.MinValue;
 
-    /// <summary>The value the cap replaced (null: none was set), while SockTuner's cap is on.</summary>
-    private (string? Before, string GameId)? _updatesLimit;
+    private TransactionAuditEntry? _updatesLimit;
+    private int? _updatesLimitProcessId;
+    private bool _updatesLimitBusy;
+    private bool _closeAfterUpdatesLimit;
 
     private void ConnectExtras()
     {
@@ -41,6 +43,11 @@ public partial class MainWindow
             Visible = true
         };
         _tray.DoubleClick += (_, _) => ShowFromTray();
+        TuningPlan.Applied += (_, _) =>
+        {
+            if (!_updatesLimitBusy) RefreshUpdatesLimit();
+        };
+        RefreshUpdatesLimit();
         Closed += (_, _) =>
         {
             _tray?.Dispose();
@@ -116,9 +123,11 @@ public partial class MainWindow
 
     private async void LimitUpdates_Click(object sender, RoutedEventArgs e)
     {
+        if (_updatesLimitBusy) return;
+        RefreshUpdatesLimit();
         if (_updatesLimit is not null)
         {
-            await RestoreUpdatesLimitAsync();
+            await RestoreUpdatesLimitAsync(confirm: true);
             return;
         }
 
@@ -128,57 +137,88 @@ public partial class MainWindow
             return;
         }
 
-        var before = ReadUpdatesLimit();
-        if (await ApplyUpdatesLimitAsync(UpdatesLimitPercent))
+        _updatesLimitBusy = true;
+        LimitUpdatesButton.IsEnabled = false;
+        try
         {
-            _updatesLimit = (before, running.Game.Id);
-            LimitUpdatesText.Text = Loc.F($"Windows Update background downloads are capped at {UpdatesLimitPercent} % until {running.Game.Name} closes.");
-            LimitUpdatesButton.Content = Loc.T("Remove the cap");
+            LimitUpdatesText.Text = Loc.T("Nothing was changed. See the tuning plan for details.");
+            var applied = await TuningPlan.ApplyTemporaryChangeAsync(
+                new ChangeRequest(UpdatesLimitSetting, null, UpdatesLimitPercent, ChangeSource.TemporaryGameLimit),
+                status => LimitUpdatesText.Text = status);
+            RefreshUpdatesLimit();
+            if (applied && _updatesLimit is not null)
+            {
+                _updatesLimitProcessId = running.ProcessId;
+                LimitUpdatesText.Text = Loc.F($"Windows Update background downloads are capped at {UpdatesLimitPercent} % until {running.Game.Name} closes.");
+            }
+            ShowRecoveryState();
+        }
+        finally
+        {
+            CompleteUpdatesLimitOperation();
+        }
+        WatchRunningGame();
+    }
+
+    private async Task RestoreUpdatesLimitAsync(bool confirm)
+    {
+        if (_updatesLimitBusy || _updatesLimit is not { } limit) return;
+        _updatesLimitBusy = true;
+        LimitUpdatesButton.IsEnabled = false;
+        try
+        {
+            var restored = await TuningPlan.RollbackAsync(limit, confirm, refreshPlan: false);
+            RefreshUpdatesLimit();
+            if (restored && _updatesLimit is null)
+                LimitUpdatesText.Text = Loc.T("The Windows Update cap was removed; the previous setting is back.");
+            ShowRecoveryState();
+        }
+        finally
+        {
+            CompleteUpdatesLimitOperation();
         }
     }
 
-    /// <summary>Called by the game watcher: the game the cap was set for has closed.</summary>
-    private async Task RestoreUpdatesLimitAsync()
+    private void CloseWithUpdatesLimit(object? sender, CancelEventArgs args)
     {
-        if (_updatesLimit is not { } limit) return;
-        if (!await ApplyUpdatesLimitAsync(limit.Before)) return;
-        _updatesLimit = null;
-        LimitUpdatesButton.Content = Loc.T("Limit while I play");
-        LimitUpdatesText.Text = Loc.T("The Windows Update cap was removed; the previous setting is back.");
+        if (_updatesLimitBusy || (_updatesLimitProcessId is not null && _updatesLimit is not null))
+        {
+            args.Cancel = true;
+            _closeAfterUpdatesLimit = true;
+            if (!_updatesLimitBusy)
+            {
+                // A declined elevation leaves this operation in the journal for recovery at next launch.
+                _updatesLimitProcessId = null;
+                _ = RestoreUpdatesLimitAsync(confirm: false);
+            }
+            return;
+        }
+
+        CancelActiveWork();
+        SaveWindowGeometry();
     }
 
-    private async Task<bool> ApplyUpdatesLimitAsync(string? value)
+    private void CompleteUpdatesLimitOperation()
     {
-        if (TuningPlan.PendingDeviceChangeCount > 0)
-        {
-            LimitUpdatesText.Text = Loc.T("The tuning plan has other changes waiting. Apply or discard them first.");
-            return false;
-        }
+        _updatesLimitBusy = false;
+        LimitUpdatesButton.IsEnabled = true;
+        if (!_closeAfterUpdatesLimit) return;
 
-        if (TuningPlan.ProposeDeviceChanges([new ChangeRequest(UpdatesLimitSetting, null, value, ChangeSource.Manual)]) != 1)
-        {
-            LimitUpdatesText.Text = Loc.T("The change was refused.");
-            return false;
-        }
-
-        await TuningPlan.PreviewAsync();
-        if (TuningPlan.PreparedPlan is not { Changes.Count: > 0 })
-        {
-            TuningPlan.ClearProposals();
-            return true; // already in that state
-        }
-
-        var applied = await TuningPlan.ApplyAsync(string.Empty);
-        if (!applied) LimitUpdatesText.Text = Loc.T("Nothing was changed. See the tuning plan for details.");
-        ShowRecoveryState();
-        return applied;
+        _closeAfterUpdatesLimit = false;
+        Dispatcher.BeginInvoke(Close);
     }
 
-    private static string? ReadUpdatesLimit()
+    private void RefreshUpdatesLimit()
     {
-        var definition = SettingCatalog.Get(UpdatesLimitSetting);
-        using var key = Registry.LocalMachine.OpenSubKey(definition.RegistryPath);
-        return key?.GetValue(definition.ValueName) is int value ? ((uint)value).ToString(CultureInfo.InvariantCulture) : null;
+        var previousId = _updatesLimit?.Id;
+        _updatesLimit = TuningPlan.LatestReversibleApply(entry => entry.Changes is [var change]
+            && change.SettingId == UpdatesLimitSetting && change.Source == ChangeSource.TemporaryGameLimit);
+        if (_updatesLimit?.Id != previousId) _updatesLimitProcessId = null;
+        LimitUpdatesButton.Content = Loc.T(_updatesLimit is null ? "Limit while I play" : "Remove the cap");
+        if (_updatesLimit is not null && _updatesLimitProcessId is null)
+            LimitUpdatesText.Text = Loc.T("A temporary Windows Update limit is waiting for recovery. Restore the previous setting here.");
+        else if (_updatesLimit is null && previousId is not null)
+            LimitUpdatesText.Text = Loc.T("Background updates can slow a match. Start a game to limit them.");
     }
 }
 

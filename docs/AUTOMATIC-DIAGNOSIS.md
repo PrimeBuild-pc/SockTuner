@@ -53,16 +53,17 @@ host action with no automatic undo, and is never added to the reversible proposa
 
 ## Before/after
 
-Successful tuning apply captures the current diagnosis as baseline. Failed writes do not capture a
-new baseline. Re-run restores the exact profile, game/payload and optional port and asks the user
-to restore external load/location conditions. Comparisons check requested and resolved endpoints,
-gateway, interface, local address, link speed and Wi-Fi association. Both runs need at least ten
-endpoint replies and the after-run must confirm external conditions. Legacy context-free reports
-require a new baseline. Outcomes are improved, worse, no demonstrated difference, mixed trade-off
-or insufficient/not comparable. Saved Wi-Fi history deliberately removes access-point identity and
-cannot certify the same association; use the in-memory verification pair or collect a new baseline.
-Noise floors use both runs' jitter and ICMP resolution. One pair is
-indicative: repeat before retaining a costly change. Undo remains in the dashboard/audit history.
+Use **Measure a change** to record three baseline runs, then apply one setting in the tuning plan.
+The comparison binds the baseline to that recorded transaction. Keep the window open for the
+three after-change runs. SockTuner restores the diagnosis profile, game, target and optional port
+and asks you to confirm the same external load and location. All six runs need at least ten endpoint
+replies, matching requested and resolved endpoints, gateway, interface, local address, link speed
+and Wi-Fi association. Cancelling stops the series.
+
+The comparison shows the median and observed range per metric. It reports an improvement or
+regression only when the ranges are separate and the median difference exceeds both the measurement
+floor and the spread within each group. Mixed results keep both effects visible. Undo remains
+available in the dashboard and audit history.
 
 ## Verification without changing the host
 

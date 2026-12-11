@@ -19,6 +19,7 @@ public partial class MainWindow
 {
     private readonly DispatcherTimer _gameWatch = new() { Interval = TimeSpan.FromSeconds(5) };
     private RunningGame? _runningGame;
+    private int? _serverProcessId;
     private IPEndPoint? _gameServer;
     private string? _gameRegion;
     private MapMarker? _serverMarker;
@@ -66,12 +67,14 @@ public partial class MainWindow
     private void WatchRunningGame()
     {
         RunningGame? running;
+        (int Id, string ProcessName)[] processes;
         try
         {
-            running = GameCatalog.Detect(Process.GetProcesses().Select(process =>
+            processes = Process.GetProcesses().Select(process =>
             {
                 using (process) return (process.Id, process.ProcessName);
-            }));
+            }).ToArray();
+            running = GameCatalog.Detect(processes);
         }
         catch (InvalidOperationException) { return; }
 
@@ -83,11 +86,15 @@ public partial class MainWindow
             && GeoFilterStore.Load(closed.Game.Id).TurnOffWhenGameCloses
             && FirewallRuleStore.ExistingRuleNames().Contains(FirewallRuleSpecification.NameFor(closed.Game.Id)))
             _ = TurnOffRegionFilterAsync();
-        // Once, on the tick the capped game closes; a declined prompt leaves "Remove the cap" for a retry.
-        if (_updatesLimit is { } limit && _runningGame is { } ended && ended.Game.Id == limit.GameId && running?.ProcessId != ended.ProcessId)
-            _ = RestoreUpdatesLimitAsync();
-
         _runningGame = running;
+        if (!_gameBusy && _serverProcessId is { } measured && running?.ProcessId != measured)
+            ClearGameServer();
+        // Ask for elevation once when the capped process closes. The journal keeps a declined restore available.
+        if (!_updatesLimitBusy && _updatesLimitProcessId is { } capped && !processes.Any(process => process.Id == capped))
+        {
+            _updatesLimitProcessId = null;
+            _ = RestoreUpdatesLimitAsync(confirm: false);
+        }
         if (running is not null && GameIcons.Remember(running.Game, running.ProcessId)) GamePicker.Items.Refresh();
         if (running is not null && _gameSession is null && !_gameBusy && SelectedGame?.Id != running.Game.Id)
             GamePicker.SelectedItem = running.Game;
@@ -109,6 +116,7 @@ public partial class MainWindow
             return;
         }
 
+        ClearGameServer();
         SetGameBusy(true);
         try
         {
@@ -127,7 +135,7 @@ public partial class MainWindow
                 return;
             }
 
-            await UseGameServerAsync(game, server);
+            await UseGameServerAsync(game, running.ProcessId, server);
         }
         finally { SetGameBusy(false); }
     }
@@ -141,6 +149,7 @@ public partial class MainWindow
             return;
         }
 
+        ClearGameServer();
         SetGameBusy(true);
         GameStatusText.Text = Loc.T("Reading the game's UDP traffic for 15 seconds. Keep playing…");
         try
@@ -160,7 +169,7 @@ public partial class MainWindow
             }
 
             WriteLog("games.udp_flow", $"{game.Id}: {best.Endpoint}, {best.PacketsPerSecond:0} packets/s, regularity {best.Regularity:0.00}");
-            await UseGameServerAsync(game, new IPEndPoint(IPAddress.Parse(best.Flow.RemoteAddress), best.Flow.RemotePort));
+            await UseGameServerAsync(game, running.ProcessId, new IPEndPoint(IPAddress.Parse(best.Flow.RemoteAddress), best.Flow.RemotePort));
         }
         catch (ElevatedWorkerDeclinedException)
         {
@@ -177,24 +186,32 @@ public partial class MainWindow
     private void SetGameBusy(bool busy)
     {
         _gameBusy = busy;
+        GamePicker.IsEnabled = !busy;
         FindGameServerButton.IsEnabled = CaptureGameFlowsButton.IsEnabled = !busy;
         GameSessionButton.IsEnabled = !busy || _gameSession is not null;
+        if (!busy && _serverProcessId is { } measured && RunningSelectedGame()?.ProcessId != measured)
+            ClearGameServer();
     }
 
     private void ClearGameServer()
     {
-        (_gameServer, _gameRegion, _serverMarker) = (null, null, null);
+        (_gameServer, _gameRegion, _serverMarker, _serverProcessId) = (null, null, null, null);
+        GameStatusText.Text = Loc.T("Pick your game, start a match, then find the server.");
         GameVerdictRing.Verdict = VerdictLevel.Unknown;
         GameVerdictRing.Title = Loc.T("Not measured yet");
         GameVerdictRing.Text = Loc.T("Start a match, then find the server.");
         GamePingTile.Value = GameJitterTile.Value = GameLossTile.Value = "—";
         GamePingTile.Trend = [];
+        if (_overlayText is not null) _overlayText.Text = Loc.T("Not measured yet");
+        if (_tray is not null) _tray.Text = "SockTuner";
         UpdateGameMap();
     }
 
     /// <summary>Names the server's place, puts it on the map and measures it against the game's tick rate.</summary>
-    private async Task UseGameServerAsync(GameTitle game, IPEndPoint server)
+    private async Task UseGameServerAsync(GameTitle game, int processId, IPEndPoint server)
     {
+        if (RunningSelectedGame()?.ProcessId != processId) return;
+        _serverProcessId = processId;
         _gameServer = server;
         var address = server.Address.ToString();
         var relay = game.UsesSteamRelay ? SteamRelayDirectory.Cached(game.SteamAppId!.Value) is { } pops ? SteamRelayDirectory.Find(pops, address) : null : null;
@@ -322,13 +339,20 @@ public partial class MainWindow
         try
         {
             var pops = await SteamRelayDirectory.DownloadAsync(game.SteamAppId!.Value, CancellationToken.None);
+            if (SelectedGame?.Id != game.Id || _gameBusy) return;
             GameStatusText.Text = Loc.F($"Valve relay list saved: {pops.Count} locations.");
-            if (_gameServer is { } server) await UseGameServerAsync(game, server);
+            if (_gameServer is { } server && _serverProcessId is { } processId)
+            {
+                SetGameBusy(true);
+                try { await UseGameServerAsync(game, processId, server); }
+                finally { SetGameBusy(false); }
+            }
         }
         catch (Exception exception) when (exception is System.Net.Http.HttpRequestException or TaskCanceledException
             or IOException or InvalidDataException or System.Text.Json.JsonException or UnauthorizedAccessException)
         {
-            GameStatusText.Text = Loc.F($"Could not download Valve's relay list: {exception.Message}");
+            if (SelectedGame?.Id == game.Id && !_gameBusy)
+                GameStatusText.Text = Loc.F($"Could not download Valve's relay list: {exception.Message}");
         }
         finally { SteamRelayButton.IsEnabled = true; }
     }
@@ -342,13 +366,15 @@ public partial class MainWindow
             return;
         }
 
-        if (SelectedGame is not { } game || RunningSelectedGame() is null || _gameServer is not { } server)
+        if (SelectedGame is not { } game || RunningSelectedGame() is not { } running
+            || running.ProcessId != _serverProcessId || _gameServer is not { } server)
         {
             GameStatusText.Text = Loc.T("Find the game server during a match before recording.");
             return;
         }
 
         using var session = _gameSession = new CancellationTokenSource();
+        SetGameBusy(true);
         GameSessionButton.Content = Loc.T("Stop recording");
         GameStatusText.Text = Loc.T("Recording. The session ends when the game closes or you stop it.");
         var started = DateTimeOffset.Now;
@@ -387,12 +413,16 @@ public partial class MainWindow
             GameSessionButton.Content = Loc.T("Record session");
         }
 
-        if (samples.Count == 0) return;
-        if (wifiMonitor is not null) wifiEvents.AddRange(wifiMonitor.Drain());
-        var wifi = wifiMonitor is null ? null : WifiSessionImpact.From(wifiEvents, samples);
-        var saved = GameSession.From(game, started, DateTimeOffset.Now, server.Address.ToString(), _gameRegion, samples, wifi);
         try
         {
+            if (samples.Count == 0)
+            {
+                ClearGameServer();
+                return;
+            }
+            if (wifiMonitor is not null) wifiEvents.AddRange(wifiMonitor.Drain());
+            var wifi = wifiMonitor is null ? null : WifiSessionImpact.From(wifiEvents, samples);
+            var saved = GameSession.From(game, started, DateTimeOffset.Now, server.Address.ToString(), _gameRegion, samples, wifi);
             ShowGameSessions(GameSessionStore.Add(saved));
             GameStatusText.Text = Loc.F($"Session saved: {saved.Duration.TotalMinutes:0} min.");
             if (wifi is { Disconnects: > 0 } or { Roams: > 0 })
@@ -406,6 +436,7 @@ public partial class MainWindow
         {
             GameStatusText.Text = Loc.F($"The session could not be saved: {exception.Message}");
         }
+        finally { SetGameBusy(false); }
     }
 
     private void ShowGameSessions(IReadOnlyList<GameSession> sessions)

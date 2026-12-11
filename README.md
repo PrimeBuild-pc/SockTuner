@@ -50,7 +50,7 @@
     <td colspan="3"><a href="docs/assets/screenshots/home.png"><img src="docs/assets/screenshots/home.png" alt="Home after the complete check: verdict, ping, stability, packet loss and each step done" width="100%"></a></td>
   </tr>
   <tr>
-    <td colspan="3" align="center"><b>Home</b> — one check runs every measurement, step by step</td>
+    <td colspan="3" align="center"><b>Home</b> — connection checks with an optional speed test</td>
   </tr>
   <tr>
     <td width="33%"><a href="docs/assets/screenshots/games-tiles.png"><img src="docs/assets/screenshots/games-tiles.png" alt="Games Play with game tiles and the ping, jitter and loss tiles" width="100%"></a></td>
@@ -136,8 +136,9 @@ to you.
 
 Start with **Home → Check my connection**. No symptom questionnaire or server address is required.
 Windows selects the interface used to reach the public reference; SockTuner shows that choice, driver,
-observations, uncertainty and suggested next steps. Optional traffic tests and privileged captures stay
-separate. **Review suggested actions** offers individual unchecked changes derived from that run;
+observations, uncertainty and suggested next steps. The check measures DNS without applying a resolver.
+The speed test is off by default. Enabling it sends download and upload traffic to
+`speed.cloudflare.com` (up to 800 MB of downloads, plus uploads). **Review suggested actions** offers individual unchecked changes derived from that run;
 leaving all unchecked is a valid result. A manual use-case profile remains an explicit advanced choice.
 
 1. **Choose** the relevant measured actions. Ordinary NIC writes require an archived physical model,
@@ -161,11 +162,10 @@ be re-enabled from Device Manager. Neither action runs automatically.
 
 SockTuner never invents a value or a range. Uncharacterised NIC properties are read-only.
 
-**Did it help?** repeats the exact baseline profile and resolved target, checks adapter, address,
-gateway, link speed and Wi-Fi association, and asks you to restore the same external conditions.
-Fewer than ten endpoint replies, changed conditions, or legacy reports without interface context yield
-insufficient data. Changes below the measurement's noise floor show no demonstrated difference;
-mixed results remain a trade-off. The audit history offers exact-value rollback for reversible actions.
+**Measure a change** collects three baseline runs before you apply one setting in the tuning plan.
+Keep the window open to repeat the series under the same conditions. The comparison shows the median
+and range for each metric and treats overlapping ranges or differences below the measurement floor as
+inconclusive. The audit history offers exact-value rollback for reversible actions.
 See [diagnosis method and verification](docs/AUTOMATIC-DIAGNOSIS.md).
 
 ## Getting started
@@ -188,6 +188,8 @@ installation verifies the SHA-256 checksum and requires both the installed app a
 signed by the same publisher, so it becomes available once releases are signed.
 
 ## Help improve hardware compatibility
+
+For general troubleshooting, choose **Export → Export support report…**. The preview shows the exact JSON you can save. It includes adapter types, counts and recent diagnostic timings, plus counts for selected app log events. It excludes device and network names, addresses, file paths and log messages.
 
 SockTuner exposes only settings the installed NIC driver actually advertises, so it needs reports from
 real hardware — especially **Intel I219/I225/I226**, **Realtek RTL8111/RTL8125**, **Killer/Qualcomm**,

@@ -3,10 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:SockTuner.Views"
         xmlns:controls="clr-namespace:SockTuner.Views.Controls"
-        Title="SockTuner" Icon="Assets/SockTuner.ico" Height="820" Width="1320" MinHeight="680" MinWidth="1040"
+        xmlns:persistence="clr-namespace:SockTuner.Persistence"
+        Title="SockTuner" Icon="Assets/SockTuner.ico" Height="820" Width="1320"
+        MinHeight="{x:Static persistence:WindowGeometry.MinimumHeight}" MinWidth="{x:Static persistence:WindowGeometry.MinimumWidth}"
         WindowStartupLocation="CenterScreen" Style="{StaticResource AppWindowStyle}"
         UseLayoutRounding="True" SnapsToDevicePixels="True" PreviewKeyDown="Window_PreviewKeyDown">
     <Grid>
+    <Grid x:Name="MainContent">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -46,7 +49,7 @@
                     <Button.ContextMenu>
                         <ContextMenu>
                             <MenuItem Header="Export snapshot…" Click="ExportSnapshot_Click"/>
-                            <MenuItem Header="Export support snapshot…" Click="ExportSupportSnapshot_Click"/>
+                            <MenuItem Header="Export support report…" Click="ExportSupportReport_Click"/>
                             <MenuItem Header="Create compatibility report…" Click="CreateCompatibilityReport_Click"/>
                             <MenuItem Header="Export logs…" Click="ExportLogs_Click"/>
                         </ContextMenu>
@@ -112,18 +115,25 @@
                                                         ToolTip="One check after another: small ICMP probes and a TCP connection to a public reference, the route and DNS, a DNS resolver benchmark, an ARP sweep of your local network, the Wi-Fi radio when you are on Wi-Fi, and, if ticked, a download and upload to speed.cloudflare.com while ping is measured. Measurements that need administrator rights stay separate."/>
                                         <views:BusySpinner x:Name="QuickCheckSpinner" Width="32" Height="32" Visibility="Collapsed" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                     </WrapPanel>
-                                    <CheckBox x:Name="FullCheckSpeedCheckBox" Content="Include a speed test" IsChecked="True" Margin="0,10,0,0"
-                                              ToolTip="Downloads and uploads for about a minute to grade bufferbloat and measure speed"/>
+                                    <CheckBox x:Name="FullCheckSpeedCheckBox" IsChecked="False" Margin="0,10,0,0">
+                                        <TextBlock Text="Include a speed test to speed.cloudflare.com (up to 800 MB download, plus upload)" TextWrapping="Wrap"/>
+                                    </CheckBox>
                                     <ItemsControl x:Name="FullCheckStepsList" Visibility="Collapsed" Margin="0,10,0,0" Focusable="False"
                                                   AutomationProperties.Name="Check progress">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <StackPanel Orientation="Horizontal" Margin="0,2" AutomationProperties.Name="{Binding Name}">
-                                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Width="22" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{Binding Title}" Width="220" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{Binding State}" Width="90" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
-                                                </StackPanel>
+                                                <Grid Margin="0,2" AutomationProperties.Name="{Binding Name}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="22"/><ColumnDefinition/><ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Title}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding State}" Margin="8,0,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Detail}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                                                </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
@@ -702,7 +712,7 @@
                                     <Button x:Name="OpenLagRecommendationsButton" Content="Review recommendations" Click="OpenLagRecommendations_Click"
                                             IsEnabled="False" Margin="0,0,8,6"/>
                                     <Button Content="Check latency under load" Click="OpenLagLoad_Click" Margin="0,0,8,6"/>
-                                    <Button x:Name="GuidedCompareButton" Content="Verify applied change" Click="OpenLagComparison_Click" IsEnabled="False" Margin="0,0,8,6"/>
+                                    <Button x:Name="GuidedCompareButton" Content="Measure a change" Click="OpenLagComparison_Click" Margin="0,0,8,6"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -736,24 +746,18 @@
                             <StackPanel>
                         <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                             <StackPanel>
-                                <Grid x:Name="VerificationActions">
-                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <StackPanel>
-                                        <TextBlock Text="Did the change help?" FontSize="18" FontWeight="SemiBold"/>
-                                        <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,0"
-                                                        ToolTip="Applying a setting proves nothing on its own. Run a diagnosis, apply a plan, then re-run this identical diagnosis: the two are compared against what this path can actually resolve, so a difference smaller than the measurement's own noise is reported as no difference rather than as a win."/>
-                                    </StackPanel>
-                                    <Button x:Name="ReRunDiagnosticButton" Grid.Column="1" Content="Re-run and compare" ContentTemplate="{StaticResource IconContent}" Tag="&#xE895;"
-                                            Click="ReRunAndCompare_Click" IsEnabled="False" VerticalAlignment="Top"
-                                            Margin="0,0,8,0" Style="{StaticResource PrimaryButton}"
-                                            ToolTip="Repeats the diagnosis with exactly the parameters of the baseline run"/>
-                                    <Button x:Name="ClearBaselineButton" Grid.Column="2" Content="Forget baseline" ContentTemplate="{StaticResource IconContent}" Tag="&#xE74D;"
-                                            Click="ClearBaseline_Click" IsEnabled="False" VerticalAlignment="Top"/>
-                                </Grid>
+                                <TextBlock Text="Did the change help?" FontSize="18" FontWeight="SemiBold"/>
+                                <WrapPanel x:Name="VerificationActions" Margin="0,8,0,0">
+                                    <Button x:Name="CollectBaselineButton" Content="Measure baseline" Click="CollectBaseline_Click" Margin="0,0,8,6"/>
+                                    <Button x:Name="ReRunDiagnosticButton" Content="Re-run and compare" ContentTemplate="{StaticResource IconContent}" Tag="&#xE895;"
+                                            Click="ReRunAndCompare_Click" IsEnabled="False" Margin="0,0,8,6" Style="{StaticResource PrimaryButton}"/>
+                                    <Button x:Name="ClearBaselineButton" Content="Forget baseline" Click="ClearBaseline_Click" IsEnabled="False" Margin="0,0,8,6"/>
+                                    <Button Content="Open tuning plan" Click="OpenTuningPlan_Click" Margin="0,0,8,6"/>
+                                </WrapPanel>
                                 <TextBlock x:Name="VerificationHeadlineText" Text="No baseline yet."
-                                           FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                                           FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
                                 <TextBlock x:Name="VerificationDetailText"
-                                           Text="Run a diagnosis, then apply a plan. The run from before the change becomes the baseline automatically."
+                                           Text="Measure a baseline, apply one setting, then repeat. Keep this window open for the comparison."
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                 <DataGrid x:Name="VerificationGrid" AutoGenerateColumns="False" Margin="0,12,0,0"
                                           MaxHeight="200" RowHeight="NaN" MinRowHeight="36"
@@ -1059,12 +1063,12 @@
                                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel>
                                             <TextBlock Text="Undo" FontSize="20" FontWeight="SemiBold"/>
-                                            <TextBlock x:Name="RecoverySummaryText" Text="No successful change is waiting to be undone."
+                                            <TextBlock x:Name="RecoverySummaryText" Text="No change is waiting to be undone."
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,12,0"/>
                                             <TextBlock x:Name="WorkflowWriteStateText" Foreground="{DynamicResource SystemFillColorCautionBrush}" TextWrapping="Wrap" Margin="0,6,12,0"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <Button x:Name="UndoLastChangeButton" Content="Undo last successful change" ContentTemplate="{StaticResource IconContent}" Tag="&#xE7A7;"
+                                            <Button x:Name="UndoLastChangeButton" Content="Undo last change" ContentTemplate="{StaticResource IconContent}" Tag="&#xE7A7;"
                                                     Click="UndoLastChange_Click" IsEnabled="False" Margin="0,0,8,0"/>
                                             <Button Content="Check for drift" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D9;" Click="DashboardCheckDrift_Click" Margin="0,0,8,0"/>
                                             <Button Content="Open recovery history" ContentTemplate="{StaticResource IconContent}" Tag="&#xE81C;" Click="OpenTuningPlan_Click"/>
@@ -1504,17 +1508,19 @@
             <TextBlock x:Name="LogStatusText" Grid.Column="2" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,0,18,0"/>
             <TextBlock x:Name="ReleaseVersionText" Grid.Column="3" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="11"/>
         </Grid>
-        <!-- Welcome tour: over the window, not a separate window, so nothing waits on it. -->
-        <Border x:Name="WelcomeOverlay" Grid.RowSpan="4" Visibility="Collapsed" Background="#99000000"
-                KeyboardNavigation.TabNavigation="Cycle" AutomationProperties.AutomationId="WelcomeTour" AutomationProperties.Name="Welcome tour">
-            <Border Style="{StaticResource Card}" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" Width="540" Padding="28"
-                    HorizontalAlignment="Center" VerticalAlignment="Center">
+    </Grid>
+        <Border x:Name="WelcomeOverlay" Visibility="Collapsed" Background="#99000000"
+                KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Contained"
+                AutomationProperties.AutomationId="WelcomeTour" AutomationProperties.Name="Welcome tour">
+            <Border Style="{StaticResource Card}" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" MaxWidth="540" Margin="16" Padding="24"
+                    VerticalAlignment="Center">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                 <StackPanel>
                     <TextBlock x:Name="WelcomeProgressText" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="WelcomeGlyph" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="36" Margin="0,14,0,0"
                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                    <TextBlock x:Name="WelcomeTitleText" FontSize="24" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                    <TextBlock x:Name="WelcomeBodyText" FontSize="15" TextWrapping="Wrap" Margin="0,6,0,20" AutomationProperties.LiveSetting="Polite"/>
+                    <TextBlock x:Name="WelcomeTitleText" FontSize="24" FontWeight="SemiBold" Margin="0,10,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                    <TextBlock x:Name="WelcomeBodyText" FontSize="15" TextWrapping="Wrap" Margin="0,6,0,20"/>
                     <WrapPanel>
                         <Button x:Name="WelcomeActionButton" Style="{StaticResource PrimaryButton}" Click="WelcomeAction_Click" Margin="0,0,8,8" MinHeight="36"/>
                         <Button x:Name="WelcomeBackButton" Content="Back" Click="WelcomeBack_Click" Margin="0,0,8,8" MinHeight="36"/>
@@ -1525,6 +1531,7 @@
                     <TextBlock Text="You can open this tour again from Preferences." FontSize="12" Margin="0,8,0,0"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
+                </ScrollViewer>
             </Border>
         </Border>
     </Grid>

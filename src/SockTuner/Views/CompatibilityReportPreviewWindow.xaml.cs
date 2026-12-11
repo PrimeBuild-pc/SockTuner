@@ -5,10 +5,11 @@ namespace SockTuner.Views;
 
 public partial class CompatibilityReportPreviewWindow : Window
 {
-    public CompatibilityReportPreviewWindow(string report)
+    public CompatibilityReportPreviewWindow(string report, string? title = null)
     {
         InitializeComponent();
         UiTranslator.Apply(this);
+        if (title is not null) Title = Loc.T(title);
         ReportTextBox.Text = report;
     }
 

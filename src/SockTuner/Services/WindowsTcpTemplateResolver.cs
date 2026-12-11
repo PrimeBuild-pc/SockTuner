@@ -11,10 +11,8 @@ namespace SockTuner.Services;
 /// </summary>
 /// <remarks>
 /// Windows keeps several TCP templates and one set of transport filters mapping traffic onto them.
-/// Writing to the wrong template is the worst kind of failure available here — the provider accepts
-/// the value, the read-back matches, and nothing changes. On a stock Windows 11 machine there is a
-/// single filter sending all TCP to <c>Internet</c>, while <c>InternetCustom</c> carries nothing;
-/// a tool that assumes the Custom template is tuning an empty room.
+/// A successful write and read-back can target a template that carries no traffic. Windows can
+/// expose a named template, an Automatic selection, or no readable mapping.
 /// </remarks>
 public static class WindowsTcpTemplateResolver
 {
@@ -72,6 +70,12 @@ public static class WindowsTcpTemplateResolver
             .OrderByDescending(filter => filter.Coverage)
             .ThenBy(filter => filter.SettingName, StringComparer.OrdinalIgnoreCase)
             .FirstOrDefault();
+
+        if (match?.SettingName.Equals("Automatic", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            return new TcpTemplateResolution(FallbackTemplate, false, filters,
+                "The transport filter delegates template selection to Windows (Automatic).", error);
+        }
 
         if (match is not null)
         {

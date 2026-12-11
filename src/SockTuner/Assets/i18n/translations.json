@@ -1,4 +1,154 @@
 {
+  "Measure a change": {
+    "es": "Medir un cambio",
+    "ru": "Измерить эффект изменения",
+    "zh-Hans": "测量设置变更的影响",
+    "it": "Misura una modifica"
+  },
+  "Measure baseline": {
+    "es": "Medir la referencia",
+    "ru": "Измерить исходное состояние",
+    "zh-Hans": "测量基线",
+    "it": "Misura il riferimento"
+  },
+  "Open tuning plan": {
+    "es": "Abrir el plan de ajustes",
+    "ru": "Открыть план настройки",
+    "zh-Hans": "打开调优计划",
+    "it": "Apri il piano di tuning"
+  },
+  "Measure a baseline, apply one setting, then repeat. Keep this window open for the comparison.": {
+    "es": "Mide la referencia, aplica un ajuste y repite. Mantén abierta esta ventana para comparar.",
+    "ru": "Измерьте исходные показатели, примените одну настройку и повторите замеры. Оставьте это окно открытым.",
+    "zh-Hans": "先测量基线，再应用一项设置并重复测量。比较完成前请保持此窗口打开。",
+    "it": "Misura il riferimento, applica una sola impostazione e ripeti. Tieni aperta questa finestra durante il confronto."
+  },
+  "Apply one setting in the tuning plan, then return here to measure again. Keep the same network and background traffic.": {
+    "es": "Aplica un ajuste en el plan y vuelve aquí para repetir la medición. Mantén la misma red y el mismo tráfico de fondo.",
+    "ru": "Примените одну настройку в плане и вернитесь к повторному замеру. Сохраните ту же сеть и фоновый трафик.",
+    "zh-Hans": "在调优计划中应用一项设置，然后返回此处重新测量。请保持网络与后台流量一致。",
+    "it": "Applica una sola impostazione nel piano di tuning, poi torna qui per misurare di nuovo. Mantieni la stessa rete e lo stesso traffico in background."
+  },
+  "Ready to measure the change": {
+    "es": "Todo listo para medir el cambio",
+    "ru": "Можно измерить эффект изменения",
+    "zh-Hans": "可以测量变更后的结果",
+    "it": "Misura dopo la modifica disponibile"
+  },
+  "Measured improvement": {
+    "es": "Mejora medida",
+    "ru": "Зафиксировано улучшение",
+    "zh-Hans": "测得改善",
+    "it": "Miglioramento misurato"
+  },
+  "Measured regression": {
+    "es": "Empeoramiento medido",
+    "ru": "Зафиксировано ухудшение",
+    "zh-Hans": "测得退化",
+    "it": "Peggioramento misurato"
+  },
+  "Mixed results": {
+    "es": "Resultados mixtos",
+    "ru": "Смешанные результаты",
+    "zh-Hans": "结果有好有坏",
+    "it": "Risultati misti"
+  },
+  "Inconclusive": {
+    "es": "No concluyente",
+    "ru": "Результат неопределён",
+    "zh-Hans": "无法得出结论",
+    "it": "Risultato non conclusivo"
+  },
+  "Measuring run {0} of {1}…": {
+    "es": "Medición {0} de {1}…",
+    "ru": "Замер {0} из {1}…",
+    "zh-Hans": "正在进行第 {0} 次测量，共 {1} 次…",
+    "it": "Misura {0} di {1} in corso…"
+  },
+  "Keep the network and background traffic steady. Cancel stops the series.": {
+    "es": "Mantén estables la red y el tráfico de fondo. Cancelar detiene la serie.",
+    "ru": "Сохраните ту же сеть и фоновый трафик. Отмена останавливает серию.",
+    "zh-Hans": "保持网络和后台流量稳定。取消会停止整组测量。",
+    "it": "Mantieni stabili la rete e il traffico in background. Annulla interrompe l’intera serie."
+  },
+  "The series did not produce comparable measurements.": {
+    "es": "La serie no produjo mediciones comparables.",
+    "ru": "Серия не дала сопоставимых результатов.",
+    "zh-Hans": "这组测量没有得到可比较的结果。",
+    "it": "La serie non ha prodotto misure confrontabili."
+  },
+  "Check the diagnosis status. Each run needs the same route and at least ten endpoint replies.": {
+    "es": "Revisa el estado del diagnóstico. Cada medición requiere la misma ruta y al menos diez respuestas del destino.",
+    "ru": "Проверьте состояние диагностики. Для каждого замера нужны одинаковый маршрут и не менее десяти ответов узла.",
+    "zh-Hans": "请检查诊断状态。每次测量都需要相同的路由和至少十次目标响应。",
+    "it": "Controlla lo stato della diagnosi. Ogni misura richiede la stessa tratta e almeno dieci risposte dalla destinazione."
+  },
+  "The app will run three diagnoses. Keep the same network, target, Wi-Fi position and background traffic throughout. Continue?": {
+    "es": "Se harán tres diagnósticos. Mantén durante todos la misma red, destino, posición respecto al Wi-Fi y tráfico de fondo. ¿Continuar?",
+    "ru": "Будут выполнены три диагностики. Сохраните ту же сеть, узел, положение относительно Wi-Fi и фоновый трафик. Продолжить?",
+    "zh-Hans": "应用将运行三次诊断。请全程保持相同的网络、目标、Wi-Fi 位置和后台流量。继续吗？",
+    "it": "L’app eseguirà tre diagnosi. Mantieni la stessa rete, destinazione, posizione Wi-Fi e lo stesso traffico in background per tutta la serie. Continuare?"
+  },
+  "The settings changed outside this comparison.": {
+    "es": "La configuración cambió fuera de esta comparación.",
+    "ru": "Настройки изменились вне этого сравнения.",
+    "zh-Hans": "设置在本次比较流程之外发生了变化。",
+    "it": "Le impostazioni sono cambiate al di fuori di questo confronto."
+  },
+  "Insufficient comparable runs": {
+    "es": "Mediciones comparables insuficientes",
+    "ru": "Недостаточно сопоставимых замеров",
+    "zh-Hans": "可比较的测量次数不足",
+    "it": "Misure confrontabili insufficienti"
+  },
+  "Each side needs three completed runs with the same target, adapter, profile, load and confirmed conditions.": {
+    "es": "Se necesitan tres mediciones completas por grupo con el mismo destino, adaptador, perfil, carga y condiciones confirmadas.",
+    "ru": "Для каждой группы нужны три завершённых замера при одинаковых узле, адаптере, профиле, нагрузке и подтверждённых условиях.",
+    "zh-Hans": "每组需要三次已完成的测量，且目标、适配器、配置、负载及确认的条件相同。",
+    "it": "Servono tre misure complete per gruppo, con la stessa destinazione, scheda, profilo, carico e condizioni confermate."
+  },
+  "Each row shows the median and observed range. A difference must exceed the measurement floor and the spread within each group. The two ranges must stay apart.": {
+    "es": "Cada fila muestra la mediana y el rango observado. La diferencia debe superar la resolución y la variación de cada grupo. Los rangos deben estar separados.",
+    "ru": "В строках показаны медиана и наблюдаемый диапазон. Разница должна превышать порог измерения и разброс каждой группы. Диапазоны должны быть раздельными.",
+    "zh-Hans": "每行显示中位数和观测范围。差异必须超过测量阈值及组内波动范围。两组范围必须分开。",
+    "it": "Ogni riga mostra la mediana e l’intervallo osservato. La differenza deve superare la risoluzione e la variabilità di ciascun gruppo. Gli intervalli devono essere distinti."
+  },
+  "Open the tuning plan to undo the change.": {
+    "es": "Abre el plan de ajustes para deshacer el cambio.",
+    "ru": "Чтобы отменить изменение, откройте план настройки.",
+    "zh-Hans": "打开调优计划以撤销变更。",
+    "it": "Apri il piano di tuning per annullare la modifica."
+  },
+  "One check measures ping, DNS and your network. You can choose a speed test from Home.": {
+    "es": "La comprobación mide el ping, el DNS y tu red. Puedes elegir una prueba de velocidad en Inicio.",
+    "ru": "Проверка измеряет задержку, DNS и состояние сети. Тест скорости можно выбрать на главной странице.",
+    "zh-Hans": "一次检查即可测量延迟、DNS 和网络状态。可以在主页选择测速。",
+    "it": "Un controllo misura ping, DNS e rete. Puoi scegliere uno speed test dalla Home."
+  },
+  "Export support report…": {
+    "es": "Exportar informe de soporte…",
+    "ru": "Экспортировать отчёт для поддержки…",
+    "zh-Hans": "导出支持报告…",
+    "it": "Esporta report per il supporto…"
+  },
+  "Refresh inventory before exporting a support report.": {
+    "es": "Actualiza el inventario antes de exportar un informe de soporte.",
+    "ru": "Обновите данные сети перед экспортом отчёта для поддержки.",
+    "zh-Hans": "导出支持报告前，请先刷新网络清单。",
+    "it": "Aggiorna l’inventario prima di esportare un report per il supporto."
+  },
+  "Review support report": {
+    "es": "Revisar el informe de soporte",
+    "ru": "Просмотр отчёта для поддержки",
+    "zh-Hans": "预览支持报告",
+    "it": "Esamina il report per il supporto"
+  },
+  "Support report could not be prepared: {0}": {
+    "es": "No se pudo preparar el informe de soporte: {0}",
+    "ru": "Не удалось подготовить отчёт для поддержки: {0}",
+    "zh-Hans": "无法生成支持报告：{0}",
+    "it": "Impossibile preparare il report per il supporto: {0}"
+  },
   "Streaming and upload": {
     "es": "Streaming y subida",
     "ru": "Стриминг и отдача",
@@ -2651,11 +2801,11 @@
     "zh-Hans": "卸载功能",
     "it": "Offload"
   },
-  "Only a successful apply can be rolled back.": {
-    "es": "Solo se puede revertir una aplicación que haya tenido éxito.",
-    "ru": "Откатить можно только успешно применённое изменение.",
-    "zh-Hans": "只有成功应用过的更改才能回滚。",
-    "it": "Si può annullare solo un'applicazione riuscita."
+  "This operation is no longer available for Undo.": {
+    "es": "Esta operación ya no se puede deshacer.",
+    "ru": "Эту операцию больше нельзя отменить.",
+    "zh-Hans": "此操作已无法撤销。",
+    "it": "Questa operazione non può più essere annullata."
   },
   "Only acts when the gain is above the noise floor. Still asks for elevation, and every change is snapshotted.": {
     "es": "Solo actúa cuando la ganancia supera el nivel de ruido. Sigue pidiendo elevación, y cada cambio queda en una instantánea.",
@@ -4559,17 +4709,23 @@
     "zh-Hans": "恢复",
     "it": "Ripristino"
   },
-  "No successful change is waiting to be undone.": {
-    "es": "No hay ningún cambio correcto pendiente de deshacer.",
-    "ru": "Нет успешных изменений, ожидающих отмены.",
-    "zh-Hans": "没有等待撤销的成功更改。",
-    "it": "Nessuna modifica riuscita in attesa di essere annullata."
+  "No change is waiting to be undone.": {
+    "es": "No hay cambios pendientes de deshacer.",
+    "ru": "Нет изменений, ожидающих отмены.",
+    "zh-Hans": "没有待撤销的更改。",
+    "it": "Nessuna modifica in attesa di essere annullata."
   },
-  "Undo last successful change": {
-    "es": "Deshacer el último cambio correcto",
-    "ru": "Отменить последнее успешное изменение",
-    "zh-Hans": "撤销上次成功更改",
-    "it": "Annulla l'ultima modifica riuscita"
+  "Interrupted change: {0:g} · {1} setting(s) to check.": {
+    "es": "Cambio interrumpido: {0:g} · {1} ajuste(s) por comprobar.",
+    "ru": "Прерванное изменение: {0:g} · параметров для проверки: {1}.",
+    "zh-Hans": "更改已中断：{0:g} · 有 {1} 项设置需要检查。",
+    "it": "Modifica interrotta: {0:g} · {1} impostazioni da verificare."
+  },
+  "Undo last change": {
+    "es": "Deshacer el último cambio",
+    "ru": "Отменить последнее изменение",
+    "zh-Hans": "撤销上次更改",
+    "it": "Annulla l'ultima modifica"
   },
   "Open recovery history": {
     "es": "Abrir historial de recuperación",
@@ -4643,11 +4799,11 @@
     "zh-Hans": "报告包含适配器型号、驱动程序版本和支持的设置约束，不包含任何当前值、持久设备 ID、地址、路径、计算机名称和精确时间戳。是否保存以供检查？",
     "it": "Il report include modello dell'adattatore, versione del driver e vincoli delle impostazioni supportate. Esclude tutti i valori attuali, gli ID persistenti dei dispositivi, indirizzi, percorsi, nome della macchina e orari esatti. Salvarlo per la revisione?"
   },
-  "Undo the successful change from {0:g} ({1} setting(s))? Settings: {2}. Recovery can restart affected adapters and briefly interrupt connectivity.": {
-    "es": "¿Deshacer el cambio correcto de {0:g} ({1} ajuste(s))? Ajustes: {2}. La recuperación puede reiniciar los adaptadores afectados e interrumpir brevemente la conectividad.",
-    "ru": "Отменить успешное изменение от {0:g} (параметров: {1})? Параметры: {2}. Восстановление может перезапустить затронутые адаптеры и кратковременно прервать подключение.",
-    "zh-Hans": "撤销 {0:g} 的成功更改（{1} 个设置）？设置：{2}。恢复可能会重启受影响的适配器并短暂中断连接。",
-    "it": "Annullare la modifica riuscita del {0:g} ({1} impostazioni)? Impostazioni: {2}. Il ripristino può riavviare gli adattatori interessati e interrompere brevemente la connettività."
+  "Undo the operation from {0:g} ({1} setting(s))? Settings: {2}. Recovery can restart affected adapters and briefly interrupt connectivity.": {
+    "es": "¿Deshacer la operación de {0:g} ({1} ajuste(s))? Ajustes: {2}. La recuperación puede reiniciar los adaptadores afectados e interrumpir brevemente la conectividad.",
+    "ru": "Отменить операцию от {0:g} (параметров: {1})? Параметры: {2}. Восстановление может перезапустить затронутые адаптеры и кратковременно прервать подключение.",
+    "zh-Hans": "撤销 {0:g} 的操作（{1} 项设置）？设置：{2}。恢复可能会重启受影响的适配器并短暂中断连接。",
+    "it": "Annullare l'operazione del {0:g} ({1} impostazioni)? Impostazioni: {2}. Il ripristino può riavviare gli adattatori interessati e interrompere brevemente la connettività."
   },
   "Running applications could not be listed: {0}": {
     "es": "No se pudieron enumerar las aplicaciones en ejecución: {0}",
@@ -7127,11 +7283,11 @@
     "zh-Hans": "移除 SockTuner 数据",
     "it": "Rimuovi i dati di SockTuner"
   },
-  "Some setting changes made by SockTuner are still applied. Undo them in Tuning plan first: once the change audit is deleted, SockTuner can no longer restore them. Remove the data anyway?": {
-    "es": "Algunos cambios de configuración realizados por SockTuner siguen aplicados. Deshágalos primero en el plan de ajuste: una vez eliminada la auditoría de cambios, SockTuner ya no podrá restaurarlos. ¿Quitar los datos de todos modos?",
-    "ru": "Некоторые изменения настроек, внесённые SockTuner, всё ещё применены. Сначала отмените их в плане настройки: после удаления аудита изменений SockTuner больше не сможет их восстановить. Всё равно удалить данные?",
-    "zh-Hans": "SockTuner 所做的部分设置更改仍在生效。请先在调优计划中撤销它们：更改审计删除后，SockTuner 将无法再恢复这些设置。仍要删除数据吗？",
-    "it": "Alcune modifiche alle impostazioni fatte da SockTuner sono ancora applicate. Annullale prima nel piano di ottimizzazione: una volta eliminato l'audit delle modifiche, SockTuner non potrà più ripristinarle. Rimuovere comunque i dati?"
+  "SockTuner may have changes that still need to be restored. Check Undo in Tuning plan first. Deleting the change audit removes the information needed for recovery. Remove the data anyway?": {
+    "es": "Puede haber cambios de SockTuner pendientes de restaurar. Revisa primero la opción Deshacer en el plan de ajuste. Al eliminar el registro de cambios se perderán los datos necesarios para la recuperación. ¿Quitar los datos de todos modos?",
+    "ru": "Возможно, некоторые изменения SockTuner ещё нужно отменить. Сначала проверьте функцию отмены в плане настройки. При удалении журнала изменений будут потеряны данные для восстановления. Всё равно удалить данные?",
+    "zh-Hans": "SockTuner 可能还有需要恢复的更改。请先检查调优计划中的撤销选项。删除更改记录会丢失恢复所需的信息。仍要删除数据吗？",
+    "it": "Potrebbero esserci modifiche di SockTuner ancora da ripristinare. Controlla prima l'opzione Annulla nel piano di ottimizzazione. Eliminando il registro delle modifiche si perdono i dati necessari per il ripristino. Rimuovere comunque i dati?"
   },
   "SockTuner will close and delete its settings, history, logs, change audit, downloaded updates and temporary files. Also delete the SockTuner program files from this folder?": {
     "es": "SockTuner se cerrará y eliminará su configuración, historial, registros, auditoría de cambios, actualizaciones descargadas y archivos temporales. ¿Eliminar también los archivos del programa SockTuner de esta carpeta?",
@@ -10156,5 +10312,47 @@
     "it": "3. Premi Registra la sessione per salvare ping, jitter e perdita di questa partita.",
     "ru": "3. Нажмите «Записать сеанс», чтобы сохранить пинг, джиттер и потери матча.",
     "zh-Hans": "3. 点击“记录会话”以保存本局的延迟、抖动和丢包。"
+  },
+  "The requested Windows Update limit is already set.": {
+    "es": "El límite de Windows Update solicitado ya está configurado.",
+    "it": "Il limite richiesto per Windows Update è già impostato.",
+    "ru": "Запрошенное ограничение Центра обновления Windows уже установлено.",
+    "zh-Hans": "Windows 更新已设为所请求的限速。"
+  },
+  "A temporary Windows Update limit is waiting for recovery. Restore the previous setting here.": {
+    "es": "Hay un límite temporal de Windows Update pendiente de restauración. Restaura aquí el ajuste anterior.",
+    "it": "Un limite temporaneo di Windows Update è in attesa di ripristino. Qui puoi ripristinare l’impostazione precedente.",
+    "ru": "Временное ограничение Центра обновления Windows ожидает восстановления. Здесь можно вернуть предыдущую настройку.",
+    "zh-Hans": "Windows 更新的临时限速待恢复。可在此恢复之前的设置。"
+  },
+  "Include a speed test to speed.cloudflare.com (up to 800 MB download, plus upload)": {
+    "es": "Incluir prueba de velocidad en speed.cloudflare.com (hasta 800 MB de descarga, más subida)",
+    "it": "Includi uno speed test su speed.cloudflare.com (fino a 800 MB di download, più l’upload)",
+    "ru": "Проверить скорость через speed.cloudflare.com (до 800 МБ на скачивание, плюс отправка)",
+    "zh-Hans": "使用 speed.cloudflare.com 测速（下载最多 800 MB，另有上传流量）"
+  },
+  "TCP template reported by Windows transport filters: {0}.": {
+    "es": "Plantilla TCP indicada por los filtros de transporte de Windows: {0}.",
+    "it": "Template TCP indicato dai filtri di trasporto di Windows: {0}.",
+    "ru": "Шаблон TCP по данным транспортных фильтров Windows: {0}.",
+    "zh-Hans": "Windows 传输筛选器报告的 TCP 模板：{0}。"
+  },
+  "Windows transport filters could not be read. TCP advice needs a verified template. Windows reported: {0}": {
+    "es": "No se pudo leer los filtros de transporte de Windows. Las recomendaciones TCP requieren una plantilla verificada. Mensaje de Windows: {0}",
+    "it": "Impossibile leggere i filtri di trasporto di Windows. I suggerimenti TCP richiedono un template verificato. Messaggio di Windows: {0}",
+    "ru": "Не удалось прочитать транспортные фильтры Windows. Для советов по TCP нужно подтвердить шаблон. Сообщение Windows: {0}",
+    "zh-Hans": "无法读取 Windows 传输筛选器。TCP 建议需要已验证的模板。Windows 报告：{0}"
+  },
+  "Windows selects the TCP template automatically. TCP advice needs a verified template.": {
+    "es": "Windows selecciona automáticamente la plantilla TCP. Las recomendaciones TCP requieren una plantilla verificada.",
+    "it": "Windows sceglie automaticamente il template TCP. I suggerimenti TCP richiedono un template verificato.",
+    "ru": "Windows выбирает шаблон TCP автоматически. Для советов по TCP нужно подтвердить шаблон.",
+    "zh-Hans": "Windows 会自动选择 TCP 模板。TCP 建议需要已验证的模板。"
+  },
+  "No ordinary-traffic TCP template was reported by Windows transport filters. TCP advice needs a verified template.": {
+    "es": "Los filtros de transporte de Windows no indican una plantilla TCP para el tráfico habitual. Las recomendaciones TCP requieren una plantilla verificada.",
+    "it": "I filtri di trasporto di Windows non indicano un template TCP per il traffico ordinario. I suggerimenti TCP richiedono un template verificato.",
+    "ru": "Транспортные фильтры Windows не указали шаблон TCP для обычного трафика. Для советов по TCP нужно подтвердить шаблон.",
+    "zh-Hans": "Windows 传输筛选器未报告常规流量的 TCP 模板。TCP 建议需要已验证的模板。"
   }
 }

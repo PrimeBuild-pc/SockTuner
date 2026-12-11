@@ -1,4 +1,6 @@
 using System.Windows;
+using System.Windows.Automation.Peers;
+using System.Windows.Input;
 using SockTuner.Models;
 using SockTuner.Persistence;
 using SockTuner.Services;
@@ -9,13 +11,20 @@ namespace SockTuner;
 public partial class MainWindow
 {
     private int _welcomeStep;
+    private IInputElement? _focusBeforeWelcome;
 
     private void ShowWelcomeTour()
     {
+        if (WelcomeOverlay.IsVisible) return;
+        _focusBeforeWelcome = Keyboard.FocusedElement;
+        MainContent.IsEnabled = false;
         _welcomeStep = 0;
-        ShowWelcomeStep();
         WelcomeOverlay.Visibility = Visibility.Visible;
-        Dispatcher.BeginInvoke(() => WelcomeActionButton.Focus(), System.Windows.Threading.DispatcherPriority.Input);
+        ShowWelcomeStep();
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (WelcomeOverlay.IsVisible) WelcomeActionButton.Focus();
+        }, System.Windows.Threading.DispatcherPriority.Input);
     }
 
     private void ShowWelcomeStep()
@@ -29,20 +38,32 @@ public partial class MainWindow
         WelcomeActionButton.Content = Loc.T(step.Action);
         WelcomeBackButton.IsEnabled = _welcomeStep > 0;
         WelcomeNextButton.Content = Loc.T(last ? "Finish" : "Next");
+        UIElementAutomationPeer.CreatePeerForElement(WelcomeTitleText)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
     }
 
     private void CloseWelcomeTour()
     {
         WelcomeOverlay.Visibility = Visibility.Collapsed;
+        MainContent.IsEnabled = true;
+        if (_focusBeforeWelcome is not UIElement { IsVisible: true, IsEnabled: true } previous || !previous.Focus())
+            FocusSelectedSection();
+        _focusBeforeWelcome = null;
         if (!_preferences.WelcomeTourSeen) _preferences = AppPreferences.Update(preferences => preferences with { WelcomeTourSeen = true });
     }
 
-    private void WelcomeAction_Click(object sender, RoutedEventArgs e)
+    private void FocusSelectedSection()
+    {
+        if (InventoryTabs.SelectedItem is UIElement { IsVisible: true, IsEnabled: true } tab && tab.Focus()) return;
+        InventoryFilterText.Focus();
+    }
+
+    private async void WelcomeAction_Click(object sender, RoutedEventArgs e)
     {
         var step = WelcomeTour.Steps[_welcomeStep];
         CloseWelcomeTour();
         SelectTab(step.Section ?? Sections.Home);
-        if (step.Section is null) QuickCheck_Click(QuickCheckButton, e);
+        FocusSelectedSection();
+        if (step.Section is null) await RunHomeCheckAsync(includeSpeed: false);
     }
 
     private void WelcomeBack_Click(object sender, RoutedEventArgs e)
@@ -50,6 +71,7 @@ public partial class MainWindow
         if (_welcomeStep == 0) return;
         _welcomeStep--;
         ShowWelcomeStep();
+        if (!WelcomeBackButton.IsEnabled) WelcomeNextButton.Focus();
     }
 
     private void WelcomeNext_Click(object sender, RoutedEventArgs e)

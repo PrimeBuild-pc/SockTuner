@@ -38,7 +38,6 @@ public partial class MainWindow : Window
 
     // The run that was current when a plan was applied. Held so the identical run afterwards has
     // something to be compared against; this is the whole verify-after-apply loop.
-    private GamingDiagnosticReport? _baselineBeforeApply;
     private readonly ObservableCollection<MonitorSample> _monitorSamples = [];
     private IReadOnlyList<AdapterInfo> _adapterRows = [];
     private IReadOnlyList<NdisPropertyRow> _ndisRows = [];
@@ -130,19 +129,17 @@ public partial class MainWindow : Window
             _preferences = AppPreferences.Load();
             ShowWriteState();
         };
-        TuningPlan.Applied += async (_, _) =>
+        TuningPlan.Applied += async (_, appliedId) =>
         {
-            CaptureVerificationBaseline();
+            AssociateVerificationChange(appliedId);
             QuickRestartStatusText.Text = Loc.T("Restart to finish: some changes apply only after a restart.");
             await RefreshInventoryAsync();
             ShowRecoveryState();
         };
         RestoreWindowGeometry();
-        Closing += (_, _) =>
-        {
-            CancelActiveWork();
-            SaveWindowGeometry();
-        };
+        SourceInitialized += (_, _) => FitCurrentWorkArea();
+        DpiChanged += (_, _) => Dispatcher.BeginInvoke(FitCurrentWorkArea);
+        Closing += CloseWithUpdatesLimit;
         Loaded += async (_, _) =>
         {
             await RefreshInventoryAsync();
@@ -213,6 +210,17 @@ public partial class MainWindow : Window
         Width = geometry.Width;
         Height = geometry.Height;
         if (geometry.Maximized) WindowState = WindowState.Maximized;
+    }
+
+    private void FitCurrentWorkArea()
+    {
+        if (WindowState != WindowState.Normal || PresentationSource.FromVisual(this)?.CompositionTarget is not { } target) return;
+        var screen = System.Windows.Forms.Screen.FromHandle(new System.Windows.Interop.WindowInteropHelper(this).Handle);
+        var area = screen.WorkingArea;
+        var transform = target.TransformFromDevice;
+        var available = transform.Transform(new Vector(area.Width, area.Height));
+        Width = Math.Min(Width, Math.Max(MinWidth, available.X));
+        Height = Math.Min(Height, Math.Max(MinHeight, available.Y));
     }
 
     /// <summary>
@@ -389,7 +397,11 @@ public partial class MainWindow : Window
     /// </summary>
     private async Task RunDiagnosticAsync(bool conditionsConfirmed = false)
     {
-        if (_diagnosticCancellation is not null && !RunDiagnosticButton.IsEnabled) return;
+        if (_diagnosticRunning || _udpQualityRunning || _throughputRunning
+            || (_verificationRunning && !conditionsConfirmed))
+        {
+            return;
+        }
         var target = DiagnosticTargetText.Text.Trim();
         if (string.IsNullOrWhiteSpace(target))
         {
@@ -575,6 +587,7 @@ public partial class MainWindow : Window
         }
         catch (OperationCanceledException)
         {
+            _lastReport = null;
             ClearDiagnosticResults("Canceled");
             MatchStateText.Text = Loc.T("Measurement cancelled.");
             GuidedLocationText.Text = MatchStateText.Text;
@@ -586,6 +599,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
+            _lastReport = null;
             ClearDiagnosticResults("Failed");
             MatchStateText.Text = Loc.T("Measurement failed.");
             GuidedLocationText.Text = MatchStateText.Text;
@@ -621,7 +635,6 @@ public partial class MainWindow : Window
             = InterruptAffinity.IsEnabled = HostDiagnostics.IsEnabled = !isBusy;
         QuickRestartButton.IsEnabled = !isBusy;
         UndoLastChangeButton.IsEnabled = !isBusy && TuningPlan.CanUndoLastChange;
-        ReRunDiagnosticButton.IsEnabled = !isBusy && _baselineBeforeApply is not null;
         CaptureDpcIsrCheckBox.IsEnabled = !isBusy;
         if (isBusy) QuickCheckStatusText.Text = Loc.T("Reading this PC and measuring the connection…");
         RunDiagnosticButton.IsEnabled = !isBusy;
@@ -636,20 +649,22 @@ public partial class MainWindow : Window
 
     private void UpdateMeasurementWriteGuards()
     {
-        var measuring = _diagnosticRunning || _udpQualityRunning || _throughputRunning;
+        var measuring = _diagnosticRunning || _udpQualityRunning || _throughputRunning || _verificationRunning;
         TuningPlan.IsEnabled = Recommendations.IsEnabled = DnsResolvers.IsEnabled = Interfaces.IsEnabled
             = InterruptAffinity.IsEnabled = HostDiagnostics.IsEnabled = !measuring;
         QuickCheckButton.IsEnabled = QuickPresetButton.IsEnabled = QuickRestartButton.IsEnabled
             = RunDiagnosticButton.IsEnabled = !measuring;
         QuickCheckButton.IsEnabled &= _fullCheckCancellation is null;
         UndoLastChangeButton.IsEnabled = !measuring && TuningPlan.CanUndoLastChange;
-        ReRunDiagnosticButton.IsEnabled = !measuring && _baselineBeforeApply is not null;
-        UdpQuality.IsEnabled = !_diagnosticRunning && !_throughputRunning;
-        Throughput.IsEnabled = !_diagnosticRunning && !_udpQualityRunning;
+        CollectBaselineButton.IsEnabled = !measuring;
+        ReRunDiagnosticButton.IsEnabled = !measuring && _verificationChange is not null;
+        ClearBaselineButton.IsEnabled = !measuring && _verificationBaseline.Count > 0;
+        UdpQuality.IsEnabled = !_diagnosticRunning && !_throughputRunning && !_verificationRunning;
+        Throughput.IsEnabled = !_diagnosticRunning && !_udpQualityRunning && !_verificationRunning;
         FindMatchButton.IsEnabled = ImportMatchButton.IsEnabled = !measuring;
         MatchCandidates.IsEnabled = !measuring;
         OpenLagRecommendationsButton.IsEnabled = !measuring && _lastReport is not null;
-        GuidedCompareButton.IsEnabled = ReRunDiagnosticButton.IsEnabled;
+        GuidedCompareButton.IsEnabled = !measuring;
     }
 
     private void ClearDiagnosticResults(string value)
@@ -827,107 +842,6 @@ public partial class MainWindow : Window
 
     // ---- Network devices -------------------------------------------------------------------
 
-    // ---- Did the change help? ---------------------------------------------------------------
-
-    /// <summary>
-    /// Freezes the last diagnosis as the baseline for the next one. Called when a plan is applied,
-    /// which is the only moment at which "before" is unambiguous.
-    /// </summary>
-    private void CaptureVerificationBaseline()
-    {
-        if (_lastReport is not { } report)
-        {
-            VerificationHeadlineText.Text = Loc.T("No baseline: nothing was measured before this change");
-            VerificationDetailText.Text =
-                Loc.T("A change was applied without a diagnosis to compare against, so whether it helped cannot be "
-                + "established from here. Run a diagnosis now, apply the next change, and this will have a before.");
-            return;
-        }
-
-        _baselineBeforeApply = report;
-        GuidedCompareButton.IsEnabled = ReRunDiagnosticButton.IsEnabled = true;
-        ClearBaselineButton.IsEnabled = true;
-        VerificationGrid.ItemsSource = null;
-        VerificationHeadlineText.Text = Loc.T("Baseline captured");
-        VerificationDetailText.Text =
-            Loc.F($"The run against {report.RequestedTarget} at {report.StartedAt:HH:mm:ss} is the before. "
-            + $"Re-run it with the same parameters to find out whether the change moved anything.");
-        WriteLog("verify.baseline", $"Target={report.RequestedTarget}; At={report.StartedAt:O}.");
-    }
-
-    private void ClearBaseline_Click(object sender, RoutedEventArgs e)
-    {
-        _baselineBeforeApply = null;
-        GuidedCompareButton.IsEnabled = ReRunDiagnosticButton.IsEnabled = false;
-        ClearBaselineButton.IsEnabled = false;
-        VerificationGrid.ItemsSource = null;
-        VerificationHeadlineText.Text = Loc.T("No baseline yet.");
-        VerificationDetailText.Text =
-            Loc.T("Run a diagnosis, then apply a plan. The run from before the change becomes the baseline automatically.");
-    }
-
-    /// <summary>
-    /// Repeats the baseline run with exactly its parameters and reports what moved. The parameters
-    /// are restored into the controls rather than passed around, so what runs is visibly the same
-    /// diagnosis rather than a hidden one.
-    /// </summary>
-    private async void ReRunAndCompare_Click(object sender, RoutedEventArgs e)
-    {
-        if (_baselineBeforeApply is not { } baseline)
-        {
-            VerificationHeadlineText.Text = Loc.T("No baseline to compare against.");
-            return;
-        }
-
-        if (MessageBox.Show(Loc.T("Keep the same network, target, Wi-Fi position and background traffic as the baseline. Have you restored those conditions? The next run sends the same probes and does not change settings."),
-                Loc.T("Repeat under the same conditions"), MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
-
-        DiagnosticTargetText.Text = baseline.RequestedTarget;
-        DiagnosticProfileComboBox.ItemsSource = DiagnosticProfiles.All.Append(baseline.Profile).Distinct().ToArray();
-        DiagnosticProfileComboBox.SelectedItem = baseline.Profile;
-        DiagnosticLoadComboBox.SelectedItem = baseline.LoadCondition;
-        DiagnosticPortText.Text = baseline.Connection?.Port is { } port ? port.ToString() : string.Empty;
-        if (baseline.Game is { } game)
-        {
-            if (!_gameProfiles.Contains(game)) _gameProfiles.Add(game);
-            DiagnosticGameComboBox.SelectedItem = game;
-        }
-
-        VerificationHeadlineText.Text = Loc.T("Re-running the baseline diagnosis…");
-        VerificationDetailText.Text = Loc.T("Same target, same profile, same load condition, same port.");
-
-        await RunDiagnosticAsync(conditionsConfirmed: true);
-
-        if (_lastReport is not { } after || ReferenceEquals(after, baseline))
-        {
-            VerificationHeadlineText.Text = Loc.T("The re-run did not complete, so nothing can be concluded.");
-            return;
-        }
-
-        ShowVerification(ApplyVerificationAnalyzer.Verify(baseline, after));
-    }
-
-    private void ShowVerification(ApplyVerification verification)
-    {
-        VerificationHeadlineText.Text = verification.Headline;
-        VerificationDetailText.Text = verification.Detail;
-        VerificationGrid.ItemsSource = verification.Metrics;
-        VerificationHeadlineText.Foreground = verification.Outcome switch
-        {
-            ApplyOutcome.Improved => (System.Windows.Media.Brush)FindResource("SystemFillColorSuccessBrush"),
-            ApplyOutcome.Worse => (System.Windows.Media.Brush)FindResource("SystemFillColorCriticalBrush"),
-            ApplyOutcome.Mixed => (System.Windows.Media.Brush)FindResource("SystemFillColorCautionBrush"),
-            _ => (System.Windows.Media.Brush)FindResource("TextFillColorPrimaryBrush")
-        };
-
-        if (verification.SuggestsRollback)
-        {
-            StatusText.Text = Loc.T("The re-run measured a regression. The audit history in the tuning plan can roll it back.");
-        }
-
-        WriteLog("verify.completed", $"Outcome={verification.Outcome}.");
-    }
-
     // ---- QoS policies -----------------------------------------------------------------------
 
     internal static IReadOnlyList<string> NormalizeApplicationNames(IEnumerable<string?> names) => names
@@ -941,7 +855,7 @@ public partial class MainWindow : Window
 
     private async void UndoLastChange_Click(object sender, RoutedEventArgs e)
     {
-        await TuningPlan.UndoLatestSuccessfulChangeAsync();
+        await TuningPlan.UndoLatestChangeAsync();
         ShowRecoveryState();
     }
 
