@@ -551,7 +551,7 @@ public partial class TuningPlanView : UserControl
         if (!EnsureWriteConsent()) return false;
 
         if (plan.Changes.Any(change => change.Definition.Evidence == EvidenceLevel.Experimental || change.Source == ChangeSource.ExperimentalProfile)
-            && MessageBox.Show(Loc.T("This plan includes experimental settings or templates not fully tested on this hardware/driver. Supported values do not guarantee better performance. Record a baseline, repeat the same test after applying, and roll back if worse. Continue?"),
+            && AppMessageBox.Show(Loc.T("This plan includes experimental settings or templates not fully tested on this hardware/driver. Supported values do not guarantee better performance. Record a baseline, repeat the same test after applying, and roll back if worse. Continue?"),
                 Loc.T("Experimental settings"), MessageBoxButton.YesNo, MessageBoxImage.Warning,
                 MessageBoxResult.No) != MessageBoxResult.Yes) return false;
 
@@ -602,7 +602,7 @@ public partial class TuningPlanView : UserControl
 
         var settingIds = entry.Changes.Select(change => change.SettingId).Distinct().ToArray();
         var settings = string.Join(", ", settingIds.Take(5)) + (settingIds.Length > 5 ? ", …" : string.Empty);
-        if ((confirm && MessageBox.Show(
+        if ((confirm && AppMessageBox.Show(
                 Loc.F($"Undo the operation from {entry.RecordedAt:g} ({entry.Changes.Count} setting(s))? Settings: {settings}. Recovery can restart affected adapters and briefly interrupt connectivity."),
                 Loc.T("Confirm rollback"),
                 MessageBoxButton.YesNo,

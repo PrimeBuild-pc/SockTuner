@@ -173,7 +173,7 @@ public partial class MainWindow
 
     private async Task ApplyDriverRemovalAsync(DriverDuplicate duplicate)
     {
-        if (System.Windows.MessageBox.Show(
+        if (AppMessageBox.Show(
                 $"Remove {duplicate.Outdated.PublishedName} ({duplicate.Outdated.DriverVersionRaw})?\n\n"
                 + $"Keep {duplicate.Retained.PublishedName} and every package in use. "
                 + "This is optional cleanup, not a latency fix. Removal cannot be undone automatically; "
@@ -213,7 +213,7 @@ public partial class MainWindow
 
     private async Task ApplyDeviceDisableAsync(InterruptAffinityDevice device)
     {
-        if (System.Windows.MessageBox.Show(
+        if (AppMessageBox.Show(
                 $"Disable {device.FriendlyName}?\n\nThis can stop audio, Bluetooth, camera or printing. "
                 + "Re-enable the device in Device Manager if it does not help. Repeated observations are not proof of causation.",
                 "SockTuner", System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Warning,

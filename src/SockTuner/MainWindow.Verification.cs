@@ -4,6 +4,7 @@ using SockTuner.Models;
 using SockTuner.Persistence;
 using SockTuner.Services;
 using SockTuner.Services.Diagnosis;
+using SockTuner.Views;
 
 namespace SockTuner;
 
@@ -137,7 +138,7 @@ public partial class MainWindow
     }
 
     private static bool ConfirmComparisonConditions() =>
-        MessageBox.Show(Loc.T("The app will run three diagnoses. Keep the same network, target, Wi-Fi position and background traffic throughout. Continue?"),
+        AppMessageBox.Show(Loc.T("The app will run three diagnoses. Keep the same network, target, Wi-Fi position and background traffic throughout. Continue?"),
             Loc.T("Repeat under the same conditions"), MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.No) == MessageBoxResult.Yes;
 
     private void ClearBaseline_Click(object sender, RoutedEventArgs e) => ClearVerification();
