@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0-beta.6
+
+- Update the Windows management library to System.Management 11.0.1.
+- Update the test SDK and xUnit runner. Run the portable-removal tests separately from the worker-startup test so a worker launched by the suite cannot block removal.
+
 ## 0.9.0-beta.5
 
 - Preserve Undo across interrupted changes and recoveries. Portable removal checks the package manifest before deleting program files and protects outstanding Undo records.

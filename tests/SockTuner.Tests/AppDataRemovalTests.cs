@@ -5,6 +5,10 @@ using SockTuner.Persistence;
 
 namespace SockTuner.Tests;
 
+[CollectionDefinition(nameof(SockTunerProcessCollection))]
+public sealed class SockTunerProcessCollection;
+
+[Collection(nameof(SockTunerProcessCollection))]
 public sealed class AppDataRemovalTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), $"removal-test-{Guid.NewGuid():N}");
