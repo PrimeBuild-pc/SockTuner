@@ -65,6 +65,24 @@
     "zh-Hans": "测量基线",
     "it": "Misura il riferimento"
   },
+  "Open diagnosis": {
+    "es": "Abrir diagnóstico",
+    "ru": "Открыть диагностику",
+    "zh-Hans": "打开诊断",
+    "it": "Apri diagnosi"
+  },
+  "Capture not run.": {
+    "es": "No se realizó la captura.",
+    "ru": "Запись не выполнялась.",
+    "zh-Hans": "未执行捕获。",
+    "it": "Cattura non eseguita."
+  },
+  "Open DNS resolvers": {
+    "es": "Abrir resolutores DNS",
+    "ru": "Открыть DNS-серверы",
+    "zh-Hans": "打开 DNS 解析器",
+    "it": "Apri resolver DNS"
+  },
   "Open tuning plan": {
     "es": "Abrir el plan de ajustes",
     "ru": "Открыть план настройки",

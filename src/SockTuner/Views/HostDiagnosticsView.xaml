@@ -5,6 +5,9 @@
         <StackPanel>
             <ContentControl Style="{StaticResource InfoBar}"
                             Content="Analysis runs with your network check. Driver cleanup is separate from latency diagnosis; every change requires your choice and administrator approval."/>
+            <Button Content="Open diagnosis" ContentTemplate="{StaticResource IconContent}" Tag="&#xE72A;"
+                    AutomationProperties.AutomationId="OpenHostDiagnosisButton" Click="OpenDiagnosis_Click"
+                    Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
 
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
@@ -48,7 +51,7 @@
                     <TextBlock Text="Driver interrupt activity (DPC/ISR)" FontSize="18" FontWeight="SemiBold"/>
                     <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,12"
                                     ToolTip="Measures driver activity and latency together in repeated windows after a short baseline. A single spike, missing replies or ambiguous device mapping cannot enable an action. Repeated co-occurrence is not proof of causation. Needs administrator rights."/>
-                    <TextBlock x:Name="DpcIsrFindingText" Text="No run yet." TextWrapping="Wrap" FontSize="15" Margin="0,0,0,12"/>
+                    <TextBlock x:Name="DpcIsrFindingText" Text="Capture not run." TextWrapping="Wrap" FontSize="15" Margin="0,0,0,12"/>
 
                     <TextBlock Text="Recommended actions" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
 

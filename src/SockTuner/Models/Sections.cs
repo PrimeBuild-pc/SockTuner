@@ -18,6 +18,8 @@ public static class Sections
     public const string GamesRegionFilter = "GamesRegionFilter";
     public const string HomeDevices = "HomeDevices";
     public const string GamesPaths = "GamesPaths";
+    public const string GamesDiagnosis = "GamesDiagnosis";
+    public const string DnsResolvers = "DnsResolvers";
 
     /// <summary>
     /// The English names the analyzers put in a finding's Section and that older preferences saved.
@@ -27,10 +29,10 @@ public static class Sections
     {
         ["Dashboard"] = Home,
         // Findings from the gaming diagnosis open its own pivot, not the Play page in front of it.
-        ["Gaming diagnostics"] = "GamesDiagnosis",
-        ["Diagnosis"] = "GamesDiagnosis",
+        ["Gaming diagnostics"] = GamesDiagnosis,
+        ["Diagnosis"] = GamesDiagnosis,
         ["Recommendations"] = Recommendations,
-        ["DNS resolvers"] = "DnsResolvers",
+        ["DNS resolvers"] = DnsResolvers,
         ["Wi-Fi diagnostics"] = "WifiDiagnostics",
         ["Throughput & bufferbloat"] = "Throughput",
         ["Game ports & NAT"] = "GamePortsNat",
