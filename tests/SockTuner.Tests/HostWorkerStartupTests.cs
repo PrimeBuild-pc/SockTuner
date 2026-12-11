@@ -6,6 +6,7 @@ using System.Text.Json;
 
 namespace SockTuner.Tests;
 
+[Collection(nameof(SockTunerProcessCollection))]
 public sealed class HostWorkerStartupTests
 {
     [Fact]
