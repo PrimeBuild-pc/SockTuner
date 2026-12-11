@@ -672,7 +672,8 @@
                                                             </WrapPanel>
                                 <TextBlock x:Name="DiagnosisLastCheckedText" Style="{StaticResource LocalStatusText}" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,8"/>
                                 <Expander Header="Advanced options" AutomationProperties.Name="Advanced diagnostic options">
-                                    <WrapPanel Margin="0,8,0,0">
+                                    <StackPanel Margin="0,8,0,0">
+                                    <WrapPanel>
                                 <StackPanel Width="140" Margin="0,0,12,12">
                                     <TextBlock Text="PROFILE" Style="{StaticResource FieldLabelText}"/>
                                     <ComboBox x:Name="DiagnosticProfileComboBox" Margin="0,6,0,0"
@@ -692,12 +693,13 @@
                                              Tag="e.g. 7777" ToolTip="Only verifies TCP connection setup"
                                              AutomationProperties.Name="Optional TCP port"/>
                                 </StackPanel>
-                                <StackPanel Width="260" Margin="0,0,12,12" VerticalAlignment="Bottom">
-                                    <CheckBox x:Name="CaptureDpcIsrCheckBox" Content="Also capture driver interrupt activity (DPC/ISR)"
-                                              ToolTip="Measures which driver held the CPU longest during this check, the same figure LatencyMon reports. Needs administrator rights."
-                                              AutomationProperties.Name="Capture driver interrupt activity"/>
-                                </StackPanel>
                                     </WrapPanel>
+                                    <CheckBox x:Name="CaptureDpcIsrCheckBox"
+                                              ToolTip="Measures which driver held the CPU longest during this check, the same figure LatencyMon reports. Needs administrator rights."
+                                              AutomationProperties.Name="Capture driver interrupt activity">
+                                        <TextBlock Text="Also capture driver interrupt activity (DPC/ISR)" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                    </StackPanel>
                                 </Expander>
                             </StackPanel>
                         </Border>
