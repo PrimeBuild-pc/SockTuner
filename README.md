@@ -170,14 +170,14 @@ See [diagnosis method and verification](docs/AUTOMATIC-DIAGNOSIS.md).
 
 ### Change lifecycle at a glance
 
-Nothing is written until you preview and confirm it. The elevated worker re-checks the driver at apply time, reads each value back, and every change can be undone from the audit history.
+Nothing is written until you preview and confirm it. The app starts elevated (UAC appears at launch), re-checks the driver at apply time, reads each value back, and every change can be undone from the audit history.
 
 ```mermaid
 flowchart TD
-    A["Check my connection"] --> B["Suggested actions, all unchecked"]
+    S["App starts elevated, UAC at launch"] --> A["Check my connection"] --> B["Suggested actions, all unchecked"]
     B --> C["You choose individual changes"]
     C --> D["Preview: dry run on a read-only store"]
-    D --> E["Apply: one-time consent, then elevation"]
+    D --> E["Apply: one-time preview consent"]
     E --> F{"High-risk, experimental or remote?"}
     F -- "yes" --> G["Type APPLY to confirm"]
     F -- "no" --> H
