@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 1,
+  "reportType": "socktuner.compatibility",
+  "toolVersion": "collector-script-1.0",
+  "redacted": true,
+  "system": {
+    "operatingSystem": "Microsoft Windows 11 Pro",
+    "version": "10.0.26300"
+  },
+  "adapters": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "name": "Adapter 1",
+      "description": "Intel(R) Ethernet Controller (3) I225-V",
+      "interfaceType": "Ethernet",
+      "driver": {
+        "version": "2.1.5.12",
+        "date": "3-24-2026",
+        "provider": "Intel",
+        "componentId": "PCI\\VEN_8086&DEV_15F3&REV_03",
+        "ndisVersion": "6.89",
+        "characteristics": 132
+      },
+      "capabilities": [
+        {
+          "keyword": "*FlowControl",
+          "displayName": "Controllo del flusso",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "4",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx e Tx abilitate"
+            },
+            {
+              "registryValue": "4",
+              "displayValue": "Negoziazione automatica"
+            }
+          ]
+        },
+        {
+          "keyword": "*IdleRestriction",
+          "displayName": "Restrizione spegnimento da stato inattivo",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "*InterruptModeration",
+          "displayName": "Regolazione di interrupt",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "*IPChecksumOffloadIPv4",
+          "displayName": "Offload di checksum IPv4",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx e Tx abilitate"
+            }
+          ]
+        },
+        {
+          "keyword": "*JumboPacket",
+          "displayName": "Pacchetto Jumbo",
+          "minimum": 1514,
+          "maximum": 9014,
+          "step": 1,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1514",
+          "choices": []
+        },
+        {
+          "keyword": "*LsoV2IPv4",
+          "displayName": "Large Send Offload V2 (IPv4)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "*LsoV2IPv6",
+          "displayName": "Large Send Offload V2 (IPv6)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMARPOffload",
+          "displayName": "Offload ARP",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMNSOffload",
+          "displayName": "Offload NS",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "*PriorityVLANTag",
+          "displayName": "Priorità pacchetti e VLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Priorità pacchetti e VLAN disattivate"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Priorità pacchetti attivata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "VLAN abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Priorità pacchetti e VLAN attivate"
+            }
+          ]
+        },
+        {
+          "keyword": "*SpeedDuplex",
+          "displayName": "Velocità e duplex",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Negoziazione automatica"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "10 Mbps Half Duplex"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "10 Mbps Full Duplex"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "100 Mbps Half Duplex"
+            },
+            {
+              "registryValue": "4",
+              "displayValue": "100 Mbps Full Duplex"
+            },
+            {
+              "registryValue": "6",
+              "displayValue": "1 Gbps Full Duplex"
+            },
+            {
+              "registryValue": "2500",
+              "displayValue": "2,5 Gbps Full Duplex"
+            }
+          ]
+        },
+        {
+          "keyword": "*TCPChecksumOffloadIPv4",
+          "displayName": "Offload di checksum TCP (IPv4)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx e Tx abilitate"
+            }
+          ]
+        },
+        {
+          "keyword": "*TCPChecksumOffloadIPv6",
+          "displayName": "Offload di checksum TCP (IPv6)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx e Tx abilitate"
+            }
+          ]
+        },
+        {
+          "keyword": "*UDPChecksumOffloadIPv4",
+          "displayName": "Offload di checksum UDP (IPv4)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx e Tx abilitate"
+            }
+          ]
+        },
+        {
+          "keyword": "*UDPChecksumOffloadIPv6",
+          "displayName": "Offload di checksum UDP (IPv6)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx e Tx abilitate"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnMagicPacket",
+          "displayName": "Attiva su pacchetto Magic",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnPattern",
+          "displayName": "Attiva su Pattern Match",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "ITR",
+          "displayName": "Velocità di rallentamento dell'interrupt",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "64",
+          "choices": [
+            {
+              "registryValue": "500",
+              "displayValue": "Estremo"
+            },
+            {
+              "registryValue": "250",
+              "displayValue": "Alto"
+            },
+            {
+              "registryValue": "125",
+              "displayValue": "Medio"
+            },
+            {
+              "registryValue": "64",
+              "displayValue": "Basso"
+            },
+            {
+              "registryValue": "32",
+              "displayValue": "Minimale"
+            },
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            }
+          ]
+        },
+        {
+          "keyword": "NetworkAddress",
+          "displayName": "Indirizzo amministrato localmente",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": true,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": null,
+          "choices": []
+        },
+        {
+          "keyword": "WakeOnMagicPacketFromS5",
+          "displayName": "Attiva su pacchetto Magic dall'S5",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivato"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "name": "Adapter 2",
+      "description": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+      "interfaceType": "Wireless80211",
+      "driver": {
+        "version": "2024.0.8.146",
+        "date": "5-6-2026",
+        "provider": "Realtek Semiconductor Corp.",
+        "componentId": "PCI\\VEN_10EC&DEV_C822",
+        "ndisVersion": "6.70",
+        "characteristics": 132
+      },
+      "capabilities": [
+        {
+          "keyword": "*WakeOnMagicPacket",
+          "displayName": "Wake on Magic Packet",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilita"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilita"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnPattern",
+          "displayName": "Wake on Pattern Match",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilita"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilita"
+            }
+          ]
+        },
+        {
+          "keyword": "AH_BcnIntv",
+          "displayName": "Beacon Interval",
+          "minimum": 20,
+          "maximum": 1000,
+          "step": 1,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+          "currentValue": "[redacted]",
+          "defaultValue": "100",
+          "choices": []
+        },
+        {
+          "keyword": "Dot11dEnable",
+          "displayName": "802.11d",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilita"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilita"
+            }
+          ]
+        },
+        {
+          "keyword": "MultiChannelFcsMode",
+          "displayName": "Multi-Channel Concurrent",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+          "currentValue": "[redacted]",
+          "defaultValue": "28",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabled"
+            },
+            {
+              "registryValue": "12",
+              "displayValue": "Enabled"
+            },
+            {
+              "registryValue": "28",
+              "displayValue": "Enabled + Hotspot"
+            }
+          ]
+        },
+        {
+          "keyword": "PreambleMode",
+          "displayName": "Modalita preambolo",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+          "currentValue": "[redacted]",
+          "defaultValue": "2",
+          "choices": [
+            {
+              "registryValue": "1",
+              "displayValue": "Preambolo lungo"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Long and Short Preamble"
+            }
+          ]
+        },
+        {
+          "keyword": "SupportMACRandom",
+          "displayName": "MAC Randomization",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilita"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilita"
+            }
+          ]
+        },
+        {
+          "keyword": "WirelessMode",
+          "displayName": "Modalita wireless",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC",
+          "currentValue": "[redacted]",
+          "defaultValue": "8",
+          "choices": [
+            {
+              "registryValue": "8",
+              "displayValue": "Auto"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "IEEE 802.11a"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "IEEE 802.11b"
+            },
+            {
+              "registryValue": "4",
+              "displayValue": "IEEE 802.11b/g"
+            },
+            {
+              "registryValue": "16",
+              "displayValue": "IEEE 802.11b/g/n"
+            },
+            {
+              "registryValue": "32",
+              "displayValue": "IEEE 802.11a/n"
+            },
+            {
+              "registryValue": "64",
+              "displayValue": "IEEE 802.11a/n/ac"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

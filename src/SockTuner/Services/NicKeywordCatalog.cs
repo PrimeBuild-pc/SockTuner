@@ -174,11 +174,11 @@ public static class NicKeywordCatalog
         Add(TuningArea.WiFiRadio, ChangeRisk.Medium,
             "Restricting the band can improve stability but removes faster channels and may disconnect "
             + "if the preferred band is unavailable.",
-            "BandSelection", "PreferBand", "PreferredBand", "RoamingPreferredBandType");
+            "BandSelection", "PreferBand", "PreferredBand", "RoamingPreferredBandType", "Is6GhzBandSupported");
         Add(TuningArea.WiFiRadio | TuningArea.Throughput, ChangeRisk.High,
             "Narrowing channel width reduces interference but caps throughput; widening it can make the "
             + "link unusable in a crowded environment.",
-            "BWSelection24G", "BWSelection5G", "BWSelection6G", "ChannelWidth24", "ChannelWidth52",
+            "BWSelection24G", "BWSelection5G", "BWSelection6G", "ChannelWidth24", "ChannelWidth52", "ChannelWidth6",
             "WifiBandwidth_phy0");
         Add(TuningArea.WiFiRadio, ChangeRisk.Medium,
             "More aggressive roaming switches access points sooner, which helps while moving and causes "
@@ -206,6 +206,12 @@ public static class NicKeywordCatalog
         Add(TuningArea.WiFiRadio | TuningArea.Identity, ChangeRisk.Medium,
             "MAC randomisation improves privacy but breaks MAC-based network access control.",
             "SupportMACRandom");
+        Add(TuningArea.WiFiRadio, ChangeRisk.Medium,
+            "Uses channel load when selecting an access point and can change which access point the adapter joins.",
+            "EnableChLoad4ApSelection");
+        Add(TuningArea.WiFiRadio, ChangeRisk.Medium,
+            "Changes concurrent Wi-Fi operation, including hotspot use. It can affect connectivity when sharing the radio.",
+            "MultiChannelFcsMode");
 
         // ---- Refused: undocumented, or a blast radius no measurement justifies ---------------
         Reject(TuningArea.Other,

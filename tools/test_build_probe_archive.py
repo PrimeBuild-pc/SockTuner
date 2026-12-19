@@ -4,6 +4,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).with_name("build-probe-archive.py")
@@ -27,6 +28,50 @@ class CompatibilityReportIngestionTests(unittest.TestCase):
         ):
             with self.subTest(component_id=component_id):
                 self.assertEqual(vendor, archive.vendor_of("PCIe Network Controller", component_id))
+
+    def test_collector_import_persists_only_anonymized_input_and_regenerates(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "incoming"
+            source.mkdir()
+            original = source / "SockTuner-compatibility-host-name.json"
+            original.write_text(json.dumps({
+                "schemaVersion": 1, "toolVersion": "collector-script-1.0",
+                "system": {"operatingSystem": "Windows", "version": "10.0.26300", "machineName": "PRIVATE"},
+                "adapters": [{
+                    "id": "PRIVATE", "name": "PRIVATE", "description": "Intel test adapter",
+                    "interfaceType": "Ethernet", "driver": {"version": "1.0", "infPath": "PRIVATE"},
+                    "capabilities": [{
+                        "adapterId": "PRIVATE", "adapterName": "PRIVATE", "interfaceDescription": "PRIVATE",
+                        "keyword": "NetworkAddress", "displayName": "Network Address", "currentValue": "PRIVATE",
+                        "defaultValue": "PRIVATE", "choices": [{"registryValue": "PRIVATE", "displayValue": "PRIVATE"}],
+                        "minimum": None, "maximum": None, "step": None, "registryDataType": 1, "canRemove": True,
+                    }],
+                }],
+            }), encoding="utf-8")
+            destination = root / "archive"
+            reports = destination / "reports"
+            with patch.multiple(archive, ARCHIVE=str(destination), REPORTS=str(reports)):
+                archive.build([str(source)], write=False)
+                self.assertFalse(destination.exists())
+                destination.mkdir()
+                (destination / "reviewed.json").write_text(json.dumps({
+                    "archiveKey": "reviewed", "isVirtual": False,
+                    "capabilities": [{"keyword": "NetworkAddress", "tradeOff": "Reviewed setting"}],
+                }), encoding="utf-8")
+                preview = archive.build([str(source)], write=False)
+                self.assertEqual("Reviewed setting", next(iter(preview.values()))["capabilities"][0]["tradeOff"])
+                self.assertEqual(preview, archive.build([str(source)]))
+                self.assertEqual(preview, archive.build([], write=False))
+
+            archived, = reports.glob("*.json")
+            self.assertTrue(archived.name.startswith("SockTuner-compatibility-collector-"))
+            contents = archived.read_text(encoding="utf-8")
+            self.assertEqual(archived.name, archive.report_archive_name(archived, json.loads(contents)))
+            self.assertNotIn("Reviewed setting", contents)
+            self.assertNotIn("PRIVATE", contents)
+            self.assertNotIn("PRIVATE", json.dumps(preview))
+            self.assertIn("PRIVATE", original.read_text(encoding="utf-8"))
 
     def test_same_default_filename_from_two_sources_gets_distinct_stable_archive_names(self):
         with tempfile.TemporaryDirectory() as temporary:

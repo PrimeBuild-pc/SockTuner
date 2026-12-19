@@ -1,0 +1,1919 @@
+{
+  "archiveKey": "Realtek-GbE-10.80.50.407",
+  "vendor": "Realtek",
+  "model": "Realtek PCIe GbE Family Controller",
+  "isVirtual": false,
+  "driver": {
+    "version": "10.80.50.407",
+    "date": "4-7-2026",
+    "provider": "Realtek",
+    "componentId": "PCI\\VEN_10EC&DEV_8168&REV_11",
+    "ndisVersion": "6.40",
+    "characteristics": 132
+  },
+  "capturedFrom": {
+    "schemaVersion": 1,
+    "operatingSystem": "Microsoft Windows 11 Pro",
+    "osVersion": "10.0.26300",
+    "sourceReport": "SockTuner-compatibility-collector-ce1a6fec1f7d.json"
+  },
+  "adapter": {
+    "id": "00000000-0000-0000-0000-000000000003",
+    "name": "Adapter 3",
+    "description": "Realtek PCIe GbE Family Controller",
+    "interfaceType": "Ethernet",
+    "driver": {
+      "version": "10.80.50.407",
+      "date": "4-7-2026",
+      "provider": "Realtek",
+      "componentId": "PCI\\VEN_10EC&DEV_8168&REV_11",
+      "ndisVersion": "6.40",
+      "characteristics": 132
+    },
+    "capabilities": [
+      {
+        "keyword": "*EEE",
+        "displayName": "Ethernet a risparmio energetico",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Latency, Power",
+        "risk": "Medium",
+        "tradeOff": "Energy-efficient Ethernet saves power but adds wake-up latency and destabilises the link with some switches.",
+        "rejected": false,
+        "areasDisplay": "Latency, Power",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*FlowControl",
+        "displayName": "Controllo flusso",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx & Tx Abilitata"
+          }
+        ],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "802.3x pause frames prevent drops but propagate congestion upstream and can add head-of-line blocking delay.",
+        "rejected": false,
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*InterruptModeration",
+        "displayName": "Interrupt Moderation",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "Disabling moderation lowers best-case latency but raises interrupt rate and CPU use, and can reduce peak throughput under load.",
+        "rejected": false,
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*IPChecksumOffloadIPv4",
+        "displayName": "IPv4 Checksum Offload",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx Abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx Abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx & Tx Abilitata"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*JumboPacket",
+        "displayName": "Jumbo Frame",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1514",
+        "choices": [
+          {
+            "registryValue": "1514",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "4088",
+            "displayValue": "4088 Bytes"
+          },
+          {
+            "registryValue": "9014",
+            "displayValue": "9014 Bytes"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "High",
+        "tradeOff": "Every device on the path must accept the same frame size; a mismatch silently discards large packets while small ones keep working.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "! High",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*LsoV2IPv4",
+        "displayName": "Large Send Offload v2 (IPv4)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*LsoV2IPv6",
+        "displayName": "Large Send Offload v2 (IPv6)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*ModernStandbyWoLMagicPacket",
+        "displayName": "Wake on magic packet when system is in the S0ix power state",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*NumRssQueues",
+        "displayName": "Numero massimo code RSS",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "4",
+        "choices": [
+          {
+            "registryValue": "1",
+            "displayValue": "1 coda"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "2 code"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "4 code"
+          }
+        ],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "RSS spreads receive processing across CPUs and queues. Disabling it can bottleneck one CPU; changing the queue count can add scheduling and interrupt overhead.",
+        "rejected": false,
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PMARPOffload",
+        "displayName": "Offload ARP",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PMNSOffload",
+        "displayName": "Offload NS",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PriorityVLANTag",
+        "displayName": "Priorità e VLAN",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Priorità e VLAN disabilitata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Priorità abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "VLAN abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Priorità e VLAN abilitata"
+          }
+        ],
+        "areas": "Vlan",
+        "risk": "Medium",
+        "tradeOff": "Disabling tagging drops 802.1p priority and VLAN membership on a trunked link.",
+        "rejected": false,
+        "areasDisplay": "Vlan",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*ReceiveBuffers",
+        "displayName": "Ricevi buffer",
+        "minimum": 32,
+        "maximum": 512,
+        "step": 8,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "512",
+        "choices": [],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "More descriptors absorb bursts and reduce drops, but add queueing delay and pin more memory.",
+        "rejected": false,
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*RSS",
+        "displayName": "Ricevi side scaling",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "RSS spreads receive processing across CPUs and queues. Disabling it can bottleneck one CPU; changing the queue count can add scheduling and interrupt overhead.",
+        "rejected": false,
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*SpeedDuplex",
+        "displayName": "Velocità e duplex",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Auto Negotiation"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "10 Mbps Half Duplex"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "10 Mbps Full Duplex"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "100 Mbps Half Duplex"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "100 Mbps Full Duplex"
+          },
+          {
+            "registryValue": "6",
+            "displayValue": "1.0 Gbps Full Duplex"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "High",
+        "tradeOff": "Forcing speed or duplex can drop the link or create a duplex mismatch that only shows up as loss under load. Auto-negotiation is normally correct.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "! High",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*TCPChecksumOffloadIPv4",
+        "displayName": "TCP Checksum Offload (IPv4)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx Abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx Abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx & Tx Abilitata"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*TCPChecksumOffloadIPv6",
+        "displayName": "TCP Checksum Offload (IPv6)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx Abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx Abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx & Tx Abilitata"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*TransmitBuffers",
+        "displayName": "Trasmetti buffer",
+        "minimum": 32,
+        "maximum": 128,
+        "step": 8,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "128",
+        "choices": [],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "More descriptors absorb bursts and reduce drops, but add queueing delay and pin more memory.",
+        "rejected": false,
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*UDPChecksumOffloadIPv4",
+        "displayName": "UDP Checksum Offload (IPv4)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx Abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx Abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx & Tx Abilitata"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*UDPChecksumOffloadIPv6",
+        "displayName": "UDP Checksum Offload (IPv6)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx Abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx Abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx & Tx Abilitata"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*WakeOnMagicPacket",
+        "displayName": "Magic Packet per riattivazione",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*WakeOnPattern",
+        "displayName": "Corrispondenza motivo per riattivazione",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "AutoDisableGigabit",
+        "displayName": "Disabilitazione automatica gigabit",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Ricollegamento, batteria"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Ricollegamento, batteria o AC"
+          }
+        ],
+        "areas": "Latency, Power",
+        "risk": "Medium",
+        "tradeOff": "Experimental Synez template. The live driver must advertise the exact value and its meaning; performance is not verified on this hardware.",
+        "rejected": false
+      },
+      {
+        "keyword": "EnableGreenEthernet",
+        "displayName": "Green Ethernet",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Latency, Power",
+        "risk": "Medium",
+        "tradeOff": "Energy-efficient Ethernet saves power but adds wake-up latency and destabilises the link with some switches.",
+        "rejected": false,
+        "areasDisplay": "Latency, Power",
+        "riskBadge": "~ Medium",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "NetworkAddress",
+        "displayName": "Indirizzo di rete",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": true,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": null,
+        "choices": [],
+        "areas": "Identity",
+        "risk": "High",
+        "tradeOff": "Overriding the hardware MAC address can break DHCP reservations, port security, and licence activation.",
+        "rejected": false,
+        "areasDisplay": "Identity",
+        "riskBadge": "! High",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "PowerSavingMode",
+        "displayName": "Power Saving Mode",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Latency, Power",
+        "risk": "Medium",
+        "tradeOff": "Power saving reduces idle draw but can add latency on the first packet after an idle period.",
+        "rejected": false,
+        "areasDisplay": "Latency, Power",
+        "riskBadge": "~ Medium",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "RegVlanid",
+        "displayName": "VLAN ID",
+        "minimum": 0,
+        "maximum": 4094,
+        "step": 1,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [],
+        "areas": "Vlan",
+        "risk": "High",
+        "tradeOff": "A wrong VLAN ID removes the adapter from its network.",
+        "rejected": false,
+        "areasDisplay": "Vlan",
+        "riskBadge": "! High",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "S5WakeOnLan",
+        "displayName": "Shutdown Wake-On-Lan",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabilitato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Abilitato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "WolShutdownLinkSpeed",
+        "displayName": "WOL & Shutdown velocità collegamento",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000003",
+        "adapterName": "Adapter 3",
+        "interfaceDescription": "Realtek PCIe GbE Family Controller",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Prima 10 Mbps"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Prima 100 Mbps"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Non rallentamento"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Medium",
+        "tradeOff": "Reducing link speed at shutdown saves power but can prevent wake-on-LAN on some switches.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "~ Medium",
+        "evidence": "Experimental"
+      }
+    ]
+  },
+  "ndisProperties": [],
+  "capabilities": [
+    {
+      "keyword": "*EEE",
+      "displayName": "Ethernet a risparmio energetico",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Latency, Power",
+      "risk": "Medium",
+      "tradeOff": "Energy-efficient Ethernet saves power but adds wake-up latency and destabilises the link with some switches.",
+      "rejected": false,
+      "areasDisplay": "Latency, Power",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*FlowControl",
+      "displayName": "Controllo flusso",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx & Tx Abilitata"
+        }
+      ],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "802.3x pause frames prevent drops but propagate congestion upstream and can add head-of-line blocking delay.",
+      "rejected": false,
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*InterruptModeration",
+      "displayName": "Interrupt Moderation",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "Disabling moderation lowers best-case latency but raises interrupt rate and CPU use, and can reduce peak throughput under load.",
+      "rejected": false,
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*IPChecksumOffloadIPv4",
+      "displayName": "IPv4 Checksum Offload",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx Abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx Abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx & Tx Abilitata"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*JumboPacket",
+      "displayName": "Jumbo Frame",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1514",
+      "choices": [
+        {
+          "registryValue": "1514",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "4088",
+          "displayValue": "4088 Bytes"
+        },
+        {
+          "registryValue": "9014",
+          "displayValue": "9014 Bytes"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "High",
+      "tradeOff": "Every device on the path must accept the same frame size; a mismatch silently discards large packets while small ones keep working.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "! High",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*LsoV2IPv4",
+      "displayName": "Large Send Offload v2 (IPv4)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*LsoV2IPv6",
+      "displayName": "Large Send Offload v2 (IPv6)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*ModernStandbyWoLMagicPacket",
+      "displayName": "Wake on magic packet when system is in the S0ix power state",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*NumRssQueues",
+      "displayName": "Numero massimo code RSS",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "4",
+      "choices": [
+        {
+          "registryValue": "1",
+          "displayValue": "1 coda"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "2 code"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "4 code"
+        }
+      ],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "RSS spreads receive processing across CPUs and queues. Disabling it can bottleneck one CPU; changing the queue count can add scheduling and interrupt overhead.",
+      "rejected": false,
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PMARPOffload",
+      "displayName": "Offload ARP",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PMNSOffload",
+      "displayName": "Offload NS",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PriorityVLANTag",
+      "displayName": "Priorità e VLAN",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Priorità e VLAN disabilitata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Priorità abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "VLAN abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Priorità e VLAN abilitata"
+        }
+      ],
+      "areas": "Vlan",
+      "risk": "Medium",
+      "tradeOff": "Disabling tagging drops 802.1p priority and VLAN membership on a trunked link.",
+      "rejected": false,
+      "areasDisplay": "Vlan",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*ReceiveBuffers",
+      "displayName": "Ricevi buffer",
+      "minimum": 32,
+      "maximum": 512,
+      "step": 8,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "512",
+      "choices": [],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "More descriptors absorb bursts and reduce drops, but add queueing delay and pin more memory.",
+      "rejected": false,
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*RSS",
+      "displayName": "Ricevi side scaling",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "RSS spreads receive processing across CPUs and queues. Disabling it can bottleneck one CPU; changing the queue count can add scheduling and interrupt overhead.",
+      "rejected": false,
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*SpeedDuplex",
+      "displayName": "Velocità e duplex",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Auto Negotiation"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "10 Mbps Half Duplex"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "10 Mbps Full Duplex"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "100 Mbps Half Duplex"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "100 Mbps Full Duplex"
+        },
+        {
+          "registryValue": "6",
+          "displayValue": "1.0 Gbps Full Duplex"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "High",
+      "tradeOff": "Forcing speed or duplex can drop the link or create a duplex mismatch that only shows up as loss under load. Auto-negotiation is normally correct.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "! High",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*TCPChecksumOffloadIPv4",
+      "displayName": "TCP Checksum Offload (IPv4)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx Abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx Abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx & Tx Abilitata"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*TCPChecksumOffloadIPv6",
+      "displayName": "TCP Checksum Offload (IPv6)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx Abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx Abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx & Tx Abilitata"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*TransmitBuffers",
+      "displayName": "Trasmetti buffer",
+      "minimum": 32,
+      "maximum": 128,
+      "step": 8,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "128",
+      "choices": [],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "More descriptors absorb bursts and reduce drops, but add queueing delay and pin more memory.",
+      "rejected": false,
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*UDPChecksumOffloadIPv4",
+      "displayName": "UDP Checksum Offload (IPv4)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx Abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx Abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx & Tx Abilitata"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*UDPChecksumOffloadIPv6",
+      "displayName": "UDP Checksum Offload (IPv6)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx Abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx Abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx & Tx Abilitata"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*WakeOnMagicPacket",
+      "displayName": "Magic Packet per riattivazione",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*WakeOnPattern",
+      "displayName": "Corrispondenza motivo per riattivazione",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "AutoDisableGigabit",
+      "displayName": "Disabilitazione automatica gigabit",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Ricollegamento, batteria"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Ricollegamento, batteria o AC"
+        }
+      ],
+      "areas": "Latency, Power",
+      "risk": "Medium",
+      "tradeOff": "Experimental Synez template. The live driver must advertise the exact value and its meaning; performance is not verified on this hardware.",
+      "rejected": false
+    },
+    {
+      "keyword": "EnableGreenEthernet",
+      "displayName": "Green Ethernet",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Latency, Power",
+      "risk": "Medium",
+      "tradeOff": "Energy-efficient Ethernet saves power but adds wake-up latency and destabilises the link with some switches.",
+      "rejected": false,
+      "areasDisplay": "Latency, Power",
+      "riskBadge": "~ Medium",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "NetworkAddress",
+      "displayName": "Indirizzo di rete",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": true,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": null,
+      "choices": [],
+      "areas": "Identity",
+      "risk": "High",
+      "tradeOff": "Overriding the hardware MAC address can break DHCP reservations, port security, and licence activation.",
+      "rejected": false,
+      "areasDisplay": "Identity",
+      "riskBadge": "! High",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "PowerSavingMode",
+      "displayName": "Power Saving Mode",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Latency, Power",
+      "risk": "Medium",
+      "tradeOff": "Power saving reduces idle draw but can add latency on the first packet after an idle period.",
+      "rejected": false,
+      "areasDisplay": "Latency, Power",
+      "riskBadge": "~ Medium",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "RegVlanid",
+      "displayName": "VLAN ID",
+      "minimum": 0,
+      "maximum": 4094,
+      "step": 1,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [],
+      "areas": "Vlan",
+      "risk": "High",
+      "tradeOff": "A wrong VLAN ID removes the adapter from its network.",
+      "rejected": false,
+      "areasDisplay": "Vlan",
+      "riskBadge": "! High",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "S5WakeOnLan",
+      "displayName": "Shutdown Wake-On-Lan",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabilitato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Abilitato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "WolShutdownLinkSpeed",
+      "displayName": "WOL & Shutdown velocità collegamento",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000003",
+      "adapterName": "Adapter 3",
+      "interfaceDescription": "Realtek PCIe GbE Family Controller",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Prima 10 Mbps"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Prima 100 Mbps"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Non rallentamento"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Medium",
+      "tradeOff": "Reducing link speed at shutdown saves power but can prevent wake-on-LAN on some switches.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "~ Medium",
+      "evidence": "Experimental"
+    }
+  ]
+}

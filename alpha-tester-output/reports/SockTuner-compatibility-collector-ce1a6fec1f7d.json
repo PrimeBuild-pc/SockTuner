@@ -1,0 +1,1908 @@
+{
+  "schemaVersion": 1,
+  "reportType": "socktuner.compatibility",
+  "toolVersion": "collector-script-1.0",
+  "redacted": true,
+  "system": {
+    "operatingSystem": "Microsoft Windows 11 Pro",
+    "version": "10.0.26300"
+  },
+  "adapters": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "name": "Adapter 1",
+      "description": "Intel(R) Dual Band Wireless-AC 7265",
+      "interfaceType": "Wireless80211",
+      "driver": {
+        "version": "23.40.1.1",
+        "date": "3-20-2024",
+        "provider": "Intel",
+        "componentId": "PCI\\VEN_8086&DEV_095A&REV_59",
+        "ndisVersion": "6.60",
+        "characteristics": 132
+      },
+      "capabilities": [
+        {
+          "keyword": "*DeviceSleepOnDisconnect",
+          "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*PacketCoalescing",
+          "displayName": "Unione pacchetti",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMARPOffload",
+          "displayName": "Offload ARP per WoWLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMNSOffload",
+          "displayName": "Offload NS per WoWLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMWiFiRekeyOffload",
+          "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnMagicPacket",
+          "displayName": "Magic Packet per riattivazione",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnPattern",
+          "displayName": "Corrispondenza motivo per riattivazione",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "ChannelWidth24",
+          "displayName": "Larghezza canale per 2,4 GHz",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "20 MHz"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Auto"
+            }
+          ]
+        },
+        {
+          "keyword": "ChannelWidth52",
+          "displayName": "Larghezza canale per 5 GHz",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "20 MHz"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Auto"
+            }
+          ]
+        },
+        {
+          "keyword": "CtsToItself",
+          "displayName": "Protezione a modalità mista",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Attivato RTS/CTS"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "CTS-to-self attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "FatChannelIntolerant",
+          "displayName": "Fat Channel incompatibile",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "IbssTxPower",
+          "displayName": "Potenza di trasmissione",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "100",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "1. Minimo"
+            },
+            {
+              "registryValue": "25",
+              "displayValue": "2. Medio-basso"
+            },
+            {
+              "registryValue": "50",
+              "displayValue": "3. Medio"
+            },
+            {
+              "registryValue": "75",
+              "displayValue": "4. Medio-alto"
+            },
+            {
+              "registryValue": "100",
+              "displayValue": "5. Massimo"
+            }
+          ]
+        },
+        {
+          "keyword": "IEEE11nMode",
+          "displayName": "Modalità wireless 802.11n/ac",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "2",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "802.11n"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "802.11ac"
+            }
+          ]
+        },
+        {
+          "keyword": "MIMOPowerSaveMode",
+          "displayName": "Modalità risparmio energia MIMO",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "SMPS automatico"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "SMPS statico"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "SMPS dinamico"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Senza SMPS"
+            }
+          ]
+        },
+        {
+          "keyword": "RoamAggressiveness",
+          "displayName": "Efficacia roaming",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "2",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "1. Minimo"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "2. Medio-basso"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "3. Medio"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "4. Medio-alto"
+            },
+            {
+              "registryValue": "4",
+              "displayValue": "5. Massimo"
+            }
+          ]
+        },
+        {
+          "keyword": "RoamingPreferredBandType",
+          "displayName": "Banda preferita",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "1. Nessuna preferenza"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "2. Preferenza a banda a 2,4 GHz"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "3. Banda a 5 GHz"
+            }
+          ]
+        },
+        {
+          "keyword": "ThroughputBoosterEnabled",
+          "displayName": "Incremento del throughput",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "uAPSDSupport",
+          "displayName": "Supporto U-APSD",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "WirelessMode",
+          "displayName": "Modalità wireless 802.11a/b/g",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000001",
+          "adapterName": "Adapter 1",
+          "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+          "currentValue": "[redacted]",
+          "defaultValue": "34",
+          "choices": [
+            {
+              "registryValue": "17",
+              "displayValue": "1. 5 GHz 802.11a"
+            },
+            {
+              "registryValue": "0",
+              "displayValue": "2. 2,4 GHz 802311b"
+            },
+            {
+              "registryValue": "16",
+              "displayValue": "3. 2,4 GHz 802.11g"
+            },
+            {
+              "registryValue": "32",
+              "displayValue": "4. 2,4 GHz 802.11b/g"
+            },
+            {
+              "registryValue": "18",
+              "displayValue": "5. Dual Band 802.11a/g"
+            },
+            {
+              "registryValue": "34",
+              "displayValue": "6. Dual Band 802.11a/b/g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "name": "Adapter 2",
+      "description": "Intel(R) Wi-Fi 6E AX210 160MHz",
+      "interfaceType": "Wireless80211",
+      "driver": {
+        "version": "24.90.0.3",
+        "date": "10-25-2026",
+        "provider": "Intel",
+        "componentId": "PCI\\VEN_8086&DEV_2725",
+        "ndisVersion": "6.60",
+        "characteristics": 132
+      },
+      "capabilities": [
+        {
+          "keyword": "*DeviceSleepOnDisconnect",
+          "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*PacketCoalescing",
+          "displayName": "Unione pacchetti",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMARPOffload",
+          "displayName": "Offload ARP per WoWLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMNSOffload",
+          "displayName": "Offload NS per WoWLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMWiFiRekeyOffload",
+          "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnMagicPacket",
+          "displayName": "Magic Packet per riattivazione",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnPattern",
+          "displayName": "Corrispondenza motivo per riattivazione",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "ChannelWidth24",
+          "displayName": "Larghezza canale per 2,4 GHz",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "20 MHz"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Auto"
+            }
+          ]
+        },
+        {
+          "keyword": "ChannelWidth52",
+          "displayName": "Larghezza canale per 5 GHz",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "20 MHz"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Auto"
+            }
+          ]
+        },
+        {
+          "keyword": "ChannelWidth6",
+          "displayName": "Larghezza canale per 6 GHz",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "20 MHz"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Auto"
+            }
+          ]
+        },
+        {
+          "keyword": "CtsToItself",
+          "displayName": "Protezione a modalità mista",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Attivato RTS/CTS"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "CTS-to-self attivato"
+            }
+          ]
+        },
+        {
+          "keyword": "EnableChLoad4ApSelection",
+          "displayName": "Uso del carico del canale per la selezione del punto di accesso",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "FatChannelIntolerant",
+          "displayName": "Fat Channel incompatibile",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "IbssTxPower",
+          "displayName": "Potenza di trasmissione",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "100",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "1. Minimo"
+            },
+            {
+              "registryValue": "25",
+              "displayValue": "2. Medio-basso"
+            },
+            {
+              "registryValue": "50",
+              "displayValue": "3. Medio"
+            },
+            {
+              "registryValue": "75",
+              "displayValue": "4. Medio-alto"
+            },
+            {
+              "registryValue": "100",
+              "displayValue": "5. Massimo"
+            }
+          ]
+        },
+        {
+          "keyword": "IEEE11nMode",
+          "displayName": "Modalità wireless 802.11n/ac/ax",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "1. Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "2. 802.11n"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "3. 802.11ac"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "4. 802.11ax"
+            }
+          ]
+        },
+        {
+          "keyword": "Is6GhzBandSupported",
+          "displayName": "Banda ultralarga (6GHz)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "MIMOPowerSaveMode",
+          "displayName": "Modalità risparmio energia MIMO",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "SMPS automatico"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "SMPS statico"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "SMPS dinamico"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Senza SMPS"
+            }
+          ]
+        },
+        {
+          "keyword": "RoamAggressiveness",
+          "displayName": "Efficacia roaming",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "2",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "1. Minimo"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "2. Medio-basso"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "3. Medio"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "4. Medio-alto"
+            },
+            {
+              "registryValue": "4",
+              "displayValue": "5. Massimo"
+            }
+          ]
+        },
+        {
+          "keyword": "RoamingPreferredBandType",
+          "displayName": "Banda preferita",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "1. Nessuna preferenza"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "2. Preferenza a banda a 2,4 GHz"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "3. Banda a 5 GHz"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "4. Banda a 6 GHz"
+            },
+            {
+              "registryValue": "4",
+              "displayValue": "5. Preferenza per la banda a 5 GHz e 6 GHz"
+            }
+          ]
+        },
+        {
+          "keyword": "ThroughputBoosterEnabled",
+          "displayName": "Incremento del throughput",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "uAPSDSupport",
+          "displayName": "Supporto U-APSD",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disattivata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Attivata"
+            }
+          ]
+        },
+        {
+          "keyword": "WirelessMode",
+          "displayName": "Modalità wireless 802.11a/b/g",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000002",
+          "adapterName": "Adapter 2",
+          "interfaceDescription": "Intel(R) Wi-Fi 6E AX210 160MHz",
+          "currentValue": "[redacted]",
+          "defaultValue": "34",
+          "choices": [
+            {
+              "registryValue": "17",
+              "displayValue": "1. 5 GHz 802.11a"
+            },
+            {
+              "registryValue": "0",
+              "displayValue": "2. 2,4 GHz 802311b"
+            },
+            {
+              "registryValue": "16",
+              "displayValue": "3. 2,4 GHz 802.11g"
+            },
+            {
+              "registryValue": "32",
+              "displayValue": "4. 2,4 GHz 802.11b/g"
+            },
+            {
+              "registryValue": "18",
+              "displayValue": "5. Dual Band 802.11a/g"
+            },
+            {
+              "registryValue": "34",
+              "displayValue": "6. Dual Band 802.11a/b/g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000003",
+      "name": "Adapter 3",
+      "description": "Realtek PCIe GbE Family Controller",
+      "interfaceType": "Ethernet",
+      "driver": {
+        "version": "10.80.50.407",
+        "date": "4-7-2026",
+        "provider": "Realtek",
+        "componentId": "PCI\\VEN_10EC&DEV_8168&REV_11",
+        "ndisVersion": "6.40",
+        "characteristics": 132
+      },
+      "capabilities": [
+        {
+          "keyword": "*EEE",
+          "displayName": "Ethernet a risparmio energetico",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*FlowControl",
+          "displayName": "Controllo flusso",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx & Tx Abilitata"
+            }
+          ]
+        },
+        {
+          "keyword": "*InterruptModeration",
+          "displayName": "Interrupt Moderation",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*IPChecksumOffloadIPv4",
+          "displayName": "IPv4 Checksum Offload",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx Abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx Abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx & Tx Abilitata"
+            }
+          ]
+        },
+        {
+          "keyword": "*JumboPacket",
+          "displayName": "Jumbo Frame",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1514",
+          "choices": [
+            {
+              "registryValue": "1514",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "4088",
+              "displayValue": "4088 Bytes"
+            },
+            {
+              "registryValue": "9014",
+              "displayValue": "9014 Bytes"
+            }
+          ]
+        },
+        {
+          "keyword": "*LsoV2IPv4",
+          "displayName": "Large Send Offload v2 (IPv4)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*LsoV2IPv6",
+          "displayName": "Large Send Offload v2 (IPv6)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*ModernStandbyWoLMagicPacket",
+          "displayName": "Wake on magic packet when system is in the S0ix power state",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*NumRssQueues",
+          "displayName": "Numero massimo code RSS",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "4",
+          "choices": [
+            {
+              "registryValue": "1",
+              "displayValue": "1 coda"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "2 code"
+            },
+            {
+              "registryValue": "4",
+              "displayValue": "4 code"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMARPOffload",
+          "displayName": "Offload ARP",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*PMNSOffload",
+          "displayName": "Offload NS",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*PriorityVLANTag",
+          "displayName": "Priorità e VLAN",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Priorità e VLAN disabilitata"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Priorità abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "VLAN abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Priorità e VLAN abilitata"
+            }
+          ]
+        },
+        {
+          "keyword": "*ReceiveBuffers",
+          "displayName": "Ricevi buffer",
+          "minimum": 32,
+          "maximum": 512,
+          "step": 8,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "512",
+          "choices": []
+        },
+        {
+          "keyword": "*RSS",
+          "displayName": "Ricevi side scaling",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*SpeedDuplex",
+          "displayName": "Velocità e duplex",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Auto Negotiation"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "10 Mbps Half Duplex"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "10 Mbps Full Duplex"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "100 Mbps Half Duplex"
+            },
+            {
+              "registryValue": "4",
+              "displayValue": "100 Mbps Full Duplex"
+            },
+            {
+              "registryValue": "6",
+              "displayValue": "1.0 Gbps Full Duplex"
+            }
+          ]
+        },
+        {
+          "keyword": "*TCPChecksumOffloadIPv4",
+          "displayName": "TCP Checksum Offload (IPv4)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx Abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx Abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx & Tx Abilitata"
+            }
+          ]
+        },
+        {
+          "keyword": "*TCPChecksumOffloadIPv6",
+          "displayName": "TCP Checksum Offload (IPv6)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx Abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx Abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx & Tx Abilitata"
+            }
+          ]
+        },
+        {
+          "keyword": "*TransmitBuffers",
+          "displayName": "Trasmetti buffer",
+          "minimum": 32,
+          "maximum": 128,
+          "step": 8,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "128",
+          "choices": []
+        },
+        {
+          "keyword": "*UDPChecksumOffloadIPv4",
+          "displayName": "UDP Checksum Offload (IPv4)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx Abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx Abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx & Tx Abilitata"
+            }
+          ]
+        },
+        {
+          "keyword": "*UDPChecksumOffloadIPv6",
+          "displayName": "UDP Checksum Offload (IPv6)",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "3",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Tx Abilitata"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Rx Abilitata"
+            },
+            {
+              "registryValue": "3",
+              "displayValue": "Rx & Tx Abilitata"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnMagicPacket",
+          "displayName": "Magic Packet per riattivazione",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "*WakeOnPattern",
+          "displayName": "Corrispondenza motivo per riattivazione",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "AutoDisableGigabit",
+          "displayName": "Disabilitazione automatica gigabit",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Ricollegamento, batteria"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Ricollegamento, batteria o AC"
+            }
+          ]
+        },
+        {
+          "keyword": "EnableGreenEthernet",
+          "displayName": "Green Ethernet",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "NetworkAddress",
+          "displayName": "Indirizzo di rete",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": true,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": null,
+          "choices": []
+        },
+        {
+          "keyword": "PowerSavingMode",
+          "displayName": "Power Saving Mode",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "RegVlanid",
+          "displayName": "VLAN ID",
+          "minimum": 0,
+          "maximum": 4094,
+          "step": 1,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": []
+        },
+        {
+          "keyword": "S5WakeOnLan",
+          "displayName": "Shutdown Wake-On-Lan",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Disabilitato"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Abilitato"
+            }
+          ]
+        },
+        {
+          "keyword": "WolShutdownLinkSpeed",
+          "displayName": "WOL & Shutdown velocità collegamento",
+          "minimum": null,
+          "maximum": null,
+          "step": null,
+          "registryDataType": 1,
+          "canRemove": false,
+          "adapterId": "00000000-0000-0000-0000-000000000003",
+          "adapterName": "Adapter 3",
+          "interfaceDescription": "Realtek PCIe GbE Family Controller",
+          "currentValue": "[redacted]",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "registryValue": "0",
+              "displayValue": "Prima 10 Mbps"
+            },
+            {
+              "registryValue": "1",
+              "displayValue": "Prima 100 Mbps"
+            },
+            {
+              "registryValue": "2",
+              "displayValue": "Non rallentamento"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
