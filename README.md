@@ -168,6 +168,29 @@ and range for each metric and treats overlapping ranges or differences below the
 inconclusive. The audit history offers exact-value rollback for reversible actions.
 See [diagnosis method and verification](docs/AUTOMATIC-DIAGNOSIS.md).
 
+### Change lifecycle at a glance
+
+Nothing is written until you preview and confirm it. The elevated worker re-checks the driver at apply time, reads each value back, and every change can be undone from the audit history.
+
+```mermaid
+flowchart TD
+    A["Check my connection"] --> B["Suggested actions, all unchecked"]
+    B --> C["You choose individual changes"]
+    C --> D["Preview: dry run on a read-only store"]
+    D --> E["Apply: one-time consent, then elevation"]
+    E --> F{"High-risk, experimental or remote?"}
+    F -- "yes" --> G["Type APPLY to confirm"]
+    F -- "no" --> H
+    G --> H["Elevated worker re-reads the driver"]
+    H --> I{"Value still advertised and unchanged since preview?"}
+    I -- "no" --> J["Refused, nothing written"]
+    I -- "yes" --> K["Write, then read the value back"]
+    K --> L["Audit entry recorded"]
+    L --> M["Restart adapter and check the link returns"]
+    M --> N["Measure a change: median and range"]
+    L -. "any time" .-> O["Undo to the exact captured values"]
+```
+
 ## Getting started
 
 **Requirements:** Windows 10 22H2 or a supported Windows 11 release, x64. The app and the optional
