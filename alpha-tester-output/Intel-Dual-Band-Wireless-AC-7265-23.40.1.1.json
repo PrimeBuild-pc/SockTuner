@@ -1,0 +1,1273 @@
+{
+  "archiveKey": "Intel-Dual-Band-Wireless-AC-7265-23.40.1.1",
+  "vendor": "Intel",
+  "model": "Intel(R) Dual Band Wireless-AC 7265",
+  "isVirtual": false,
+  "driver": {
+    "version": "23.40.1.1",
+    "date": "3-20-2024",
+    "provider": "Intel",
+    "componentId": "PCI\\VEN_8086&DEV_095A&REV_59",
+    "ndisVersion": "6.60",
+    "characteristics": 132
+  },
+  "capturedFrom": {
+    "schemaVersion": 1,
+    "operatingSystem": "Microsoft Windows 11 Pro",
+    "osVersion": "10.0.26300",
+    "sourceReport": "SockTuner-compatibility-collector-ce1a6fec1f7d.json"
+  },
+  "adapter": {
+    "id": "00000000-0000-0000-0000-000000000001",
+    "name": "Adapter 1",
+    "description": "Intel(R) Dual Band Wireless-AC 7265",
+    "interfaceType": "Wireless80211",
+    "driver": {
+      "version": "23.40.1.1",
+      "date": "3-20-2024",
+      "provider": "Intel",
+      "componentId": "PCI\\VEN_8086&DEV_095A&REV_59",
+      "ndisVersion": "6.60",
+      "characteristics": 132
+    },
+    "capabilities": [
+      {
+        "keyword": "*DeviceSleepOnDisconnect",
+        "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Power",
+        "risk": "Medium",
+        "tradeOff": "Controls whether the device sleeps while the link is down.",
+        "areasDisplay": "Power",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PacketCoalescing",
+        "displayName": "Unione pacchetti",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+        "areasDisplay": "Latency, Throughput",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PMARPOffload",
+        "displayName": "Offload ARP per WoWLAN",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PMNSOffload",
+        "displayName": "Offload NS per WoWLAN",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PMWiFiRekeyOffload",
+        "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "areasDisplay": "Power, Wake",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*WakeOnMagicPacket",
+        "displayName": "Magic Packet per riattivazione",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*WakeOnPattern",
+        "displayName": "Corrispondenza motivo per riattivazione",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "ChannelWidth24",
+        "displayName": "Larghezza canale per 2,4 GHz",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "20 MHz"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Auto"
+          }
+        ],
+        "areas": "Throughput, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "ChannelWidth52",
+        "displayName": "Larghezza canale per 5 GHz",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "20 MHz"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Auto"
+          }
+        ],
+        "areas": "Throughput, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "CtsToItself",
+        "displayName": "Protezione a modalità mista",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Attivato RTS/CTS"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "CTS-to-self attivato"
+          }
+        ],
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "FatChannelIntolerant",
+        "displayName": "Fat Channel incompatibile",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "IbssTxPower",
+        "displayName": "Potenza di trasmissione",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "100",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Minimo"
+          },
+          {
+            "registryValue": "25",
+            "displayValue": "2. Medio-basso"
+          },
+          {
+            "registryValue": "50",
+            "displayValue": "3. Medio"
+          },
+          {
+            "registryValue": "75",
+            "displayValue": "4. Medio-alto"
+          },
+          {
+            "registryValue": "100",
+            "displayValue": "5. Massimo"
+          }
+        ],
+        "areas": "Power, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Transmit power is regulatory-constrained; raising it may be unlawful and increases interference and heat.",
+        "areasDisplay": "Power, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "IEEE11nMode",
+        "displayName": "Modalità wireless 802.11n/ac",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "2",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "802.11n"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "802.11ac"
+          }
+        ],
+        "areas": "WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "MIMOPowerSaveMode",
+        "displayName": "Modalità risparmio energia MIMO",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "SMPS automatico"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "SMPS statico"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "SMPS dinamico"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Senza SMPS"
+          }
+        ],
+        "areas": "Power, WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+        "areasDisplay": "Power, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "RoamAggressiveness",
+        "displayName": "Efficacia roaming",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "2",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Minimo"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "2. Medio-basso"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "3. Medio"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "4. Medio-alto"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "5. Massimo"
+          }
+        ],
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "More aggressive roaming switches access points sooner, which helps while moving and causes needless disconnects while stationary.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "RoamingPreferredBandType",
+        "displayName": "Banda preferita",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Nessuna preferenza"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "2. Preferenza a banda a 2,4 GHz"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "3. Banda a 5 GHz"
+          }
+        ],
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "ThroughputBoosterEnabled",
+        "displayName": "Incremento del throughput",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Throughput, WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Frame aggregation raises throughput and adds a little latency and retransmission cost.",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "uAPSDSupport",
+        "displayName": "Supporto U-APSD",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata"
+          }
+        ],
+        "areas": "Power, WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+        "rejected": false,
+        "areasDisplay": "Power, WiFiRadio",
+        "riskBadge": "~ Medium",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "WirelessMode",
+        "displayName": "Modalità wireless 802.11a/b/g",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+        "currentValue": "[redacted]",
+        "defaultValue": "34",
+        "choices": [
+          {
+            "registryValue": "17",
+            "displayValue": "1. 5 GHz 802.11a"
+          },
+          {
+            "registryValue": "0",
+            "displayValue": "2. 2,4 GHz 802311b"
+          },
+          {
+            "registryValue": "16",
+            "displayValue": "3. 2,4 GHz 802.11g"
+          },
+          {
+            "registryValue": "32",
+            "displayValue": "4. 2,4 GHz 802.11b/g"
+          },
+          {
+            "registryValue": "18",
+            "displayValue": "5. Dual Band 802.11a/g"
+          },
+          {
+            "registryValue": "34",
+            "displayValue": "6. Dual Band 802.11a/b/g"
+          }
+        ],
+        "areas": "WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+        "areasDisplay": "WiFiRadio",
+        "evidence": "Experimental"
+      }
+    ]
+  },
+  "ndisProperties": [],
+  "capabilities": [
+    {
+      "keyword": "*DeviceSleepOnDisconnect",
+      "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Power",
+      "risk": "Medium",
+      "tradeOff": "Controls whether the device sleeps while the link is down.",
+      "areasDisplay": "Power",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PacketCoalescing",
+      "displayName": "Unione pacchetti",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+      "areasDisplay": "Latency, Throughput",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PMARPOffload",
+      "displayName": "Offload ARP per WoWLAN",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PMNSOffload",
+      "displayName": "Offload NS per WoWLAN",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PMWiFiRekeyOffload",
+      "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "areasDisplay": "Power, Wake",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*WakeOnMagicPacket",
+      "displayName": "Magic Packet per riattivazione",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*WakeOnPattern",
+      "displayName": "Corrispondenza motivo per riattivazione",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "ChannelWidth24",
+      "displayName": "Larghezza canale per 2,4 GHz",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "20 MHz"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Auto"
+        }
+      ],
+      "areas": "Throughput, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "ChannelWidth52",
+      "displayName": "Larghezza canale per 5 GHz",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "20 MHz"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Auto"
+        }
+      ],
+      "areas": "Throughput, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "CtsToItself",
+      "displayName": "Protezione a modalità mista",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Attivato RTS/CTS"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "CTS-to-self attivato"
+        }
+      ],
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "FatChannelIntolerant",
+      "displayName": "Fat Channel incompatibile",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "IbssTxPower",
+      "displayName": "Potenza di trasmissione",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "100",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Minimo"
+        },
+        {
+          "registryValue": "25",
+          "displayValue": "2. Medio-basso"
+        },
+        {
+          "registryValue": "50",
+          "displayValue": "3. Medio"
+        },
+        {
+          "registryValue": "75",
+          "displayValue": "4. Medio-alto"
+        },
+        {
+          "registryValue": "100",
+          "displayValue": "5. Massimo"
+        }
+      ],
+      "areas": "Power, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Transmit power is regulatory-constrained; raising it may be unlawful and increases interference and heat.",
+      "areasDisplay": "Power, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "IEEE11nMode",
+      "displayName": "Modalità wireless 802.11n/ac",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "2",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "802.11n"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "802.11ac"
+        }
+      ],
+      "areas": "WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "MIMOPowerSaveMode",
+      "displayName": "Modalità risparmio energia MIMO",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "SMPS automatico"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "SMPS statico"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "SMPS dinamico"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Senza SMPS"
+        }
+      ],
+      "areas": "Power, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+      "areasDisplay": "Power, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "RoamAggressiveness",
+      "displayName": "Efficacia roaming",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "2",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Minimo"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "2. Medio-basso"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "3. Medio"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "4. Medio-alto"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "5. Massimo"
+        }
+      ],
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "More aggressive roaming switches access points sooner, which helps while moving and causes needless disconnects while stationary.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "RoamingPreferredBandType",
+      "displayName": "Banda preferita",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Nessuna preferenza"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "2. Preferenza a banda a 2,4 GHz"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "3. Banda a 5 GHz"
+        }
+      ],
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "ThroughputBoosterEnabled",
+      "displayName": "Incremento del throughput",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Throughput, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Frame aggregation raises throughput and adds a little latency and retransmission cost.",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "uAPSDSupport",
+      "displayName": "Supporto U-APSD",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata"
+        }
+      ],
+      "areas": "Power, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+      "rejected": false,
+      "areasDisplay": "Power, WiFiRadio",
+      "riskBadge": "~ Medium",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "WirelessMode",
+      "displayName": "Modalità wireless 802.11a/b/g",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Dual Band Wireless-AC 7265",
+      "currentValue": "[redacted]",
+      "defaultValue": "34",
+      "choices": [
+        {
+          "registryValue": "17",
+          "displayValue": "1. 5 GHz 802.11a"
+        },
+        {
+          "registryValue": "0",
+          "displayValue": "2. 2,4 GHz 802311b"
+        },
+        {
+          "registryValue": "16",
+          "displayValue": "3. 2,4 GHz 802.11g"
+        },
+        {
+          "registryValue": "32",
+          "displayValue": "4. 2,4 GHz 802.11b/g"
+        },
+        {
+          "registryValue": "18",
+          "displayValue": "5. Dual Band 802.11a/g"
+        },
+        {
+          "registryValue": "34",
+          "displayValue": "6. Dual Band 802.11a/b/g"
+        }
+      ],
+      "areas": "WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+      "areasDisplay": "WiFiRadio",
+      "evidence": "Experimental"
+    }
+  ]
+}

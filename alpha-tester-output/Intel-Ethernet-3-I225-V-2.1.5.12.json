@@ -1,0 +1,1423 @@
+{
+  "archiveKey": "Intel-Ethernet-3-I225-V-2.1.5.12",
+  "vendor": "Intel",
+  "model": "Intel(R) Ethernet Controller (3) I225-V",
+  "isVirtual": false,
+  "driver": {
+    "version": "2.1.5.12",
+    "date": "3-24-2026",
+    "provider": "Intel",
+    "componentId": "PCI\\VEN_8086&DEV_15F3&REV_03",
+    "ndisVersion": "6.89",
+    "characteristics": 132
+  },
+  "capturedFrom": {
+    "schemaVersion": 1,
+    "operatingSystem": "Microsoft Windows 11 Pro",
+    "osVersion": "10.0.26300",
+    "sourceReport": "SockTuner-compatibility-collector-1705ae24a07e.json"
+  },
+  "adapter": {
+    "id": "00000000-0000-0000-0000-000000000001",
+    "name": "Adapter 1",
+    "description": "Intel(R) Ethernet Controller (3) I225-V",
+    "interfaceType": "Ethernet",
+    "driver": {
+      "version": "2.1.5.12",
+      "date": "3-24-2026",
+      "provider": "Intel",
+      "componentId": "PCI\\VEN_8086&DEV_15F3&REV_03",
+      "ndisVersion": "6.89",
+      "characteristics": 132
+    },
+    "capabilities": [
+      {
+        "keyword": "*FlowControl",
+        "displayName": "Controllo del flusso",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "4",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx e Tx abilitate"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "Negoziazione automatica"
+          }
+        ],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "802.3x pause frames prevent drops but propagate congestion upstream and can add head-of-line blocking delay.",
+        "rejected": false,
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*IdleRestriction",
+        "displayName": "Restrizione spegnimento da stato inattivo",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Latency, Power",
+        "risk": "Medium",
+        "tradeOff": "Power saving reduces idle draw but can add latency on the first packet after an idle period.",
+        "areasDisplay": "Latency, Power",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*InterruptModeration",
+        "displayName": "Regolazione di interrupt",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "Disabling moderation lowers best-case latency but raises interrupt rate and CPU use, and can reduce peak throughput under load.",
+        "rejected": false,
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*IPChecksumOffloadIPv4",
+        "displayName": "Offload di checksum IPv4",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx e Tx abilitate"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*JumboPacket",
+        "displayName": "Pacchetto Jumbo",
+        "minimum": 1514,
+        "maximum": 9014,
+        "step": 1,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1514",
+        "choices": [],
+        "areas": "Throughput",
+        "risk": "High",
+        "tradeOff": "Every device on the path must accept the same frame size; a mismatch silently discards large packets while small ones keep working.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "! High",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*LsoV2IPv4",
+        "displayName": "Large Send Offload V2 (IPv4)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*LsoV2IPv6",
+        "displayName": "Large Send Offload V2 (IPv6)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PMARPOffload",
+        "displayName": "Offload ARP",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PMNSOffload",
+        "displayName": "Offload NS",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*PriorityVLANTag",
+        "displayName": "Priorità pacchetti e VLAN",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Priorità pacchetti e VLAN disattivate"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Priorità pacchetti attivata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "VLAN abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Priorità pacchetti e VLAN attivate"
+          }
+        ],
+        "areas": "Vlan",
+        "risk": "Medium",
+        "tradeOff": "Disabling tagging drops 802.1p priority and VLAN membership on a trunked link.",
+        "rejected": false,
+        "areasDisplay": "Vlan",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*SpeedDuplex",
+        "displayName": "Velocità e duplex",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Negoziazione automatica"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "10 Mbps Half Duplex"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "10 Mbps Full Duplex"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "100 Mbps Half Duplex"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "100 Mbps Full Duplex"
+          },
+          {
+            "registryValue": "6",
+            "displayValue": "1 Gbps Full Duplex"
+          },
+          {
+            "registryValue": "2500",
+            "displayValue": "2,5 Gbps Full Duplex"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "High",
+        "tradeOff": "Forcing speed or duplex can drop the link or create a duplex mismatch that only shows up as loss under load. Auto-negotiation is normally correct.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "! High",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*TCPChecksumOffloadIPv4",
+        "displayName": "Offload di checksum TCP (IPv4)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx e Tx abilitate"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*TCPChecksumOffloadIPv6",
+        "displayName": "Offload di checksum TCP (IPv6)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx e Tx abilitate"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*UDPChecksumOffloadIPv4",
+        "displayName": "Offload di checksum UDP (IPv4)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx e Tx abilitate"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*UDPChecksumOffloadIPv6",
+        "displayName": "Offload di checksum UDP (IPv6)",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "3",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Tx abilitata"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "Rx abilitata"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Rx e Tx abilitate"
+          }
+        ],
+        "areas": "Throughput",
+        "risk": "Medium",
+        "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+        "rejected": false,
+        "areasDisplay": "Throughput",
+        "riskBadge": "~ Medium",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*WakeOnMagicPacket",
+        "displayName": "Attiva su pacchetto Magic",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "*WakeOnPattern",
+        "displayName": "Attiva su Pattern Match",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "evidence": "DriverAdvertised"
+      },
+      {
+        "keyword": "ITR",
+        "displayName": "Velocità di rallentamento dell'interrupt",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "64",
+        "choices": [
+          {
+            "registryValue": "500",
+            "displayValue": "Estremo"
+          },
+          {
+            "registryValue": "250",
+            "displayValue": "Alto"
+          },
+          {
+            "registryValue": "125",
+            "displayValue": "Medio"
+          },
+          {
+            "registryValue": "64",
+            "displayValue": "Basso"
+          },
+          {
+            "registryValue": "32",
+            "displayValue": "Minimale"
+          },
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          }
+        ],
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "A lower throttle rate reduces latency at the cost of CPU use; 'Off' can saturate a core on a busy link.",
+        "areasDisplay": "Latency, Throughput",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "NetworkAddress",
+        "displayName": "Indirizzo amministrato localmente",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": true,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": null,
+        "choices": [],
+        "areas": "Identity",
+        "risk": "High",
+        "tradeOff": "Overriding the hardware MAC address can break DHCP reservations, port security, and licence activation.",
+        "rejected": false,
+        "areasDisplay": "Identity",
+        "riskBadge": "! High",
+        "evidence": "Experimental"
+      },
+      {
+        "keyword": "WakeOnMagicPacketFromS5",
+        "displayName": "Attiva su pacchetto Magic dall'S5",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivato"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivato"
+          }
+        ],
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "areasDisplay": "Power, Wake",
+        "evidence": "Experimental"
+      }
+    ]
+  },
+  "ndisProperties": [],
+  "capabilities": [
+    {
+      "keyword": "*FlowControl",
+      "displayName": "Controllo del flusso",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "4",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx e Tx abilitate"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "Negoziazione automatica"
+        }
+      ],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "802.3x pause frames prevent drops but propagate congestion upstream and can add head-of-line blocking delay.",
+      "rejected": false,
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*IdleRestriction",
+      "displayName": "Restrizione spegnimento da stato inattivo",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Latency, Power",
+      "risk": "Medium",
+      "tradeOff": "Power saving reduces idle draw but can add latency on the first packet after an idle period.",
+      "areasDisplay": "Latency, Power",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*InterruptModeration",
+      "displayName": "Regolazione di interrupt",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "Disabling moderation lowers best-case latency but raises interrupt rate and CPU use, and can reduce peak throughput under load.",
+      "rejected": false,
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*IPChecksumOffloadIPv4",
+      "displayName": "Offload di checksum IPv4",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx e Tx abilitate"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*JumboPacket",
+      "displayName": "Pacchetto Jumbo",
+      "minimum": 1514,
+      "maximum": 9014,
+      "step": 1,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1514",
+      "choices": [],
+      "areas": "Throughput",
+      "risk": "High",
+      "tradeOff": "Every device on the path must accept the same frame size; a mismatch silently discards large packets while small ones keep working.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "! High",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*LsoV2IPv4",
+      "displayName": "Large Send Offload V2 (IPv4)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*LsoV2IPv6",
+      "displayName": "Large Send Offload V2 (IPv6)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PMARPOffload",
+      "displayName": "Offload ARP",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PMNSOffload",
+      "displayName": "Offload NS",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*PriorityVLANTag",
+      "displayName": "Priorità pacchetti e VLAN",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Priorità pacchetti e VLAN disattivate"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Priorità pacchetti attivata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "VLAN abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Priorità pacchetti e VLAN attivate"
+        }
+      ],
+      "areas": "Vlan",
+      "risk": "Medium",
+      "tradeOff": "Disabling tagging drops 802.1p priority and VLAN membership on a trunked link.",
+      "rejected": false,
+      "areasDisplay": "Vlan",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*SpeedDuplex",
+      "displayName": "Velocità e duplex",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Negoziazione automatica"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "10 Mbps Half Duplex"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "10 Mbps Full Duplex"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "100 Mbps Half Duplex"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "100 Mbps Full Duplex"
+        },
+        {
+          "registryValue": "6",
+          "displayValue": "1 Gbps Full Duplex"
+        },
+        {
+          "registryValue": "2500",
+          "displayValue": "2,5 Gbps Full Duplex"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "High",
+      "tradeOff": "Forcing speed or duplex can drop the link or create a duplex mismatch that only shows up as loss under load. Auto-negotiation is normally correct.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "! High",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*TCPChecksumOffloadIPv4",
+      "displayName": "Offload di checksum TCP (IPv4)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx e Tx abilitate"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*TCPChecksumOffloadIPv6",
+      "displayName": "Offload di checksum TCP (IPv6)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx e Tx abilitate"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*UDPChecksumOffloadIPv4",
+      "displayName": "Offload di checksum UDP (IPv4)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx e Tx abilitate"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*UDPChecksumOffloadIPv6",
+      "displayName": "Offload di checksum UDP (IPv6)",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "3",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Tx abilitata"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "Rx abilitata"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Rx e Tx abilitate"
+        }
+      ],
+      "areas": "Throughput",
+      "risk": "Medium",
+      "tradeOff": "Offload frees CPU and normally raises throughput. Disabling it is a diagnostic step, not an optimisation.",
+      "rejected": false,
+      "areasDisplay": "Throughput",
+      "riskBadge": "~ Medium",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*WakeOnMagicPacket",
+      "displayName": "Attiva su pacchetto Magic",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "*WakeOnPattern",
+      "displayName": "Attiva su Pattern Match",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "evidence": "DriverAdvertised"
+    },
+    {
+      "keyword": "ITR",
+      "displayName": "Velocità di rallentamento dell'interrupt",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "64",
+      "choices": [
+        {
+          "registryValue": "500",
+          "displayValue": "Estremo"
+        },
+        {
+          "registryValue": "250",
+          "displayValue": "Alto"
+        },
+        {
+          "registryValue": "125",
+          "displayValue": "Medio"
+        },
+        {
+          "registryValue": "64",
+          "displayValue": "Basso"
+        },
+        {
+          "registryValue": "32",
+          "displayValue": "Minimale"
+        },
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        }
+      ],
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "A lower throttle rate reduces latency at the cost of CPU use; 'Off' can saturate a core on a busy link.",
+      "areasDisplay": "Latency, Throughput",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "NetworkAddress",
+      "displayName": "Indirizzo amministrato localmente",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": true,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": null,
+      "choices": [],
+      "areas": "Identity",
+      "risk": "High",
+      "tradeOff": "Overriding the hardware MAC address can break DHCP reservations, port security, and licence activation.",
+      "rejected": false,
+      "areasDisplay": "Identity",
+      "riskBadge": "! High",
+      "evidence": "Experimental"
+    },
+    {
+      "keyword": "WakeOnMagicPacketFromS5",
+      "displayName": "Attiva su pacchetto Magic dall'S5",
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Ethernet Controller (3) I225-V",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivato"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivato"
+        }
+      ],
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "areasDisplay": "Power, Wake",
+      "evidence": "Experimental"
+    }
+  ]
+}

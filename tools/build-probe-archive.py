@@ -36,6 +36,7 @@ CLASSIFICATION_FIELDS = ("areas", "risk", "tradeOff", "rejected", "areasDisplay"
 # (WindowsAdapterCapabilityInventory). The app recomputes it, so archiving it would only record that the
 # model was not verified yet in the release that made the report.
 GATING_FIELDS = ("writeRestriction", "canWrite", "unverifiedHardwareTemplate")
+COLLECTOR_VERSION = "collector-script-1.0"
 TEMPLATE_NOTE = (" Experimental template: not fully tested on this hardware/driver. Live values are validated;"
                  " measure before/after and use rollback if worse.")
 
@@ -86,6 +87,42 @@ def report_archive_name(path, report):
     return f"{stem}-{hashlib.sha256(content).hexdigest()[:12]}{extension}"
 
 
+def anonymize_collector_report(report):
+    system = report["system"]
+    adapters = []
+    for index, adapter in enumerate(report["adapters"], 1):
+        adapter_id = f"00000000-0000-0000-0000-{index:012x}"
+        name = f"Adapter {index}"
+        description = adapter["description"]
+        driver = {key: adapter["driver"].get(key) for key in (
+            "version", "date", "provider", "componentId", "ndisVersion", "characteristics")}
+        capabilities = []
+        for capability in adapter["capabilities"]:
+            choices = [{"registryValue": choice["registryValue"], "displayValue": choice["displayValue"]}
+                       for choice in capability["choices"]]
+            default = capability["defaultValue"]
+            if capability["keyword"].casefold() == "networkaddress":
+                choices, default = [], None
+            capabilities.append({
+                **{key: capability[key] for key in (
+                    "keyword", "displayName", "minimum", "maximum", "step", "registryDataType", "canRemove")},
+                "adapterId": adapter_id, "adapterName": name, "interfaceDescription": description,
+                "currentValue": "[redacted]", "defaultValue": default,
+                "choices": [] if choices == [{"registryValue": "", "displayValue": ""}] else choices,
+            })
+        adapters.append({"id": adapter_id, "name": name, "description": description,
+                         "interfaceType": adapter["interfaceType"], "driver": driver,
+                         "capabilities": capabilities})
+    return {"schemaVersion": report["schemaVersion"], "reportType": "socktuner.compatibility",
+            "toolVersion": COLLECTOR_VERSION, "redacted": True,
+            "system": {key: system[key] for key in ("operatingSystem", "version")}, "adapters": adapters}
+
+
+def is_incoming_collector(path, report):
+    return (report.get("toolVersion") == COLLECTOR_VERSION
+            and os.path.dirname(os.path.abspath(path)) != os.path.abspath(REPORTS))
+
+
 def load_reports(extra_sources):
     reports = []
     for source in [ARCHIVE, REPORTS, *extra_sources]:
@@ -94,7 +131,12 @@ def load_reports(extra_sources):
             try:
                 with open(path, encoding="utf-8") as handle:
                     report = json.load(handle)
-                reports.append((path, report_archive_name(path, report), report))
+                if is_incoming_collector(path, report):
+                    report = anonymize_collector_report(report)
+                    name = "SockTuner-compatibility-collector.json"
+                else:
+                    name = path
+                reports.append((path, report_archive_name(name, report), report))
             except (OSError, ValueError) as error:
                 print("  skipped", os.path.basename(path), error)
     return reports
@@ -163,7 +205,7 @@ def build(extra_sources, write=True):
             for capability in reported_capabilities:
                 if capability["keyword"] not in seen_keywords:
                     choices = capability["choices"]
-                    if (report.get("toolVersion") == "collector-script-1.0" and len(choices) == 1
+                    if (report.get("toolVersion") == COLLECTOR_VERSION and len(choices) == 1
                             and choices[0]["registryValue"] == choices[0]["displayValue"] == ""):
                         capability = {**capability, "choices": []}
                     caps.append(without_gating(capability))
@@ -197,16 +239,22 @@ def build(extra_sources, write=True):
                 "capabilities": caps,
             }
 
+    # Persist the hashed report before enriching any capability objects shared with derived entries.
+    if write:
+        for path, archive_name, report in reports:
+            target = os.path.join(REPORTS, archive_name)
+            if is_incoming_collector(path, report):
+                with open(target, "w", encoding="utf-8", newline="\n") as handle:
+                    json.dump(report, handle, ensure_ascii=False, indent=2)
+                    handle.write("\n")
+            elif os.path.abspath(path) != os.path.abspath(target):
+                shutil.copy2(path, target)
+            if os.path.dirname(os.path.abspath(path)) == os.path.abspath(ARCHIVE):
+                os.remove(path)
+
     preserve_characterisations(entries, previous_entries)
     if not write:
         return entries
-
-    for path, archive_name, _ in reports:
-        target = os.path.join(REPORTS, archive_name)
-        if os.path.abspath(path) != os.path.abspath(target):
-            shutil.copy2(path, target)
-        if os.path.dirname(os.path.abspath(path)) == os.path.abspath(ARCHIVE):
-            os.remove(path)
     for stale in glob.glob(os.path.join(ARCHIVE, "*.json")):
         os.remove(stale)
     for key, entry in sorted(entries.items()):
@@ -226,13 +274,13 @@ def render_index(entries):
     lines = [
         "# Capability archive",
         "",
-        "Privacy-safe compatibility reports, split one file per adapter model. This is the reference for",
+        "Privacy-safe compatibility reports, split one file per adapter model and driver version. This is the reference for",
         "which hardware SockTuner has real capability data for, and therefore which keywords its",
         "catalog is characterised against. Regenerate with `python tools/build-probe-archive.py`.",
         "",
         "Naming: `<vendor>-<model>-<driver version>.json`. A model seen in more than one slot",
-        "collapses to a single entry; the richer record wins when a model appears in several reports.",
-        "Raw reports are kept under `reports/` for provenance.",
+        "collapses to a single entry per driver version; the richer record wins across reports.",
+        "Source reports are kept under `reports/` for provenance. Collector-script reports are anonymized on import.",
         "",
         "`capabilities` carries the structured driver constraints (valid values, min/max/step,",
         "default) that the tuning surface uses. Older probe reports may have only",
@@ -269,18 +317,18 @@ def render_index(entries):
         "",
         "## Coverage",
         "",
-        f"- {len(physical)} physical adapter model(s) across {len(vendors)} vendor(s): {', '.join(vendors)}.",
+        f"- {len(physical)} physical adapter/driver record(s) across {len(vendors)} vendor(s): {', '.join(vendors)}.",
         f"- {len(keywords)} distinct NDIS keywords observed.",
         "",
         "### Gaps worth filling",
         "",
         "Hardware with no report yet, roughly in order of how common it is among the target users:",
         "",
-        "- Intel I219 and I225 (I226 is covered; I225 has known errata worth capturing)",
+        "- Earlier Intel I225 revisions (I225-V revision 03 and I226-V are covered)",
         "- Realtek RTL8111 (RTL8168 and RTL8125 are covered)",
         "- Killer / Qualcomm Atheros E2500 and E3100, common on gaming boards",
         "- Broadcom, and Aquantia/Marvell 2.5–10GbE",
-        "- Intel AX200 / AX210 / BE200 Wi-Fi (AC 3168 is covered)",
+        "- Intel AX200 / BE200 Wi-Fi (AX210 is covered)",
         "",
         "### Adding a report",
         "",
