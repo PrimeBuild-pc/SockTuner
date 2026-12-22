@@ -4,18 +4,18 @@
     <Grid Margin="0,20,0,0">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="12"/><RowDefinition/><RowDefinition Height="12"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <StackPanel><TextBlock Text="Diagnostic run history" FontSize="22" FontWeight="SemiBold"/><TextBlock Text="Select exactly two identical-parameter runs to compare." Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,5,0,0" TextWrapping="Wrap"/></StackPanel>
             <!-- One row, one panel. Two of these buttons used to share Grid.Column="2"
                  and drew on top of each other. -->
-            <WrapPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
-                <Button Content="Compare selected" ContentTemplate="{StaticResource IconContent}" Tag="&#xE8F1;" Click="CompareHistory_Click" Margin="8,0,0,4"/>
-                <Button Content="Trend selected" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D2;" Click="TrendHistory_Click" Margin="8,0,0,4"/>
-                <Button Content="Check drift" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D9;" Click="CheckDrift_Click" Margin="8,0,0,4"
+            <WrapPanel Grid.Row="1" Margin="0,12,0,0">
+                <Button Content="Compare selected" ContentTemplate="{StaticResource IconContent}" Tag="&#xE8F1;" Click="CompareHistory_Click" Margin="0,0,8,4"/>
+                <Button Content="Trend selected" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D2;" Click="TrendHistory_Click" Margin="0,0,8,4"/>
+                <Button Content="Check drift" ContentTemplate="{StaticResource IconContent}" Tag="&#xE9D9;" Click="CheckDrift_Click" Margin="0,0,8,4"
                         ToolTip="Compares the most recent runs against older ones to show whether this connection has drifted"/>
-                <Button Content="Export redacted" ContentTemplate="{StaticResource IconContent}" Tag="&#xEDE1;" Click="ExportHistory_Click" Margin="8,0,0,4"
+                <Button Content="Export redacted" ContentTemplate="{StaticResource IconContent}" Tag="&#xEDE1;" Click="ExportHistory_Click" Margin="0,0,8,4"
                         ToolTip="Exports the selected runs with addresses removed"/>
-                <Button Content="Delete selected" ContentTemplate="{StaticResource IconContent}" Tag="&#xE74D;" Click="DeleteHistory_Click" Margin="8,0,0,4"/>
+                <Button Content="Delete selected" ContentTemplate="{StaticResource IconContent}" Tag="&#xE74D;" Click="DeleteHistory_Click" Margin="0,0,8,4"/>
             </WrapPanel>
         </Grid>
         <DataGrid x:Name="HistoryGrid" Grid.Row="2" AutoGenerateColumns="False" SelectionMode="Extended">

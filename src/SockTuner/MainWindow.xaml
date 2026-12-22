@@ -1490,7 +1490,7 @@
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Button Content="{Binding Title}" ToolTip="{Binding Url}" Tag="{Binding Url}"
-                                                    Click="OpenReference_Click" Margin="0,0,8,8" Padding="14,6"
+                                                    Click="OpenReference_Click" FlowDirection="LeftToRight" Margin="0,0,8,8" Padding="14,6"
                                                     AutomationProperties.Name="{Binding Title}"/>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
