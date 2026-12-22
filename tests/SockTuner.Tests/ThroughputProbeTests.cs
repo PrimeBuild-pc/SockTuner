@@ -9,12 +9,15 @@ namespace SockTuner.Tests;
 /// </summary>
 public sealed class ThroughputProbeTests
 {
+    // The fakes return at once; a short window would only expire first on a busy machine.
+    private static readonly TimeSpan Window = TimeSpan.FromSeconds(5);
+
     [Fact]
     public async Task EveryStreamContributesToTheTotal()
     {
         var probe = new ThroughputProbe((_, _, token) => Transfer(1_000, token));
 
-        var result = await probe.RunAsync("http://fake/download", TransferDirection.Download, 4, TimeSpan.FromMilliseconds(50), CancellationToken.None);
+        var result = await probe.RunAsync("http://fake/download", TransferDirection.Download, 4, Window, CancellationToken.None);
 
         Assert.Equal(4_000, result.Bytes);
         Assert.Equal(4, result.Streams);
@@ -46,7 +49,7 @@ public sealed class ThroughputProbeTests
         var probe = new ThroughputProbe((_, _, _) =>
             Task.FromException<long>(new HttpRequestException("refused", null, System.Net.HttpStatusCode.Forbidden)));
 
-        var result = await probe.RunAsync("http://fake/download", TransferDirection.Download, 2, TimeSpan.FromMilliseconds(50), CancellationToken.None);
+        var result = await probe.RunAsync("http://fake/download", TransferDirection.Download, 2, Window, CancellationToken.None);
 
         Assert.Equal(0, result.Bytes);
         Assert.Equal("refused", result.Error);
@@ -61,7 +64,7 @@ public sealed class ThroughputProbeTests
             ? Task.FromException<long>(new HttpRequestException("refused"))
             : Transfer(2_000, token));
 
-        var result = await probe.RunAsync("http://fake/download", TransferDirection.Download, 3, TimeSpan.FromMilliseconds(50), CancellationToken.None);
+        var result = await probe.RunAsync("http://fake/download", TransferDirection.Download, 3, Window, CancellationToken.None);
 
         Assert.Null(result.Error);
         Assert.Equal(4_000, result.Bytes);
