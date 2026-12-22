@@ -88,14 +88,16 @@ public static class RouterGuidance
         return items;
     }
 
+    /// <summary>A direction bad enough to shape. Whether a limit can be suggested also needs its rate and enough samples.</summary>
+    public static bool HasQueue(LoadedLatencyResult result) =>
+        result.LatencyIncreaseMs is { } increase && LoadedLatencyAnalyzer.Grade(increase) >= BufferbloatGrade.C;
+
     private static RouterGuidanceItem? Sqm(RouterGuidanceInput input)
     {
         var directions = new[] { input.Download, input.Upload }
             .Where(result => result is not null)
             .Select(result => result!)
-            .Where(result => result.LatencyIncreaseMs is { } increase
-                && LoadedLatencyAnalyzer.Grade(increase) >= BufferbloatGrade.C
-                && result.Load.BitsPerSecond > 0 && result.LoadCoveredSamples)
+            .Where(result => HasQueue(result) && LoadedLatencyAnalyzer.CanComparePhases(result))
             .ToArray();
         if (directions.Length == 0)
         {
@@ -122,7 +124,8 @@ public static class RouterGuidance
                 $"SQM {name} limit",
                 $"{shaped} kbit/s",
                 $"{ShapedShareOfMeasured:P0} of the {ThroughputResult.FormatRate(measured)} this connection measured. "
-                    + $"Latency rises {direction.LatencyIncreaseMs:0} ms under {name} load today "
+                    + $"Latency rises {direction.LatencyIncreaseMs:0} ms under {name} load today, from "
+                    + $"{direction.Idle.MedianMs:0} ms idle to {direction.Loaded.MedianMs:0} ms "
                     + $"(grade {LoadedLatencyAnalyzer.Display(LoadedLatencyAnalyzer.Grade(direction.LatencyIncreaseMs!.Value))}); "
                     + "shaping below the real rate moves the queue onto the router, which is the only device that can manage it.",
                 $"sqm.@queue[0].{name}"));

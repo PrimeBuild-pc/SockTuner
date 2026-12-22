@@ -67,49 +67,14 @@
       "loss": false
     },
     {
-      "elapsedMs": 100,
+      "elapsedMs": 266,
       "phase": "baseline",
       "rttMs": 19.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 200,
-      "phase": "baseline",
-      "rttMs": 20.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 300,
-      "phase": "baseline",
-      "rttMs": 21.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 400,
-      "phase": "baseline",
-      "rttMs": 22.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 500,
-      "phase": "baseline",
-      "rttMs": 18.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 600,
-      "phase": "baseline",
-      "rttMs": 19.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 700,
+      "elapsedMs": 533,
       "phase": "baseline",
       "rttMs": 20.0,
       "counted": true,
@@ -123,49 +88,14 @@
       "loss": false
     },
     {
-      "elapsedMs": 900,
+      "elapsedMs": 1066,
       "phase": "baseline",
       "rttMs": 22.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 1000,
-      "phase": "baseline",
-      "rttMs": 18.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 1100,
-      "phase": "baseline",
-      "rttMs": 19.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 1200,
-      "phase": "baseline",
-      "rttMs": 20.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 1300,
-      "phase": "baseline",
-      "rttMs": 21.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 1400,
-      "phase": "baseline",
-      "rttMs": 22.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 1500,
+      "elapsedMs": 1333,
       "phase": "baseline",
       "rttMs": 18.0,
       "counted": true,
@@ -179,49 +109,14 @@
       "loss": false
     },
     {
-      "elapsedMs": 1700,
+      "elapsedMs": 1866,
       "phase": "baseline",
       "rttMs": 20.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 1800,
-      "phase": "baseline",
-      "rttMs": 21.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 1900,
-      "phase": "baseline",
-      "rttMs": 22.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 2000,
-      "phase": "baseline",
-      "rttMs": 18.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 2100,
-      "phase": "baseline",
-      "rttMs": 19.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 2200,
-      "phase": "baseline",
-      "rttMs": 20.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 2300,
+      "elapsedMs": 2133,
       "phase": "baseline",
       "rttMs": 21.0,
       "counted": true,
@@ -235,1022 +130,1912 @@
       "loss": false
     },
     {
-      "elapsedMs": 2500,
+      "elapsedMs": 2666,
       "phase": "baseline",
       "rttMs": 18.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 2600,
+      "elapsedMs": 2933,
       "phase": "baseline",
       "rttMs": 19.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 2700,
-      "phase": "baseline",
-      "rttMs": 20.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 2800,
-      "phase": "baseline",
-      "rttMs": 21.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 2900,
-      "phase": "baseline",
-      "rttMs": 22.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 3000,
-      "phase": "downloadWarmup",
-      "rttMs": 498.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 3100,
-      "phase": "downloadWarmup",
-      "rttMs": 499.0,
       "counted": true,
       "loss": false
     },
     {
       "elapsedMs": 3200,
-      "phase": "downloadWarmup",
-      "rttMs": 500.0,
+      "phase": "baseline",
+      "rttMs": 20.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 3300,
-      "phase": "downloadWarmup",
-      "rttMs": 501.0,
+      "elapsedMs": 3466,
+      "phase": "baseline",
+      "rttMs": 21.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 3400,
-      "phase": "downloadWarmup",
-      "rttMs": 502.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 3500,
-      "phase": "downloadWarmup",
-      "rttMs": 498.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 3600,
-      "phase": "downloadWarmup",
-      "rttMs": 499.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 3700,
-      "phase": "downloadWarmup",
-      "rttMs": 500.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 3800,
-      "phase": "downloadWarmup",
-      "rttMs": 501.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 3900,
-      "phase": "downloadWarmup",
-      "rttMs": 502.0,
+      "elapsedMs": 3733,
+      "phase": "baseline",
+      "rttMs": 22.0,
       "counted": true,
       "loss": false
     },
     {
       "elapsedMs": 4000,
-      "phase": "downloadWarmup",
-      "rttMs": 498.0,
+      "phase": "baseline",
+      "rttMs": 18.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 4100,
-      "phase": "downloadWarmup",
-      "rttMs": 499.0,
+      "elapsedMs": 4266,
+      "phase": "baseline",
+      "rttMs": 19.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 4200,
-      "phase": "downloadWarmup",
-      "rttMs": 500.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 4300,
-      "phase": "downloadWarmup",
-      "rttMs": 501.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 4400,
-      "phase": "downloadWarmup",
-      "rttMs": 502.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 4500,
-      "phase": "downloadWarmup",
-      "rttMs": 498.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 4600,
-      "phase": "downloadWarmup",
-      "rttMs": 499.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 4700,
-      "phase": "downloadWarmup",
-      "rttMs": 500.0,
+      "elapsedMs": 4533,
+      "phase": "baseline",
+      "rttMs": 20.0,
       "counted": true,
       "loss": false
     },
     {
       "elapsedMs": 4800,
+      "phase": "baseline",
+      "rttMs": 21.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 5066,
+      "phase": "baseline",
+      "rttMs": 22.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 5333,
+      "phase": "baseline",
+      "rttMs": 18.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 5600,
+      "phase": "baseline",
+      "rttMs": 19.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 5866,
+      "phase": "baseline",
+      "rttMs": 20.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 6133,
+      "phase": "baseline",
+      "rttMs": 21.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 6400,
+      "phase": "baseline",
+      "rttMs": 22.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 6666,
+      "phase": "baseline",
+      "rttMs": 18.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 6933,
+      "phase": "baseline",
+      "rttMs": 19.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 7200,
+      "phase": "baseline",
+      "rttMs": 20.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 7466,
+      "phase": "baseline",
+      "rttMs": 21.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 7733,
+      "phase": "baseline",
+      "rttMs": 22.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 8000,
+      "phase": "downloadWarmup",
+      "rttMs": 498.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 8400,
+      "phase": "downloadWarmup",
+      "rttMs": 499.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 8800,
+      "phase": "downloadWarmup",
+      "rttMs": 500.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 9200,
       "phase": "downloadWarmup",
       "rttMs": 501.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 4900,
+      "elapsedMs": 9600,
       "phase": "downloadWarmup",
       "rttMs": 502.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 5000,
-      "phase": "download",
-      "rttMs": 88.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5100,
-      "phase": "download",
-      "rttMs": 89.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5200,
-      "phase": "download",
-      "rttMs": 90.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5300,
-      "phase": "download",
-      "rttMs": 91.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5400,
-      "phase": "download",
-      "rttMs": 92.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5500,
-      "phase": "download",
-      "rttMs": 88.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5600,
-      "phase": "download",
-      "rttMs": 89.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5700,
-      "phase": "download",
-      "rttMs": 90.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5800,
-      "phase": "download",
-      "rttMs": 91.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 5900,
-      "phase": "download",
-      "rttMs": 92.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6000,
-      "phase": "download",
-      "rttMs": 88.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6100,
-      "phase": "download",
-      "rttMs": 89.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6200,
-      "phase": "download",
-      "rttMs": 90.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6300,
-      "phase": "download",
-      "rttMs": 91.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6400,
-      "phase": "download",
-      "rttMs": 92.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6500,
-      "phase": "download",
-      "rttMs": 88.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6600,
-      "phase": "download",
-      "rttMs": 89.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6700,
-      "phase": "download",
-      "rttMs": 90.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6800,
-      "phase": "download",
-      "rttMs": 91.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 6900,
-      "phase": "download",
-      "rttMs": 92.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7000,
-      "phase": "download",
-      "rttMs": 88.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7100,
-      "phase": "download",
-      "rttMs": 89.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7200,
-      "phase": "download",
-      "rttMs": 90.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7300,
-      "phase": "download",
-      "rttMs": 91.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7400,
-      "phase": "download",
-      "rttMs": 92.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7500,
-      "phase": "download",
-      "rttMs": 88.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7600,
-      "phase": "download",
-      "rttMs": 89.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7700,
-      "phase": "download",
-      "rttMs": 90.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7800,
-      "phase": "download",
-      "rttMs": 91.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 7900,
-      "phase": "download",
-      "rttMs": 92.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8000,
-      "phase": "download",
-      "rttMs": 88.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8100,
-      "phase": "download",
-      "rttMs": 89.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8200,
-      "phase": "download",
-      "rttMs": 90.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8300,
-      "phase": "download",
-      "rttMs": 91.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8400,
-      "phase": "download",
-      "rttMs": 92.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8500,
-      "phase": "uploadWarmup",
-      "rttMs": 598.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8600,
-      "phase": "uploadWarmup",
-      "rttMs": 599.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8700,
-      "phase": "uploadWarmup",
-      "rttMs": 600.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8800,
-      "phase": "uploadWarmup",
-      "rttMs": 601.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 8900,
-      "phase": "uploadWarmup",
-      "rttMs": 602.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9000,
-      "phase": "uploadWarmup",
-      "rttMs": 598.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9100,
-      "phase": "uploadWarmup",
-      "rttMs": 599.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9200,
-      "phase": "uploadWarmup",
-      "rttMs": 600.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9300,
-      "phase": "uploadWarmup",
-      "rttMs": 601.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9400,
-      "phase": "uploadWarmup",
-      "rttMs": 602.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9500,
-      "phase": "uploadWarmup",
-      "rttMs": 598.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9600,
-      "phase": "uploadWarmup",
-      "rttMs": 599.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9700,
-      "phase": "uploadWarmup",
-      "rttMs": 600.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9800,
-      "phase": "uploadWarmup",
-      "rttMs": 601.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 9900,
-      "phase": "uploadWarmup",
-      "rttMs": 602.0,
-      "counted": true,
-      "loss": false
-    },
-    {
       "elapsedMs": 10000,
-      "phase": "uploadWarmup",
-      "rttMs": 598.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 10100,
-      "phase": "uploadWarmup",
-      "rttMs": 599.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 10200,
-      "phase": "uploadWarmup",
-      "rttMs": 600.0,
-      "counted": true,
-      "loss": false
-    },
-    {
-      "elapsedMs": 10300,
-      "phase": "uploadWarmup",
-      "rttMs": 601.0,
+      "phase": "downloadWarmup",
+      "rttMs": 498.0,
       "counted": true,
       "loss": false
     },
     {
       "elapsedMs": 10400,
+      "phase": "downloadWarmup",
+      "rttMs": 499.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 10800,
+      "phase": "downloadWarmup",
+      "rttMs": 500.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 11200,
+      "phase": "downloadWarmup",
+      "rttMs": 501.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 11600,
+      "phase": "downloadWarmup",
+      "rttMs": 502.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 12000,
+      "phase": "downloadWarmup",
+      "rttMs": 498.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 12400,
+      "phase": "downloadWarmup",
+      "rttMs": 499.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 12800,
+      "phase": "downloadWarmup",
+      "rttMs": 500.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 13200,
+      "phase": "downloadWarmup",
+      "rttMs": 501.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 13600,
+      "phase": "downloadWarmup",
+      "rttMs": 502.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 14000,
+      "phase": "downloadWarmup",
+      "rttMs": 498.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 14400,
+      "phase": "downloadWarmup",
+      "rttMs": 499.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 14800,
+      "phase": "downloadWarmup",
+      "rttMs": 500.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 15200,
+      "phase": "downloadWarmup",
+      "rttMs": 501.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 15600,
+      "phase": "downloadWarmup",
+      "rttMs": 502.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 16000,
+      "phase": "download",
+      "rttMs": 88.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 16270,
+      "phase": "download",
+      "rttMs": 89.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 16540,
+      "phase": "download",
+      "rttMs": 90.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 16810,
+      "phase": "download",
+      "rttMs": 91.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 17081,
+      "phase": "download",
+      "rttMs": 92.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 17351,
+      "phase": "download",
+      "rttMs": 88.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 17621,
+      "phase": "download",
+      "rttMs": 89.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 17891,
+      "phase": "download",
+      "rttMs": 90.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 18162,
+      "phase": "download",
+      "rttMs": 91.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 18432,
+      "phase": "download",
+      "rttMs": 92.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 18702,
+      "phase": "download",
+      "rttMs": 88.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 18972,
+      "phase": "download",
+      "rttMs": 89.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 19243,
+      "phase": "download",
+      "rttMs": 90.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 19513,
+      "phase": "download",
+      "rttMs": 91.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 19783,
+      "phase": "download",
+      "rttMs": 92.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 20054,
+      "phase": "download",
+      "rttMs": 88.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 20324,
+      "phase": "download",
+      "rttMs": 89.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 20594,
+      "phase": "download",
+      "rttMs": 0,
+      "counted": false,
+      "loss": true
+    },
+    {
+      "elapsedMs": 20864,
+      "phase": "download",
+      "rttMs": 0,
+      "counted": false,
+      "loss": true
+    },
+    {
+      "elapsedMs": 21135,
+      "phase": "download",
+      "rttMs": 90.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 21405,
+      "phase": "download",
+      "rttMs": 91.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 21675,
+      "phase": "download",
+      "rttMs": 92.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 21945,
+      "phase": "download",
+      "rttMs": 88.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 22216,
+      "phase": "download",
+      "rttMs": 89.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 22486,
+      "phase": "download",
+      "rttMs": 90.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 22756,
+      "phase": "download",
+      "rttMs": 91.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 23027,
+      "phase": "download",
+      "rttMs": 92.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 23297,
+      "phase": "download",
+      "rttMs": 88.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 23567,
+      "phase": "download",
+      "rttMs": 89.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 23837,
+      "phase": "download",
+      "rttMs": 90.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 24108,
+      "phase": "download",
+      "rttMs": 91.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 24378,
+      "phase": "download",
+      "rttMs": 92.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 24648,
+      "phase": "download",
+      "rttMs": 88.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 24918,
+      "phase": "download",
+      "rttMs": 89.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 25189,
+      "phase": "download",
+      "rttMs": 90.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 25459,
+      "phase": "download",
+      "rttMs": 91.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 25729,
+      "phase": "download",
+      "rttMs": 92.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 26000,
+      "phase": "uploadWarmup",
+      "rttMs": 598.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 26400,
+      "phase": "uploadWarmup",
+      "rttMs": 599.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 26800,
+      "phase": "uploadWarmup",
+      "rttMs": 600.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 27200,
+      "phase": "uploadWarmup",
+      "rttMs": 601.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 27600,
       "phase": "uploadWarmup",
       "rttMs": 602.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 10500,
+      "elapsedMs": 28000,
+      "phase": "uploadWarmup",
+      "rttMs": 598.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 28400,
+      "phase": "uploadWarmup",
+      "rttMs": 599.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 28800,
+      "phase": "uploadWarmup",
+      "rttMs": 600.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 29200,
+      "phase": "uploadWarmup",
+      "rttMs": 601.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 29600,
+      "phase": "uploadWarmup",
+      "rttMs": 602.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 30000,
+      "phase": "uploadWarmup",
+      "rttMs": 598.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 30400,
+      "phase": "uploadWarmup",
+      "rttMs": 599.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 30800,
+      "phase": "uploadWarmup",
+      "rttMs": 600.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 31200,
+      "phase": "uploadWarmup",
+      "rttMs": 601.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 31600,
+      "phase": "uploadWarmup",
+      "rttMs": 602.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 32000,
+      "phase": "uploadWarmup",
+      "rttMs": 598.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 32400,
+      "phase": "uploadWarmup",
+      "rttMs": 599.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 32800,
+      "phase": "uploadWarmup",
+      "rttMs": 600.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 33200,
+      "phase": "uploadWarmup",
+      "rttMs": 601.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 33600,
+      "phase": "uploadWarmup",
+      "rttMs": 602.0,
+      "counted": true,
+      "loss": false
+    },
+    {
+      "elapsedMs": 34000,
       "phase": "upload",
       "rttMs": 23.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 10600,
+      "elapsedMs": 34357,
       "phase": "upload",
       "rttMs": 24.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 10700,
+      "elapsedMs": 34714,
       "phase": "upload",
       "rttMs": 25.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 10800,
+      "elapsedMs": 35071,
       "phase": "upload",
       "rttMs": 26.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 10900,
+      "elapsedMs": 35428,
       "phase": "upload",
       "rttMs": 27.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11000,
+      "elapsedMs": 35785,
       "phase": "upload",
       "rttMs": 23.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11100,
+      "elapsedMs": 36142,
       "phase": "upload",
       "rttMs": 24.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11200,
+      "elapsedMs": 36500,
       "phase": "upload",
       "rttMs": 25.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11300,
+      "elapsedMs": 36857,
       "phase": "upload",
       "rttMs": 26.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11400,
+      "elapsedMs": 37214,
       "phase": "upload",
       "rttMs": 27.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11500,
+      "elapsedMs": 37571,
       "phase": "upload",
       "rttMs": 23.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11600,
+      "elapsedMs": 37928,
       "phase": "upload",
       "rttMs": 24.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11700,
+      "elapsedMs": 38285,
       "phase": "upload",
       "rttMs": 25.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11800,
+      "elapsedMs": 38642,
       "phase": "upload",
       "rttMs": 26.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 11900,
+      "elapsedMs": 39000,
       "phase": "upload",
       "rttMs": 27.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12000,
+      "elapsedMs": 39357,
       "phase": "upload",
       "rttMs": 23.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12100,
+      "elapsedMs": 39714,
       "phase": "upload",
       "rttMs": 24.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12200,
+      "elapsedMs": 40071,
       "phase": "upload",
       "rttMs": 25.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12300,
+      "elapsedMs": 40428,
       "phase": "upload",
       "rttMs": 26.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12400,
+      "elapsedMs": 40785,
       "phase": "upload",
       "rttMs": 27.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12500,
+      "elapsedMs": 41142,
       "phase": "upload",
       "rttMs": 23.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12600,
+      "elapsedMs": 41500,
       "phase": "upload",
       "rttMs": 24.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12700,
+      "elapsedMs": 41857,
       "phase": "upload",
       "rttMs": 25.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12800,
+      "elapsedMs": 42214,
       "phase": "upload",
       "rttMs": 26.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 12900,
+      "elapsedMs": 42571,
       "phase": "upload",
       "rttMs": 27.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13000,
+      "elapsedMs": 42928,
       "phase": "upload",
       "rttMs": 23.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13100,
+      "elapsedMs": 43285,
       "phase": "upload",
       "rttMs": 24.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13200,
+      "elapsedMs": 43642,
       "phase": "upload",
       "rttMs": 25.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13300,
+      "elapsedMs": 44000,
       "phase": "bidirectional",
       "rttMs": 148.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13400,
+      "elapsedMs": 44400,
       "phase": "bidirectional",
       "rttMs": 149.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13500,
+      "elapsedMs": 44800,
       "phase": "bidirectional",
       "rttMs": 150.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13600,
+      "elapsedMs": 45200,
       "phase": "bidirectional",
       "rttMs": 151.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13700,
+      "elapsedMs": 45600,
       "phase": "bidirectional",
       "rttMs": 152.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13800,
+      "elapsedMs": 46000,
       "phase": "bidirectional",
       "rttMs": 148.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 13900,
+      "elapsedMs": 46400,
       "phase": "bidirectional",
       "rttMs": 149.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14000,
+      "elapsedMs": 46800,
       "phase": "bidirectional",
       "rttMs": 150.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14100,
+      "elapsedMs": 47200,
       "phase": "bidirectional",
       "rttMs": 151.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14200,
+      "elapsedMs": 47600,
       "phase": "bidirectional",
       "rttMs": 152.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14300,
+      "elapsedMs": 48000,
       "phase": "bidirectional",
       "rttMs": 148.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14400,
+      "elapsedMs": 48400,
       "phase": "bidirectional",
       "rttMs": 149.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14500,
+      "elapsedMs": 48800,
       "phase": "bidirectional",
       "rttMs": 150.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14600,
+      "elapsedMs": 49200,
       "phase": "bidirectional",
       "rttMs": 151.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14700,
+      "elapsedMs": 49600,
       "phase": "bidirectional",
       "rttMs": 152.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14800,
+      "elapsedMs": 50000,
       "phase": "bidirectional",
       "rttMs": 148.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 14900,
+      "elapsedMs": 50400,
       "phase": "bidirectional",
       "rttMs": 149.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15000,
+      "elapsedMs": 50800,
       "phase": "bidirectional",
       "rttMs": 150.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15100,
+      "elapsedMs": 51200,
       "phase": "bidirectional",
       "rttMs": 151.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15200,
+      "elapsedMs": 51600,
       "phase": "bidirectional",
       "rttMs": 152.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15300,
+      "elapsedMs": 52000,
       "phase": "bidirectional",
       "rttMs": 148.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15400,
+      "elapsedMs": 52400,
       "phase": "bidirectional",
       "rttMs": 149.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15500,
+      "elapsedMs": 52800,
       "phase": "bidirectional",
       "rttMs": 150.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15600,
+      "elapsedMs": 53200,
       "phase": "bidirectional",
       "rttMs": 151.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15700,
+      "elapsedMs": 53600,
       "phase": "bidirectional",
       "rttMs": 152.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15800,
+      "elapsedMs": 54000,
       "phase": "recovery",
       "rttMs": 19.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 15900,
+      "elapsedMs": 54600,
       "phase": "recovery",
       "rttMs": 20.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 16000,
+      "elapsedMs": 55200,
       "phase": "recovery",
       "rttMs": 21.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 16100,
+      "elapsedMs": 55800,
       "phase": "recovery",
       "rttMs": 22.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 16200,
+      "elapsedMs": 56400,
       "phase": "recovery",
       "rttMs": 23.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 16300,
+      "elapsedMs": 57000,
       "phase": "recovery",
       "rttMs": 19.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 16400,
+      "elapsedMs": 57600,
       "phase": "recovery",
       "rttMs": 20.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 16500,
+      "elapsedMs": 58200,
       "phase": "recovery",
       "rttMs": 21.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 16600,
+      "elapsedMs": 58800,
       "phase": "recovery",
       "rttMs": 22.0,
       "counted": true,
       "loss": false
     },
     {
-      "elapsedMs": 16700,
+      "elapsedMs": 59400,
       "phase": "recovery",
       "rttMs": 23.0,
       "counted": true,
       "loss": false
-    },
-    {
-      "elapsedMs": 99999,
-      "phase": "download",
-      "rttMs": 0,
-      "counted": false,
-      "loss": true
-    },
-    {
-      "elapsedMs": 99998,
-      "phase": "download",
-      "rttMs": 0,
-      "counted": false,
-      "loss": true
     }
   ],
-  "throughputSamples": [],
+  "throughputSamples": [
+    {
+      "elapsedMs": 8250,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 8750,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 9250,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 9750,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 10250,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 10750,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 11250,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 11750,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 12250,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 12750,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 13250,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 13750,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 14250,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 14750,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 15250,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 15750,
+      "phase": "downloadWarmup",
+      "direction": "download",
+      "mbps": 125.25,
+      "totalBytes": 7828125
+    },
+    {
+      "elapsedMs": 16250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 16750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 17250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 17750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 18250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 18750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 19250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 19750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 20250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 20750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 21250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 21750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 22250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 22750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 23250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 23750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 24250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 24750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 25250,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 25750,
+      "phase": "download",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 26250,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 26750,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 27250,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 27750,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 28250,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 28750,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 29250,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 29750,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 30250,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 30750,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 31250,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 31750,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 32250,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 32750,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 33250,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 33750,
+      "phase": "uploadWarmup",
+      "direction": "upload",
+      "mbps": 20.0625,
+      "totalBytes": 1253906
+    },
+    {
+      "elapsedMs": 34250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 34750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 35250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 35750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 36250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 36750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 37250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 37750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 38250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 38750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 39250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 39750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 40250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 40750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 41250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 41750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 42250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 42750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 43250,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 43750,
+      "phase": "upload",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 44250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 44250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 44750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 44750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 45250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 45250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 45750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 45750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 46250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 46250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 46750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 46750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 47250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 47250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 47750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 47750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 48250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 48250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 48750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 48750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 49250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 49250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 49750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 49750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 50250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 50250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 50750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 50750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 51250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 51250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 51750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 51750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 52250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 52250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 52750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 52750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 53250,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 53250,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    },
+    {
+      "elapsedMs": 53750,
+      "phase": "bidirectional",
+      "direction": "download",
+      "mbps": 250.5,
+      "totalBytes": 15656250
+    },
+    {
+      "elapsedMs": 53750,
+      "phase": "bidirectional",
+      "direction": "upload",
+      "mbps": 40.125,
+      "totalBytes": 2507812
+    }
+  ],
   "metadata": {
     "generatedAt": "2025-06-15T12:00:00.000Z",
     "location": "XXX",

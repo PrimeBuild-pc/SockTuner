@@ -118,7 +118,7 @@ to you.
 | **Game ports & NAT** | Opt-in IPv4 UDP observations on a chosen local port, game/platform port references, controlled alternate-port checks and security-ranked guidance — no misleading universal Open/Strict grade or automatic router changes. [Method and limits](docs/NAT-DIAGNOSTICS.md) |
 | **Wi-Fi diagnostics** | Passive WLAN data from the Windows cache — signal, rate, band, nearby channel pressure and a channel map of who overlaps your network, the least busy channel for the router and a room-by-room signal check — without triggering a scan |
 | **Host diagnostics** | TCP connection ownership; opt-in, simultaneous ETW/latency observations with repeated-evidence gating for affinity or ancillary-device disable. Independent, optional cleanup of unused older driver packages protects all in-use versions. Every Apply needs user approval; package removal has no automatic undo. [Method and safeguards](docs/HOST-DIAGNOSTICS.md) |
-| **Throughput & bufferbloat** | Opt-in loaded-latency and throughput tests graded on the Waveform scale; external Waveform results can be imported and graded by the same code; a one-versus-eight connection comparison tells a per-connection cap from a capped TCP receive window |
+| **Throughput & bufferbloat** | Opt-in loaded-latency and throughput tests graded on the Waveform scale; LibreQoS (JSON) and Waveform (CSV) exports can be imported, graded by the same code and compared with an earlier run; a one-versus-eight connection comparison tells a per-connection cap from a capped TCP receive window |
 | **UDP quality** | Authenticated UDP measurements to a responder you choose, separate upload/download loss, RTT/jitter and baseline comparison. The portable package includes the responder and [setup instructions](src/SockTuner.UdpResponder/README.md) |
 | **Games** | Pick your game (CS2, Valorant, Fortnite, Call of Duty, Apex Legends, League of Legends, Rocket League): SockTuner finds the match server from the game's own connections, names its region or Valve relay on an offline map, judges ping, jitter and loss against the game's tick rate and records sessions with a weekday × hour ping heatmap |
 | **Region filter** | Block far or slow match servers with an outbound Windows Firewall rule on the game's executable, by distance, ping or your own allow/block list, through the same preview, consent, snapshot and rollback; an emergency switch on Home turns it off |
@@ -167,6 +167,29 @@ Keep the window open to repeat the series under the same conditions. The compari
 and range for each metric and treats overlapping ranges or differences below the measurement floor as
 inconclusive. The audit history offers exact-value rollback for reversible actions.
 See [diagnosis method and verification](docs/AUTOMATIC-DIAGNOSIS.md).
+
+### Change lifecycle at a glance
+
+Nothing is written until you preview and confirm it. The app starts elevated (UAC appears at launch), re-checks the driver at apply time, reads each value back, and every change can be undone from the audit history.
+
+```mermaid
+flowchart TD
+    S["App starts elevated, UAC at launch"] --> A["Check my connection"] --> B["Suggested actions, all unchecked"]
+    B --> C["You choose individual changes"]
+    C --> D["Preview: dry run on a read-only store"]
+    D --> E["Apply: one-time preview consent"]
+    E --> F{"High-risk, experimental or remote?"}
+    F -- "yes" --> G["Type APPLY to confirm"]
+    F -- "no" --> H
+    G --> H["Elevated worker re-reads the driver"]
+    H --> I{"Value still advertised and unchanged since preview?"}
+    I -- "no" --> J["Refused, nothing written"]
+    I -- "yes" --> K["Write, then read the value back"]
+    K --> L["Audit entry recorded"]
+    L --> M["Restart adapter and check the link returns"]
+    M --> N["Measure a change: median and range"]
+    L -. "any time" .-> O["Undo to the exact captured values"]
+```
 
 ## Getting started
 

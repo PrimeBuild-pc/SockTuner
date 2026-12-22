@@ -28,6 +28,15 @@ public sealed class BufferbloatReportImporterTests
     // ---- Waveform CSV ----------------------------------------------------------------------
 
     [Fact]
+    public void ATimelineWithoutRepliesDoesNotClaimAZeroPing()
+    {
+        BufferbloatTimelinePoint Slice(double? ping, int lost) => new(TimeSpan.Zero, "download", ping, lost, null, null);
+
+        Assert.Equal("Ping: no replies in this timeline, 3 lost", SockTuner.Views.ThroughputView.PeakPing([Slice(null, 2), Slice(null, 1)]));
+        Assert.Equal("Ping: up to 40 ms, 1 lost", SockTuner.Views.ThroughputView.PeakPing([Slice(40, 0), Slice(null, 1)]));
+    }
+
+    [Fact]
     public void TheWaveformExportIsRecognisedAndIdentified()
     {
         var report = Waveform();
@@ -89,7 +98,7 @@ public sealed class BufferbloatReportImporterTests
     {
         var report = Json();
 
-        Assert.Equal(BufferbloatReportSource.SampledJson, report.Source);
+        Assert.Equal(BufferbloatReportSource.LibreQoS, report.Source);
         Assert.Equal("00000000-0000-4000-8000-000000000002", report.TestId);
         Assert.Equal("C", report.ReportedGrade);
         Assert.Equal("Example ISP", report.Provider);
@@ -103,7 +112,7 @@ public sealed class BufferbloatReportImporterTests
         // The fixture's warm-up phases sit at 500 and 600 ms against a 20 ms baseline. Counting
         // them would drag both directions to F; the queue is still filling there, so they are not
         // a measurement of anything.
-        Assert.Equal(35, report.Download!.Loaded.Sent);
+        Assert.Equal(35, report.Download!.Loaded.Received);
         Assert.Equal(28, report.Upload!.Loaded.Sent);
         Assert.Equal(30, report.Download.Idle.Sent);
         Assert.Equal(BufferbloatGrade.C, LoadedLatencyAnalyzer.Grade(report.Download.LatencyIncreaseMs!.Value));
@@ -117,16 +126,20 @@ public sealed class BufferbloatReportImporterTests
 
         // The fixture holds 35 answered download probes plus two flagged lost. A lost probe has no
         // round trip to contribute, so it must not become a 0 ms sample that flatters the median.
-        Assert.Equal(35, report.Download!.Loaded.Sent);
+        Assert.Equal(37, report.Download!.Loaded.Sent);
+        Assert.Equal(2, report.Download.Loaded.Lost);
+        Assert.Equal(2, report.Timeline!.Sum(point => point.Lost));
+        Assert.Equal(0, report.InvalidSamples);
         Assert.True(report.Download.Loaded.MedianMs > 80);
     }
 
     [Fact]
-    public void TheBidirectionalPhaseIsReportedAsANoteRatherThanSilentlyGraded()
+    public void TheBidirectionalPhaseIsKeptApartRatherThanSilentlyGraded()
     {
         var report = Json();
 
-        Assert.Contains(report.Notes, note => note.Contains("both directions at once", StringComparison.Ordinal));
+        Assert.NotNull(report.BidirectionalMedianMs);
+        Assert.Equal(BufferbloatGrade.C, report.DerivedGrade);
     }
 
     [Fact]
@@ -242,7 +255,109 @@ public sealed class BufferbloatReportImporterTests
 
         Assert.NotNull(report.Download);
         Assert.Null(report.Upload);
-        Assert.Contains(report.Notes, note => note.Contains("No upload phase", StringComparison.Ordinal));
+        Assert.Null(report.UploadMbps);
+        Assert.False(report.RecordsLoss);
+
+        // Not the LibreQoS shape, and nothing to align by: a generic label and a phase summary only.
+        Assert.Equal(BufferbloatReportSource.SampledJson, report.Source);
+        Assert.Null(report.Timeline);
+    }
+
+    [Fact]
+    public void DamagedMissingAndUnsupportedFilesAreToldApart()
+    {
+        string Refusal(string content) =>
+            Assert.Throws<InvalidDataException>(() => BufferbloatReportImporter.Parse(content)).Message;
+
+        Assert.Contains("damaged", Refusal("""{"latencySamples":["""), StringComparison.Ordinal);
+        Assert.Contains("no latency samples", Refusal("{}"), StringComparison.Ordinal);
+        Assert.Contains("not supported", Refusal("latency,9.4"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AnUnreadableSampleIsNeitherALossNorARoundTrip()
+    {
+        var report = BufferbloatReportImporter.Parse("""
+            {"latencySamples":[
+              {"phase":"baseline","rttMs":10.0,"loss":false},
+              {"phase":"download","rttMs":40.0,"loss":false},
+              {"phase":"download","rttMs":null,"loss":false},
+              {"phase":"download","rttMs":0,"loss":true},
+              {"phase":"download","rttMs":999.0,"counted":false,"loss":false},
+              7]}
+            """);
+
+        Assert.Equal(2, report.InvalidSamples);
+        Assert.Equal(2, report.Download!.Loaded.Sent);
+        Assert.Equal(1, report.Download.Loaded.Lost);
+        Assert.Equal(40, report.Download.Loaded.MedianMs);
+    }
+
+    [Fact]
+    public void TheTimelineAlignsLatencyAndThroughputByElapsedTime()
+    {
+        var timeline = Json().Timeline!;
+
+        Assert.Equal(timeline.Select((_, index) => index * 500d), timeline.Select(point => point.Elapsed.TotalMilliseconds));
+        var download = timeline.Single(point => point.Elapsed == TimeSpan.FromSeconds(20));
+        Assert.Equal("download", download.Phase);
+        Assert.True(download.RoundTripMs > 80);
+        Assert.Equal(250.5, download.DownloadMbps);
+        Assert.Null(download.UploadMbps);
+        Assert.All(timeline.Where(point => point.Phase == "baseline"), point => Assert.Null(point.DownloadMbps));
+        Assert.Contains(timeline, point => point is { Phase: "bidirectional", DownloadMbps: not null, UploadMbps: not null });
+    }
+
+    [Fact]
+    public void AnAbsurdTimestampCannotStretchTheTimeline()
+    {
+        var report = BufferbloatReportImporter.Parse("""
+            {"latencySamples":[
+              {"phase":"baseline","rttMs":10.0,"elapsedMs":0},
+              {"phase":"download","rttMs":40.0,"elapsedMs":1600},
+              {"phase":"download","rttMs":40.0,"elapsedMs":1e300}]}
+            """);
+
+        Assert.Equal(4, report.Timeline!.Count);
+        Assert.Null(report.Timeline[1].RoundTripMs);
+        Assert.Equal(2, report.Download!.Loaded.Sent);
+    }
+
+    [Fact]
+    public void AMissingDirectionIsNeverBorrowedFromAnotherMeasurement()
+    {
+        var full = BufferbloatMeasurement.From(Json());
+        var partial = BufferbloatMeasurement.From(Json() with { Upload = null });
+        Assert.Null(partial.Upload);
+
+        // A native run discards the import, then native runs in the two directions add up.
+        var native = full.With(Waveform().Download!);
+        Assert.Null(native.Upload);
+        Assert.Null(native.Imported);
+        Assert.NotNull(native.With(Waveform().Upload!).Download);
+    }
+
+    [Fact]
+    public void OnlyTwoDifferentRunsOfTheSameTestAreCompared()
+    {
+        var first = Json();
+        var later = first with { TestId = "later", CapturedAt = first.CapturedAt.AddHours(1) };
+
+        // Import order does not matter: the capture time decides which one is "before".
+        Assert.Equal((first, later), ImportedBufferbloatReport.Pair(later, first));
+        Assert.Null(ImportedBufferbloatReport.Pair(first, Json()));
+        Assert.Null(ImportedBufferbloatReport.Pair(first, Waveform()));
+        Assert.Null(ImportedBufferbloatReport.Pair(first, later with { Provider = "Another ISP" }));
+    }
+
+    [Fact]
+    public void ADirectionWithoutARateGetsNoShapingLimit()
+    {
+        var report = Json();
+        var download = report.Download! with { Load = report.Download.Load with { Bytes = 0 } };
+
+        Assert.True(RouterGuidance.HasQueue(download));
+        Assert.Empty(RouterGuidance.For(new RouterGuidanceInput(download)));
     }
 
     // ---- the private corpus ------------------------------------------------------------------
@@ -261,6 +376,7 @@ public sealed class BufferbloatReportImporterTests
         Assert.NotNull(report.Download);
         Assert.NotNull(report.Upload);
         Assert.NotNull(report.DerivedGrade);
+        Assert.Equal(0, report.InvalidSamples);
     }
 
     [LocalCorpusFact(RealJson)]
@@ -268,7 +384,8 @@ public sealed class BufferbloatReportImporterTests
     {
         var report = BufferbloatReportImporter.Load(TestPaths.InRepository(RealJson));
 
-        Assert.Equal(BufferbloatReportSource.SampledJson, report.Source);
+        Assert.Equal(BufferbloatReportSource.LibreQoS, report.Source);
+        Assert.NotEmpty(report.Timeline!);
         Assert.NotNull(report.Download);
         Assert.NotNull(report.Upload);
         Assert.NotNull(report.DerivedGrade);

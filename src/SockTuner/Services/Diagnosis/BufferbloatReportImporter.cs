@@ -11,9 +11,24 @@ public enum BufferbloatReportSource
     /// <summary>waveform.com/tools/bufferbloat, "Download raw data" — a sectioned CSV.</summary>
     Waveform,
 
-    /// <summary>A bufferbloat test report with per-sample latency and phase names, as JSON.</summary>
+    /// <summary>test.libreqos.com, "JSON report" — recognised by its schema version, client and phases.</summary>
+    LibreQoS,
+
+    /// <summary>Any other bufferbloat test report with per-sample latency and phase names, as JSON.</summary>
     SampledJson
 }
+
+/// <summary>
+/// One slice of the test, placed by the elapsed time the file recorded. A null value is a slice the
+/// file says nothing about; <paramref name="Lost"/> counts probes the file flags as lost.
+/// </summary>
+public sealed record BufferbloatTimelinePoint(
+    TimeSpan Elapsed,
+    string? Phase,
+    double? RoundTripMs,
+    int Lost,
+    double? DownloadMbps,
+    double? UploadMbps);
 
 /// <summary>
 /// An external bufferbloat run, restated in this app's own terms.
@@ -39,9 +54,46 @@ public sealed record ImportedBufferbloatReport(
     string? ReportedGrade,
     string? Provider,
     LoadedLatencyResult? Download,
-    LoadedLatencyResult? Upload,
-    IReadOnlyList<string> Notes)
+    LoadedLatencyResult? Upload)
 {
+    /// <summary>The rates the file states, kept apart so a direction without latency still shows its speed.</summary>
+    public double? DownloadMbps { get; init; }
+    public double? UploadMbps { get; init; }
+
+    /// <summary>The site's own letter per direction, when it publishes one.</summary>
+    public string? ReportedDownloadGrade { get; init; }
+    public string? ReportedUploadGrade { get; init; }
+
+    /// <summary>Median while both directions were loaded. Shown, not graded: the scale is per direction.</summary>
+    public double? BidirectionalMedianMs { get; init; }
+
+    /// <summary>Samples with neither a usable round trip nor a loss flag. They are not counted as loss.</summary>
+    public int InvalidSamples { get; init; }
+
+    /// <summary>Whether the format records lost probes at all; without that, no loss is not zero loss.</summary>
+    public bool RecordsLoss { get; init; }
+
+    /// <summary>Null when the file has no timestamps to align by.</summary>
+    public IReadOnlyList<BufferbloatTimelinePoint>? Timeline { get; init; }
+
+    /// <summary>
+    /// The two runs in the order they were captured, or null when a before/after reading would be
+    /// misleading: the same run twice, two different sites, or two different providers.
+    /// </summary>
+    public static (ImportedBufferbloatReport Before, ImportedBufferbloatReport After)? Pair(
+        ImportedBufferbloatReport first, ImportedBufferbloatReport second)
+    {
+        if (first.Source != second.Source
+            || (first.TestId == second.TestId && first.CapturedAt == second.CapturedAt)
+            || (first.Provider is { } one && second.Provider is { } other
+                && !string.Equals(one, other, StringComparison.OrdinalIgnoreCase)))
+        {
+            return null;
+        }
+
+        return first.CapturedAt <= second.CapturedAt ? (first, second) : (second, first);
+    }
+
     /// <summary>The grade this app derives from the file's own samples, worst of the directions.</summary>
     public BufferbloatGrade? DerivedGrade
     {
@@ -58,8 +110,28 @@ public sealed record ImportedBufferbloatReport(
     public string SourceDisplay => Source switch
     {
         BufferbloatReportSource.Waveform => "Waveform bufferbloat test",
+        BufferbloatReportSource.LibreQoS => "LibreQoS speed test",
         _ => "Bufferbloat test report (JSON)"
     };
+}
+
+/// <summary>
+/// The measurement recommendations are built from. An import replaces everything, and a native run
+/// drops what an import brought, so a direction one of them lacks is never borrowed from the other.
+/// </summary>
+public sealed record BufferbloatMeasurement(
+    LoadedLatencyResult? Download = null,
+    LoadedLatencyResult? Upload = null,
+    ImportedBufferbloatReport? Imported = null)
+{
+    public static BufferbloatMeasurement From(ImportedBufferbloatReport report) =>
+        new(report.Download, report.Upload, report);
+
+    public BufferbloatMeasurement With(LoadedLatencyResult native)
+    {
+        var own = Imported is null ? this : new BufferbloatMeasurement();
+        return native.Direction == TransferDirection.Download ? own with { Download = native } : own with { Upload = native };
+    }
 }
 
 /// <summary>
@@ -71,6 +143,11 @@ public static class BufferbloatReportImporter
 {
     /// <summary>Reports larger than this are refused rather than read into memory.</summary>
     public const long MaximumBytes = 32 * 1024 * 1024;
+
+    private static readonly TimeSpan TimelineSlice = TimeSpan.FromMilliseconds(500);
+
+    /// <summary>Later timestamps are treated as absent: no test runs this long, and each slice costs memory.</summary>
+    private const double MaximumElapsedMs = 600_000;
 
     private const string WaveformMarker = "WAVEFORM.COM BUFFERBLOAT TEST RESULTS";
 
@@ -90,7 +167,7 @@ public static class BufferbloatReportImporter
         }
 
         throw new InvalidDataException(
-            "Unrecognised bufferbloat report. Expected the Waveform CSV export or a JSON report with latency samples.");
+            "This file type is not supported. Import the Waveform CSV export or a LibreQoS JSON report.");
     }
 
     // ---- Waveform CSV ----------------------------------------------------------------------
@@ -118,9 +195,10 @@ public static class BufferbloatReportImporter
             }
         }
 
-        var idle = Latencies(sections, "UNLOADED LATENCY MEASUREMENTS");
-        var download = Latencies(sections, "DOWNLOAD STAGE LATENCY MEASUREMENTS");
-        var upload = Latencies(sections, "UPLOAD STAGE LATENCY MEASUREMENTS");
+        var invalid = 0;
+        var idle = Latencies(sections, "UNLOADED LATENCY MEASUREMENTS", ref invalid);
+        var download = Latencies(sections, "DOWNLOAD STAGE LATENCY MEASUREMENTS", ref invalid);
+        var upload = Latencies(sections, "UPLOAD STAGE LATENCY MEASUREMENTS", ref invalid);
         if (idle.Count == 0)
         {
             throw new InvalidDataException(
@@ -132,7 +210,8 @@ public static class BufferbloatReportImporter
             ? DateTimeOffset.FromUnixTimeMilliseconds(milliseconds)
             : DateTimeOffset.Now;
 
-        var notes = new List<string>();
+        var downloadMbps = Mbps(values, "Download speed (Mbps)");
+        var uploadMbps = Mbps(values, "Upload speed (Mbps)");
         var idleStats = Statistics("Idle", "waveform.com", idle);
         return new ImportedBufferbloatReport(
             BufferbloatReportSource.Waveform,
@@ -140,9 +219,13 @@ public static class BufferbloatReportImporter
             captured,
             values.GetValueOrDefault("Bufferbloat Grade"),
             Provider: null,
-            Direction(TransferDirection.Download, idleStats, download, Mbps(values, "Download speed (Mbps)"), notes),
-            Direction(TransferDirection.Upload, idleStats, upload, Mbps(values, "Upload speed (Mbps)"), notes),
-            notes);
+            Direction(TransferDirection.Download, idleStats, download, downloadMbps),
+            Direction(TransferDirection.Upload, idleStats, upload, uploadMbps))
+        {
+            DownloadMbps = downloadMbps,
+            UploadMbps = uploadMbps,
+            InvalidSamples = invalid
+        };
     }
 
     private static List<(string Name, List<string> Lines)> SplitWaveformSections(string content)
@@ -168,9 +251,9 @@ public static class BufferbloatReportImporter
         return sections;
     }
 
-    private static List<double> Latencies(List<(string Name, List<string> Lines)> sections, string prefix)
+    private static List<ProbeSample> Latencies(List<(string Name, List<string> Lines)> sections, string prefix, ref int invalid)
     {
-        var values = new List<double>();
+        var values = new List<ProbeSample>();
         foreach (var (name, lines) in sections)
         {
             if (!name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
@@ -179,7 +262,11 @@ public static class BufferbloatReportImporter
                 if (double.TryParse(line, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
                     && value is > 0 and < 60_000)
                 {
-                    values.Add(value);
+                    values.Add(new ProbeSample(DateTimeOffset.UnixEpoch.AddMilliseconds(values.Count), value));
+                }
+                else if (!string.IsNullOrWhiteSpace(line))
+                {
+                    invalid++;
                 }
             }
         }
@@ -204,67 +291,165 @@ public static class BufferbloatReportImporter
     /// </summary>
     private static ImportedBufferbloatReport ParseJson(string content)
     {
-        using var document = JsonDocument.Parse(content);
-        var root = document.RootElement;
-        if (root.ValueKind != JsonValueKind.Object)
+        JsonDocument parsed;
+        try
         {
-            throw new InvalidDataException("A bufferbloat report must be a JSON object.");
+            parsed = JsonDocument.Parse(content);
+        }
+        catch (JsonException exception)
+        {
+            throw new InvalidDataException(
+                "This JSON file is damaged or incomplete. Download the report again.", exception);
         }
 
+        using var document = parsed;
+        var root = document.RootElement;
         if (!root.TryGetProperty("latencySamples", out var samples) || samples.ValueKind != JsonValueKind.Array)
         {
             throw new InvalidDataException(
-                "This JSON has no latencySamples array, so there are no measurements to grade.");
+                "This JSON has no latency samples, so there are no measurements to grade.");
         }
 
-        var byPhase = new Dictionary<string, List<double>>(StringComparer.OrdinalIgnoreCase);
+        var byPhase = new Dictionary<string, List<ProbeSample>>(StringComparer.OrdinalIgnoreCase);
+        var timed = new List<(double Elapsed, string Phase, ProbeSample Sample)>();
+        var invalid = 0;
+        var recordsLoss = false;
         foreach (var sample in samples.EnumerateArray())
         {
-            if (sample.ValueKind != JsonValueKind.Object) continue;
-            if (ReadString(sample, "phase") is not { } phase) continue;
+            if (sample.ValueKind != JsonValueKind.Object || ReadString(sample, "phase") is not { } phase)
+            {
+                invalid++;
+                continue;
+            }
 
-            // A sample flagged as lost has no round trip to add; it is counted as loss instead.
-            var lost = sample.TryGetProperty("loss", out var loss) && loss.ValueKind == JsonValueKind.True;
-            var rtt = ReadDouble(sample, "rttMs");
+            var hasLoss = sample.TryGetProperty("loss", out var loss)
+                && loss.ValueKind is JsonValueKind.True or JsonValueKind.False;
+            recordsLoss |= hasLoss;
+            var lost = hasLoss && loss.ValueKind == JsonValueKind.True;
+            var rtt = ReadDouble(sample, "rttMs") is { } value and > 0 and < 60_000 ? value : (double?)null;
+            if (!lost && rtt is null)
+            {
+                invalid++;
+                continue;
+            }
+
+            var elapsed = ReadElapsed(sample);
+            var probe = new ProbeSample(
+                DateTimeOffset.UnixEpoch.AddMilliseconds(elapsed ?? timed.Count),
+                lost ? null : rtt,
+                lost ? "Flagged as lost in the report" : null,
+                lost ? DiagnosticFailureKind.TimeoutOrNoReply : null);
+            if (elapsed is { } at) timed.Add((at, phase, probe));
+
+            // The site leaves "counted: false" samples out of its own figures: they are warm-up
+            // probes and copies of the last probe of the previous phase.
+            var excluded = !lost && sample.TryGetProperty("counted", out var counted) && counted.ValueKind == JsonValueKind.False;
+            if (excluded) continue;
             if (!byPhase.TryGetValue(phase, out var list)) byPhase[phase] = list = [];
-            if (!lost && rtt is > 0 and < 60_000) list.Add(rtt.Value);
+            list.Add(probe);
         }
 
-        if (!byPhase.TryGetValue("baseline", out var baseline) || baseline.Count == 0)
+        if (!byPhase.TryGetValue("baseline", out var baseline) || baseline.All(sample => sample.RoundTripTimeMs is null))
         {
             throw new InvalidDataException(
-                "The report has no baseline phase, so there is no idle latency to compare the loaded phases against.");
+                "The report has no idle latency, so there is nothing to compare the loaded phases against.");
         }
 
         var summary = root.TryGetProperty("summary", out var element) && element.ValueKind == JsonValueKind.Object
             ? element
             : default;
 
-        var notes = new List<string>();
-        if (byPhase.TryGetValue("bidirectional", out var both) && both.Count > 0)
-        {
-            var idleMedian = Median(baseline);
-            var bothMedian = Median(both).ToString("0.0", CultureInfo.InvariantCulture);
-            var idleText = idleMedian.ToString("0.0", CultureInfo.InvariantCulture);
-            notes.Add(
-                $"The report also measured both directions at once: median {bothMedian} ms against an idle "
-                + $"{idleText} ms. That phase is not graded here, because the app's scale is per direction, but a "
-                + "bidirectional figure much worse than either single direction points at the upstream queue.");
-        }
-
-        var idleStats = Statistics("Idle", ReadString(summary, "edgeLocation") ?? "report", baseline);
+        var idleStats = Statistics("Idle", "imported report", baseline);
+        var downloadMbps = ReadRate(summary, "downloadThroughputMbps");
+        var uploadMbps = ReadRate(summary, "uploadThroughputMbps");
         return new ImportedBufferbloatReport(
-            BufferbloatReportSource.SampledJson,
+            IsLibreQoS(root) ? BufferbloatReportSource.LibreQoS : BufferbloatReportSource.SampledJson,
             ReadString(root, "sessionId") ?? "unknown",
             ReadTimestamp(root),
             ReadString(summary, "totalGrade"),
             ReadProvider(root),
-            Direction(TransferDirection.Download, idleStats, byPhase.GetValueOrDefault("download") ?? [],
-                ReadDouble(summary, "downloadThroughputMbps"), notes),
-            Direction(TransferDirection.Upload, idleStats, byPhase.GetValueOrDefault("upload") ?? [],
-                ReadDouble(summary, "uploadThroughputMbps"), notes),
-            notes);
+            Direction(TransferDirection.Download, idleStats, byPhase.GetValueOrDefault("download") ?? [], downloadMbps),
+            Direction(TransferDirection.Upload, idleStats, byPhase.GetValueOrDefault("upload") ?? [], uploadMbps))
+        {
+            DownloadMbps = downloadMbps,
+            UploadMbps = uploadMbps,
+            ReportedDownloadGrade = ReadString(summary, "downloadGrade"),
+            ReportedUploadGrade = ReadString(summary, "uploadGrade"),
+            BidirectionalMedianMs = byPhase.TryGetValue("bidirectional", out var both)
+                ? Statistics("Bidirectional", "imported report", both).MedianMs
+                : null,
+            InvalidSamples = invalid,
+            RecordsLoss = recordsLoss,
+            Timeline = Timeline(root, timed)
+        };
     }
+
+    /// <summary>The site writes no name into its file, so it is recognised by the shape it exports.</summary>
+    private static bool IsLibreQoS(JsonElement root)
+    {
+        if (ReadDouble(root, "schemaVersion") is not 1
+            || !root.TryGetProperty("client", out var client) || ReadString(client, "appVersion") is null
+            || !root.TryGetProperty("phases", out var phases) || phases.ValueKind != JsonValueKind.Array)
+        {
+            return false;
+        }
+
+        var names = phases.EnumerateArray().Select(phase => ReadString(phase, "name")).ToHashSet();
+        return names.IsSupersetOf(["baseline", "downloadWarmup", "download", "uploadWarmup", "upload"]);
+    }
+
+    /// <summary>
+    /// Latency and throughput were sampled at different instants, so both are placed into the same
+    /// fixed slices of elapsed time. Empty slices stay empty instead of being interpolated.
+    /// </summary>
+    private static IReadOnlyList<BufferbloatTimelinePoint>? Timeline(
+        JsonElement root, List<(double Elapsed, string Phase, ProbeSample Sample)> latencies)
+    {
+        if (latencies.Count == 0) return null;
+
+        var rates = new List<(double Elapsed, string? Phase, bool Download, double Mbps)>();
+        if (root.TryGetProperty("throughputSamples", out var samples) && samples.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var sample in samples.EnumerateArray())
+            {
+                if (ReadElapsed(sample) is { } elapsed && ReadDouble(sample, "mbps") is { } mbps and >= 0
+                    && ReadString(sample, "direction") is { } direction && direction is "download" or "upload")
+                {
+                    rates.Add((elapsed, ReadString(sample, "phase"), direction == "download", mbps));
+                }
+            }
+        }
+
+        static int Slice(double elapsed) => (int)(elapsed / TimelineSlice.TotalMilliseconds);
+        static double? Average(IEnumerable<double> values) => values.Select(value => (double?)value).Average();
+
+        // The first probe of a phase repeats the last one of the phase before it, at the same instant.
+        var latencyBySlice = latencies.DistinctBy(item => item.Elapsed).ToLookup(item => Slice(item.Elapsed));
+        var rateBySlice = rates.ToLookup(item => Slice(item.Elapsed));
+        var slices = latencies.Select(item => Slice(item.Elapsed)).Concat(rates.Select(item => Slice(item.Elapsed))).ToArray();
+        var points = new List<BufferbloatTimelinePoint>();
+        for (var slice = slices.Min(); slice <= slices.Max(); slice++)
+        {
+            var phase = latencyBySlice[slice].Select(item => item.Phase)
+                .Concat(rateBySlice[slice].Select(item => item.Phase).OfType<string>())
+                .GroupBy(name => name).MaxBy(group => group.Count())?.Key;
+            points.Add(new BufferbloatTimelinePoint(
+                slice * TimelineSlice,
+                phase ?? points.LastOrDefault()?.Phase,
+                Statistics("Slice", "imported report", latencyBySlice[slice].Select(item => item.Sample).ToArray()).MedianMs,
+                latencyBySlice[slice].Count(item => item.Sample.RoundTripTimeMs is null),
+                Average(rateBySlice[slice].Where(item => item.Download).Select(item => item.Mbps)),
+                Average(rateBySlice[slice].Where(item => !item.Download).Select(item => item.Mbps))));
+        }
+
+        return points;
+    }
+
+    private static double? ReadElapsed(JsonElement sample) =>
+        ReadDouble(sample, "elapsedMs") is { } elapsed and >= 0 and < MaximumElapsedMs ? elapsed : null;
+
+    private static double? ReadRate(JsonElement summary, string name) =>
+        ReadDouble(summary, name) is { } rate and > 0 ? rate : null;
 
     private static string? ReadProvider(JsonElement root) =>
         root.TryGetProperty("metadata", out var metadata) && metadata.ValueKind == JsonValueKind.Object
@@ -313,59 +498,29 @@ public static class BufferbloatReportImporter
     private static LoadedLatencyResult? Direction(
         TransferDirection direction,
         ProbeStatistics idle,
-        IReadOnlyList<double> loaded,
-        double? mbps,
-        List<string> notes)
-    {
-        if (loaded.Count == 0)
-        {
-            notes.Add($"No {direction.ToString().ToLowerInvariant()} phase in this report; that direction is not graded.");
-            return null;
-        }
-
-        if (mbps is null)
-        {
-            notes.Add(
-                $"The {direction.ToString().ToLowerInvariant()} rate is missing from the report, so shaping advice "
-                + "cannot be computed for it: the shaped rate has to sit just below a rate that was actually reached.");
-        }
-
-        var stats = Statistics($"Loaded {direction}", idle.Target, loaded);
-        return new LoadedLatencyResult(direction, idle, stats, Throughput(direction, mbps, loaded.Count));
-    }
+        IReadOnlyList<ProbeSample> loaded,
+        double? mbps) =>
+        loaded.Count == 0
+            ? null
+            : new LoadedLatencyResult(
+                direction, idle, Statistics($"Loaded {direction}", idle.Target, loaded), Throughput(direction, mbps));
 
     /// <summary>
     /// A throughput record standing in for the transfer the online test ran. The byte count is
     /// derived from the reported rate over an assumed one-second window purely so that
     /// <see cref="ThroughputResult.BitsPerSecond"/> reports the rate the file stated; nothing reads
-    /// the byte count itself.
+    /// the byte count itself, and zero streams marks the rest as unknown.
     /// </summary>
-    private static ThroughputResult Throughput(TransferDirection direction, double? mbps, int samples)
+    private static ThroughputResult Throughput(TransferDirection direction, double? mbps)
     {
-        var duration = TimeSpan.FromSeconds(1);
         var bytes = mbps is { } rate ? (long)(rate * 1_000_000d / 8d) : 0L;
         return new ThroughputResult(
-            "imported report", direction, Streams: 1, bytes, duration, Completed: true,
-            Error: mbps is null ? $"No {direction.ToString().ToLowerInvariant()} rate in the report" : null,
-            FailureKind: null);
+            "imported report", direction, Streams: 0, bytes, TimeSpan.FromSeconds(1), Completed: true,
+            Error: mbps is null ? $"No {direction.ToString().ToLowerInvariant()} rate in the report" : null);
     }
 
-    private static ProbeStatistics Statistics(string label, string target, IReadOnlyList<double> latencies)
-    {
-        var start = DateTimeOffset.Now;
-        var samples = latencies
-            .Select((value, index) => new ProbeSample(start.AddMilliseconds(index), value))
-            .ToArray();
-        return ProbeStatistics.Calculate(label, target, samples, "Imported from an external bufferbloat report.");
-    }
-
-    private static double Median(List<double> values)
-    {
-        var ordered = values.Order().ToArray();
-        return ordered.Length % 2 == 1
-            ? ordered[ordered.Length / 2]
-            : (ordered[(ordered.Length / 2) - 1] + ordered[ordered.Length / 2]) / 2;
-    }
+    private static ProbeStatistics Statistics(string label, string target, IReadOnlyList<ProbeSample> samples) =>
+        ProbeStatistics.Calculate(label, target, samples, "Imported from an external bufferbloat report.");
 
     public static ImportedBufferbloatReport Load(string path)
     {
