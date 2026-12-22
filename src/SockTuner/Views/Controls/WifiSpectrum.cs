@@ -12,6 +12,9 @@ namespace SockTuner.Views.Controls;
 /// </summary>
 public sealed class WifiSpectrum : FrameworkElement
 {
+    // Plots read left to right in every language; without this WPF mirrors them in RTL.
+    public WifiSpectrum() => FlowDirection = FlowDirection.LeftToRight;
+
     public const int FloorDbm = -95, CeilingDbm = -20;
     private const double AxisHeight = 18, LabelWidth = 34;
     private const int MaxLabels = 6;

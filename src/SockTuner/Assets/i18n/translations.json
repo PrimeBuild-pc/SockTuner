@@ -10726,5 +10726,221 @@
     "ru": "{0}: задержка под нагрузкой растёт с {1} до {2} мс, но нет скорости или не хватает замеров, поэтому предложить лимит SQM нельзя. Повторите тест.",
     "zh-Hans": "{0}：负载下延迟从 {1} ms 升至 {2} ms，但缺少速度或样本不足，因此无法建议 SQM 限速。请重新测试。",
     "it": "{0}: la latenza sale da {1} a {2} ms sotto carico, ma manca la velocità o i campioni non bastano, quindi non si può suggerire un limite SQM. Ripeti il test."
+  },
+  "Something went wrong: {0} The details were written to the log.": {
+    "es": "Algo salió mal: {0} Los detalles se escribieron en el registro.",
+    "it": "Qualcosa è andato storto: {0} I dettagli sono stati scritti nel registro.",
+    "ru": "Что-то пошло не так: {0} Подробности записаны в журнал.",
+    "zh-Hans": "出现问题：{0} 详细信息已写入日志。"
+  },
+  "Wi-Fi disconnected at {0:T}: expect a lag spike or a dropped match.": {
+    "es": "Wi-Fi desconectado a las {0:T}: espera un pico de lag o una partida caída.",
+    "it": "Wi-Fi disconnesso alle {0:T}: aspettati un picco di lag o una partita persa.",
+    "ru": "Wi-Fi отключился в {0:T}: ждите всплеска задержки или вылета из матча.",
+    "zh-Hans": "Wi-Fi 于 {0:T} 断开：可能出现延迟尖峰或掉线。"
+  },
+  "Wi-Fi switched access point at {0:T}: this often causes a short lag spike.": {
+    "es": "El Wi-Fi cambió de punto de acceso a las {0:T}: esto suele causar un breve pico de lag.",
+    "it": "Il Wi-Fi ha cambiato access point alle {0:T}: spesso causa un breve picco di lag.",
+    "ru": "Wi-Fi переключился на другую точку доступа в {0:T}: это часто вызывает короткий всплеск задержки.",
+    "zh-Hans": "Wi-Fi 于 {0:T} 切换了接入点：这通常会造成短暂的延迟尖峰。"
+  },
+  "Wi-Fi dropped {0} time(s) and switched access point {1} time(s); ping peaked at {2:0} ms around those moments, with {3} lost probe(s).": {
+    "es": "El Wi-Fi se cayó {0} vez/veces y cambió de punto de acceso {1} vez/veces; el ping llegó a {2:0} ms en esos momentos, con {3} sonda(s) perdida(s).",
+    "it": "Il Wi-Fi è caduto {0} volta/e e ha cambiato access point {1} volta/e; il ping ha toccato {2:0} ms in quei momenti, con {3} sonda/e persa/e.",
+    "ru": "Wi-Fi обрывался {0} раз(а) и менял точку доступа {1} раз(а); пинг в эти моменты достигал {2:0} мс, потеряно проб: {3}.",
+    "zh-Hans": "Wi-Fi 掉线 {0} 次，切换接入点 {1} 次；那些时刻 ping 最高达 {2:0} ms，丢失探测 {3} 次。"
+  },
+  "{0:0} ms average ping, {1} ms jitter, {2:0.#}% loss.": {
+    "es": "{0:0} ms de ping medio, {1} ms de jitter, {2:0.#}% de pérdida.",
+    "it": "{0:0} ms di ping medio, {1} ms di jitter, {2:0.#}% di perdita.",
+    "ru": "Средний пинг {0:0} мс, джиттер {1} мс, потери {2:0.#}%.",
+    "zh-Hans": "平均 ping {0:0} ms，抖动 {1} ms，丢包 {2:0.#}%。"
+  },
+  "{0} Takes effect after a restart.": {
+    "es": "{0} Surte efecto tras reiniciar.",
+    "it": "{0} Ha effetto dopo un riavvio.",
+    "ru": "{0} Вступит в силу после перезагрузки.",
+    "zh-Hans": "{0} 重启后生效。"
+  },
+  "Removed {0}.": {
+    "es": "Se eliminó {0}.",
+    "it": "Rimosso {0}.",
+    "ru": "Удалено: {0}.",
+    "zh-Hans": "已删除 {0}。"
+  },
+  "Driver removal failed: {0}": {
+    "es": "Error al quitar el controlador: {0}",
+    "it": "Rimozione del driver non riuscita: {0}",
+    "ru": "Не удалось удалить драйвер: {0}",
+    "zh-Hans": "删除驱动程序失败：{0}"
+  },
+  "{0} disabled. Re-enable it from Device Manager if this does not help.": {
+    "es": "{0} deshabilitado. Vuelve a habilitarlo desde el Administrador de dispositivos si esto no ayuda.",
+    "it": "{0} disabilitato. Riabilitalo da Gestione dispositivi se non serve.",
+    "ru": "{0} отключено. Если это не помогло, включите устройство снова в диспетчере устройств.",
+    "zh-Hans": "已禁用 {0}。如果没有帮助，请在设备管理器中重新启用。"
+  },
+  "Disabling the device failed: {0}": {
+    "es": "Error al deshabilitar el dispositivo: {0}",
+    "it": "Disabilitazione del dispositivo non riuscita: {0}",
+    "ru": "Не удалось отключить устройство: {0}",
+    "zh-Hans": "禁用设备失败：{0}"
+  },
+  "Repeat after a change to check its effect.": {
+    "es": "Repite la prueba después de un cambio para comprobar su efecto.",
+    "it": "Ripeti dopo una modifica per verificarne l'effetto.",
+    "ru": "Повторите после изменения, чтобы проверить его эффект.",
+    "zh-Hans": "更改后请重复测试以检查效果。"
+  },
+  "Choose relevant actions; leaving all unchecked changes nothing.": {
+    "es": "Elige las acciones pertinentes; si no marcas ninguna, no cambia nada.",
+    "it": "Scegli le azioni pertinenti; se non ne selezioni nessuna non cambia nulla.",
+    "ru": "Выберите подходящие действия; если ничего не отмечено, ничего не изменится.",
+    "zh-Hans": "请选择相关操作；全部不勾选则不做任何更改。"
+  },
+  "Could not read process connections: {0}": {
+    "es": "No se pudieron leer las conexiones de los procesos: {0}",
+    "it": "Impossibile leggere le connessioni dei processi: {0}",
+    "ru": "Не удалось прочитать соединения процессов: {0}",
+    "zh-Hans": "无法读取进程连接：{0}"
+  },
+  "{0} process(es) with at least one TCP connection.": {
+    "es": "{0} proceso(s) con al menos una conexión TCP.",
+    "it": "{0} processo/i con almeno una connessione TCP.",
+    "ru": "Процессов хотя бы с одним TCP-соединением: {0}.",
+    "zh-Hans": "{0} 个进程至少有一个 TCP 连接。"
+  },
+  "Busiest driver: {0} ({1:0.#}% of the capture). {2}": {
+    "es": "Controlador más activo: {0} ({1:0.#}% de la captura). {2}",
+    "it": "Driver più impegnato: {0} ({1:0.#}% della cattura). {2}",
+    "ru": "Самый загруженный драйвер: {0} ({1:0.#}% захвата). {2}",
+    "zh-Hans": "最繁忙的驱动：{0}（占本次捕获的 {1:0.#}%）。{2}"
+  },
+  "No supported power change is available, or the driver already matches. Wake-on-LAN and legacy power bits were preserved.": {
+    "es": "No hay ningún cambio de energía compatible disponible, o el controlador ya coincide. Se conservaron Wake-on-LAN y los bits de energía heredados.",
+    "it": "Non è disponibile alcuna modifica di risparmio energetico supportata, oppure il driver corrisponde già. Wake-on-LAN e i bit di alimentazione legacy sono stati conservati.",
+    "ru": "Нет поддерживаемых изменений энергосбережения, или драйвер уже соответствует. Wake-on-LAN и устаревшие биты питания сохранены.",
+    "zh-Hans": "没有可用的受支持电源更改，或驱动已经匹配。已保留 Wake-on-LAN 和旧版电源位。"
+  },
+  "Could not read supported power controls. No changes were applied.": {
+    "es": "No se pudieron leer los controles de energía compatibles. No se aplicó ningún cambio.",
+    "it": "Impossibile leggere i controlli di alimentazione supportati. Nessuna modifica applicata.",
+    "ru": "Не удалось прочитать поддерживаемые параметры питания. Изменения не применялись.",
+    "zh-Hans": "无法读取受支持的电源控制项。未应用任何更改。"
+  },
+  "{0} supported power change(s) queued. Wake-on-LAN is preserved. Review the tuning plan before applying.": {
+    "es": "{0} cambio(s) de energía compatible(s) en cola. Wake-on-LAN se conserva. Revisa el plan de ajustes antes de aplicar.",
+    "it": "{0} modifica/che di alimentazione supportata/e in coda. Wake-on-LAN viene conservato. Controlla il piano di ottimizzazione prima di applicare.",
+    "ru": "Поддерживаемых изменений питания в очереди: {0}. Wake-on-LAN сохраняется. Проверьте план настройки перед применением.",
+    "zh-Hans": "已将 {0} 项受支持的电源更改加入队列。Wake-on-LAN 保持不变。应用前请查看调优计划。"
+  },
+  "{0:0} ms median, {1:0} ms P95, {2} ms jitter": {
+    "es": "{0:0} ms de mediana, {1:0} ms P95, {2} ms de jitter",
+    "it": "{0:0} ms mediana, {1:0} ms P95, {2} ms di jitter",
+    "ru": "Медиана {0:0} мс, P95 {1:0} мс, джиттер {2} мс",
+    "zh-Hans": "中位数 {0:0} ms，P95 {1:0} ms，抖动 {2} ms"
+  },
+  "Language saved: {0}.": {
+    "es": "Idioma guardado: {0}.",
+    "it": "Lingua salvata: {0}.",
+    "ru": "Язык сохранён: {0}.",
+    "zh-Hans": "语言已保存：{0}。"
+  },
+  "Language saved: {0}. Restart SockTuner to apply it.": {
+    "es": "Idioma guardado: {0}. Reinicia SockTuner para aplicarlo.",
+    "it": "Lingua salvata: {0}. Riavvia SockTuner per applicarla.",
+    "ru": "Язык сохранён: {0}. Перезапустите SockTuner, чтобы применить его.",
+    "zh-Hans": "语言已保存：{0}。请重启 SockTuner 以应用。"
+  },
+  "No Wi-Fi association was measured on the selected interface.": {
+    "es": "No se midió ninguna asociación Wi-Fi en la interfaz seleccionada.",
+    "it": "Nessuna associazione Wi-Fi misurata sull'interfaccia selezionata.",
+    "ru": "На выбранном интерфейсе не измерено подключение Wi-Fi.",
+    "zh-Hans": "所选接口上未测到任何 Wi-Fi 关联。"
+  },
+  "Nothing selected. No changes were queued.": {
+    "es": "No hay nada seleccionado. No se puso en cola ningún cambio.",
+    "it": "Nulla di selezionato. Nessuna modifica messa in coda.",
+    "ru": "Ничего не выбрано. Изменения не добавлены в очередь.",
+    "zh-Hans": "未选择任何项目。没有更改加入队列。"
+  },
+  "{0}: latency rises from {1:0} to {2:0} ms under load, but the speed or enough samples are missing, so no SQM limit can be suggested. Repeat the test.": {
+    "es": "{0}: la latencia sube de {1:0} a {2:0} ms con carga, pero faltan la velocidad o suficientes muestras, así que no se puede sugerir un límite SQM. Repite la prueba.",
+    "it": "{0}: la latenza sale da {1:0} a {2:0} ms sotto carico, ma manca la velocità o i campioni non bastano, quindi non si può suggerire un limite SQM. Ripeti il test.",
+    "ru": "{0}: под нагрузкой задержка растёт с {1:0} до {2:0} мс, но не хватает скорости или числа замеров, поэтому предел SQM предложить нельзя. Повторите тест.",
+    "zh-Hans": "{0}：负载下延迟从 {1:0} 升至 {2:0} ms，但缺少速度或足够的样本，因此无法建议 SQM 限速值。请重新测试。"
+  },
+  "One connection stops at {0} while {1} reach {2}. Each round trip carried about {3:0} KB, the size of an unscaled TCP window: check that Windows receive-window auto-tuning is Normal (netsh interface tcp show global).": {
+    "es": "Una conexión se detiene en {0} mientras que {1} alcanzan {2}. Cada ida y vuelta llevó unos {3:0} KB, el tamaño de una ventana TCP sin escalar: comprueba que el ajuste automático de la ventana de recepción de Windows esté en Normal (netsh interface tcp show global).",
+    "it": "Una connessione si ferma a {0} mentre {1} raggiungono {2}. Ogni andata e ritorno trasportava circa {3:0} KB, la dimensione di una finestra TCP non scalata: controlla che la regolazione automatica della finestra di ricezione di Windows sia Normal (netsh interface tcp show global).",
+    "ru": "Одно соединение упирается в {0}, а {1} достигают {2}. За каждый цикл передавалось около {3:0} КБ — это размер немасштабированного окна TCP: убедитесь, что автонастройка окна приёма Windows установлена в Normal (netsh interface tcp show global).",
+    "zh-Hans": "单个连接停在 {0}，而 {1} 个连接达到 {2}。每次往返约传输 {3:0} KB，即未缩放 TCP 窗口的大小：请检查 Windows 接收窗口自动调优是否为 Normal（netsh interface tcp show global）。"
+  },
+  "One connection reaches {0} while {1} reach {2} ({3:0.0}×). The server or the provider limits each connection: apps that open several (Steam, browsers, download managers) get the full line, and nothing on this PC changes that.": {
+    "es": "Una conexión alcanza {0} mientras que {1} alcanzan {2} ({3:0.0}×). El servidor o el proveedor limita cada conexión: las aplicaciones que abren varias (Steam, navegadores, gestores de descargas) aprovechan toda la línea, y nada en este PC cambia eso.",
+    "it": "Una connessione raggiunge {0} mentre {1} raggiungono {2} ({3:0.0}×). Il server o il provider limita ogni connessione: le app che ne aprono diverse (Steam, browser, download manager) sfruttano tutta la linea, e niente su questo PC può cambiarlo.",
+    "ru": "Одно соединение достигает {0}, а {1} достигают {2} ({3:0.0}×). Сервер или провайдер ограничивает каждое соединение: приложения, открывающие несколько (Steam, браузеры, менеджеры загрузок), получают всю линию, и на этом ПК это не изменить.",
+    "zh-Hans": "单个连接达到 {0}，而 {1} 个连接达到 {2}（{3:0.0}×）。服务器或运营商限制了每个连接：同时打开多个连接的应用（Steam、浏览器、下载管理器）能用满线路，本机上的任何设置都改变不了这一点。"
+  },
+  "With download and upload together, ping is {0:0.0} ms. This is shown for reference and not graded.": {
+    "es": "Con descarga y subida a la vez, el ping es de {0:0.0} ms. Se muestra como referencia y no se califica.",
+    "it": "Con download e upload insieme, il ping è di {0:0.0} ms. È mostrato come riferimento e non valutato.",
+    "ru": "При одновременной загрузке и отдаче пинг составляет {0:0.0} мс. Показано для справки и не оценивается.",
+    "zh-Hans": "下载和上传同时进行时，ping 为 {0:0.0} ms。仅供参考，不参与评级。"
+  },
+  "Ping: up to {0:0} ms, {1} lost": {
+    "es": "Ping: hasta {0:0} ms, {1} perdidos",
+    "it": "Ping: fino a {0:0} ms, {1} persi",
+    "ru": "Пинг: до {0:0} мс, потеряно {1}",
+    "zh-Hans": "Ping：最高 {0:0} ms，丢失 {1}"
+  },
+  "{0}: up to {1:0.0} Mbps": {
+    "es": "{0}: hasta {1:0.0} Mbps",
+    "it": "{0}: fino a {1:0.0} Mbps",
+    "ru": "{0}: до {1:0.0} Мбит/с",
+    "zh-Hans": "{0}：最高 {1:0.0} Mbps"
+  },
+  "Compared with the test of {0:yyyy-MM-dd HH:mm}:": {
+    "es": "Comparado con la prueba del {0:yyyy-MM-dd HH:mm}:",
+    "it": "Rispetto al test del {0:yyyy-MM-dd HH:mm}:",
+    "ru": "По сравнению с тестом от {0:yyyy-MM-dd HH:mm}:",
+    "zh-Hans": "与 {0:yyyy-MM-dd HH:mm} 的测试相比："
+  },
+  "Preview refused: {0}": {
+    "es": "Vista previa rechazada: {0}",
+    "it": "Anteprima rifiutata: {0}",
+    "ru": "Предпросмотр отклонён: {0}",
+    "zh-Hans": "预览被拒绝：{0}"
+  },
+  "Restore the same background traffic, network, Wi-Fi position and access point as the UDP baseline. Have you restored those conditions? This comparison does not certify a preset.": {
+    "es": "Restaura el mismo tráfico en segundo plano, red, posición Wi-Fi y punto de acceso que en la referencia UDP. ¿Has restablecido esas condiciones? Esta comparación no certifica un ajuste predefinido.",
+    "it": "Ripristina lo stesso traffico in background, la stessa rete, posizione Wi-Fi e access point del riferimento UDP. Hai ripristinato queste condizioni? Questo confronto non certifica un preset.",
+    "ru": "Восстановите тот же фоновый трафик, сеть, положение Wi-Fi и точку доступа, что и для базового замера UDP. Вы восстановили эти условия? Это сравнение не подтверждает пресет.",
+    "zh-Hans": "请恢复与 UDP 基线相同的后台流量、网络、Wi-Fi 位置和接入点。你已恢复这些条件了吗？此比较并不认证某个预设。"
+  },
+  "Choose a valid port, duration, packet size and late threshold.": {
+    "es": "Elige un puerto, una duración, un tamaño de paquete y un umbral de retraso válidos.",
+    "it": "Scegli porta, durata, dimensione del pacchetto e soglia di ritardo validi.",
+    "ru": "Укажите допустимые порт, длительность, размер пакета и порог опоздания.",
+    "zh-Hans": "请选择有效的端口、时长、数据包大小和延迟阈值。"
+  },
+  "UDP baseline saved: {0} at {1:g}. Repeat with the same load and network after applying a change.": {
+    "es": "Referencia UDP guardada: {0} a las {1:g}. Repite con la misma carga y red después de aplicar un cambio.",
+    "it": "Riferimento UDP salvato: {0} alle {1:g}. Ripeti con lo stesso carico e la stessa rete dopo aver applicato una modifica.",
+    "ru": "Базовый замер UDP сохранён: {0}, {1:g}. Повторите с той же нагрузкой и сетью после применения изменения.",
+    "zh-Hans": "UDP 基线已保存：{0}，时间 {1:g}。应用更改后请在相同负载和网络下重复测试。"
+  },
+  "Sending UDP packets: {0}/{1}": {
+    "es": "Enviando paquetes UDP: {0}/{1}",
+    "it": "Invio pacchetti UDP: {0}/{1}",
+    "ru": "Отправка пакетов UDP: {0}/{1}",
+    "zh-Hans": "正在发送 UDP 数据包：{0}/{1}"
+  },
+  "{0} · {1:g} · {2} packets · {3} bytes per datagram": {
+    "es": "{0} · {1:g} · {2} paquetes · {3} bytes por datagrama",
+    "it": "{0} · {1:g} · {2} pacchetti · {3} byte per datagramma",
+    "ru": "{0} · {1:g} · пакетов: {2} · {3} байт на датаграмму",
+    "zh-Hans": "{0} · {1:g} · {2} 个数据包 · 每个数据报 {3} 字节"
   }
 }

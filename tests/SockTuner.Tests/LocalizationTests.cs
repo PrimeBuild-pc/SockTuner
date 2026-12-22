@@ -15,7 +15,10 @@ namespace SockTuner.Tests;
 [Collection(nameof(LanguageSwitchCollection))]
 public class LocalizationTests
 {
-    private static readonly string[] Languages = ["es", "it", "ru", "zh-Hans"];
+    private static readonly string[] Languages =
+        Loc.Languages.Select(language => language.Tag).Where(tag => tag != "en").ToArray();
+
+    public static TheoryData<string> TranslatedLanguages() => new(Languages);
 
     /// <summary>Acronyms, product names and units that read the same in every language.</summary>
     private static readonly HashSet<string> Untranslated =
@@ -89,10 +92,7 @@ public class LocalizationTests
     }
 
     [Theory]
-    [InlineData("es")]
-    [InlineData("it")]
-    [InlineData("ru")]
-    [InlineData("zh-Hans")]
+    [MemberData(nameof(TranslatedLanguages))]
     public void UseCaseProfilesTranslateThePreviewWithoutChangingThePlan(string language)
     {
         Loc.Use(language);
@@ -140,6 +140,10 @@ public class LocalizationTests
         Assert.Empty(gaps);
     }
 
+    [Fact]
+    public void NoEntryCarriesAnUnknownLanguage() =>
+        Assert.Empty(Table().SelectMany(entry => entry.Value.Keys).Distinct().Except(Languages));
+
     /// <summary>
     /// A translation that loses a {0} would throw where the English did not, so the handler falls
     /// back to English — silently. This is where it stops being silent.
@@ -148,7 +152,7 @@ public class LocalizationTests
     public void PlaceholdersSurviveTranslation()
     {
         static string[] Holes(string text) =>
-            Regex.Matches(text, @"\{\d+").Select(match => match.Value).Order().ToArray();
+            Regex.Matches(text, @"\{\d+[^}]*\}").Select(match => match.Value).Order().ToArray();
 
         var drifted = Table()
             .SelectMany(entry => entry.Value.Select(translation => (entry.Key, translation)))
@@ -165,10 +169,16 @@ public class LocalizationTests
     [InlineData("ru-RU", "ru")]
     [InlineData("zh-CN", "zh-Hans")]
     [InlineData("zh-Hans-CN", "zh-Hans")]
-    // Traditional readers are not served simplified characters; they get the English source.
-    [InlineData("zh-TW", "en")]
-    [InlineData("zh-Hant", "en")]
-    [InlineData("de-DE", "en")]
+    [InlineData("zh-SG", "zh-Hans")]
+    [InlineData("zh-TW", "zh-Hant")]
+    [InlineData("zh-HK", "zh-Hant")]
+    [InlineData("zh-Hant", "zh-Hant")]
+    [InlineData("de-DE", "de")]
+    [InlineData("pt-PT", "pt-BR")]
+    [InlineData("pt-BR", "pt-BR")]
+    [InlineData("iw-IL", "he")]
+    [InlineData("in-ID", "id")]
+    [InlineData("uk-UA", "uk")]
     [InlineData(null, null)]
     public void WindowsCultureMapsToAShippedLanguage(string? culture, string? expected)
     {

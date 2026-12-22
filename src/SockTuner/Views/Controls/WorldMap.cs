@@ -83,6 +83,8 @@ public sealed class WorldMap : FrameworkElement
 
     public WorldMap()
     {
+        // Geography is never mirrored, whatever the language reads like.
+        FlowDirection = FlowDirection.LeftToRight;
         Focusable = true;
         ClipToBounds = true;
         FocusVisualStyle = null;

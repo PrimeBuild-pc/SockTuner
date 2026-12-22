@@ -17,10 +17,7 @@ public sealed class WelcomeTourTests
     }
 
     [Theory]
-    [InlineData("es")]
-    [InlineData("it")]
-    [InlineData("ru")]
-    [InlineData("zh-Hans")]
+    [MemberData(nameof(LocalizationTests.TranslatedLanguages), MemberType = typeof(LocalizationTests))]
     public void EveryStepIsTranslated(string language)
     {
         var strings = Loc.Load(language);

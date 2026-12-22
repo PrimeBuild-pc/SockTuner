@@ -31,7 +31,10 @@ public partial class MainWindow
 
     private void ConnectExtras()
     {
-        var menu = new System.Windows.Forms.ContextMenuStrip();
+        var menu = new System.Windows.Forms.ContextMenuStrip
+        {
+            RightToLeft = Loc.IsRightToLeft ? System.Windows.Forms.RightToLeft.Yes : System.Windows.Forms.RightToLeft.No
+        };
         menu.Items.Add(Loc.T("Find the game server"), null, (_, _) => { ShowFromTray(); FindGameServer_Click(this, new RoutedEventArgs()); });
         menu.Items.Add(Loc.T("Turn off the region filter"), null, async (_, _) => { ShowFromTray(); await TurnOffRegionFilterAsync(); });
         menu.Items.Add(Loc.T("Open SockTuner"), null, (_, _) => ShowFromTray());
