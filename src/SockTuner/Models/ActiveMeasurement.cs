@@ -24,7 +24,10 @@ public sealed record ThroughputResult(
 {
     public double BitsPerSecond => Duration <= TimeSpan.Zero ? 0 : Bytes * 8d / Duration.TotalSeconds;
 
-    public string Summary => Error is not null
+    /// <summary>Zero streams marks a rate stated by an imported report, which says nothing else about the transfer.</summary>
+    public string Summary => Streams == 0
+        ? Error ?? FormatRate(BitsPerSecond)
+        : Error is not null
         ? $"Failed [{FailureKind ?? DiagnosticFailureKind.LocalApiFailure}]: {Error}"
         : $"{FormatRate(BitsPerSecond)} · {Streams} stream(s) · {Duration.TotalSeconds:0.0} s"
             + (Completed ? string.Empty : " · stopped early");

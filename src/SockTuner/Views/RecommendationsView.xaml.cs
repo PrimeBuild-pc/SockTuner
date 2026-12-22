@@ -95,8 +95,7 @@ public partial class RecommendationsView : UserControl
             // The receive-window advice is computed from this path, so it is only offered when a
             // throughput run actually measured one.
             TcpPathMeasurement? path = null;
-            var loadedForPath = download ?? upload;
-            if (loadedForPath is { } loaded && loaded.Load.BitsPerSecond > 0 && loaded.Idle.MedianMs is { } rtt)
+            if (download is { } loaded && loaded.Load.BitsPerSecond > 0 && loaded.Idle.MedianMs is { } rtt)
             {
                 path = new TcpPathMeasurement(
                     loaded.Load.BitsPerSecond,
@@ -150,18 +149,28 @@ public partial class RecommendationsView : UserControl
             ShowRouterGuidance(wifi, diagnosisOnly);
 
             var local = actions.Count(action => action.AppliesLocally);
-            var basis = report is null
-                ? wifiMeasured && !measured
-                    ? "passive Wi-Fi evidence"
-                    : $"an imported {Throughput?.ImportedReport?.SourceDisplay ?? "bufferbloat"} result"
-                : $"{findings.Length} finding(s)";
+            var imported = diagnosisOnly ? null : Throughput?.ImportedReport;
+            var basis = string.Join(" + ", new[]
+            {
+                report is null ? null : Loc.F($"{findings.Length} finding(s)"),
+                imported is not null ? Loc.F($"the imported {Loc.T(imported.SourceDisplay)} result")
+                    : measured ? Loc.T("the bufferbloat measurement") : null,
+                report is null && !measured ? Loc.T("passive Wi-Fi evidence") : null
+            }.OfType<string>());
             RecommendationSummaryText.Text =
                 Loc.F($"{actions.Count} action(s) from {basis}: {local} this machine can make, "
                 + $"{actions.Count - local} belonging elsewhere. Adapter: {adapter?.Name ?? "none selected"}.")
                 + (local == 0 ? " No local change is justified by this run; leaving everything unchanged is a valid result." : string.Empty)
                 + (adapterId is { } current ? " " + capabilities.FirstOrDefault(item => item.AdapterId == current && item.WriteRestriction is not null)?.WriteRestriction : string.Empty)
                 + (path is not null && template is not null ? Environment.NewLine + DescribeTcpTemplate(template) : string.Empty);
-            AppLog.Write("recommendations.built", $"Actions={actions.Count}; Local={local}; Imported={report is null}.");
+            if (imported is not null)
+            {
+                RecommendationSummaryText.Text += Environment.NewLine + Loc.T(
+                    "The report shows how this connection behaves under load. It cannot tell exactly where the queue is, "
+                    + "or which Windows settings are safe to change.");
+            }
+
+            AppLog.Write("recommendations.built", $"Actions={actions.Count}; Local={local}; Imported={imported is not null}.");
         }
         catch (Exception exception)
         {
@@ -228,6 +237,18 @@ public partial class RecommendationsView : UserControl
         var upload = diagnosisOnly ? null : Throughput?.LastUpload;
         var items = RouterGuidance.For(new RouterGuidanceInput(download, upload, wifi));
         _routerGuidance = items;
+
+        // A direction with a queue but no usable rate would otherwise vanish from the advice and read as fine.
+        var unlimited = new[] { download, upload }.OfType<LoadedLatencyResult>()
+            .Where(result => RouterGuidance.HasQueue(result) && !LoadedLatencyAnalyzer.CanComparePhases(result))
+            .Select(result => Loc.F($"{Loc.T(result.Direction.ToString())}: latency rises from {result.Idle.MedianMs:0} to {result.Loaded.MedianMs:0} ms under load, but the speed or enough samples are missing, so no SQM limit can be suggested. Repeat the test."))
+            .ToArray();
+        if (items.Count == 0 && unlimited.Length > 0)
+        {
+            RouterGuidanceText.Text = string.Join(Environment.NewLine, unlimited);
+            return;
+        }
+
         if (items.Count == 0)
         {
             RouterGuidanceText.Text = download is null && upload is null
@@ -236,7 +257,7 @@ public partial class RecommendationsView : UserControl
             return;
         }
 
-        var lines = new List<string>();
+        var lines = new List<string>(unlimited);
         foreach (var item in items)
         {
             lines.Add($"{item.Title}  [{item.Owner}]");
