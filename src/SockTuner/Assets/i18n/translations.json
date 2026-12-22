@@ -4218,7 +4218,7 @@
     "hu": "Bufferbloat-eredmények (*.csv;*.json)|*.csv;*.json|Minden fájl (*.*)|*.*",
     "ar": "نتائج Bufferbloat (*.csv;*.json)|*.csv;*.json|كل الملفات (*.*)|*.*",
     "fa": "نتایج Bufferbloat (*.csv;*.json)|*.csv;*.json|همهٔ فایل‌ها (*.*)|*.*",
-    "uk": "Bufferbloat results (*.csv;*.json)|*.csv;*.json|All files (*.*)|*.*"
+    "uk": "Результати Bufferbloat (*.csv;*.json)|*.csv;*.json|Усі файли (*.*)|*.*"
   },
   "Build": {
     "es": "Compilación",
@@ -4428,7 +4428,7 @@
     "hu": "Rögzítési jelentés (*.json)|*.json|Minden fájl (*.*)|*.*",
     "ar": "تقرير الالتقاط (*.json)|*.json|كل الملفات (*.*)|*.*",
     "fa": "گزارش ضبط (*.json)|*.json|همهٔ فایل‌ها (*.*)|*.*",
-    "uk": "Capture report (*.json)|*.json|All files (*.*)|*.*"
+    "uk": "Звіт захоплення (*.json)|*.json|Усі файли (*.*)|*.*"
   },
   "Captured": {
     "es": "Capturado",
@@ -8523,7 +8523,7 @@
     "hu": "Markdown (*.md)|*.md|Minden fájl (*.*)|*.*",
     "ar": "Markdown (*.md)|*.md|كل الملفات (*.*)|*.*",
     "fa": "Markdown (*.md)|*.md|همهٔ فایل‌ها (*.*)|*.*",
-    "uk": "Markdown (*.md)|*.md|All files (*.*)|*.*"
+    "uk": "Markdown (*.md)|*.md|Усі файли (*.*)|*.*"
   },
   "Max": {
     "es": "Máx.",
@@ -13542,7 +13542,7 @@
     "hu": "Önálló HTML-jelentés (*.html)|*.html",
     "ar": "تقرير HTML مستقل (*.html)|*.html",
     "fa": "گزارش HTML خودبسنده (*.html)|*.html",
-    "uk": "Self-contained HTML report (*.html)|*.html"
+    "uk": "Автономний HTML-звіт (*.html)|*.html"
   },
   "Send all to tuning plan": {
     "es": "Enviar todo al plan de ajuste",
@@ -13857,7 +13857,7 @@
     "hu": "SockTuner JSON Lines-napló (*.jsonl)|*.jsonl",
     "ar": "سجل SockTuner بتنسيق JSON Lines ‏(*.jsonl)|*.jsonl",
     "fa": "گزارش JSON Lines از SockTuner ‏(*.jsonl)|*.jsonl",
-    "uk": "SockTuner JSON Lines log (*.jsonl)|*.jsonl"
+    "uk": "Журнал SockTuner JSON Lines (*.jsonl)|*.jsonl"
   },
   "SockTuner JSON report (*.json)|*.json": {
     "es": "Informe JSON de SockTuner (*.json)|*.json",
@@ -13878,7 +13878,7 @@
     "hu": "SockTuner JSON-jelentés (*.json)|*.json",
     "ar": "تقرير SockTuner JSON ‏(*.json)|*.json",
     "fa": "گزارش JSON از SockTuner ‏(*.json)|*.json",
-    "uk": "SockTuner JSON report (*.json)|*.json"
+    "uk": "JSON-звіт SockTuner (*.json)|*.json"
   },
   "SockTuner JSON snapshot (*.json)|*.json": {
     "es": "Instantánea JSON de SockTuner (*.json)|*.json",
@@ -13899,7 +13899,7 @@
     "hu": "SockTuner JSON-pillanatkép (*.json)|*.json",
     "ar": "لقطة SockTuner JSON ‏(*.json)|*.json",
     "fa": "تصویر JSON از SockTuner ‏(*.json)|*.json",
-    "uk": "SockTuner JSON snapshot (*.json)|*.json"
+    "uk": "JSON-знімок SockTuner (*.json)|*.json"
   },
   "SockTuner is in alpha and is about to change live network settings on this computer.\n\n• Applying a NIC property restarts that adapter, which briefly drops the link. Do not continue over a remote session on the adapter you are changing.\n• A wrong value can reduce throughput or stability, or leave the adapter without connectivity until you roll back.\n• Every change is snapshotted, verified by reading it back, and can be rolled back exactly from the audit history.\n• Changes marked high risk or experimental need an extra typed confirmation.\n\nOnly continue if you can recover this machine's network without remote access.": {
     "es": "SockTuner está en alfa y está a punto de cambiar ajustes de red en vivo en este equipo.\n\n• Aplicar una propiedad de la NIC reinicia ese adaptador, lo que corta brevemente el enlace. No continúe a través de una sesión remota sobre el adaptador que está cambiando.\n• Un valor incorrecto puede reducir el rendimiento o la estabilidad, o dejar el adaptador sin conectividad hasta que lo revierta.\n• Cada cambio se guarda en una instantánea, se verifica releyéndolo y puede revertirse exactamente desde el historial de auditoría.\n• Los cambios marcados como de alto riesgo o experimentales requieren una confirmación escrita adicional.\n\nContinúe solo si puede recuperar la red de este equipo sin acceso remoto.",
@@ -16566,7 +16566,7 @@
     "hu": "SockTuner kompatibilitási jelentés (*.json)|*.json",
     "ar": "تقرير توافق SockTuner ‏(*.json)|*.json",
     "fa": "گزارش سازگاری SockTuner ‏(*.json)|*.json",
-    "uk": "SockTuner compatibility report (*.json)|*.json"
+    "uk": "Звіт сумісності SockTuner (*.json)|*.json"
   },
   "Compatibility report saved to {0}.": {
     "es": "Informe de compatibilidad guardado en {0}.",
@@ -28011,7 +28011,7 @@
     "hu": "CSV-fájl (*.csv)|*.csv",
     "ar": "CSV file (*.csv)|*.csv",
     "fa": "CSV file (*.csv)|*.csv",
-    "uk": "CSV file (*.csv)|*.csv"
+    "uk": "Файл CSV (*.csv)|*.csv"
   },
   "Server tick rate: {0:0.#} Hz ({1}).": {
     "es": "Tick rate del servidor: {0:0.#} Hz ({1}).",
