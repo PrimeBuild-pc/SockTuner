@@ -12,6 +12,7 @@ namespace SockTuner.Tests;
 /// button keeps working and quietly stops being translated. These read the XAML the app actually
 /// ships and fail when a string in it has no entry.
 /// </summary>
+[Collection(nameof(LanguageSwitchCollection))]
 public class LocalizationTests
 {
     private static readonly string[] Languages = ["es", "it", "ru", "zh-Hans"];
@@ -198,3 +199,7 @@ public class LocalizationTests
         }
     }
 }
+
+/// <summary>Loc is process-wide, so a test that switches language must not run beside tests that read English.</summary>
+[CollectionDefinition(nameof(LanguageSwitchCollection), DisableParallelization = true)]
+public class LanguageSwitchCollection;

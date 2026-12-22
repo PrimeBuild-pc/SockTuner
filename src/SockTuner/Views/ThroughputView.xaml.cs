@@ -49,9 +49,12 @@ public partial class ThroughputView : UserControl
     /// <summary>The game the diagnostics tab is set to; a grade is judged against its tick rate.</summary>
     public Func<GameProfile?> CurrentGame { get; set; } = () => null;
 
-    public LoadedLatencyResult? LastDownload { get; private set; }
-    public LoadedLatencyResult? LastUpload { get; private set; }
-    public ImportedBufferbloatReport? ImportedReport { get; private set; }
+    private BufferbloatMeasurement _measurement = new();
+    private ImportedBufferbloatReport? _lastImport;
+
+    public LoadedLatencyResult? LastDownload => _measurement.Download;
+    public LoadedLatencyResult? LastUpload => _measurement.Upload;
+    public ImportedBufferbloatReport? ImportedReport => _measurement.Imported;
 
     /// <summary>Link speeds from the latest inventory, so counter deltas become utilization.</summary>
     public void SetAdapters(IReadOnlyList<AdapterInfo> adapters) => _adapters = adapters;
@@ -183,8 +186,7 @@ public partial class ThroughputView : UserControl
             if (routeStable && utilization.Count > 0 && !idleWasBusy && LoadedLatencyAnalyzer.CanComparePhases(result))
             {
                 _lastSqmRun = repeated;
-                if (result.Direction == TransferDirection.Download) LastDownload = result;
-                else LastUpload = result;
+                _measurement = _measurement.With(result);
             }
 
             ShowLoadedLatency(result, utilization, _lastSqmRun is not null);
@@ -447,30 +449,44 @@ public partial class ThroughputView : UserControl
     {
         var dialog = new OpenFileDialog
         {
-            Title = Loc.T("Import an online bufferbloat result"),
+            Title = Loc.T("Import an online test"),
             Filter = Loc.T("Bufferbloat results (*.csv;*.json)|*.csv;*.json|All files (*.*)|*.*"),
             CheckFileExists = true
         };
 
-        if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
+        if (dialog.ShowDialog(Window.GetWindow(this)) == true) ImportReport(dialog.FileName);
+    }
 
+    internal void ImportReport(string path)
+    {
         try
         {
-            var report = BufferbloatReportImporter.Load(dialog.FileName);
-            ImportedReport = report;
-            LastDownload = report.Download ?? LastDownload;
-            LastUpload = report.Upload ?? LastUpload;
+            var report = BufferbloatReportImporter.Load(path);
+            ImportComparisonText.Text = _lastImport is null ? string.Empty : DescribeImportComparison(_lastImport, report);
+            _lastImport = report;
+            _measurement = BufferbloatMeasurement.From(report);
 
             ShowImportedBufferbloat(report);
             ImportedReportRecommendButton.IsEnabled = true;
-            SetStatus(Loc.F($"Imported a {report.SourceDisplay} result."));
+            SetStatus(Loc.F($"Imported a {Loc.T(report.SourceDisplay)} result."));
             AppLog.Write("bufferbloat.imported",
                 $"Source={report.Source}; Test={report.TestId}; Derived={report.DerivedGrade}; Reported={report.ReportedGrade}.");
         }
         catch (Exception exception) when (exception is IOException or InvalidDataException
-                                          or ArgumentException or JsonException or UnauthorizedAccessException)
+                                          or ArgumentException or UnauthorizedAccessException)
         {
-            ImportedBufferbloatText.Text = Loc.F($"Import refused: {exception.Message}");
+            // The card now talks about the refused file, so nothing may still be built from the import before it.
+            if (_measurement.Imported is not null)
+            {
+                _measurement = new BufferbloatMeasurement();
+                ShowActivityMatrix(null, null);
+                BufferbloatGradeText.Text = "—";
+                BufferbloatSummaryText.Text = Loc.T("How much ping grows while the line is full.");
+            }
+
+            ImportedResultGrid.Visibility = ImportedTimelinePanel.Visibility = Visibility.Collapsed;
+            ImportComparisonText.Text = string.Empty;
+            ImportedBufferbloatText.Text = Loc.F($"Import refused: {Loc.T(exception.Message)}");
             ImportedReportRecommendButton.IsEnabled = false;
             SetStatus(Loc.T("Bufferbloat import failed."));
             AppLog.Write("bufferbloat.import_failed", exception.Message);
@@ -479,33 +495,128 @@ public partial class ThroughputView : UserControl
 
     private void ShowImportedBufferbloat(ImportedBufferbloatReport report)
     {
-        var lines = new List<string>
+        var missing = Loc.T("Not in report");
+        string Milliseconds(double? value) => value is { } ms ? $"{ms:0.0} ms" : missing;
+        ImportedResultGrid.ItemsSource = new[]
         {
-            $"{report.SourceDisplay} · test {report.TestId} · captured {report.CapturedAt:yyyy-MM-dd HH:mm}"
-                + (report.Provider is null ? string.Empty : $" · {report.Provider}")
-        };
-
-        foreach (var direction in new[] { report.Download, report.Upload })
+            (Direction: TransferDirection.Download, Result: report.Download, Mbps: report.DownloadMbps, Site: report.ReportedDownloadGrade),
+            (Direction: TransferDirection.Upload, Result: report.Upload, Mbps: report.UploadMbps, Site: report.ReportedUploadGrade)
+        }.Select(item => new
         {
-            if (direction is null) continue;
-            lines.Add($"• {direction.Summary}");
-        }
+            Direction = Loc.T(item.Direction.ToString()),
+            Idle = Milliseconds((report.Download ?? report.Upload)?.Idle.MedianMs),
+            Loaded = Milliseconds(item.Result?.Loaded.MedianMs),
+            Increase = item.Result?.LatencyIncreaseMs is { } increase ? $"{increase:+0.0;-0.0;0.0} ms" : missing,
+            Speed = item.Mbps is { } mbps ? $"{mbps:0.0} Mbps" : missing,
+            Lost = report.RecordsLoss && item.Result is { } result ? $"{result.Loaded.Lost} / {result.Loaded.Sent}" : missing,
+            Grade = item.Result?.LatencyIncreaseMs is { } graded ? LoadedLatencyAnalyzer.Display(LoadedLatencyAnalyzer.Grade(graded)) : missing,
+            SiteGrade = item.Site ?? missing
+        }).ToArray();
+        ImportedResultGrid.Visibility = Visibility.Visible;
 
         // The two grades are shown together on purpose. They are computed differently — this app
         // takes the median increase, the sites quote a mean — so agreement is worth seeing, and a
         // disagreement is worth investigating rather than papering over.
-        var derived = report.DerivedGrade is { } grade ? LoadedLatencyAnalyzer.Display(grade) : "not graded";
-        lines.Add(report.ReportedGrade is { } reported
-            ? $"• Grade: {derived} derived here from the file's own samples; the test itself reported {reported}."
-            : $"• Grade: {derived}, derived here from the file's own samples.");
+        var derived = report.DerivedGrade is { } grade ? LoadedLatencyAnalyzer.Display(grade) : "—";
+        var lines = new List<string>
+        {
+            string.Join(" · ", new[] { Loc.T(report.SourceDisplay), $"{report.CapturedAt.ToLocalTime():yyyy-MM-dd HH:mm}", report.Provider, report.TestId }.OfType<string>()),
+            Loc.F($"Overall grade: SockTuner {derived}, website {report.ReportedGrade ?? missing}."),
+            Loc.T("SockTuner compares the median ping of each phase and grades the worst direction. The website uses its own calculation, so the two grades can differ.")
+        };
+        if (report.BidirectionalMedianMs is { } both)
+        {
+            lines.Add(Loc.F($"With download and upload together, ping is {both:0.0} ms. This is shown for reference and not graded."));
+        }
 
-        lines.AddRange(report.Notes.Select(note => $"• {note}"));
+        if (report.InvalidSamples > 0)
+        {
+            lines.Add(Loc.F($"{report.InvalidSamples} unreadable sample(s) were ignored. They are not counted as lost pings."));
+        }
+
+        if (report.Timeline is null) lines.Add(Loc.T("This file has no timestamps, so only the summary of each phase is shown."));
         ImportedBufferbloatText.Text = string.Join(Environment.NewLine, lines);
+        ShowImportedTimeline(report.Timeline);
         BufferbloatGradeText.Text = derived;
         ShowActivityMatrix(report.Download, report.Upload);
         BufferbloatSummaryText.Text =
-            Loc.F($"Imported from {report.SourceDisplay}. Latency increase under load is graded on the Waveform scale; "
+            Loc.F($"Imported from {Loc.T(report.SourceDisplay)}. Latency increase under load is graded on the Waveform scale; "
             + $"it describes queue growth in front of the slowest link, not link speed.");
+    }
+
+    internal static string PeakPing(IReadOnlyList<BufferbloatTimelinePoint> timeline)
+    {
+        var lost = timeline.Sum(point => point.Lost);
+        return timeline.Max(point => point.RoundTripMs) is { } peak
+            ? Loc.F($"Ping: up to {peak:0} ms, {lost} lost")
+            : Loc.F($"Ping: no replies in this timeline, {lost} lost");
+    }
+
+    private void ShowImportedTimeline(IReadOnlyList<BufferbloatTimelinePoint>? timeline)
+    {
+        ImportedTimelinePanel.Visibility = timeline is null ? Visibility.Collapsed : Visibility.Visible;
+        if (timeline is null) return;
+
+        TimelineLatency.Values = timeline.Select(point => point.RoundTripMs).ToArray();
+        TimelineDownload.Values = timeline.Select(point => point.DownloadMbps).ToArray();
+        TimelineUpload.Values = timeline.Select(point => point.UploadMbps).ToArray();
+        TimelineLatencyLabel.Text = PeakPing(timeline);
+        TimelineDownloadLabel.Text = PeakRate(Loc.T("Download"), timeline.Max(point => point.DownloadMbps));
+        TimelineUploadLabel.Text = PeakRate(Loc.T("Upload"), timeline.Max(point => point.UploadMbps));
+
+        // One band per run of slices in the same phase, as wide as the time it lasted.
+        TimelinePhases.ColumnDefinitions.Clear();
+        TimelinePhases.Children.Clear();
+        for (var start = 0; start < timeline.Count;)
+        {
+            var end = start;
+            while (end < timeline.Count && PhaseName(timeline[end].Phase) == PhaseName(timeline[start].Phase)) end++;
+            var name = PhaseName(timeline[start].Phase);
+            var band = new Border
+            {
+                BorderThickness = new Thickness(1, 0, 0, 0),
+                Padding = new Thickness(4, 0, 0, 0),
+                ToolTip = $"{name} · {timeline[start].Elapsed.TotalSeconds:0.0}–{timeline[end - 1].Elapsed.TotalSeconds + 0.5:0.0} s",
+                Child = new TextBlock { Text = name, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis }
+            };
+            band.SetResourceReference(Border.BorderBrushProperty, "TextFillColorSecondaryBrush");
+            Grid.SetColumn(band, TimelinePhases.ColumnDefinitions.Count);
+            TimelinePhases.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(end - start, GridUnitType.Star) });
+            TimelinePhases.Children.Add(band);
+            start = end;
+        }
+
+        static string PeakRate(string direction, double? peak) => peak is { } mbps
+            ? Loc.F($"{direction}: up to {mbps:0.0} Mbps")
+            : Loc.F($"{direction}: no speed samples in this report");
+
+        static string PhaseName(string? phase) => phase?.ToLowerInvariant() switch
+        {
+            "baseline" => Loc.T("Idle"),
+            "downloadwarmup" or "uploadwarmup" => Loc.T("Warm-up"),
+            "download" => Loc.T("Download"),
+            "upload" => Loc.T("Upload"),
+            "bidirectional" => Loc.T("Both"),
+            "recovery" => Loc.T("Recovery"),
+            _ => phase ?? "—"
+        };
+    }
+
+    private static string DescribeImportComparison(ImportedBufferbloatReport previous, ImportedBufferbloatReport current)
+    {
+        if (ImportedBufferbloatReport.Pair(previous, current) is not var (before, after))
+        {
+            return Loc.T("No before/after comparison: import two different runs of the same website on the same connection.");
+        }
+
+        string Change(double? old, double? now, string unit) => old is { } from && now is { } to
+            ? $"{from:0.0} → {to:0.0} {unit} ({to - from:+0.0;-0.0;0.0})"
+            : Loc.T("Not in report");
+        return string.Join(Environment.NewLine,
+            Loc.F($"Compared with the test of {before.CapturedAt.ToLocalTime():yyyy-MM-dd HH:mm}:"),
+            Loc.F($"Download: ping under load {Change(before.Download?.Loaded.MedianMs, after.Download?.Loaded.MedianMs, "ms")}, speed {Change(before.DownloadMbps, after.DownloadMbps, "Mbps")}."),
+            Loc.F($"Upload: ping under load {Change(before.Upload?.Loaded.MedianMs, after.Upload?.Loaded.MedianMs, "ms")}, speed {Change(before.UploadMbps, after.UploadMbps, "Mbps")}."),
+            Loc.T("The comparison is meaningful only on the same network, with the same device and no other traffic."));
     }
 
     private void ShowActivityMatrix(LoadedLatencyResult? download, LoadedLatencyResult? upload)
@@ -515,6 +626,29 @@ public partial class ThroughputView : UserControl
         ActivityMatrixEmptyText.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void RecommendFromImport_Click(object sender, RoutedEventArgs e) =>
+    /// <summary>The addresses are fixed in the XAML, so nothing imported can reach the shell.</summary>
+    private void OnlineTest_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+    {
+        e.Handled = true;
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+        }
+        catch (Exception exception)
+        {
+            SetStatus(Loc.F($"Could not open the link: {exception.Message}"));
+        }
+    }
+
+    private void RecommendFromImport_Click(object sender, RoutedEventArgs e)
+    {
+        // A local run since the import took its place; this button is about the import.
+        if (_lastImport is { } report && ImportedReport is null)
+        {
+            _measurement = BufferbloatMeasurement.From(report);
+            ShowImportedBufferbloat(report);
+        }
+
         RecommendationsRequested?.Invoke(this, EventArgs.Empty);
+    }
 }

@@ -132,7 +132,7 @@ public sealed class RouterGuidanceTests
 
     private static ProbeStatistics Stats(double milliseconds) => ProbeStatistics.Calculate(
         "Loaded latency", "1.1.1.1",
-        Enumerable.Range(0, 5).Select(index => new ProbeSample(DateTimeOffset.Now.AddSeconds(index), milliseconds)).ToArray());
+        Enumerable.Range(0, 10).Select(index => new ProbeSample(DateTimeOffset.Now.AddSeconds(index), milliseconds)).ToArray());
 
     private static WifiRadioInfo CongestedRadio() => Radio(
         Bss("aa", "Home", 2412000, 40, -55),

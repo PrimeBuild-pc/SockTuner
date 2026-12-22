@@ -965,12 +965,6 @@
     "zh-Hans": "已接受：{0}{1}代价：{2}",
     "it": "Accettati: {0}{1}Compromesso: {2}"
   },
-  "Accepts the Waveform CSV export and a JSON report carrying per-sample latencies.": {
-    "es": "Acepta la exportación CSV de Waveform y un informe JSON con las latencias por muestra.",
-    "ru": "Принимает CSV-экспорт Waveform и JSON-отчёт с задержками по каждой выборке.",
-    "zh-Hans": "接受 Waveform 的 CSV 导出，以及带有逐样本延迟的 JSON 报告。",
-    "it": "Accetta l'esportazione CSV di Waveform e un report JSON con le latenze per campione."
-  },
   "Act on the selected device": {
     "es": "Actuar sobre el dispositivo seleccionado",
     "ru": "Действия с выбранным устройством",
@@ -2140,12 +2134,6 @@
     "ru": "Импорт отчёта захвата",
     "zh-Hans": "导入抓包报告",
     "it": "Importa un report di cattura"
-  },
-  "Import an online bufferbloat result": {
-    "es": "Importar un resultado de bufferbloat en línea",
-    "ru": "Импорт онлайн-результата bufferbloat",
-    "zh-Hans": "导入在线缓冲膨胀测试结果",
-    "it": "Importa un risultato bufferbloat online"
   },
   "Import refused: {0}": {
     "es": "Importación rechazada: {0}",
@@ -6917,12 +6905,6 @@
     "zh-Hans": "可选手动配置",
     "it": "Profilo manuale facoltativo"
   },
-  "Review chosen changes": {
-    "es": "Revisar cambios elegidos",
-    "ru": "Проверить выбранные изменения",
-    "zh-Hans": "查看所选更改",
-    "it": "Rivedi le modifiche scelte"
-  },
   "Choose": {
     "es": "Elegir",
     "ru": "Выбрать",
@@ -10444,5 +10426,305 @@
     "it": "I filtri di trasporto di Windows non indicano un template TCP per il traffico ordinario. I suggerimenti TCP richiedono un template verificato.",
     "ru": "Транспортные фильтры Windows не указали шаблон TCP для обычного трафика. Для советов по TCP нужно подтвердить шаблон.",
     "zh-Hans": "Windows 传输筛选器未报告常规流量的 TCP 模板。TCP 建议需要已验证的模板。"
+  },
+  "Import an online test": {
+    "es": "Importar una prueba en línea",
+    "ru": "Импортировать онлайн-тест",
+    "zh-Hans": "导入在线测试",
+    "it": "Importa un test online"
+  },
+  "LibreQoS speed test": {
+    "es": "Prueba de velocidad de LibreQoS",
+    "ru": "Тест скорости LibreQoS",
+    "zh-Hans": "LibreQoS 测速",
+    "it": "Test di velocità LibreQoS"
+  },
+  "Waveform bufferbloat test": {
+    "es": "Prueba de bufferbloat de Waveform",
+    "ru": "Тест bufferbloat от Waveform",
+    "zh-Hans": "Waveform bufferbloat 测试",
+    "it": "Test bufferbloat di Waveform"
+  },
+  "Bufferbloat test report (JSON)": {
+    "es": "Informe de prueba de bufferbloat (JSON)",
+    "ru": "Отчёт теста bufferbloat (JSON)",
+    "zh-Hans": "bufferbloat 测试报告（JSON）",
+    "it": "Report di un test bufferbloat (JSON)"
+  },
+  "At the end, choose Share, JSON report, Download.": {
+    "es": "Al terminar, elige Share, JSON report, Download.",
+    "ru": "По окончании выберите Share, JSON report, Download.",
+    "zh-Hans": "测试结束后，依次选择 Share、JSON report、Download。",
+    "it": "Alla fine scegli Share, JSON report, Download."
+  },
+  "At the end, choose Download raw data (CSV).": {
+    "es": "Al terminar, elige Download raw data (CSV).",
+    "ru": "По окончании выберите Download raw data (CSV).",
+    "zh-Hans": "测试结束后，选择 Download raw data（CSV）。",
+    "it": "Alla fine scegli Download raw data (CSV)."
+  },
+  "See recommendations": {
+    "es": "Ver recomendaciones",
+    "ru": "Показать рекомендации",
+    "zh-Hans": "查看建议",
+    "it": "Vedi i consigli"
+  },
+  "Review in Tuning Plan": {
+    "es": "Revisar en el plan de ajustes",
+    "ru": "Проверить в плане настройки",
+    "zh-Hans": "在调优计划中查看",
+    "it": "Rivedi nel piano di ottimizzazione"
+  },
+  "Imported result": {
+    "es": "Resultado importado",
+    "ru": "Импортированный результат",
+    "zh-Hans": "已导入的结果",
+    "it": "Risultato importato"
+  },
+  "Direction": {
+    "es": "Dirección",
+    "ru": "Направление",
+    "zh-Hans": "方向",
+    "it": "Direzione"
+  },
+  "Download": {
+    "es": "Descarga",
+    "ru": "Загрузка",
+    "zh-Hans": "下载",
+    "it": "Download"
+  },
+  "Upload": {
+    "es": "Subida",
+    "ru": "Отдача",
+    "zh-Hans": "上传",
+    "it": "Upload"
+  },
+  "Both": {
+    "es": "Ambas",
+    "ru": "Оба",
+    "zh-Hans": "双向",
+    "it": "Entrambi"
+  },
+  "Idle": {
+    "es": "Reposo",
+    "ru": "Простой",
+    "zh-Hans": "空闲",
+    "it": "Riposo"
+  },
+  "Warm-up": {
+    "es": "Calentamiento",
+    "ru": "Разгон",
+    "zh-Hans": "预热",
+    "it": "Riscaldamento"
+  },
+  "Idle ping": {
+    "es": "Ping en reposo",
+    "ru": "Пинг в простое",
+    "zh-Hans": "空闲延迟",
+    "it": "Ping a riposo"
+  },
+  "Ping under load": {
+    "es": "Ping con carga",
+    "ru": "Пинг под нагрузкой",
+    "zh-Hans": "负载延迟",
+    "it": "Ping sotto carico"
+  },
+  "Increase": {
+    "es": "Aumento",
+    "ru": "Рост",
+    "zh-Hans": "增幅",
+    "it": "Aumento"
+  },
+  "Lost pings": {
+    "es": "Pings perdidos",
+    "ru": "Потерянные пинги",
+    "zh-Hans": "丢失的 ping",
+    "it": "Ping persi"
+  },
+  "SockTuner grade": {
+    "es": "Nota de SockTuner",
+    "ru": "Оценка SockTuner",
+    "zh-Hans": "SockTuner 评级",
+    "it": "Voto SockTuner"
+  },
+  "Website grade": {
+    "es": "Nota del sitio",
+    "ru": "Оценка сайта",
+    "zh-Hans": "网站评级",
+    "it": "Voto del sito"
+  },
+  "Not in report": {
+    "es": "No está en el informe",
+    "ru": "Нет в отчёте",
+    "zh-Hans": "报告中没有",
+    "it": "Non nel report"
+  },
+  "Ping over time": {
+    "es": "Ping a lo largo del tiempo",
+    "ru": "Пинг во времени",
+    "zh-Hans": "延迟随时间变化",
+    "it": "Ping nel tempo"
+  },
+  "Download speed over time": {
+    "es": "Velocidad de descarga a lo largo del tiempo",
+    "ru": "Скорость загрузки во времени",
+    "zh-Hans": "下载速度随时间变化",
+    "it": "Velocità di download nel tempo"
+  },
+  "Upload speed over time": {
+    "es": "Velocidad de subida a lo largo del tiempo",
+    "ru": "Скорость отдачи во времени",
+    "zh-Hans": "上传速度随时间变化",
+    "it": "Velocità di upload nel tempo"
+  },
+  "Test phases": {
+    "es": "Fases de la prueba",
+    "ru": "Этапы теста",
+    "zh-Hans": "测试阶段",
+    "it": "Fasi del test"
+  },
+  "Ping: up to {0} ms, {1} lost": {
+    "es": "Ping: hasta {0} ms, {1} perdidos",
+    "ru": "Пинг: до {0} мс, потеряно {1}",
+    "zh-Hans": "延迟：最高 {0} ms，丢失 {1} 个",
+    "it": "Ping: fino a {0} ms, {1} persi"
+  },
+  "Ping: no replies in this timeline, {0} lost": {
+    "es": "Ping: sin respuestas en esta línea de tiempo, {0} perdidos",
+    "ru": "Пинг: на этой шкале времени нет ответов, потеряно {0}",
+    "zh-Hans": "延迟：此时间线中没有回复，丢失 {0} 个",
+    "it": "Ping: nessuna risposta in questa linea del tempo, {0} persi"
+  },
+  "{0}: up to {1} Mbps": {
+    "es": "{0}: hasta {1} Mbps",
+    "ru": "{0}: до {1} Мбит/с",
+    "zh-Hans": "{0}：最高 {1} Mbps",
+    "it": "{0}: fino a {1} Mbps"
+  },
+  "{0}: no speed samples in this report": {
+    "es": "{0}: este informe no tiene muestras de velocidad",
+    "ru": "{0}: в отчёте нет замеров скорости",
+    "zh-Hans": "{0}：此报告中没有速度样本",
+    "it": "{0}: nessun campione di velocità in questo report"
+  },
+  "Overall grade: SockTuner {0}, website {1}.": {
+    "es": "Nota global: SockTuner {0}, sitio {1}.",
+    "ru": "Общая оценка: SockTuner {0}, сайт {1}.",
+    "zh-Hans": "总评级：SockTuner {0}，网站 {1}。",
+    "it": "Voto complessivo: SockTuner {0}, sito {1}."
+  },
+  "SockTuner compares the median ping of each phase and grades the worst direction. The website uses its own calculation, so the two grades can differ.": {
+    "es": "SockTuner compara la mediana del ping de cada fase y puntúa la peor dirección. El sitio usa su propio cálculo, así que las dos notas pueden diferir.",
+    "ru": "SockTuner сравнивает медианный пинг каждого этапа и оценивает худшее направление. Сайт считает по-своему, поэтому оценки могут различаться.",
+    "zh-Hans": "SockTuner 比较各阶段延迟的中位数，并按较差的方向评级。网站使用自己的算法，因此两个评级可能不同。",
+    "it": "SockTuner confronta il ping mediano di ogni fase e dà il voto alla direzione peggiore. Il sito usa un calcolo suo, quindi i due voti possono differire."
+  },
+  "With download and upload together, ping is {0} ms. This is shown for reference and not graded.": {
+    "es": "Con descarga y subida a la vez, el ping es de {0} ms. Se muestra como referencia y no se puntúa.",
+    "ru": "При одновременной загрузке и отдаче пинг составляет {0} мс. Это справочное значение, оно не оценивается.",
+    "zh-Hans": "下载和上传同时进行时，延迟为 {0} ms。仅供参考，不参与评级。",
+    "it": "Con download e upload insieme il ping è {0} ms. È solo indicativo e non incide sul voto."
+  },
+  "{0} unreadable sample(s) were ignored. They are not counted as lost pings.": {
+    "es": "Se ignoraron {0} muestras ilegibles. No cuentan como pings perdidos.",
+    "ru": "Пропущено нечитаемых замеров: {0}. Они не считаются потерянными пингами.",
+    "zh-Hans": "已忽略 {0} 个无法读取的样本，它们不计为丢失的 ping。",
+    "it": "{0} campioni illeggibili ignorati. Non contano come ping persi."
+  },
+  "This file has no timestamps, so only the summary of each phase is shown.": {
+    "es": "Este archivo no tiene marcas de tiempo, así que solo se muestra el resumen de cada fase.",
+    "ru": "В файле нет меток времени, поэтому показана только сводка по этапам.",
+    "zh-Hans": "此文件没有时间戳，因此只显示各阶段的摘要。",
+    "it": "Questo file non contiene i tempi dei campioni, quindi si vede solo il riepilogo di ogni fase."
+  },
+  "No before/after comparison: import two different runs of the same website on the same connection.": {
+    "es": "Sin comparación antes/después: importa dos pruebas distintas del mismo sitio en la misma conexión.",
+    "ru": "Сравнение «до/после» недоступно: импортируйте два разных теста одного сайта на одном подключении.",
+    "zh-Hans": "无法进行前后对比：请导入同一网站在同一连接上的两次不同测试。",
+    "it": "Nessun confronto prima/dopo: importa due test diversi dello stesso sito, fatti sulla stessa connessione."
+  },
+  "Compared with the test of {0}:": {
+    "es": "Comparado con la prueba del {0}:",
+    "ru": "Сравнение с тестом от {0}:",
+    "zh-Hans": "与 {0} 的测试相比：",
+    "it": "Rispetto al test del {0}:"
+  },
+  "Download: ping under load {0}, speed {1}.": {
+    "es": "Descarga: ping con carga {0}, velocidad {1}.",
+    "ru": "Загрузка: пинг под нагрузкой {0}, скорость {1}.",
+    "zh-Hans": "下载：负载延迟 {0}，速度 {1}。",
+    "it": "Download: ping sotto carico {0}, velocità {1}."
+  },
+  "Upload: ping under load {0}, speed {1}.": {
+    "es": "Subida: ping con carga {0}, velocidad {1}.",
+    "ru": "Отдача: пинг под нагрузкой {0}, скорость {1}.",
+    "zh-Hans": "上传：负载延迟 {0}，速度 {1}。",
+    "it": "Upload: ping sotto carico {0}, velocità {1}."
+  },
+  "The comparison is meaningful only on the same network, with the same device and no other traffic.": {
+    "es": "La comparación solo es válida en la misma red, con el mismo equipo y sin otro tráfico.",
+    "ru": "Сравнение имеет смысл только в той же сети, на том же устройстве и без другого трафика.",
+    "zh-Hans": "只有在同一网络、同一设备且没有其他流量时，对比才有意义。",
+    "it": "Il confronto vale solo sulla stessa rete, con lo stesso dispositivo e senza altro traffico."
+  },
+  "This JSON file is damaged or incomplete. Download the report again.": {
+    "es": "Este archivo JSON está dañado o incompleto. Descarga el informe de nuevo.",
+    "ru": "Файл JSON повреждён или неполон. Скачайте отчёт ещё раз.",
+    "zh-Hans": "此 JSON 文件已损坏或不完整。请重新下载报告。",
+    "it": "Questo file JSON è danneggiato o incompleto. Scarica di nuovo il report."
+  },
+  "This JSON has no latency samples, so there are no measurements to grade.": {
+    "es": "Este JSON no tiene muestras de latencia, así que no hay mediciones que puntuar.",
+    "ru": "В этом JSON нет замеров задержки, поэтому оценивать нечего.",
+    "zh-Hans": "此 JSON 没有延迟样本，因此没有可评级的测量数据。",
+    "it": "Questo JSON non contiene campioni di latenza, quindi non ci sono misure da valutare."
+  },
+  "The report has no idle latency, so there is nothing to compare the loaded phases against.": {
+    "es": "El informe no incluye la latencia en reposo, así que no hay con qué comparar las fases con carga.",
+    "ru": "В отчёте нет задержки в простое, поэтому этапы под нагрузкой не с чем сравнить.",
+    "zh-Hans": "报告中没有空闲延迟，因此负载阶段没有可比较的基准。",
+    "it": "Il report non contiene la latenza a riposo, quindi le fasi sotto carico non hanno un termine di confronto."
+  },
+  "This file type is not supported. Import the Waveform CSV export or a LibreQoS JSON report.": {
+    "es": "Este tipo de archivo no es compatible. Importa el CSV de Waveform o un informe JSON de LibreQoS.",
+    "ru": "Этот тип файла не поддерживается. Импортируйте CSV от Waveform или отчёт JSON от LibreQoS.",
+    "zh-Hans": "不支持此文件类型。请导入 Waveform 的 CSV 导出文件或 LibreQoS 的 JSON 报告。",
+    "it": "Questo tipo di file non è supportato. Importa il CSV di Waveform o un report JSON di LibreQoS."
+  },
+  "{0} finding(s)": {
+    "es": "{0} resultados",
+    "ru": "результаты ({0})",
+    "zh-Hans": "{0} 项结果",
+    "it": "{0} risultati"
+  },
+  "the imported {0} result": {
+    "es": "el resultado importado ({0})",
+    "ru": "импортированный результат ({0})",
+    "zh-Hans": "导入的结果（{0}）",
+    "it": "il risultato importato ({0})"
+  },
+  "the bufferbloat measurement": {
+    "es": "la medición de bufferbloat",
+    "ru": "замер bufferbloat",
+    "zh-Hans": "bufferbloat 测量",
+    "it": "la misura del bufferbloat"
+  },
+  "passive Wi-Fi evidence": {
+    "es": "datos Wi-Fi pasivos",
+    "ru": "пассивные данные Wi-Fi",
+    "zh-Hans": "被动 Wi-Fi 数据",
+    "it": "i dati Wi-Fi passivi"
+  },
+  "The report shows how this connection behaves under load. It cannot tell exactly where the queue is, or which Windows settings are safe to change.": {
+    "es": "El informe muestra cómo se comporta esta conexión con carga. No puede decir dónde está exactamente la cola ni qué ajustes de Windows es seguro cambiar.",
+    "ru": "Отчёт показывает, как подключение ведёт себя под нагрузкой. Он не может указать, где именно возникает очередь и какие настройки Windows безопасно менять.",
+    "zh-Hans": "报告显示此连接在负载下的表现，但无法确定队列的具体位置，也无法判断哪些 Windows 设置可以安全更改。",
+    "it": "Il report mostra come si comporta la connessione sotto carico. Non può dire dove si trova esattamente la coda, né quali impostazioni di Windows sia sicuro cambiare."
+  },
+  "{0}: latency rises from {1} to {2} ms under load, but the speed or enough samples are missing, so no SQM limit can be suggested. Repeat the test.": {
+    "es": "{0}: la latencia sube de {1} a {2} ms con carga, pero falta la velocidad o no hay muestras suficientes, así que no se puede sugerir un límite SQM. Repite la prueba.",
+    "ru": "{0}: задержка под нагрузкой растёт с {1} до {2} мс, но нет скорости или не хватает замеров, поэтому предложить лимит SQM нельзя. Повторите тест.",
+    "zh-Hans": "{0}：负载下延迟从 {1} ms 升至 {2} ms，但缺少速度或样本不足，因此无法建议 SQM 限速。请重新测试。",
+    "it": "{0}: la latenza sale da {1} a {2} ms sotto carico, ma manca la velocità o i campioni non bastano, quindi non si può suggerire un limite SQM. Ripeti il test."
   }
 }
