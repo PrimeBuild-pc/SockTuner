@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-beta.8
+
+- Add 15 interface languages, 20 in total, with right-to-left layout for Arabic, Persian and Hebrew (#137).
+- Turn LibreQoS and Waveform bufferbloat reports into a suggested next step, and do not show a zero ping when every timeline probe was lost (#136).
+- Add Intel I225-V, Wireless-AC 7265, AX210 and Realtek 8822CE to the adapter archive, with a second Realtek PCIe GbE driver (#134).
+
 ## 0.9.0-beta.7
 
 - Request administrator privileges once when SockTuner starts. Administrative actions use the existing privileges.
