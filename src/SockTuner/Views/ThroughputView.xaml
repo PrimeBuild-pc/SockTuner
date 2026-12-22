@@ -11,7 +11,7 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,18,0">
-                        <TextBlock Text="Bufferbloat grade" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock Text="Bufferbloat grade" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold"/>
                         <!-- A letter grade fills the box; longer states ("Not measured") shrink to fit instead of wrapping. -->
                         <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Height="76" Margin="0,6,0,0">
                             <TextBlock x:Name="BufferbloatGradeText" Text="Not measured" FontSize="56" FontWeight="Bold"/>

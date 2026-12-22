@@ -130,7 +130,7 @@ public sealed class LanDiscoveryTests
     [Fact]
     public void EveryKindHasAGlyphAndATranslatedName()
     {
-        foreach (var language in new[] { "es", "it", "ru", "zh-Hans" })
+        foreach (var language in SockTuner.Services.Loc.Languages.Select(entry => entry.Tag).Where(tag => tag != "en"))
         {
             var strings = SockTuner.Services.Loc.Load(language);
             Assert.All(Enum.GetValues<DeviceKind>(), kind =>

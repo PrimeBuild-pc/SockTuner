@@ -11,6 +11,9 @@ namespace SockTuner.Views.Controls;
 /// </summary>
 public sealed class PingHeatmap : FrameworkElement
 {
+    // Plots read left to right in every language; without this WPF mirrors them in RTL.
+    public PingHeatmap() => FlowDirection = FlowDirection.LeftToRight;
+
     private const double LabelWidth = 44, HeaderHeight = 18, CellHeight = 20;
 
     public static readonly DependencyProperty CellsProperty = DependencyProperty.Register(

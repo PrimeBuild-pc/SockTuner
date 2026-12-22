@@ -33,7 +33,7 @@ public partial class ThroughputView : UserControl
     public ThroughputView()
     {
         InitializeComponent();
-        ThroughputDirectionComboBox.ItemsSource = Enum.GetValues<TransferDirection>();
+        ThroughputDirectionComboBox.ItemsSource = Enum.GetNames<TransferDirection>().Select(Loc.T).ToArray();
         ThroughputDirectionComboBox.SelectedIndex = 0;
     }
 
@@ -115,11 +115,12 @@ public partial class ThroughputView : UserControl
             return false;
         }
 
-        if (ThroughputDirectionComboBox.SelectedItem is not TransferDirection direction)
+        if (ThroughputDirectionComboBox.SelectedIndex < 0)
         {
             SetStatus(Loc.T("Select a transfer direction."));
             return false;
         }
+        var direction = (TransferDirection)ThroughputDirectionComboBox.SelectedIndex;
 
         if (!Uri.TryCreate(endpoint, UriKind.Absolute, out var transferUri) || transferUri.Scheme is not ("http" or "https"))
         {
@@ -237,11 +238,12 @@ public partial class ThroughputView : UserControl
             return;
         }
 
-        if (ThroughputDirectionComboBox.SelectedItem is not TransferDirection direction)
+        if (ThroughputDirectionComboBox.SelectedIndex < 0)
         {
             SetStatus(Loc.T("Select a transfer direction."));
             return;
         }
+        var direction = (TransferDirection)ThroughputDirectionComboBox.SelectedIndex;
 
         _throughputCancellation?.Dispose();
         _throughputCancellation = new CancellationTokenSource();
@@ -393,7 +395,7 @@ public partial class ThroughputView : UserControl
 
         ThroughputEndpointText.Text = baseline.TransferUri.AbsoluteUri;
         LoadedLatencyTargetText.Text = baseline.LatencyAddress;
-        ThroughputDirectionComboBox.SelectedItem = baseline.Result.Direction;
+        ThroughputDirectionComboBox.SelectedIndex = Array.IndexOf(Enum.GetValues<TransferDirection>(), baseline.Result.Direction);
         ThroughputStreamsText.Text = baseline.Result.Load.Streams.ToString();
         ThroughputSecondsText.Text = baseline.Seconds.ToString();
         await RunThroughputAsync(baseline);

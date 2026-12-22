@@ -84,10 +84,7 @@ public sealed class FullCheckTests
     }
 
     [Theory]
-    [InlineData("es")]
-    [InlineData("it")]
-    [InlineData("ru")]
-    [InlineData("zh-Hans")]
+    [MemberData(nameof(LocalizationTests.TranslatedLanguages), MemberType = typeof(LocalizationTests))]
     public void EveryStepTextIsTranslated(string language)
     {
         var strings = Loc.Load(language);

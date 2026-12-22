@@ -30,7 +30,7 @@
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
             </StackPanel>
             <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <TextBox x:Name="InventoryFilterText" Width="260" Margin="0,4,8,4"
+                <TextBox x:Name="InventoryFilterText" MinWidth="260" Margin="0,4,8,4"
                          Style="{StaticResource PlaceholderBox}" Tag="Search all inventory  (Ctrl+F)"
                          TextChanged="InventoryFilter_TextChanged" AutomationProperties.Name="Search all inventory"/>
                 <CheckBox x:Name="AdvancedModeCheck" Style="{StaticResource ToggleSwitch}" Content="Advanced mode" Margin="0,4,12,4" VerticalAlignment="Center"
@@ -366,7 +366,7 @@
                                                                 <Image x:Name="Icon" Source="{Binding Converter={StaticResource GameTile}, ConverterParameter=icon}"
                                                                        Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"/>
                                                             </Grid>
-                                                            <TextBlock Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" Margin="0,6,0,0"
+                                                            <TextBlock Text="{Binding Name}" FlowDirection="LeftToRight" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" Margin="0,6,0,0"
                                                                        MaxHeight="34" TextTrimming="CharacterEllipsis"/>
                                                         </StackPanel>
                                                         <DataTemplate.Triggers>
@@ -1144,7 +1144,7 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
                                     <TextBlock Text="Network adapters" FontSize="22" FontWeight="SemiBold"/>
-                                    <TextBlock Text="Stable identity, state, link speed, addresses, gateways, and protocol support." Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,5,0,0"/>
+                                    <TextBlock Text="Stable identity, state, link speed, addresses, gateways, and protocol support." Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,5,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <TextBox x:Name="AdapterFilterText" Grid.Column="1" Margin="12,0" VerticalAlignment="Bottom"
                                          Style="{StaticResource PlaceholderBox}" Tag="Filter adapters"
@@ -1490,7 +1490,7 @@
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <Button Content="{Binding Title}" ToolTip="{Binding Url}" Tag="{Binding Url}"
-                                                    Click="OpenReference_Click" Margin="0,0,8,8" Padding="14,6"
+                                                    Click="OpenReference_Click" FlowDirection="LeftToRight" Margin="0,0,8,8" Padding="14,6"
                                                     AutomationProperties.Name="{Binding Title}"/>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
@@ -1517,7 +1517,7 @@
                        TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                        AutomationProperties.LiveSetting="Polite"/>
             <TextBlock x:Name="LogStatusText" Grid.Column="2" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,0,18,0"/>
-            <TextBlock x:Name="ReleaseVersionText" Grid.Column="3" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="11"/>
+            <TextBlock x:Name="ReleaseVersionText" FlowDirection="LeftToRight" Grid.Column="3" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="11"/>
         </Grid>
     </Grid>
         <Border x:Name="WelcomeOverlay" Visibility="Collapsed" Background="#99000000"

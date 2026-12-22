@@ -27,8 +27,8 @@ public partial class InterruptAffinityView : UserControl
             InterruptPolicy.SpreadMessagesAcrossAllProcessors
         }.Select(policy => new PolicyChoice(policy)).ToArray();
         IrqPolicyComboBox.SelectedIndex = 0;
-        IrqPriorityComboBox.ItemsSource = Enum.GetValues<InterruptPriority>();
-        IrqPriorityComboBox.SelectedItem = InterruptPriority.Undefined;
+        IrqPriorityComboBox.ItemsSource = Enum.GetNames<InterruptPriority>().Select(Loc.T).ToArray();
+        IrqPriorityComboBox.SelectedIndex = (int)InterruptPriority.Undefined;
         IrqCoreList.ItemsSource = _coreChoices;
     }
 
@@ -111,7 +111,7 @@ public partial class InterruptAffinityView : UserControl
         IrqPolicyComboBox.SelectedItem = IrqPolicyComboBox.ItemsSource
             .OfType<PolicyChoice>()
             .FirstOrDefault(choice => choice.Policy == wanted);
-        IrqPriorityComboBox.SelectedItem = selected.Priority;
+        IrqPriorityComboBox.SelectedIndex = (int)selected.Priority;
         UpdateIrqWarning();
     }
 
@@ -135,11 +135,11 @@ public partial class InterruptAffinityView : UserControl
         {
             if (chosen.Length == 0)
             {
-                warnings.Add("Select at least one processor, or the device would have no core to run on.");
+                warnings.Add(Loc.T("Select at least one processor, or the device would have no core to run on."));
             }
             else if (chosen.Contains(0))
             {
-                warnings.Add("CPU 0 already services most of the system's deferred work by default; it is rarely the right place to add more.");
+                warnings.Add(Loc.T("CPU 0 already services most of the system's deferred work by default; it is rarely the right place to add more."));
             }
 
             if (chosen.Length == 1 && _interrupts is { Devices.Count: > 0 })
@@ -148,7 +148,7 @@ public partial class InterruptAffinityView : UserControl
                     device.Policy == InterruptPolicy.SpecifiedProcessors && device.Cores.Contains(chosen[0]));
                 if (sharing > 0)
                 {
-                    warnings.Add($"{sharing} other device(s) are already pinned to CPU {chosen[0]}.");
+                    warnings.Add(Loc.F($"{sharing} other device(s) are already pinned to CPU {chosen[0]}."));
                 }
             }
         }
@@ -161,12 +161,13 @@ public partial class InterruptAffinityView : UserControl
     {
         if (IrqDeviceGrid.SelectedItem is not InterruptAffinityDevice device) return;
         if (IrqPolicyComboBox.SelectedItem is not PolicyChoice { Policy: var policy }
-            || IrqPriorityComboBox.SelectedItem is not InterruptPriority priority)
+            || IrqPriorityComboBox.SelectedIndex < 0)
         {
             IrqStatusText.Text = Loc.T("Select a policy and priority.");
             return;
         }
 
+        var priority = (InterruptPriority)IrqPriorityComboBox.SelectedIndex;
         var mask = policy == InterruptPolicy.SpecifiedProcessors
             ? InterruptAffinityDevice.ToMask(_coreChoices.Where(choice => choice.Selected).Select(choice => choice.Core))
             : 0UL;
@@ -233,7 +234,7 @@ public partial class InterruptAffinityView : UserControl
     /// <summary>A policy with the wording shown to the user rather than its enum name.</summary>
     private sealed record PolicyChoice(InterruptPolicy Policy)
     {
-        public string Display => Policy switch
+        public string Display => Loc.T(Policy switch
         {
             InterruptPolicy.SpecifiedProcessors => "Only the processors I select",
             InterruptPolicy.AllCloseProcessors => "All processors near the device",
@@ -241,7 +242,7 @@ public partial class InterruptAffinityView : UserControl
             InterruptPolicy.AllProcessorsInMachine => "Any processor",
             InterruptPolicy.SpreadMessagesAcrossAllProcessors => "Spread messages across all processors",
             _ => Policy.ToString()
-        };
+        });
     }
 
     /// <summary>One selectable processor. Bound to the pill toggles.</summary>

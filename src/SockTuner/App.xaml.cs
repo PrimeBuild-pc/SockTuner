@@ -71,6 +71,15 @@ public partial class App : Application
         // Before the window is built: UiTranslator rewrites what XAML produced, so the language
         // has to be settled first. The console modes above stay English — they answer a terminal.
         Loc.Use(AppPreferences.Load().Language);
+        // Every window, including message boxes and the overlay. Language picks the right Han glyphs
+        // for Japanese, Korean and Chinese; FlowDirection mirrors Hebrew, Arabic and Persian.
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(
+            (sender, _) =>
+            {
+                var window = (Window)sender;
+                window.Language = System.Windows.Markup.XmlLanguage.GetLanguage(Loc.CurrentTag);
+                if (Loc.IsRightToLeft) window.FlowDirection = FlowDirection.RightToLeft;
+            }));
 
         // Last line of defence for the async void handlers: an exception one of them missed would
         // otherwise close the window without a trace. Log it, say so, keep running.

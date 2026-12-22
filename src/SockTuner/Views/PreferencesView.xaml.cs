@@ -25,8 +25,8 @@ public partial class PreferencesView : UserControl
         LogRetentionComboBox.SelectedItem = preferences.LogFileMegabytes;
         LanguageComboBox.ItemsSource = Loc.Languages;
         LanguageComboBox.SelectedItem = Loc.Languages.First(language => language.Tag == Loc.CurrentTag);
-        ThemeComboBox.ItemsSource = Themes;
-        ThemeComboBox.SelectedItem = Themes.Contains(preferences.Theme) ? preferences.Theme : "System";
+        ThemeComboBox.ItemsSource = Themes.Select(Loc.T).ToArray();
+        ThemeComboBox.SelectedIndex = Math.Max(0, Array.IndexOf(Themes, preferences.Theme));
         RememberSectionSwitch.IsChecked = preferences.RememberSection;
     }
 
@@ -56,7 +56,8 @@ public partial class PreferencesView : UserControl
 
     private void Theme_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (!IsLoaded || ThemeComboBox.SelectedItem is not string theme) return;
+        if (!IsLoaded || ThemeComboBox.SelectedIndex < 0) return;
+        var theme = Themes[ThemeComboBox.SelectedIndex];
         Save(preferences => preferences with { Theme = theme }, () => { ApplyTheme(theme); return Loc.T("Saved."); });
     }
 

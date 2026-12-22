@@ -32,24 +32,23 @@
 
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
-                    <Grid>
-                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Text="Changes this machine can make" FontSize="20" FontWeight="SemiBold"/>
-                            <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,12"
-                                            ToolTip="Only settings the driver or Windows currently advertises. Sending them to the tuning plan does not apply anything: the plan still previews, snapshots, verifies and can roll back."/>
-                        </StackPanel>
-                        <Button x:Name="SendAllToPlanButton" Grid.Column="1" Content="Review in Tuning Plan" ContentTemplate="{StaticResource IconContent}" Tag="&#xE724;"
+                    <StackPanel>
+                        <TextBlock Text="Changes this machine can make" FontSize="20" FontWeight="SemiBold"/>
+                        <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,12"
+                                        ToolTip="Only settings the driver or Windows currently advertises. Sending them to the tuning plan does not apply anything: the plan still previews, snapshots, verifies and can roll back."/>
+                    </StackPanel>
+                    <WrapPanel>
+                        <Button x:Name="SendAllToPlanButton" Content="Review in Tuning Plan" ContentTemplate="{StaticResource IconContent}" Tag="&#xE724;"
                                 Click="SendAllRecommendationsToPlan_Click" VerticalAlignment="Top" IsEnabled="False"
-                                Margin="0,0,8,0" Style="{StaticResource PrimaryButton}"
+                                Margin="0,0,8,8" Style="{StaticResource PrimaryButton}"
                                 ToolTip="Only checked changes are queued. Review the preview, risks and interruption warning before confirming. Leave every box unchecked to change nothing."/>
-                        <Button x:Name="SendToPlanButton" Grid.Column="2" Content="Send selected" ContentTemplate="{StaticResource IconContent}" Tag="&#xE724;"
+                        <Button x:Name="SendToPlanButton" Content="Send selected" ContentTemplate="{StaticResource IconContent}" Tag="&#xE724;"
                                 Click="SendRecommendationToPlan_Click" VerticalAlignment="Top" IsEnabled="False"
-                                Margin="0,0,8,0" ToolTip="Queues only the selected action"/>
-                        <Button x:Name="ExportChecklistButton" Grid.Column="3" Content="Export checklist…" ContentTemplate="{StaticResource IconContent}" Tag="&#xEDE1;"
-                                Click="ExportChecklist_Click" VerticalAlignment="Top" IsEnabled="False"
+                                Margin="0,0,8,8" ToolTip="Queues only the selected action"/>
+                        <Button x:Name="ExportChecklistButton" Content="Export checklist…" ContentTemplate="{StaticResource IconContent}" Tag="&#xEDE1;"
+                                Click="ExportChecklist_Click" Margin="0,0,0,8" VerticalAlignment="Top" IsEnabled="False"
                                 ToolTip="Writes every action, including the router instructions and their OpenWrt commands, as a Markdown checklist"/>
-                    </Grid>
+                    </WrapPanel>
                     <DataGrid x:Name="RemediationGrid" AutoGenerateColumns="False" MinHeight="150" RowHeight="NaN" MinRowHeight="40"
                               Style="{StaticResource ResultGrid}"
                               SelectionChanged="RemediationGrid_SelectionChanged">

@@ -32,11 +32,28 @@ public static class Loc
     public static readonly IReadOnlyList<Language> Languages =
     [
         new("en", "English"),
-        new("es", "Español"),
-        new("it", "Italiano"),
+        new("vi", "Tiếng Việt"),
+        new("zh-Hant", "繁體中文"),
+        new("zh-Hans", "简体中文"),
         new("ru", "Русский"),
-        new("zh-Hans", "简体中文")
+        new("fr", "Français"),
+        new("de", "Deutsch"),
+        new("he", "עברית"),
+        new("ko", "한국어"),
+        new("es", "Español"),
+        new("ja", "日本語"),
+        new("pl", "Polski"),
+        new("pt-BR", "Português (Brasil)"),
+        new("tr", "Türkçe"),
+        new("ar", "العربية"),
+        new("id", "Bahasa Indonesia"),
+        new("it", "Italiano"),
+        new("fa", "فارسی"),
+        new("hu", "Magyar"),
+        new("uk", "Українська")
     ];
+
+    public static bool IsRightToLeft => CurrentTag is "he" or "ar" or "fa";
 
     private static FrozenDictionary<string, string> _strings = FrozenDictionary<string, string>.Empty;
 
@@ -62,17 +79,24 @@ public static class Loc
             string.Equals(language.Tag, tag, StringComparison.OrdinalIgnoreCase));
         if (exact is not null) return exact.Tag;
 
-        // zh-CN / zh-SG carry simplified script; zh-TW / zh-HK do not, and get English rather than
-        // characters a traditional reader would find wrong.
+        // Script decides for Chinese: zh-TW / zh-HK / zh-MO read traditional, the rest simplified.
         if (tag.StartsWith("zh", StringComparison.OrdinalIgnoreCase))
             return tag.Contains("Hant", StringComparison.OrdinalIgnoreCase)
                 || tag.Contains("TW", StringComparison.OrdinalIgnoreCase)
                 || tag.Contains("HK", StringComparison.OrdinalIgnoreCase)
                 || tag.Contains("MO", StringComparison.OrdinalIgnoreCase)
-                ? null
+                ? "zh-Hant"
                 : "zh-Hans";
 
-        var primary = tag.Split('-')[0];
+        // Windows can still report the retired codes for Hebrew and Indonesian, and every
+        // Portuguese gets the one Portuguese shipped.
+        var primary = tag.Split('-')[0].ToLowerInvariant() switch
+        {
+            "iw" => "he",
+            "in" => "id",
+            "pt" => "pt-BR",
+            var other => other
+        };
         return Languages.FirstOrDefault(language =>
             string.Equals(language.Tag, primary, StringComparison.OrdinalIgnoreCase))?.Tag;
     }

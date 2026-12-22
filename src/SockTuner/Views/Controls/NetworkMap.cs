@@ -14,6 +14,9 @@ public sealed record NetworkMapNode(string Label, string Detail, bool IsSelf, st
 /// </summary>
 public sealed class NetworkMap : FrameworkElement
 {
+    // Plots read left to right in every language; without this WPF mirrors them in RTL.
+    public NetworkMap() => FlowDirection = FlowDirection.LeftToRight;
+
     private const double NodeWidth = 150, NodeHeight = 44, Gap = 14, RowHeight = 76, Top = 8;
 
     public static readonly DependencyProperty NodesProperty = DependencyProperty.Register(
