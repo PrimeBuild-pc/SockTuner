@@ -7197,7 +7197,7 @@
     "pt-BR": "Histórico e comparação",
     "tr": "Geçmiş ve karşılaştırma",
     "id": "Riwayat & perbandingan",
-    "hu": "Előzmények és összehasonlítás",
+    "hu": "Előzmények",
     "ar": "السجل والمقارنة",
     "fa": "تاریخچه و مقایسه",
     "uk": "Історія та порівняння"
@@ -23343,7 +23343,7 @@
     "ko": "호스트 진단",
     "ja": "ホストの診断",
     "pl": "Diagnostyka hosta",
-    "pt-BR": "Diagnóstico do computador",
+    "pt-BR": "Diagnóstico do PC",
     "tr": "Bilgisayar tanılaması",
     "id": "Diagnostik host",
     "hu": "Gazdagép-diagnosztika",
@@ -28009,8 +28009,8 @@
     "tr": "CSV dosyası (*.csv)|*.csv",
     "id": "Berkas CSV (*.csv)|*.csv",
     "hu": "CSV-fájl (*.csv)|*.csv",
-    "ar": "CSV file (*.csv)|*.csv",
-    "fa": "CSV file (*.csv)|*.csv",
+    "ar": "ملف CSV (*.csv)|*.csv",
+    "fa": "فایل CSV (*.csv)|*.csv",
     "uk": "Файл CSV (*.csv)|*.csv"
   },
   "Server tick rate: {0:0.#} Hz ({1}).": {
@@ -38302,5 +38302,26 @@
     "ar": "{0} · {1:g} · {2} حزمة · {3} بايت لكل مخطط بيانات",
     "fa": "{0} · {1:g} · {2} بسته · {3} بایت در هر دیتاگرام",
     "uk": "{0} · {1:g} · пакетів: {2} · байтів на датаграму: {3}"
+  },
+  "Export  ▾": {
+    "es": "Exportar  ▾",
+    "ru": "Экспорт  ▾",
+    "zh-Hans": "导出  ▾",
+    "it": "Esporta  ▾",
+    "vi": "Xuất  ▾",
+    "zh-Hant": "匯出  ▾",
+    "fr": "Exporter  ▾",
+    "de": "Exportieren  ▾",
+    "he": "ייצוא  ▾",
+    "ko": "내보내기  ▾",
+    "ja": "エクスポート  ▾",
+    "pl": "Eksportuj  ▾",
+    "pt-BR": "Exportar  ▾",
+    "tr": "Dışa aktar  ▾",
+    "id": "Ekspor  ▾",
+    "hu": "Exportálás  ▾",
+    "ar": "تصدير  ▾",
+    "fa": "برون‌بری  ▾",
+    "uk": "Експортувати  ▾"
   }
 }
