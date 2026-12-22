@@ -544,6 +544,14 @@ public partial class ThroughputView : UserControl
             + $"it describes queue growth in front of the slowest link, not link speed.");
     }
 
+    internal static string PeakPing(IReadOnlyList<BufferbloatTimelinePoint> timeline)
+    {
+        var lost = timeline.Sum(point => point.Lost);
+        return timeline.Max(point => point.RoundTripMs) is { } peak
+            ? Loc.F($"Ping: up to {peak:0} ms, {lost} lost")
+            : Loc.F($"Ping: no replies in this timeline, {lost} lost");
+    }
+
     private void ShowImportedTimeline(IReadOnlyList<BufferbloatTimelinePoint>? timeline)
     {
         ImportedTimelinePanel.Visibility = timeline is null ? Visibility.Collapsed : Visibility.Visible;
@@ -552,7 +560,7 @@ public partial class ThroughputView : UserControl
         TimelineLatency.Values = timeline.Select(point => point.RoundTripMs).ToArray();
         TimelineDownload.Values = timeline.Select(point => point.DownloadMbps).ToArray();
         TimelineUpload.Values = timeline.Select(point => point.UploadMbps).ToArray();
-        TimelineLatencyLabel.Text = Loc.F($"Ping: up to {timeline.Max(point => point.RoundTripMs) ?? 0:0} ms, {timeline.Sum(point => point.Lost)} lost");
+        TimelineLatencyLabel.Text = PeakPing(timeline);
         TimelineDownloadLabel.Text = PeakRate(Loc.T("Download"), timeline.Max(point => point.DownloadMbps));
         TimelineUploadLabel.Text = PeakRate(Loc.T("Upload"), timeline.Max(point => point.UploadMbps));
 

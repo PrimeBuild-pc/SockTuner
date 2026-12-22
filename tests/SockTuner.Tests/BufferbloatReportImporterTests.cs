@@ -28,6 +28,15 @@ public sealed class BufferbloatReportImporterTests
     // ---- Waveform CSV ----------------------------------------------------------------------
 
     [Fact]
+    public void ATimelineWithoutRepliesDoesNotClaimAZeroPing()
+    {
+        BufferbloatTimelinePoint Slice(double? ping, int lost) => new(TimeSpan.Zero, "download", ping, lost, null, null);
+
+        Assert.Equal("Ping: no replies in this timeline, 3 lost", SockTuner.Views.ThroughputView.PeakPing([Slice(null, 2), Slice(null, 1)]));
+        Assert.Equal("Ping: up to 40 ms, 1 lost", SockTuner.Views.ThroughputView.PeakPing([Slice(40, 0), Slice(null, 1)]));
+    }
+
+    [Fact]
     public void TheWaveformExportIsRecognisedAndIdentified()
     {
         var report = Waveform();

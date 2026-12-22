@@ -10589,6 +10589,12 @@
     "zh-Hans": "延迟：最高 {0} ms，丢失 {1} 个",
     "it": "Ping: fino a {0} ms, {1} persi"
   },
+  "Ping: no replies in this timeline, {0} lost": {
+    "es": "Ping: sin respuestas en esta línea de tiempo, {0} perdidos",
+    "ru": "Пинг: на этой шкале времени нет ответов, потеряно {0}",
+    "zh-Hans": "延迟：此时间线中没有回复，丢失 {0} 个",
+    "it": "Ping: nessuna risposta in questa linea del tempo, {0} persi"
+  },
   "{0}: up to {1} Mbps": {
     "es": "{0}: hasta {1} Mbps",
     "ru": "{0}: до {1} Мбит/с",
