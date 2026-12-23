@@ -9,14 +9,13 @@ public sealed class NetworkMonitorServiceTests
     [Fact]
     public async Task RunAsync_ProbesTargetsConcurrentlyAndBoundsNewestSamples()
     {
-        var active = 0;
-        var maximumActive = 0;
+        var started = 0;
+        var bothStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var service = new NetworkMonitorService(async (target, _, cancellationToken) =>
         {
-            var current = Interlocked.Increment(ref active);
-            maximumActive = Math.Max(maximumActive, current);
-            await Task.Delay(2, cancellationToken);
-            Interlocked.Decrement(ref active);
+            // Neither probe returns until the other has started: sequential probing times out here.
+            if (Interlocked.Increment(ref started) == 2) bothStarted.SetResult();
+            await bothStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), cancellationToken);
             return new MonitorSample(DateTimeOffset.UtcNow, target.Label, target.Target, 5, MonitorSampleKind.Reply, null);
         });
 
@@ -28,7 +27,6 @@ public sealed class NetworkMonitorServiceTests
         Assert.Equal(2, report.Samples.Count);
         Assert.Equal(2, report.Summaries.Count);
         Assert.True(report.TotalSampleCount >= report.Samples.Count);
-        Assert.True(maximumActive >= 2);
     }
 
     [Fact]
