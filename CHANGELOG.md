@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Check the core Windows network services and the state of each network adapter. SockTuner reports services that are disabled or locked by Deny permissions and adapters stuck in code 56, and lists the manual repair steps in Host diagnostics and in the exported checklist.
+
 ## 0.9.0-beta.8
 
 - Add 15 interface languages, 20 in total, with right-to-left layout for Arabic, Persian and Hebrew (#137).
