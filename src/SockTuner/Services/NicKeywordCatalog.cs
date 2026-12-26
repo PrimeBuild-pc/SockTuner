@@ -212,6 +212,10 @@ public static class NicKeywordCatalog
         Add(TuningArea.WiFiRadio, ChangeRisk.Medium,
             "Changes concurrent Wi-Fi operation, including hotspot use. It can affect connectivity when sharing the radio.",
             "MultiChannelFcsMode");
+        Add(TuningArea.WiFiRadio | TuningArea.Power, ChangeRisk.Medium,
+            "Lets the Wi-Fi radio sense a person nearby for wake-on-approach and walk-away lock. Disabling it can "
+            + "stop those features; it is not a verified latency or throughput control.",
+            "HumanProximityDetection");
 
         // ---- Refused: undocumented, or a blast radius no measurement justifies ---------------
         Reject(TuningArea.Other,
