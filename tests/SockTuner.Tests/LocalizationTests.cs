@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using SockTuner.Models;
 using SockTuner.Services;
+using SockTuner.Services.Diagnosis;
 using SockTuner.Services.Remediation;
 
 namespace SockTuner.Tests;
@@ -121,6 +122,51 @@ public class LocalizationTests
             Assert.Equal(string.Format(Loc.T("Apply the {0} profile"), profile.LocalizedDisplayName), localized.Title);
             Assert.Contains(Loc.T(profile.Nic.Single(target => target.Keyword == "*EEE").Reason), localized.ExpectedEffect);
             Assert.Contains(string.Format(Loc.T("{0}: not advertised by this driver"), "*SelectiveSuspend"), localized.TradeOff);
+        }
+        finally
+        {
+            Loc.Use("en");
+        }
+    }
+
+    /// <summary>These strings live in code rather than XAML, so only running every branch finds a missing one.</summary>
+    [Fact]
+    public void NetworkServiceFindingsAndStepsAreTranslated()
+    {
+        const int build = 26200;
+        NetworkServiceState State(string name, int? start = 4, ServiceKeyRead read = ServiceKeyRead.Read, params ServiceKeyDeny[] denied) =>
+            new(name, read, start, ServiceKeyRead.Read, denied);
+        NetworkDevice Device(int code) => new("Adapter", @"PCI\1", code, true);
+        NetworkServiceHealth locked = new(
+            [State("Dhcp"), State("nsi", null, ServiceKeyRead.Missing), State("Netman"), State("NdisCap"),
+             State("BFE", null, ServiceKeyRead.AccessDenied), State("Wcmsvc", 2, ServiceKeyRead.Read, new ServiceKeyDeny("SYSTEM", true)),
+             State("Dnscache", 2), State("mpssvc", 9), State("lltdio", 2, ServiceKeyRead.Read, new ServiceKeyDeny("SYSTEM", false))],
+            [Device(56), Device(22), Device(10)], null);
+        NetworkServiceHealth deviceOnly = new([], [Device(56)], null);
+
+        string[] Texts(bool localize) =>
+        [
+            .. new[] { locked, deviceOnly }.SelectMany(health => NetworkServiceHealthAnalyzer.Analyze(health, build, localize))
+                .SelectMany(item => new[] { item.Title, item.Action }),
+            .. NetworkServiceGuidance.Build(locked, build, localize) is { } guidance
+                ? guidance.Instructions.SelectMany(step => new[] { step.Action, step.Reason })
+                    .Append(guidance.Title).Append(guidance.Verification)
+                : Array.Empty<string>()
+        ];
+
+        var english = Texts(localize: false);
+        var englishRows = NetworkServiceHealthAnalyzer.Rows(locked, build);
+        Loc.Use("it");
+        try
+        {
+            Assert.All(english.Zip(Texts(localize: true)), pair => Assert.NotEqual(pair.First, pair.Second));
+            Assert.Equal(english, Texts(localize: false));
+            Assert.All(englishRows.Zip(NetworkServiceHealthAnalyzer.Rows(locked, build)), pair =>
+            {
+                Assert.NotEqual(pair.First.DefaultStart, pair.Second.DefaultStart);
+                if (pair.First.State != "OK") Assert.NotEqual(pair.First.State, pair.Second.State);
+                if (pair.First.StartType != "—") Assert.NotEqual(pair.First.StartType, pair.Second.StartType);
+            });
         }
         finally
         {

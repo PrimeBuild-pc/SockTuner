@@ -2,7 +2,8 @@
 
 The beginner entry is Dashboard → Start diagnosis. It selects the standard 30-sample profile,
 public IPv4 reference 1.1.1.1 and TCP 443. It reads inventory, counters, cached Wi-Fi information,
-driver packages and MSI/affinity configuration. It sends bounded small ICMP probes (including
+driver packages, MSI/affinity configuration and the state of the core Windows network services
+([rules and limits](HOST-DIAGNOSTICS.md#windows-network-services-and-adapter-state)). It sends bounded small ICMP probes (including
 route and path-MTU discovery) and one TCP connection. It neither enables bandwidth load nor
 elevated ETW capture. Gaming diagnostics retains custom targets and explicit DPC/ISR opt-in.
 

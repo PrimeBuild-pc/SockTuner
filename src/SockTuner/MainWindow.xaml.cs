@@ -13,6 +13,7 @@ using SockTuner.Persistence;
 using SockTuner.Services;
 using SockTuner.Services.Collection;
 using SockTuner.Services.Diagnosis;
+using SockTuner.Services.Remediation;
 using SockTuner.Views;
 
 namespace SockTuner;
@@ -115,7 +116,10 @@ public partial class MainWindow : Window
             SelectTab(Sections.Recommendations);
         };
         Recommendations.LastDiagnosis = () => _lastReport;
-        Recommendations.LastDpcIsrHostGuidance = () => _lastDpcIsrHostGuidance;
+        Recommendations.LastHostGuidance = () => _snapshot?.ServiceHealth is { } services
+            && NetworkServiceGuidance.Build(services, _snapshot.System.Build) is { } guidance
+                ? [guidance, .. _lastDpcIsrHostGuidance]
+                : _lastDpcIsrHostGuidance;
         Recommendations.LastDpcIsrAffinityAction = () => _lastDpcIsrAffinityAction;
         Recommendations.Throughput = Throughput;
         Recommendations.Wifi = WifiDiagnostics;
@@ -326,6 +330,7 @@ public partial class MainWindow : Window
         MachineText.Text = snapshot.System.MachineName;
         CapturedText.Text = snapshot.System.CapturedAt.ToString("yyyy-MM-dd HH:mm:ss zzz");
         ShowHealthCheck(snapshot);
+        if (snapshot.ServiceHealth is { } services) HostDiagnostics.SetNetworkServices(services, snapshot.System.Build);
         _adapterRows = snapshot.Adapters;
         TuningPlan.SetAdapters(snapshot.Adapters);
         ShowPresetAdapter();
@@ -824,7 +829,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            var findings = NetworkHealthAnalyzer.Analyze(snapshot, DateTimeOffset.Now);
+            var findings = NetworkHealthAnalyzer.Analyze(snapshot, DateTimeOffset.Now, localizeText: true);
             HealthGrid.ItemsSource = findings;
             OpenHealthSectionButton.IsEnabled = false;
             HealthSummaryText.Text = findings.Count == 0

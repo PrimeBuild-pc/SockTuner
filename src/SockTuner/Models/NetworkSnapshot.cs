@@ -8,7 +8,11 @@ public sealed record SystemOverview(
     string MachineName,
     int LogicalProcessors,
     bool IsAdministrator,
-    DateTimeOffset CapturedAt);
+    DateTimeOffset CapturedAt)
+{
+    /// <summary>The Windows build number, or 0 when the version text does not carry one.</summary>
+    internal int Build => System.Version.TryParse(Version, out var version) ? version.Build : 0;
+}
 
 public sealed record AdapterInfo(
     string Id,
@@ -581,6 +585,9 @@ public sealed record NetworkSnapshot(
     IReadOnlyList<AdapterSettingCapability>? AdapterCapabilities = null,
     string? AdapterCapabilityInventoryError = null)
 {
+    /// <summary>Core Windows network services and network device problems. Null when not captured.</summary>
+    public NetworkServiceHealth? ServiceHealth { get; init; }
+
     public int ActiveAdapterCount => Adapters.Count(adapter =>
         adapter.Status == OperationalStatus.Up
         && (adapter.SupportsIPv4 || adapter.SupportsIPv6)
