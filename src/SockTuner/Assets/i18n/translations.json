@@ -30848,6 +30848,27 @@
     "fa": "نام ذخیره نشد: {0}",
     "uk": "Не вдалося зберегти назву: {0}"
   },
+  "Windows dropped {0} trace events during the measurement, so the real figures may be higher.": {
+    "es": "Windows descartó {0} eventos de seguimiento durante la medición, así que las cifras reales pueden ser mayores.",
+    "ru": "Во время измерения Windows потеряла события трассировки: {0}. Реальные значения могут быть выше.",
+    "zh-Hans": "测量期间 Windows 丢失了 {0} 个跟踪事件，实际数值可能更高。",
+    "it": "Durante la misura Windows ha perso {0} eventi di tracciamento, quindi i valori reali possono essere più alti.",
+    "vi": "Windows đã bỏ mất {0} sự kiện theo dõi trong khi đo, nên số liệu thực tế có thể cao hơn.",
+    "zh-Hant": "量測期間 Windows 遺失了 {0} 個追蹤事件，實際數值可能更高。",
+    "fr": "Windows a perdu {0} événements de trace pendant la mesure : les valeurs réelles peuvent être plus élevées.",
+    "de": "Windows hat während der Messung {0} Ablaufverfolgungsereignisse verworfen; die tatsächlichen Werte können höher sein.",
+    "he": "Windows איבד {0} אירועי מעקב במהלך המדידה, ולכן הערכים בפועל עשויים להיות גבוהים יותר.",
+    "ko": "측정 중 Windows에서 추적 이벤트 {0}개가 누락되어 실제 값은 더 높을 수 있습니다.",
+    "ja": "測定中に Windows がトレースイベントを {0} 件取りこぼしたため、実際の値はこれより大きい可能性があります。",
+    "pl": "Podczas pomiaru system Windows utracił zdarzenia śledzenia: {0}. Rzeczywiste wartości mogą być wyższe.",
+    "pt-BR": "O Windows descartou {0} eventos de rastreamento durante a medição, portanto os valores reais podem ser maiores.",
+    "tr": "Windows ölçüm sırasında {0} izleme olayını kaçırdı; gerçek değerler daha yüksek olabilir.",
+    "id": "Windows kehilangan {0} peristiwa pelacakan selama pengukuran, jadi angka sebenarnya bisa lebih tinggi.",
+    "hu": "A Windows {0} nyomkövetési eseményt eldobott a mérés közben, ezért a valós értékek magasabbak lehetnek.",
+    "ar": "فقد Windows عددًا من أحداث التتبع أثناء القياس ({0})، لذا قد تكون القيم الفعلية أعلى.",
+    "fa": "Windows هنگام اندازه‌گیری {0} رویداد ردیابی را از دست داد، بنابراین مقادیر واقعی ممکن است بیشتر باشند.",
+    "uk": "Під час вимірювання Windows втратила події трасування: {0}. Реальні значення можуть бути вищими."
+  },
   "The measurement failed: {0}": {
     "es": "La medición falló: {0}",
     "ru": "Измерение не удалось: {0}",

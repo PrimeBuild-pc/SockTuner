@@ -136,6 +136,8 @@ public partial class DevicesView : UserControl
             AppTrafficStatusText.Text = apps.Count == 0
                 ? Loc.T("No app used the network during those 10 seconds.")
                 : Loc.F($"Busiest: {apps[0].Name}, {apps[0].DownloadMbps:0.0} Mbps down and {apps[0].UploadMbps:0.0} Mbps up.");
+            if (response.LostEvents > 0)
+                AppTrafficStatusText.Text += " " + Loc.F($"Windows dropped {response.LostEvents} trace events during the measurement, so the real figures may be higher.");
         }
         catch (ElevatedWorkerDeclinedException)
         {

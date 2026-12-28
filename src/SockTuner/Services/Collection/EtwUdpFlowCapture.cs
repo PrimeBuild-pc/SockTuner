@@ -29,10 +29,10 @@ internal static class EtwUdpFlowCapture
     /// Bytes each process sent and received over TCP and UDP during <paramref name="duration"/>:
     /// "who is using the network right now". Totals only, never addresses or payloads.
     /// </summary>
-    internal static (IReadOnlyList<AppTrafficSample> Apps, string? Error) CaptureByProcess(TimeSpan duration, CancellationToken cancellationToken)
+    internal static (IReadOnlyList<AppTrafficSample> Apps, string? Error, int LostEvents) CaptureByProcess(TimeSpan duration, CancellationToken cancellationToken)
     {
         if (!OperatingSystem.IsWindows() || TraceEventSession.IsElevated() != true)
-            return ([], "Administrator rights are required to see each app's network use.");
+            return ([], "Administrator rights are required to see each app's network use.", 0);
 
         var totals = new Dictionary<int, (long Sent, long Received)>();
         // Named from the trace's own process events: a short-lived process (a download tool, an
@@ -44,39 +44,59 @@ internal static class EtwUdpFlowCapture
             totals[processId] = received ? (total.Sent, total.Received + size) : (total.Sent + size, total.Received);
         }
 
+        void Count(int processId, IPAddress source, IPAddress destination, int size, bool received)
+        {
+            if (!IsLocalTraffic(source, destination)) Record(processId, size, received);
+        }
+
+        var lost = 0;
         try
         {
-            using var session = new TraceEventSession(KernelTraceEventParser.KernelSessionName);
-            session.StopOnDispose = true;
+            using var session = OpenSession("SockTuner-AppTraffic");
             session.EnableKernelProvider(KernelTraceEventParser.Keywords.NetworkTCPIP | KernelTraceEventParser.Keywords.Process);
             var kernel = session.Source.Kernel;
             void Name(Microsoft.Diagnostics.Tracing.Parsers.Kernel.ProcessTraceData data) =>
                 names[data.ProcessID] = System.IO.Path.GetFileNameWithoutExtension(data.ImageFileName);
             kernel.ProcessStart += Name;
             kernel.ProcessDCStart += Name;
-            kernel.TcpIpSend += data => Record(data.ProcessID, data.size, false);
-            kernel.TcpIpRecv += data => Record(data.ProcessID, data.size, true);
-            kernel.TcpIpSendIPV6 += data => Record(data.ProcessID, data.size, false);
-            kernel.TcpIpRecvIPV6 += data => Record(data.ProcessID, data.size, true);
-            kernel.UdpIpSend += data => Record(data.ProcessID, data.size, false);
-            kernel.UdpIpRecv += data => Record(data.ProcessID, data.size, true);
-            kernel.UdpIpSendIPV6 += data => Record(data.ProcessID, data.size, false);
-            kernel.UdpIpRecvIPV6 += data => Record(data.ProcessID, data.size, true);
+            kernel.TcpIpSend += data => Count(data.ProcessID, data.saddr, data.daddr, data.size, false);
+            kernel.TcpIpRecv += data => Count(data.ProcessID, data.saddr, data.daddr, data.size, true);
+            kernel.TcpIpSendIPV6 += data => Count(data.ProcessID, data.saddr, data.daddr, data.size, false);
+            kernel.TcpIpRecvIPV6 += data => Count(data.ProcessID, data.saddr, data.daddr, data.size, true);
+            kernel.UdpIpSend += data => Count(data.ProcessID, data.saddr, data.daddr, data.size, false);
+            kernel.UdpIpRecv += data => Count(data.ProcessID, data.saddr, data.daddr, data.size, true);
+            kernel.UdpIpSendIPV6 += data => Count(data.ProcessID, data.saddr, data.daddr, data.size, false);
+            kernel.UdpIpRecvIPV6 += data => Count(data.ProcessID, data.saddr, data.daddr, data.size, true);
 
             using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             stop.CancelAfter(duration);
-            using var registration = stop.Token.Register(() => session.Stop());
+            using var registration = stop.Token.Register(() =>
+            {
+                lost = session.EventsLost; // only readable while the session is still running
+                session.Stop();
+            });
             session.Source.Process();
             cancellationToken.ThrowIfCancellationRequested();
         }
         catch (Exception exception) when (exception is UnauthorizedAccessException or InvalidOperationException
             or System.Runtime.InteropServices.COMException or System.ComponentModel.Win32Exception)
         {
-            return ([], $"Could not read the network trace: {exception.Message}");
+            return ([], $"Could not read the network trace: {exception.Message}", 0);
         }
 
-        return ([.. totals.Select(pair => new AppTrafficSample(pair.Key, names[pair.Key], pair.Value.Sent, pair.Value.Received, duration.TotalSeconds))], null);
+        return ([.. totals.Select(pair => new AppTrafficSample(pair.Key, names[pair.Key], pair.Value.Sent, pair.Value.Received, duration.TotalSeconds))], null, lost);
     }
+
+    /// <summary>
+    /// A private system-logger session under SockTuner's own name. The shared "NT Kernel Logger" is a
+    /// single slot, and TraceEvent stops whoever holds it: another tracing tool, or our DPC/ISR capture.
+    /// Reusing a name only replaces a session SockTuner itself left behind.
+    /// </summary>
+    private static TraceEventSession OpenSession(string name) => new(name) { StopOnDispose = true };
+
+    /// <summary>Loopback, or a PC talking to its own address: it never crosses an adapter and would count twice.</summary>
+    internal static bool IsLocalTraffic(IPAddress source, IPAddress destination) =>
+        IPAddress.IsLoopback(destination) || IPAddress.IsLoopback(source) || source.Equals(destination);
 
     private static string ProcessName(int processId)
     {
@@ -86,10 +106,10 @@ internal static class EtwUdpFlowCapture
         catch (InvalidOperationException) { return $"PID {processId}"; }
     }
 
-    internal static (IReadOnlyList<UdpFlowSample> Flows, string? Error) Capture(int processId, TimeSpan duration, CancellationToken cancellationToken)
+    internal static (IReadOnlyList<UdpFlowSample> Flows, string? Error, int LostEvents) Capture(int processId, TimeSpan duration, CancellationToken cancellationToken)
     {
         if (!OperatingSystem.IsWindows() || TraceEventSession.IsElevated() != true)
-            return ([], "Administrator rights are required to see a game's UDP traffic.");
+            return ([], "Administrator rights are required to see a game's UDP traffic.", 0);
 
         var flows = new Dictionary<(string Address, int Port), Flow>();
         var clock = Stopwatch.StartNew();
@@ -106,10 +126,10 @@ internal static class EtwUdpFlowCapture
             if (flow.Arrivals.Count < MaximumArrivalsPerFlow) flow.Arrivals.Add(now - flow.First);
         }
 
+        var lost = 0;
         try
         {
-            using var session = new TraceEventSession(KernelTraceEventParser.KernelSessionName);
-            session.StopOnDispose = true;
+            using var session = OpenSession("SockTuner-GameFlows");
             session.EnableKernelProvider(KernelTraceEventParser.Keywords.NetworkTCPIP);
             var kernel = session.Source.Kernel;
             kernel.UdpIpSend += data => { if (data.ProcessID == processId) Record(data.daddr, data.dport, data.size, false); };
@@ -119,18 +139,22 @@ internal static class EtwUdpFlowCapture
 
             using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             stop.CancelAfter(duration);
-            using var registration = stop.Token.Register(() => session.Stop());
+            using var registration = stop.Token.Register(() =>
+            {
+                lost = session.EventsLost; // only readable while the session is still running
+                session.Stop();
+            });
             session.Source.Process();
             cancellationToken.ThrowIfCancellationRequested();
         }
         catch (Exception exception) when (exception is UnauthorizedAccessException or InvalidOperationException
             or System.Runtime.InteropServices.COMException or System.ComponentModel.Win32Exception)
         {
-            return ([], $"Could not read the game's UDP traffic: {exception.Message}");
+            return ([], $"Could not read the game's UDP traffic: {exception.Message}", 0);
         }
 
         return ([.. flows.Select(pair => new UdpFlowSample(pair.Key.Address, pair.Key.Port, pair.Value.Sent, pair.Value.Received,
-            pair.Value.Bytes, (pair.Value.Last - pair.Value.First) / 1000, pair.Value.Arrivals))], null);
+            pair.Value.Bytes, (pair.Value.Last - pair.Value.First) / 1000, pair.Value.Arrivals))], null, lost);
     }
 }
 
