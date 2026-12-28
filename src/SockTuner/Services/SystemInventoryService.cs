@@ -52,7 +52,10 @@ public sealed class SystemInventoryService
             qosPolicies.Policies,
             qosPolicies.Error,
             capabilities.Capabilities,
-            capabilities.Error);
+            capabilities.Error)
+        {
+            ServiceHealth = WindowsNetworkServiceInventory.Read()
+        };
     }
 
     private static AdapterInfo ReadAdapter(

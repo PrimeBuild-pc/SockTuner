@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using SockTuner.Models;
 using SockTuner.Services;
+using SockTuner.Services.Diagnosis;
 using SockTuner.Services.Remediation;
 
 namespace SockTuner.Views;
@@ -26,6 +27,23 @@ public partial class HostDiagnosticsView : UserControl
     private void OpenDiagnosis_Click(object sender, RoutedEventArgs e) => OpenDiagnosisRequested?.Invoke(this, EventArgs.Empty);
 
     public void ShowDpcIsrNotRun() => DpcIsrFindingText.Text = Loc.T("Capture not run.");
+
+    /// <summary>Inventory, not a diagnosis result: it stays when a run is cleared or cancelled.</summary>
+    public void SetNetworkServices(NetworkServiceHealth health, int build)
+    {
+        var guidance = NetworkServiceGuidance.Build(health, build, localizeText: true);
+        NetworkServicesGrid.ItemsSource = NetworkServiceHealthAnalyzer.Rows(health, build);
+        NetworkServicesStatusText.Text = guidance is not null
+            ? Loc.T("Some services need a manual repair. SockTuner shows the steps and does not change them.")
+            : health.Services.Any(item => item.IsUnreadable)
+                ? Loc.T("Some services could not be read, so this check is incomplete.")
+                : Loc.T("No service is locked or needs repair.");
+        NetworkServicesStepsText.Text = guidance is null
+            ? string.Empty
+            : string.Join(Environment.NewLine, guidance.Instructions
+                .Select((step, index) => $"{index + 1}. {step.Action}{Environment.NewLine}    {step.Reason}"));
+        NetworkServicesStepsText.Visibility = guidance is null ? Visibility.Collapsed : Visibility.Visible;
+    }
 
     public void SetProcessConnections(IReadOnlyList<ProcessConnectionSummary> summaries, string? error)
     {

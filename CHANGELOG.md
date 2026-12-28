@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Check the core Windows network services and the state of each network adapter. SockTuner reports services that are disabled or locked by Deny permissions and adapters stuck in code 56, and lists the manual repair steps in Host diagnostics and in the exported checklist.
 - Fix DSCP policies having no effect. Windows did not load them because two IP prefix length values were missing; queue each existing SockTuner policy again with the same settings.
 - Queue the `Do not use NLA` value together with a QoS policy when it is absent, and warn when it is missing: without it Windows marks nothing outside a domain network. It takes effect after a reboot.
 
