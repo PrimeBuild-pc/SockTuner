@@ -114,13 +114,13 @@ to you.
 | Area | What you get |
 | --- | --- |
 | **Inventory** | Adapters, routes, interfaces, DNS, network profiles, bindings, NIC counters, TCP templates and globals, QoS policies, offloads, interrupts, Winsock catalog, driver identity and every driver-advertised NDIS property — read natively, no third-party tools |
-| **Gaming diagnostics** | One check walks the path layer by layer (PC/NIC, LAN or Wi-Fi, router, access link, ISP, route, server) with latency, loss and jitter percentiles, DNS and TCP timing, path MTU, route quality and a playability verdict against the game's tick rate |
+| **Gaming diagnostics** | One check walks the path layer by layer (PC/NIC, LAN or Wi-Fi, router, access link, ISP, route, server) with latency, loss and jitter percentiles, DNS and TCP timing, path MTU (and whether your own adapter's MTU is what limits it), route quality and a playability verdict against the game's tick rate |
 | **Game ports & NAT** | Opt-in IPv4 UDP observations on a chosen local port, game/platform port references, controlled alternate-port checks and security-ranked guidance — no misleading universal Open/Strict grade or automatic router changes. [Method and limits](docs/NAT-DIAGNOSTICS.md) |
 | **Wi-Fi diagnostics** | Passive WLAN data from the Windows cache — signal, rate, band, nearby channel pressure and a channel map of who overlaps your network, the least busy channel for the router and a room-by-room signal check — without triggering a scan |
 | **Host diagnostics** | Core Windows network services that are disabled or locked, and adapters with a Device Manager problem such as code 56, with manual repair steps; TCP connection ownership; opt-in, simultaneous ETW/latency observations with repeated-evidence gating for affinity or ancillary-device disable. Independent, optional cleanup of unused older driver packages protects all in-use versions. Every Apply needs user approval; package removal has no automatic undo. [Method and safeguards](docs/HOST-DIAGNOSTICS.md) |
 | **Throughput & bufferbloat** | Opt-in loaded-latency and throughput tests graded on the Waveform scale; LibreQoS (JSON) and Waveform (CSV) exports can be imported, graded by the same code and compared with an earlier run; a one-versus-eight connection comparison tells a per-connection cap from a capped TCP receive window |
 | **UDP quality** | Authenticated UDP measurements to a responder you choose, separate upload/download loss, RTT/jitter and baseline comparison. The portable package includes the responder and [setup instructions](src/SockTuner.UdpResponder/README.md) |
-| **Games** | Pick your game (CS2, Valorant, Fortnite, Call of Duty, Apex Legends, League of Legends, Rocket League): SockTuner finds the match server from the game's own connections, names its region or Valve relay on an offline map, judges ping, jitter and loss against the game's tick rate and records sessions with a weekday × hour ping heatmap |
+| **Games** | Pick your game (CS2, Valorant, Fortnite, Call of Duty, Apex Legends, League of Legends, Rocket League): SockTuner finds the match server from the game's own connections, names its region or Valve relay on an offline map, shows how unevenly the server's packets arrive, judges ping, jitter and loss against the game's tick rate and records sessions with a weekday × hour ping heatmap |
 | **Region filter** | Block far or slow match servers with an outbound Windows Firewall rule on the game's executable, by distance, ping or your own allow/block list, through the same preview, consent, snapshot and rollback; an emergency switch on Home turns it off |
 | **Routes** | Compare the direct connection with your other lines (Wi-Fi next to Ethernet, a tethered phone), Cloudflare WARP, WireGuard, Tailscale or ZeroTier paths already on the PC, to the same server; SockTuner never switches a VPN, and says which interface metric makes Windows use the faster line |
 | **Home network** | Devices on your network (on-demand ARP scan, names, makers from the IEEE list, renamable), who is using the network right now per app, a bufferbloat grade with what works on the line (calls, 4K, gaming), and simple Wi-Fi and NAT verdicts |
@@ -128,8 +128,8 @@ to you.
 | **DNS resolvers** | Benchmark configured and extra resolvers, apply the fastest one, switch to a filtering resolver (AdGuard DNS, Quad9) or restore DHCP; check whether the resolver in use redirects missing names and validates DNSSEC |
 | **Presets** | Four use-case presets in Optimize (gaming, aggressive gaming, streaming, calls); each previews the exact changes before the same reversible write path applies them |
 | **Recommendations** | Ranked, evidence-based suggestions sent to the tuning plan, plus router guidance where the fix is not on the PC |
-| **Tuning** | Driver-advertised NIC properties, interface state and power, QoS policies (including the value that makes Windows apply them outside a domain network, after a reboot) and interrupt affinity, all through one allowlisted, reversible write path; finds network values left by other tweaking tools and offers to restore the Windows default |
-| **Records** | Versioned reports, local history, before/after comparison, trends, drift checks, continuous monitoring with a watchdog, and redacted exports |
+| **Tuning** | Driver-advertised NIC properties, interface state and power, QoS policies (including the value that makes Windows apply them outside a domain network, after a reboot) and interrupt affinity, all through one allowlisted, reversible write path; finds network values and a startup task left by other tweaking tools, offers to restore the Windows default for the values and only reports the task |
+| **Records** | Versioned reports, local history, before/after comparison, trends, drift checks, continuous monitoring with a watchdog that can record (opt-in) which apps were using the network when an alarm fires, and redacted exports |
 | **Languages** | English, Tiếng Việt, 繁體中文, 简体中文, Русский, Français, Deutsch, עברית, 한국어, Español, 日本語, Polski, Português (Brasil), Türkçe, العربية, Bahasa Indonesia, Italiano, فارسی, Magyar, Українська |
 
 ## How a change is applied
@@ -242,19 +242,27 @@ writes. The list is regenerated from the [capability archive](alpha-tester-outpu
 | Vendor | Adapter | Driver versions seen |
 | --- | --- | --- |
 | ASIX | AX88179 USB 3.0 Gigabit Ethernet | 1.18.19.1128 |
+| Intel | Ethernet Connection (17) I219-V | 12.19.2.45 |
+| Intel | Ethernet Controller (3) I225-V | 2.1.5.12 |
 | Intel | Ethernet Controller I226-V | 2.1.5.7 |
 | Intel | Dual Band Wireless-AC 3168 | 19.51.38.2 |
+| Intel | Dual Band Wireless-AC 7265 | 23.40.1.1 |
+| Intel | Wi-Fi 6 AX201 | 23.20.0.4 |
+| Intel | Wi-Fi 6E AX210 | 24.90.0.3 |
+| Intel | Wi-Fi 7 BE201 | 24.90.0.3 |
 | MediaTek | Wi-Fi 6E MT7922 (including RZ616) | 3.6.0.1425 |
 | MediaTek | Wi-Fi 7 MT7925 | 5.7.0.4669 |
-| Realtek | PCIe GbE Family Controller (RTL8168) | 1168.31.50.603 |
+| MediaTek | HP 5G Sub-6 Cat19 (mobile broadband) | 2.200.358.2 |
+| Realtek | PCIe GbE Family Controller (RTL8168) | 10.80.50.407, 1168.31.50.603 |
 | Realtek | PCIe 2.5GbE Family Controller (RTL8125) | 10.79.50.1003, 1125.20.729.2024, 1125.21.903.2024, 1125.27.50.919, 1125.31.50.603 |
-| Realtek | Gaming 2.5GbE Family Controller | 1125.20.729.2024, 1125.28.20.1224 |
+| Realtek | Gaming 2.5GbE Family Controller | 10.73.815.2024, 1125.20.729.2024, 1125.28.20.1224 |
+| Realtek | 8822CE Wi-Fi 5 | 2024.0.8.146 |
 | Realtek | 8852BE Wi-Fi 6 | 6001.15.157.0 |
 | Realtek | 8852CE Wi-Fi 6E | 6001.16.172.0 |
 | Realtek | 8922AE Wi-Fi 7 | 6102.24.146.0 |
 
-Still missing: Intel I219 and I225, Realtek RTL8111, Killer/Qualcomm, Broadcom, Marvell, other Intel Wi-Fi
-generations, and Windows 10. If your adapter says "not verified", use **Report this adapter…** in the Tuning plan.
+Still missing: earlier Intel I225 revisions, Realtek RTL8111, Killer/Qualcomm, Broadcom, Aquantia/Marvell, Intel Wi-Fi
+AX200 and BE200, and Windows 10. If your adapter says "not verified", use **Report this adapter…** in the Tuning plan.
 
 ## Building from source
 
