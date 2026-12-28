@@ -120,7 +120,8 @@ public static class TopologyAnalyzer
     /// </summary>
     private static DiagnosticFinding? PathMtuFinding(TopologyInput input)
     {
-        if (input.PathMtu is not { State: PathMtuState.IcmpBlackHole, Mtu: { } discovered })
+        // At the adapter's own limit there is nothing to lower: the proposed value is the current one.
+        if (input.PathMtu is not { State: PathMtuState.IcmpBlackHole, Mtu: { } discovered, LimitedByInterfaceMtu: false })
         {
             return null;
         }

@@ -36,6 +36,7 @@ public static class AutomaticDiagnosisSummary
         lines.Add("Findings and hypotheses:");
         lines.AddRange(report.Findings.Select(item => $"• [{item.Confidence} confidence] {item.Title}\n  Evidence: {item.Evidence}\n  Next: {item.Action}"));
         lines.AddRange((report.Health ?? []).Select(item => $"• [{item.Confidence} confidence] {item.Title}\n  Evidence: {item.Evidence}\n  Next: {item.Action}"));
+        if (report.PathMtu?.InterfaceLimitNote is { } limit) lines.Add($"• {limit}");
         if (report.InterruptSummary is { } interrupts) lines.Add(interrupts);
         lines.Add(report.DriverCleanup is { Count: > 0 } duplicates
             ? $"Driver store: {duplicates.Count} unused older package candidate(s). Optional disk cleanup only; removal has a separate confirmation and cannot be automatically undone. See Host diagnostics."

@@ -496,6 +496,7 @@ public partial class MainWindow : Window
             {
                 CounterDeltas = AdapterCounterDeltaCalculator.Calculate(beforeCounters, afterCounters),
                 Game = game,
+                PathMtu = report.PathMtu is null ? null : report.PathMtu with { InterfaceMtu = selectedAdapter?.Ipv4Mtu },
                 Interface = selectedInterface with { ConditionsConfirmed = conditionsConfirmed },
                 Health = NetworkHealthAnalyzer.Analyze(afterSnapshot, DateTimeOffset.Now)
             };
@@ -521,7 +522,7 @@ public partial class MainWindow : Window
             GatewayResultText.Text = report.Gateway.Summary;
             ReferenceResultText.Text = report.Reference.Summary;
             GameResultText.Text = report.GameTarget.Summary;
-            var pathSummary = $"Boundary: {report.FirstPublicBoundary ?? "not identified"}\nMTU: {report.PathMtu?.Detail ?? "not measured"}";
+            var pathSummary = $"Boundary: {report.FirstPublicBoundary ?? "not identified"}\nMTU: {report.PathMtu?.Description ?? "not measured"}";
             DnsResultText.Text = report.Connection is null
                 ? $"{report.Dns.Summary}\n{pathSummary}"
                 : $"{report.Dns.Summary}\n{report.Connection.Summary}\n{pathSummary}";
@@ -773,7 +774,8 @@ public partial class MainWindow : Window
 
         var topologyLines = new List<string> { $"NAT topology: {topology.Topology}." };
         topologyLines.AddRange(topology.Findings.Select(finding => $"• {finding.Title} — {finding.Evidence} {finding.Action}".TrimEnd()));
-        if (topology.Findings.Count == 0) topologyLines.Add("No NAT or path-MTU problem stood out in this run.");
+        if (report.PathMtu?.InterfaceLimitNote is { } limit) topologyLines.Add("• " + limit);
+        else if (topology.Findings.Count == 0) topologyLines.Add("No NAT or path-MTU problem stood out in this run.");
         TopologyResultText.Text = string.Join(Environment.NewLine, topologyLines);
         return report with
         {
