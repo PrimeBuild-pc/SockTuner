@@ -13,7 +13,8 @@ namespace SockTuner.Services.Collection;
 /// </summary>
 internal static class EtwUdpFlowCapture
 {
-    private const int MaximumArrivalsPerFlow = 2000;
+    // The longest capture (60 s) at over 300 packets a second, so the measured window is not cut short.
+    private const int MaximumArrivalsPerFlow = 20_000;
 
     private sealed class Flow
     {
@@ -181,12 +182,12 @@ internal static class EtwUdpFlowCapture
             return ([], "Administrator rights are required to see a game's UDP traffic.", 0);
 
         var flows = new Dictionary<(string Address, int Port), Flow>();
-        var clock = Stopwatch.StartNew();
-        void Record(IPAddress address, int port, int size, bool received)
+        // "now" is the event's own trace time: real-time ETW delivers in batches, so the time of
+        // processing would bunch packets together and hide the real gaps.
+        void Record(double now, IPAddress address, int port, int size, bool received)
         {
             var key = (address.ToString(), port);
             if (!flows.TryGetValue(key, out var flow)) flows[key] = flow = new Flow();
-            var now = clock.Elapsed.TotalMilliseconds;
             if (double.IsNaN(flow.First)) flow.First = now;
             flow.Last = now;
             flow.Bytes += size;
@@ -201,10 +202,10 @@ internal static class EtwUdpFlowCapture
             using var session = OpenSession("SockTuner-GameFlows");
             session.EnableKernelProvider(KernelTraceEventParser.Keywords.NetworkTCPIP);
             var kernel = session.Source.Kernel;
-            kernel.UdpIpSend += data => { if (data.ProcessID == processId) Record(data.daddr, data.dport, data.size, false); };
-            kernel.UdpIpRecv += data => { if (data.ProcessID == processId) Record(data.saddr, data.sport, data.size, true); };
-            kernel.UdpIpSendIPV6 += data => { if (data.ProcessID == processId) Record(data.daddr, data.dport, data.size, false); };
-            kernel.UdpIpRecvIPV6 += data => { if (data.ProcessID == processId) Record(data.saddr, data.sport, data.size, true); };
+            kernel.UdpIpSend += data => { if (data.ProcessID == processId) Record(data.TimeStampRelativeMSec, data.daddr, data.dport, data.size, false); };
+            kernel.UdpIpRecv += data => { if (data.ProcessID == processId) Record(data.TimeStampRelativeMSec, data.saddr, data.sport, data.size, true); };
+            kernel.UdpIpSendIPV6 += data => { if (data.ProcessID == processId) Record(data.TimeStampRelativeMSec, data.daddr, data.dport, data.size, false); };
+            kernel.UdpIpRecvIPV6 += data => { if (data.ProcessID == processId) Record(data.TimeStampRelativeMSec, data.saddr, data.sport, data.size, true); };
 
             using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             stop.CancelAfter(duration);
