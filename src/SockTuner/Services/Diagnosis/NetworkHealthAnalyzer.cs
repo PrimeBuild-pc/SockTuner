@@ -55,7 +55,8 @@ public static class NetworkHealthAnalyzer
     private static readonly string[] NotableFilters =
         ["npcap", "npf", "virtualbox", "vmware", "wireshark", "pcap", "vpn", "proxifier", "netlimiter", "killer"];
 
-    public static IReadOnlyList<HealthFinding> Analyze(NetworkSnapshot snapshot, DateTimeOffset now)
+    /// <param name="localizeText">Translates the service findings for the screen; reports stay in English.</param>
+    public static IReadOnlyList<HealthFinding> Analyze(NetworkSnapshot snapshot, DateTimeOffset now, bool localizeText = false)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         var findings = new List<HealthFinding>();
@@ -75,6 +76,10 @@ public static class NetworkHealthAnalyzer
         CompetingDefaultRoutes(active, findings);
         DatapathFilters(snapshot, active, findings);
         DisabledOffloads(snapshot, active, findings);
+        if (snapshot.ServiceHealth is { } services)
+        {
+            findings.AddRange(NetworkServiceHealthAnalyzer.Analyze(services, snapshot.System.Build, localizeText));
+        }
 
         return findings
             .OrderByDescending(finding => finding.Severity)

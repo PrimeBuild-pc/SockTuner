@@ -11,6 +11,25 @@
 
             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                 <StackPanel>
+                    <TextBlock Text="Windows network services" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="NetworkServicesStatusText" Text="No run yet." TextWrapping="Wrap" FontSize="15" Margin="0,8,0,0"/>
+                    <TextBox x:Name="NetworkServicesStepsText" AutomationProperties.Name="Repair steps" IsReadOnly="True"
+                             TextWrapping="Wrap" Visibility="Collapsed" Margin="0,12,0,0"/>
+                    <Expander Header="Show all services" Margin="0,12,0,0">
+                        <DataGrid x:Name="NetworkServicesGrid" AutoGenerateColumns="False" Margin="0,8,0,0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Service" Binding="{Binding Service}" Width="*" MinWidth="110" ElementStyle="{StaticResource WrapCellText}"/>
+                                <DataGridTextColumn Header="Start type" Binding="{Binding StartType}" Width="*" MinWidth="110" ElementStyle="{StaticResource WrapCellText}"/>
+                                <DataGridTextColumn Header="Windows default" Binding="{Binding DefaultStart}" Width="*" MinWidth="110" ElementStyle="{StaticResource WrapCellText}"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding State}" Width="*" MinWidth="110" ElementStyle="{StaticResource WrapCellText}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Expander>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
                     <TextBlock Text="Process connections" FontSize="18" FontWeight="SemiBold"/>
                     <ContentControl Style="{StaticResource InfoTip}" Content="How this works" Margin="0,5,0,12"
                                     ToolTip="Read from the same owner-PID TCP table Resource Monitor uses (GetExtendedTcpTable). No packet is captured or inspected; only which process owns each connection and its current state."/>

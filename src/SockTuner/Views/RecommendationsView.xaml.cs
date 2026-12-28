@@ -38,11 +38,12 @@ public partial class RecommendationsView : UserControl
     public ThroughputView? Throughput { get; set; }
 
     /// <summary>
-    /// The DPC/ISR host guidance from the last capture, so the exported checklist carries the
+    /// The manual host steps: network service repair from the inventory, and the DPC/ISR host
+    /// guidance from the last capture, so the exported checklist carries the
     /// device-disable and driver-removal recommendations alongside the uninstall one, not just the
     /// first — all three ride the same capture, so dropping two of them silently would be a trap.
     /// </summary>
-    public Func<IReadOnlyList<HostGuidanceItem>> LastDpcIsrHostGuidance { get; set; } = () => [];
+    public Func<IReadOnlyList<HostGuidanceItem>> LastHostGuidance { get; set; } = () => [];
 
     /// <summary>The interrupt-affinity recommendation from the same capture, if any — folded into the "On this machine" section.</summary>
     public Func<RemediationAction?> LastDpcIsrAffinityAction { get; set; } = () => null;
@@ -381,7 +382,7 @@ public partial class RecommendationsView : UserControl
             var allActions = LastDpcIsrAffinityAction() is { } affinity ? actions.Append(affinity) : actions;
             File.WriteAllText(dialog.FileName, ActionChecklistExporter.ToMarkdown(
                 [.. allActions], _routerGuidance, string.Join(Environment.NewLine + Environment.NewLine, basis),
-                host: LastDpcIsrHostGuidance()));
+                host: LastHostGuidance()));
             SetStatus(Loc.F($"Checklist exported to {dialog.FileName}."));
             AppLog.Write("checklist.exported", $"Actions={actions.Count()}; Router={_routerGuidance.Count}.");
         }

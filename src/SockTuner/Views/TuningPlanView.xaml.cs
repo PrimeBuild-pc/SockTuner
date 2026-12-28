@@ -335,6 +335,45 @@ public partial class TuningPlanView : UserControl
         }
     }
 
+    private void FindLeftovers_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var adapters = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces()
+                .Where(adapter => Guid.TryParse(adapter.Id, out _))
+                .Select(adapter => (Guid.Parse(adapter.Id), adapter.Name))
+                .ToArray();
+            var found = NetworkLeftoverScanner.Scan(Microsoft.Win32.Registry.LocalMachine, adapters, _auditStore.Load(),
+                !string.IsNullOrEmpty(System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().DomainName));
+            LeftoverGrid.ItemsSource = found;
+            LeftoverSummaryText.Text = found.Count == 0
+                ? Loc.T("None of the checked values differ from the Windows default.")
+                : Loc.F($"{found.Count} item(s) differ from the Windows default. That alone does not make them harmful: select only what you want to restore.");
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException
+                                          or System.Security.SecurityException
+                                          or System.Net.NetworkInformation.NetworkInformationException)
+        {
+            LeftoverGrid.ItemsSource = null;
+            LeftoverSummaryText.Text = Loc.F($"Check failed: {exception.Message}");
+        }
+    }
+
+    private void Leftover_SelectionChanged(object sender, SelectionChangedEventArgs e) =>
+        RestoreLeftoversButton.IsEnabled = LeftoverGrid.SelectedItems.OfType<NetworkLeftover>().Any(item => item.CanRestore);
+
+    /// <summary>Only queues: the same preview, consent, apply and Undo as any other change follow.</summary>
+    private async void RestoreLeftovers_Click(object sender, RoutedEventArgs e)
+    {
+        var requests = LeftoverGrid.SelectedItems.OfType<NetworkLeftover>()
+            .Where(item => item.CanRestore)
+            .Select(item => new ChangeRequest(item.SettingId!, item.TargetId, null))
+            .ToArray();
+        if (ProposeDeviceChanges(requests) == 0) return;
+        await PreviewAsync();
+        PlanStatusText.BringIntoView();
+    }
+
     private void ReloadCapabilities_Click(object sender, RoutedEventArgs e) => LoadCapabilities();
 
     private void Adapter_SelectionChanged(object sender, SelectionChangedEventArgs e)

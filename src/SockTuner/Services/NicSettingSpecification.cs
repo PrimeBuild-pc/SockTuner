@@ -146,7 +146,9 @@ public static class SettingSpecifications
                     interrupts.Devices.Select(device => device.InstanceId).ToHashSet(StringComparer.OrdinalIgnoreCase));
             }
 
-            return SettingCatalog.Get(settingId);
+            return settingId.StartsWith(NetworkLeftoverSpecification.Prefix, StringComparison.Ordinal)
+                ? NetworkLeftoverSpecification.Get(settingId)
+                : SettingCatalog.Get(settingId);
         };
     }
 
@@ -166,6 +168,8 @@ public static class SettingSpecifications
                 NicSettingSpecification.Resolve(settingId, targetId, capabilities),
             _ when settingId.StartsWith(CimPrefix, StringComparison.Ordinal) =>
                 CimGlobalSettingSpecification.Resolve(settingId, targetId, globals ?? []),
+            _ when settingId.StartsWith(NetworkLeftoverSpecification.Prefix, StringComparison.Ordinal) =>
+                NetworkLeftoverSpecification.Get(settingId),
             DnsServerSpecification.SettingId => new DnsServerSpecification(),
             QosPolicySpecification.SettingId => new QosPolicySpecification(),
             FirewallRuleSpecification.SettingId => new FirewallRuleSpecification(),

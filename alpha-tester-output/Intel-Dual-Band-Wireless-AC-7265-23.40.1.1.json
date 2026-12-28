@@ -57,7 +57,9 @@
         "areas": "Power",
         "risk": "Medium",
         "tradeOff": "Controls whether the device sleeps while the link is down.",
+        "rejected": false,
         "areasDisplay": "Power",
+        "riskBadge": "~ Medium",
         "evidence": "DriverAdvertised"
       },
       {
@@ -86,7 +88,9 @@
         "areas": "Latency, Throughput",
         "risk": "Medium",
         "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+        "rejected": false,
         "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
         "evidence": "DriverAdvertised"
       },
       {
@@ -177,7 +181,9 @@
         "areas": "Power, Wake",
         "risk": "Low",
         "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
         "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
         "evidence": "DriverAdvertised"
       },
       {
@@ -268,7 +274,9 @@
         "areas": "Throughput, WiFiRadio",
         "risk": "High",
         "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "rejected": false,
         "areasDisplay": "Throughput, WiFiRadio",
+        "riskBadge": "! High",
         "evidence": "Experimental"
       },
       {
@@ -297,7 +305,9 @@
         "areas": "Throughput, WiFiRadio",
         "risk": "High",
         "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "rejected": false,
         "areasDisplay": "Throughput, WiFiRadio",
+        "riskBadge": "! High",
         "evidence": "Experimental"
       },
       {
@@ -326,7 +336,9 @@
         "areas": "WiFiRadio",
         "risk": "Medium",
         "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+        "rejected": false,
         "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
         "evidence": "Experimental"
       },
       {
@@ -355,7 +367,9 @@
         "areas": "WiFiRadio",
         "risk": "Medium",
         "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+        "rejected": false,
         "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
         "evidence": "Experimental"
       },
       {
@@ -396,7 +410,9 @@
         "areas": "Power, WiFiRadio",
         "risk": "High",
         "tradeOff": "Transmit power is regulatory-constrained; raising it may be unlawful and increases interference and heat.",
+        "rejected": false,
         "areasDisplay": "Power, WiFiRadio",
+        "riskBadge": "! High",
         "evidence": "Experimental"
       },
       {
@@ -429,7 +445,9 @@
         "areas": "WiFiRadio",
         "risk": "High",
         "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+        "rejected": false,
         "areasDisplay": "WiFiRadio",
+        "riskBadge": "! High",
         "evidence": "Experimental"
       },
       {
@@ -466,7 +484,9 @@
         "areas": "Power, WiFiRadio",
         "risk": "Medium",
         "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+        "rejected": false,
         "areasDisplay": "Power, WiFiRadio",
+        "riskBadge": "~ Medium",
         "evidence": "Experimental"
       },
       {
@@ -507,7 +527,9 @@
         "areas": "WiFiRadio",
         "risk": "Medium",
         "tradeOff": "More aggressive roaming switches access points sooner, which helps while moving and causes needless disconnects while stationary.",
+        "rejected": false,
         "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
         "evidence": "Experimental"
       },
       {
@@ -540,7 +562,9 @@
         "areas": "WiFiRadio",
         "risk": "Medium",
         "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+        "rejected": false,
         "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
         "evidence": "Experimental"
       },
       {
@@ -569,7 +593,9 @@
         "areas": "Throughput, WiFiRadio",
         "risk": "Medium",
         "tradeOff": "Frame aggregation raises throughput and adds a little latency and retransmission cost.",
+        "rejected": false,
         "areasDisplay": "Throughput, WiFiRadio",
+        "riskBadge": "~ Medium",
         "evidence": "Experimental"
       },
       {
@@ -678,7 +704,9 @@
       "areas": "Power",
       "risk": "Medium",
       "tradeOff": "Controls whether the device sleeps while the link is down.",
+      "rejected": false,
       "areasDisplay": "Power",
+      "riskBadge": "~ Medium",
       "evidence": "DriverAdvertised"
     },
     {
@@ -707,7 +735,9 @@
       "areas": "Latency, Throughput",
       "risk": "Medium",
       "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+      "rejected": false,
       "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
       "evidence": "DriverAdvertised"
     },
     {
@@ -798,7 +828,9 @@
       "areas": "Power, Wake",
       "risk": "Low",
       "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
       "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
       "evidence": "DriverAdvertised"
     },
     {
@@ -889,7 +921,9 @@
       "areas": "Throughput, WiFiRadio",
       "risk": "High",
       "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "rejected": false,
       "areasDisplay": "Throughput, WiFiRadio",
+      "riskBadge": "! High",
       "evidence": "Experimental"
     },
     {
@@ -918,7 +952,9 @@
       "areas": "Throughput, WiFiRadio",
       "risk": "High",
       "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "rejected": false,
       "areasDisplay": "Throughput, WiFiRadio",
+      "riskBadge": "! High",
       "evidence": "Experimental"
     },
     {
@@ -947,7 +983,9 @@
       "areas": "WiFiRadio",
       "risk": "Medium",
       "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+      "rejected": false,
       "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
       "evidence": "Experimental"
     },
     {
@@ -976,7 +1014,9 @@
       "areas": "WiFiRadio",
       "risk": "Medium",
       "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+      "rejected": false,
       "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
       "evidence": "Experimental"
     },
     {
@@ -1017,7 +1057,9 @@
       "areas": "Power, WiFiRadio",
       "risk": "High",
       "tradeOff": "Transmit power is regulatory-constrained; raising it may be unlawful and increases interference and heat.",
+      "rejected": false,
       "areasDisplay": "Power, WiFiRadio",
+      "riskBadge": "! High",
       "evidence": "Experimental"
     },
     {
@@ -1050,7 +1092,9 @@
       "areas": "WiFiRadio",
       "risk": "High",
       "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+      "rejected": false,
       "areasDisplay": "WiFiRadio",
+      "riskBadge": "! High",
       "evidence": "Experimental"
     },
     {
@@ -1087,7 +1131,9 @@
       "areas": "Power, WiFiRadio",
       "risk": "Medium",
       "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+      "rejected": false,
       "areasDisplay": "Power, WiFiRadio",
+      "riskBadge": "~ Medium",
       "evidence": "Experimental"
     },
     {
@@ -1128,7 +1174,9 @@
       "areas": "WiFiRadio",
       "risk": "Medium",
       "tradeOff": "More aggressive roaming switches access points sooner, which helps while moving and causes needless disconnects while stationary.",
+      "rejected": false,
       "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
       "evidence": "Experimental"
     },
     {
@@ -1161,7 +1209,9 @@
       "areas": "WiFiRadio",
       "risk": "Medium",
       "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+      "rejected": false,
       "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
       "evidence": "Experimental"
     },
     {
@@ -1190,7 +1240,9 @@
       "areas": "Throughput, WiFiRadio",
       "risk": "Medium",
       "tradeOff": "Frame aggregation raises throughput and adds a little latency and retransmission cost.",
+      "rejected": false,
       "areasDisplay": "Throughput, WiFiRadio",
+      "riskBadge": "~ Medium",
       "evidence": "Experimental"
     },
     {

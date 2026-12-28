@@ -18,7 +18,7 @@ public static class SnapshotExporter
 
     public static string Serialize(NetworkSnapshot snapshot, bool redact = false) => JsonSerializer.Serialize(new
     {
-        schemaVersion = 12,
+        schemaVersion = 13,
         toolVersion = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "unknown",
         exportedAt = DateTimeOffset.Now,
         redacted = redact,
@@ -133,7 +133,16 @@ public static class SnapshotExporter
                 InterfaceDescription = Redacted,
                 CurrentValue = Redacted
             }).ToArray(),
-            AdapterCapabilityInventoryError = Error(snapshot.AdapterCapabilityInventoryError)
+            AdapterCapabilityInventoryError = Error(snapshot.AdapterCapabilityInventoryError),
+            ServiceHealth = snapshot.ServiceHealth is null ? null : snapshot.ServiceHealth with
+            {
+                Devices = snapshot.ServiceHealth.Devices.Select(device => device with
+                {
+                    Name = Redacted,
+                    InstanceId = Redacted
+                }).ToArray(),
+                DeviceError = Error(snapshot.ServiceHealth.DeviceError)
+            }
         };
     }
 
