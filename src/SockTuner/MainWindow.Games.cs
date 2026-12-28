@@ -207,6 +207,8 @@ public partial class MainWindow
                 ? Loc.T("Packet arrival irregularity is not shown: Windows dropped trace events during the measurement.")
                 : Loc.T("Packet arrival irregularity is not shown: too few packets arrived to measure it.");
         GameArrivalsText.Visibility = Visibility.Visible;
+        ShowTimeline(GameTimelinePanel, GameTimelineText, GameTimelineChart,
+            GameFlowClassifier.WorstGapPerSecond(flow.ArrivalOffsetsMs, lostEvents));
 
         if (GameFlowClassifier.Grade(flow.ArrivalOffsetsMs, profile, lostEvents) is not { } grade) return;
         GameFlowGradeText.Text = Loc.F($"Server updates at {profile.TickRateHz:0.#} Hz: {Loc.T(PlayabilityVerdict.Display(grade.Grade))}. The 99th percentile gap is {grade.ExcessMs:0.#} ms over the median (good up to {profile.GoodJitterMs:0.#} ms, playable up to {profile.PlayableJitterMs:0.#} ms); {grade.LatePercent:0.#}% of updates arrived more than one tick late. It includes how often the server sends, so it is not pure network jitter.");
@@ -231,11 +233,24 @@ public partial class MainWindow
     {
         GameFlowHistoryGrid.ItemsSource = GameFlowStore.Load().Where(record => record.GameId == SelectedGame?.Id).ToArray();
         GameFlowComparisonText.Text = "";
+        GameFlowHistoryTimelinePanel.Visibility = Visibility.Collapsed;
     }
 
-    private void GameFlowHistory_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e) =>
-        GameFlowComparisonText.Text = string.Join(Environment.NewLine,
-            GameFlowStore.Compare(GameFlowHistoryGrid.SelectedItems.OfType<GameFlowRecord>()));
+    private void GameFlowHistory_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        var selected = GameFlowHistoryGrid.SelectedItems.OfType<GameFlowRecord>().ToArray();
+        GameFlowComparisonText.Text = string.Join(Environment.NewLine, GameFlowStore.Compare(selected));
+        ShowTimeline(GameFlowHistoryTimelinePanel, GameFlowHistoryTimelineText, GameFlowHistoryTimelineChart,
+            selected.Length == 1 ? selected[0].WorstGapMs : null);
+    }
+
+    private static void ShowTimeline(UIElement panel, System.Windows.Controls.TextBlock label, LiveSparkline chart, IReadOnlyList<double>? gaps)
+    {
+        panel.Visibility = gaps is { Count: > 1 } ? Visibility.Visible : Visibility.Collapsed;
+        if (gaps is not { Count: > 1 }) return;
+        label.Text = Loc.F($"Longest gap in each second over {gaps.Count} s: from {gaps.Min():0} to {gaps.Max():0} ms.");
+        chart.Values = [.. gaps.Select(gap => (double?)gap)];
+    }
 
     /// <summary>The selected measurements, or all of the picked game's when none is selected.</summary>
     private void ExportGameFlows_Click(object sender, RoutedEventArgs e)
@@ -275,7 +290,7 @@ public partial class MainWindow
     {
         (_gameServer, _gameRegion, _serverMarker, _serverProcessId) = (null, null, null, null);
         GameStatusText.Text = Loc.T("Pick your game, start a match, then find the server.");
-        GameArrivalsText.Visibility = GameFlowGradeText.Visibility = GameFlowsPanel.Visibility = Visibility.Collapsed;
+        GameArrivalsText.Visibility = GameFlowGradeText.Visibility = GameFlowsPanel.Visibility = GameTimelinePanel.Visibility = Visibility.Collapsed;
         GameVerdictRing.Verdict = VerdictLevel.Unknown;
         GameVerdictRing.Title = Loc.T("Not measured yet");
         GameVerdictRing.Text = Loc.T("Start a match, then find the server.");

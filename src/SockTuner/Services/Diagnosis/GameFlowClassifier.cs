@@ -96,6 +96,27 @@ public static class GameFlowClassifier
     }
 
     /// <summary>
+    /// The longest wait between two packets in each second of the capture. A gap counts in every
+    /// second it covers, so a hole of several seconds does not leave empty ones. Null under the same
+    /// conditions as <see cref="Irregularity"/>.
+    /// </summary>
+    public static IReadOnlyList<double>? WorstGapPerSecond(IReadOnlyList<double> arrivalOffsetsMs, int lostEvents)
+    {
+        if (Irregularity(arrivalOffsetsMs, lostEvents) is null) return null;
+        var ordered = arrivalOffsetsMs.Order().ToArray();
+        var worst = new double[(int)((ordered[^1] - ordered[0]) / 1000) + 1];
+        for (var index = 1; index < ordered.Length; index++)
+        {
+            var gap = ordered[index] - ordered[index - 1];
+            var last = (int)((ordered[index] - ordered[0]) / 1000);
+            for (var second = (int)((ordered[index - 1] - ordered[0]) / 1000); second <= last; second++)
+                worst[second] = Math.Max(worst[second], gap);
+        }
+
+        return worst;
+    }
+
+    /// <summary>
     /// Null under the same conditions as <see cref="Irregularity"/>. Packets within a quarter tick of
     /// each other are one server update, so a server sending two packets a tick is not judged late.
     /// The median gap is the server's own cadence; only what exceeds it is compared with the limits.
