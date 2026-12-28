@@ -68,20 +68,20 @@ public static class GameSessionStore
         return sessions;
     }
 
+    internal static string CsvField(string? value) => value is null ? string.Empty
+        : value.IndexOfAny([',', '"', '\n']) >= 0 ? $"\"{value.Replace("\"", "\"\"")}\"" : value;
+
     /// <summary>CSV with invariant numbers, for a spreadsheet; the server address is the user's to share or not.</summary>
     public static string ToCsv(IEnumerable<GameSession> sessions)
     {
         static string Number(double? value) => value?.ToString("0.0", CultureInfo.InvariantCulture) ?? string.Empty;
-        static string Field(string? value) => value is null ? string.Empty
-            : value.IndexOfAny([',', '"', '\n']) >= 0 ? $"\"{value.Replace("\"", "\"\"")}\"" : value;
-
         var csv = new StringBuilder("game,started_utc,duration_min,server,region,sent,received,min_ms,avg_ms,jitter_ms,loss_pct,wifi_disconnects,wifi_roams\n");
         foreach (var session in sessions)
         {
-            csv.Append(Field(session.GameName)).Append(',')
+            csv.Append(CsvField(session.GameName)).Append(',')
                 .Append(session.Started.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)).Append(',')
                 .Append(session.Duration.TotalMinutes.ToString("0.0", CultureInfo.InvariantCulture)).Append(',')
-                .Append(Field(session.Server)).Append(',').Append(Field(session.Region)).Append(',')
+                .Append(CsvField(session.Server)).Append(',').Append(CsvField(session.Region)).Append(',')
                 .Append(session.Sent).Append(',').Append(session.Received).Append(',')
                 .Append(Number(session.MinimumMs)).Append(',').Append(Number(session.AverageMs)).Append(',')
                 .Append(Number(session.JitterMs)).Append(',')

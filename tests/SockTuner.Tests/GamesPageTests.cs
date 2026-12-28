@@ -323,6 +323,67 @@ public class GameSessionStoreTests
     }
 }
 
+public class GameFlowStoreTests
+{
+    private static GameFlowRecord Record(int minute, double p99, double? late = 1, string game = "cs2") =>
+        new(game, "Counter-Strike 2", DateTimeOffset.UnixEpoch.AddMinutes(minute), "1.2.3.4:27015", "Germany, \"west\" <1>",
+            64, 15, 64, 15.6, p99, 60, 2, PlayabilityGrade.Playable, p99 - 15.6, late);
+
+    [Fact]
+    public void RecordKeepsTheFiguresOfAMeasurementAndNoneWithoutThem()
+    {
+        var sample = new UdpFlowSample("155.133.248.34", 27020, 500, 500, 1000, 16,
+            [.. Enumerable.Range(0, 500).Select(index => index * 15.625)]);
+        var candidate = new GameFlowCandidate(sample, 62.5, 0, true, 1);
+
+        var record = GameFlowRecord.From(GameCatalog.Get("cs2")!, DateTimeOffset.UnixEpoch, candidate, "Germany", 0)!;
+
+        Assert.Equal(("155.133.248.34:27020", 64d, PlayabilityGrade.Good), (record.Server, record.TickRateHz, record.Grade));
+        Assert.Equal(15.625, record.P99Ms, 3);
+        Assert.Null(GameFlowRecord.From(GameCatalog.Get("cs2")!, DateTimeOffset.UnixEpoch, candidate, null, lostEvents: 1));
+    }
+
+    [Fact]
+    public void KeepsNewestFirstAcrossLoads()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"socktuner-test-{Guid.NewGuid():N}.json");
+        try
+        {
+            GameFlowStore.Add(Record(0, 20), path);
+            GameFlowStore.Add(Record(1, 30), path);
+
+            Assert.Equal([30d, 20d], GameFlowStore.Load(path).Select(record => record.P99Ms));
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public void ComparesLaterMeasurementsWithTheOldestOfTheSameGame()
+    {
+        var lines = GameFlowStore.Compare([Record(2, 25, late: null), Record(0, 20), Record(1, 32, late: 3)]);
+
+        Assert.Equal(2, lines.Count);
+        Assert.Contains("99th percentile gap +12 ms", lines[0]);
+        Assert.Contains("late updates +2 points", lines[0]);
+        Assert.Contains("late updates — points", lines[1]);
+        Assert.Empty(GameFlowStore.Compare([Record(0, 20)]));
+        Assert.Empty(GameFlowStore.Compare([Record(0, 20), Record(1, 20, game: "valorant")]));
+    }
+
+    [Fact]
+    public void ExportsEscapeTextAndUseInvariantNumbers()
+    {
+        var csv = GameFlowStore.ToCsv([Record(0, 31.25)]).Split('\n');
+        var html = GameFlowStore.ToHtml([Record(0, 31.25)]);
+
+        Assert.Contains("\"Germany, \"\"west\"\" <1>\"", csv[1]);
+        Assert.Contains(",31.3,60.0,2,Playable,", csv[1]);
+        Assert.Contains("&lt;1&gt;", html);
+        Assert.Contains("<td>31.3</td>", html);
+        Assert.Contains("not pure network jitter", html);
+    }
+}
+
 public class MapProjectionTests
 {
     [Fact]
