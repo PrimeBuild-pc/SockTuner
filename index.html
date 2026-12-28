@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SockTuner: find where your lag starts</title>
-<meta name="description" content="Free, open-source network diagnostics and reversible NIC tuning for Windows 10 and 11. See what your network stack is really doing, then change it safely, or not at all.">
-<meta property="og:title" content="SockTuner: find where your lag starts">
-<meta property="og:description" content="Gaming diagnostics and reversible NIC tuning for Windows. Free and open source.">
+<title>SockTuner: Windows network tuning and lag diagnostics for gaming</title>
+<meta name="description" content="Free, open-source tool for Windows 10 and 11: find where ping spikes start, test bufferbloat and DNS, and tune network adapter settings with undo.">
+<meta property="og:title" content="SockTuner: Windows network tuning and lag diagnostics for gaming">
+<meta property="og:description" content="Free, open-source tool for Windows 10 and 11: find where ping spikes start, test bufferbloat and DNS, and tune network adapter settings with undo.">
 <meta property="og:image" content="https://primebuild-pc.github.io/SockTuner/img/og.jpg">
+<meta property="og:url" content="https://primebuild-pc.github.io/SockTuner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SockTuner">
+<meta property="og:image:width" content="1320">
+<meta property="og:image:height" content="788">
+<meta property="og:image:alt" content="SockTuner Home screen after a connection check">
+<link rel="canonical" href="https://primebuild-pc.github.io/SockTuner/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SockTuner", "url": "https://primebuild-pc.github.io/SockTuner/", "description": "Free, open-source tool for Windows 10 and 11: find where ping spikes start, test bufferbloat and DNS, and tune network adapter settings with undo.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "image": "https://primebuild-pc.github.io/SockTuner/img/og.jpg", "screenshot": "https://primebuild-pc.github.io/SockTuner/img/home.webp", "downloadUrl": "https://github.com/PrimeBuild-pc/SockTuner/releases", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "PrimeBuild", "url": "https://github.com/PrimeBuild-pc"}, "sameAs": ["https://github.com/PrimeBuild-pc/SockTuner"]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0f17">
 <link rel="icon" href="img/icon.png">
@@ -34,7 +42,7 @@
   <canvas id="signal" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <h1><span>Find where</span> <span>your lag</span> <span class="hot">starts.</span></h1>
-    <p>SockTuner walks your connection from the network card to the game server, shows you the evidence, and only then offers changes you can undo.</p>
+    <p>SockTuner is a free network tuning and diagnostics tool for Windows. It walks your connection from the network card to the game server, shows the evidence, and only then offers changes you can undo.</p>
     <div class="actions">
       <a class="btn dl" href="https://github.com/PrimeBuild-pc/SockTuner/releases">Download for Windows</a>
       <a class="btn ghost" href="#path">See how it hunts lag</a>
@@ -42,7 +50,7 @@
     <p class="fine">Free, GPLv3, Windows 10 22H2 and 11, x64. <span id="version">Community beta.</span></p>
   </div>
   <figure class="stage3d">
-    <img id="heroShot" src="img/home.webp" width="1320" height="788" alt="SockTuner Home after a complete check: verdict, ping, stability, packet loss and each step done">
+    <img id="heroShot" src="img/home.webp" fetchpriority="high" width="1320" height="788" alt="SockTuner Home after a complete check: verdict, ping, stability, packet loss and each step done">
   </figure>
 </section>
 
@@ -142,8 +150,19 @@
   <p class="rise"><a class="btn ghost" href="https://github.com/PrimeBuild-pc/SockTuner#help-improve-hardware-compatibility">Send a compatibility report</a></p>
 </section>
 
+<section class="faq block" id="faq">
+  <h2 class="rise">Questions, answered.</h2>
+  <dl>
+    <div class="rise"><dt>What is SockTuner?</dt><dd>A free, open-source Windows app that inventories your network stack, diagnoses lag in games and changes network adapter (NIC) settings reversibly.</dd></div>
+    <div class="rise"><dt>Will it lower my ping?</dt><dd>Not by itself. It shows where latency, jitter or packet loss start. Some causes can be fixed on the PC, others only on the router or by your provider.</dd></div>
+    <div class="rise"><dt>Is it safe to change network adapter settings?</dt><dd>Changes are previewed, confirmed, read back and audited, and can be undone. Applying one restarts the adapter and briefly drops the link, and the app is still a beta.</dd></div>
+    <div class="rise"><dt>Which Windows versions does it support?</dt><dd>Windows 10 22H2 and supported Windows 11 releases, x64. No separate .NET installation is needed.</dd></div>
+    <div class="rise"><dt>How much does it cost?</dt><dd>Nothing. It is licensed under GPLv3 and the source is on GitHub.</dd></div>
+  </dl>
+</section>
+
 <section class="get block" id="get">
-  <h2 class="rise">Get the beta.</h2>
+  <h2 class="rise">Download SockTuner.</h2>
   <ol class="steps">
     <li class="rise"><b>Download</b> the <code>win-x64.zip</code> from Releases and extract it. No .NET install needed.</li>
     <li class="rise"><b>Check the file.</b> Builds are not code-signed yet, so SmartScreen will warn. Compare the hash with the <code>.sha256</code> published beside it:
