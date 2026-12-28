@@ -37,6 +37,46 @@ public sealed class NetworkLeftoverTests : IDisposable
         Assert.Contains("Ethernet", found[1].Setting);
     }
 
+    [Theory]
+    [InlineData("leftover.tcp.max-data-retransmissions", 5)]
+    [InlineData("leftover.dns.negative-cache-time", 300)]
+    [InlineData("leftover.dns.negative-soa-cache-time", 120)]
+    [InlineData("leftover.dns.net-failure-cache-time", 30)]
+    public async Task Scan_ReportsValueOnlyWhenNotDefaultAndRestoreCanBeUndone(string id, int windowsDefault)
+    {
+        Set(id, null, windowsDefault);
+        Assert.Empty(Scan());
+
+        Set(id, null, 1);
+        Assert.Equal(id, Assert.Single(Scan()).SettingId);
+
+        var store = new NetworkLeftoverStore(_root);
+        var audit = new TransactionAuditStore(_directory);
+        var removed = await Execute(store, audit, WorkerOperationKind.Apply,
+            new(true, "1"), StoredSettingValue.Missing, id: id);
+        Assert.True(removed.Success, removed.Error);
+        Assert.Empty(Scan());
+
+        var undone = await Execute(store, audit, WorkerOperationKind.Rollback,
+            StoredSettingValue.Missing, new(true, "1"), removed.Snapshot.Id, id);
+        Assert.True(undone.Success, undone.Error);
+        Assert.Equal(id, Assert.Single(Scan()).SettingId);
+    }
+
+    [Fact]
+    public void Scan_OnlyReportsTheRealtekStartupTask()
+    {
+        Assert.Empty(Scan());
+
+        _root.CreateSubKey(
+            @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree\Disable Realtek CLKREQ at Boot")
+            .Dispose();
+
+        var task = Assert.Single(Scan());
+        Assert.Equal(LeftoverKind.ReportOnly, task.Kind);
+        Assert.False(task.CanRestore);
+    }
+
     [Fact]
     public void Scan_SkipsSockTunersOwnValueUntilItIsUndone()
     {
@@ -135,10 +175,11 @@ public sealed class NetworkLeftoverTests : IDisposable
 
     private static Task<ApplyResult> Execute(
         ISettingStore store, TransactionAuditStore audit, WorkerOperationKind operation,
-        StoredSettingValue expected, StoredSettingValue desired, Guid? undoOf = null) =>
+        StoredSettingValue expected, StoredSettingValue desired, Guid? undoOf = null,
+        string id = "leftover.tcp.disable-task-offload") =>
         ElevatedWorker.ExecuteAsync(
             new(ElevatedWorker.SchemaVersion, Guid.NewGuid(), operation,
-                [new("leftover.tcp.disable-task-offload", null, new(expected.Exists, expected.Value),
+                [new(id, null, new(expected.Exists, expected.Value),
                     new(desired.Exists, desired.Value), ChangeSource.Manual)])
             { UndoOf = undoOf },
             store, audit, CancellationToken.None);
