@@ -73,6 +73,44 @@ public sealed class CapabilityArchiveTests
         Assert.NotNull(NicHardwareCompatibility.Restriction(receiveBuffers, driver with { Version = "1168.31.50.604" }));
     }
 
+    /// <summary>
+    /// Compatibility reports drop SUBSYS for privacy, but Windows reports it on most live adapters. The archived
+    /// identity must still match, without accepting another device, another revision or a different subsystem than
+    /// the one an older report did record.
+    /// </summary>
+    [Fact]
+    public void ArchivedIdentityWithoutSubsystemMatchesTheLiveIdButNothingElse()
+    {
+        var (driver, capability) = Load("Realtek-GbE-1168.31.50.603.json", "*ReceiveBuffers");
+        Assert.DoesNotContain("SUBSYS", driver.ComponentId);
+        string? Restriction(string componentId) =>
+            NicHardwareCompatibility.Restriction(capability, driver with { ComponentId = componentId });
+        var live = driver.ComponentId.Replace("&REV_", "&SUBSYS_86771043&REV_", StringComparison.Ordinal);
+
+        Assert.Null(Restriction(live));
+        Assert.Null(Restriction(live.ToLowerInvariant()));
+        Assert.NotNull(Restriction(live.Replace("DEV_8168", "DEV_8125", StringComparison.Ordinal)));
+        Assert.NotNull(Restriction(live[..^2] + "FF"));
+        Assert.NotNull(Restriction(live[..live.IndexOf("&REV_", StringComparison.Ordinal)]));
+        Assert.NotNull(Restriction("ROOT\\NET"));
+
+        var (recordedDriver, recordedCapability) = Load("Realtek-8922AE-WiFi-7-6102.24.146.0.json", "*WakeOnMagicPacket");
+        Assert.Contains("SUBSYS_60111A3B", recordedDriver.ComponentId);
+        Assert.Null(NicHardwareCompatibility.Restriction(recordedCapability, recordedDriver));
+        Assert.NotNull(NicHardwareCompatibility.Restriction(recordedCapability, recordedDriver with
+        {
+            ComponentId = recordedDriver.ComponentId.Replace("60111A3B", "00000000", StringComparison.Ordinal)
+        }));
+
+        static (DriverInfo, AdapterSettingCapability) Load(string file, string keyword)
+        {
+            using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(ArchivePath(), file)));
+            return (document.RootElement.GetProperty("driver").Deserialize<DriverInfo>(JsonOptions)!,
+                document.RootElement.GetProperty("capabilities").Deserialize<AdapterSettingCapability[]>(JsonOptions)!
+                    .Single(item => item.Keyword == keyword));
+        }
+    }
+
     [Fact]
     public void RawReportsAreProbeSnapshotsWithPersonalNetworkFieldsRedacted()
     {
