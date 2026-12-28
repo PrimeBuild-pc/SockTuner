@@ -381,6 +381,7 @@ public partial class MainWindow : Window
         QosPolicySummaryText.Text = snapshot.QosPolicyInventoryError is null
             ? Loc.F($"{snapshot.QosPolicies?.Count ?? 0} QoS policy row(s). Inspection only; no policy is created or changed.")
             : Loc.F($"QoS policy inventory partial: {snapshot.QosPolicyInventoryError}");
+        ShowQosHealth();
         WinsockProvidersGrid.ItemsSource = snapshot.WinsockProviders ?? [];
         WinsockSummaryText.Text = snapshot.WinsockInventoryError is null
             ? Loc.F($"{snapshot.WinsockProviders?.Count ?? 0} native protocol provider(s). Inspection only; repair remains separately gated.")

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix DSCP policies having no effect. Windows did not load them because two IP prefix length values were missing; queue each existing SockTuner policy again with the same settings.
+- Queue the `Do not use NLA` value together with a QoS policy when it is absent, and warn when it is missing: without it Windows marks nothing outside a domain network. It takes effect after a reboot.
+
 ## 0.9.0-beta.8
 
 - Add 15 interface languages, 20 in total, with right-to-left layout for Arabic, Persian and Hebrew (#137).
