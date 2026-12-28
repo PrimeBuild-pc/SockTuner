@@ -126,7 +126,8 @@ public sealed class NetworkLeftoverTests : IDisposable
     public async Task Store_RefusesAnAddressTheSpecificationDidNotResolve()
     {
         var address = NetworkLeftoverSpecification.Get("leftover.tcp.default-ttl").ResolveAddress(null)
-            with { ValueName = "Other" };
+            with
+        { ValueName = "Other" };
 
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             new NetworkLeftoverStore(_root).ReadAsync(address, CancellationToken.None));
