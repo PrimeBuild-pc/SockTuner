@@ -59,6 +59,8 @@ internal static class WindowsCpuTopologyInventory
     internal static IReadOnlyList<CpuCoreTopology> Parse(byte[] data)
     {
         var efficiencyByCore = new Dictionary<int, int>();
+        var physicalByCore = new Dictionary<int, int>();
+        var physicalCores = 0;
         var l3GroupByCore = new Dictionary<int, int>();
         var l3MaskToGroupId = new Dictionary<ulong, int>();
 
@@ -76,7 +78,7 @@ internal static class WindowsCpuTopologyInventory
             switch (relationship)
             {
                 case RelationProcessorCore:
-                    ParseProcessorCore(data, payload, offset + recordSize, efficiencyByCore);
+                    ParseProcessorCore(data, payload, offset + recordSize, physicalCores++, efficiencyByCore, physicalByCore);
                     break;
                 case RelationCache:
                     ParseCache(data, payload, offset + recordSize, l3GroupByCore, l3MaskToGroupId);
@@ -91,12 +93,16 @@ internal static class WindowsCpuTopologyInventory
             .Select(index => new CpuCoreTopology(
                 index,
                 efficiencyByCore.TryGetValue(index, out var efficiency) ? efficiency : null,
-                l3GroupByCore.TryGetValue(index, out var group) ? group : null))
+                l3GroupByCore.TryGetValue(index, out var group) ? group : null,
+                physicalByCore.TryGetValue(index, out var physical) ? physical : null))
             .ToArray();
     }
 
     // PROCESSOR_RELATIONSHIP: Flags(1) EfficiencyClass(1) Reserved(20) GroupCount(2) GROUP_AFFINITY[]
-    private static void ParseProcessorCore(byte[] data, int start, int end, Dictionary<int, int> efficiencyByCore)
+    // One record per physical core; its mask holds that core's SMT siblings.
+    private static void ParseProcessorCore(
+        byte[] data, int start, int end, int physicalCore,
+        Dictionary<int, int> efficiencyByCore, Dictionary<int, int> physicalByCore)
     {
         if (start + 24 > end)
         {
@@ -121,6 +127,7 @@ internal static class WindowsCpuTopologyInventory
                 if ((mask & (1UL << bit)) != 0)
                 {
                     efficiencyByCore[bit] = efficiencyClass;
+                    physicalByCore[bit] = physicalCore;
                 }
             }
         }

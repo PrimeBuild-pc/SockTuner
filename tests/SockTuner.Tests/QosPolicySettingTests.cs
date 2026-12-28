@@ -1,3 +1,4 @@
+using Microsoft.Win32;
 using SockTuner.Models;
 using SockTuner.Services;
 
@@ -168,5 +169,70 @@ public sealed class QosPolicySettingTests
 
         await Assert.ThrowsAsync<ArgumentException>(
             () => store.WriteAsync(forged, new StoredSettingValue(true, Value()), CancellationToken.None));
+    }
+}
+
+/// <summary>Registry behaviour, against a throwaway HKCU hive standing in for HKLM.</summary>
+public sealed class QosPolicyRegistryTests : IDisposable
+{
+    private readonly string _path = $@"Software\SockTuner.Tests-{Guid.NewGuid():N}";
+    private readonly RegistryKey _hive;
+    private readonly SettingTransactionService _transactions = new(SettingSpecifications.From([]));
+
+    public QosPolicyRegistryTests() => _hive = Registry.CurrentUser.CreateSubKey(_path);
+
+    public void Dispose()
+    {
+        _hive.Dispose();
+        Registry.CurrentUser.DeleteSubKeyTree(_path, throwOnMissingSubKey: false);
+    }
+
+    [Fact]
+    public async Task APolicyFromAnEarlierVersionIsRepairedAndUndoneExactly()
+    {
+        var name = QosPolicySpecification.NameFor("game.exe");
+        var store = new QosPolicyStore(new QosPolicySpecification(), _hive);
+        var address = new QosPolicySpecification().ResolveAddress(name);
+        var complete = new QosPolicyValue(46, "game.exe", "UDP", "*");
+        var earlier = new StoredSettingValue(true, (complete with { PrefixLengths = false }).Canonical);
+        await store.WriteAsync(address, earlier, CancellationToken.None);
+        Assert.Equal(1, QosPolicyHealth.Read(_hive).IncompletePolicies);
+
+        var plan = await _transactions.PrepareAsync(
+            [new ChangeRequest(QosPolicySpecification.SettingId, name, complete.Canonical)], store, CancellationToken.None);
+        var applied = await _transactions.ApplyAsync(plan, store, CancellationToken.None);
+
+        Assert.True(applied.Success, applied.Error);
+        using (var key = _hive.OpenSubKey(address.RegistryPath))
+        {
+            Assert.Equal("*", key!.GetValue("Local IP Prefix Length"));
+            Assert.Equal("*", key.GetValue("Remote IP Prefix Length"));
+        }
+
+        Assert.Equal(0, QosPolicyHealth.Read(_hive).IncompletePolicies);
+        Assert.Empty(await _transactions.RollbackAsync(applied.Snapshot, store, CancellationToken.None));
+        Assert.Equal(earlier, await store.ReadAsync(address, CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task TheNlaOverrideIsWrittenAsTextAndRemovedAgainOnUndo()
+    {
+        var store = new WindowsRegistrySettingStore(_hive, allowWrites: true);
+        var address = SettingCatalog.Get(SettingCatalog.QosNlaOverride).ResolveAddress(null);
+        Assert.True(QosPolicyHealth.Read(_hive) is { NlaOverrideMissing: true, Policies: 0 });
+
+        var plan = await _transactions.PrepareAsync(
+            [new ChangeRequest(SettingCatalog.QosNlaOverride, null, "1")], store, CancellationToken.None);
+        var applied = await _transactions.ApplyAsync(plan, store, CancellationToken.None);
+
+        Assert.True(applied.Success, applied.Error);
+        using (var key = _hive.OpenSubKey(address.RegistryPath))
+        {
+            Assert.Equal(RegistryValueKind.String, key!.GetValueKind("Do not use NLA"));
+        }
+
+        Assert.False(QosPolicyHealth.Read(_hive).NlaOverrideMissing);
+        Assert.Empty(await _transactions.RollbackAsync(applied.Snapshot, store, CancellationToken.None));
+        Assert.Equal(StoredSettingValue.Missing, await store.ReadAsync(address, CancellationToken.None));
     }
 }

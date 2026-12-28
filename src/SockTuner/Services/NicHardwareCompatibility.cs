@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using SockTuner.Models;
+using SockTuner.Persistence;
 
 namespace SockTuner.Services;
 
@@ -45,12 +46,19 @@ public static class NicHardwareCompatibility
             && item.Driver is { } known
             && string.Equals(known.Version, driver.Version, StringComparison.OrdinalIgnoreCase)
             && string.Equals(known.Provider, driver.Provider, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(known.ComponentId, driver.ComponentId, StringComparison.OrdinalIgnoreCase));
+            && SameHardware(known.ComponentId, driver.ComponentId));
         if (!candidates.Any()) return "Read-only: this driver version and hardware identity have not been characterised together.";
         return NicKeywordCatalog.IsCharacterised(live.Keyword) && !live.Rejected
             && candidates.SelectMany(item => item.Capabilities).Any(known => SameConstraints(known, live))
             ? null : "Read-only: this property's live driver constraints do not match a characterised hardware report.";
     }
+
+    // Compatibility reports drop SUBSYS for privacy, so an archived ID without one is compared with the live ID
+    // reduced the same way. Vendor, device and revision must still match, and an archived SUBSYS stays exact.
+    private static bool SameHardware(string known, string live) =>
+        string.Equals(known, live, StringComparison.OrdinalIgnoreCase)
+        || (known.StartsWith("PCI\\", StringComparison.OrdinalIgnoreCase)
+            && string.Equals(known, CompatibilityReportExporter.SanitizeComponentId(live), StringComparison.OrdinalIgnoreCase));
 
     internal static bool SameConstraints(AdapterSettingCapability known, AdapterSettingCapability live) =>
         string.Equals(known.Keyword, live.Keyword, StringComparison.OrdinalIgnoreCase)
