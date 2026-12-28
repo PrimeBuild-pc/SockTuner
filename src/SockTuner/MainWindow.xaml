@@ -404,6 +404,7 @@
                                             </WrapPanel>
                                             <TextBlock x:Name="GameStatusText" Text="Pick your game, start a match, then find the server." TextWrapping="Wrap" Margin="0,8,0,0"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+                                            <TextBlock x:Name="GameArrivalsText" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>

@@ -147,6 +147,56 @@ public class GameFlowClassifierTests
     }
 }
 
+public class ArrivalIrregularityTests
+{
+    private static double[] Steady(int count, double gapMs) => [.. Enumerable.Range(0, count).Select(index => index * gapMs)];
+
+    [Fact]
+    public void RegularArrivalsHaveNoStalls()
+    {
+        var result = GameFlowClassifier.Irregularity(Steady(501, 20), lostEvents: 0)!;
+
+        Assert.Equal(20, result.MedianMs, 6);
+        Assert.Equal(20, result.P99Ms, 6);
+        Assert.Equal(20, result.LongestMs, 6);
+        Assert.Equal(0, result.Stalls);
+        Assert.Equal(10, result.WindowSeconds, 6);
+    }
+
+    [Fact]
+    public void AHoleIsTheLongestGapAndCountsAsOneStall()
+    {
+        double[] arrivals = [.. Steady(501, 20).Select((at, index) => index < 250 ? at : at + 280)];
+
+        var result = GameFlowClassifier.Irregularity(arrivals, lostEvents: 0)!;
+
+        Assert.Equal(20, result.MedianMs, 6);
+        Assert.Equal(300, result.LongestMs, 6);
+        Assert.Equal(1, result.Stalls);
+    }
+
+    [Theory]
+    [InlineData(10, 45)] // over three times the median, under 50 ms
+    [InlineData(30, 80)] // over 50 ms, under three times the median
+    public void AStallNeedsBothThresholds(double gapMs, double holeMs)
+    {
+        double[] arrivals = [.. Steady(501, gapMs).Select((at, index) => index < 250 ? at : at + holeMs - gapMs)];
+
+        Assert.Equal(0, GameFlowClassifier.Irregularity(arrivals, lostEvents: 0)!.Stalls);
+    }
+
+    [Fact]
+    public void TooFewArrivalsOrTooShortAWindowGiveNoFigures()
+    {
+        Assert.Null(GameFlowClassifier.Irregularity(Steady(GameFlowClassifier.MinimumGaps, 50), lostEvents: 0));
+        Assert.Null(GameFlowClassifier.Irregularity(Steady(200, 5), lostEvents: 0));
+    }
+
+    [Fact]
+    public void LostTraceEventsGiveNoFigures() =>
+        Assert.Null(GameFlowClassifier.Irregularity(Steady(501, 20), lostEvents: 1));
+}
+
 public class SteamRelayDirectoryTests
 {
     private const string Sample = """

@@ -227,7 +227,7 @@ public sealed record ProbeStatistics(
             note);
     }
 
-    private static double? Percentile(double[] sortedValues, double percentile)
+    internal static double? Percentile(double[] sortedValues, double percentile)
     {
         if (sortedValues.Length == 0)
         {
