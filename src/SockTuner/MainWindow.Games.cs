@@ -165,14 +165,22 @@ public partial class MainWindow
             var lostWarning = response.LostEvents > 0
                 ? " " + Loc.F($"Windows dropped {response.LostEvents} trace events during the measurement, so the real figures may be higher.")
                 : "";
-            if (GameFlowClassifier.Best(response.Flows ?? [], game) is not { } best)
+            var flows = response.Flows ?? [];
+            var match = GameFlowClassifier.Best(flows, game);
+            // The table is worth showing even when none of the flows looked like a match.
+            if (flows.Count > 0)
+            {
+                GameFlowsGrid.ItemsSource = GameFlowClassifier.Rows(flows, match);
+                GameFlowsPanel.Visibility = Visibility.Visible;
+            }
+            if (match is not { } best)
             {
                 GameStatusText.Text = Loc.T("No steady two-way UDP flow found. Are you in a match, not a menu?") + lostWarning;
                 return;
             }
 
             WriteLog("games.udp_flow", $"{game.Id}: {best.Endpoint}, {best.PacketsPerSecond:0} packets/s, regularity {best.Regularity:0.00}");
-            if (RunningSelectedGame()?.ProcessId == running.ProcessId) ShowArrivals(best.Flow, response.LostEvents);
+            if (RunningSelectedGame()?.ProcessId == running.ProcessId) ShowArrivals(best.Flow, game.Profile, response.LostEvents);
             await UseGameServerAsync(game, running.ProcessId, new IPEndPoint(IPAddress.Parse(best.Flow.RemoteAddress), best.Flow.RemotePort));
             GameStatusText.Text += lostWarning;
         }
@@ -188,7 +196,7 @@ public partial class MainWindow
         finally { SetGameBusy(false); }
     }
 
-    private void ShowArrivals(UdpFlowSample flow, int lostEvents)
+    private void ShowArrivals(UdpFlowSample flow, GameProfile profile, int lostEvents)
     {
         GameArrivalsText.Text = GameFlowClassifier.Irregularity(flow.ArrivalOffsetsMs, lostEvents) is { } arrivals
             ? Loc.F($"Irregularity of packet arrivals over {arrivals.WindowSeconds:0} s: median gap {arrivals.MedianMs:0.#} ms, 99th percentile {arrivals.P99Ms:0.#} ms, longest {arrivals.LongestMs:0} ms, {arrivals.Stalls} gaps over 3× the median and 50 ms. It includes how often the server sends, so it is not pure network jitter.")
@@ -196,6 +204,10 @@ public partial class MainWindow
                 ? Loc.T("Packet arrival irregularity is not shown: Windows dropped trace events during the measurement.")
                 : Loc.T("Packet arrival irregularity is not shown: too few packets arrived to measure it.");
         GameArrivalsText.Visibility = Visibility.Visible;
+
+        if (GameFlowClassifier.Grade(flow.ArrivalOffsetsMs, profile, lostEvents) is not { } grade) return;
+        GameFlowGradeText.Text = Loc.F($"Server updates at {profile.TickRateHz:0.#} Hz: {Loc.T(PlayabilityVerdict.Display(grade.Grade))}. The 99th percentile gap is {grade.ExcessMs:0.#} ms over the median (good up to {profile.GoodJitterMs:0.#} ms, playable up to {profile.PlayableJitterMs:0.#} ms); {grade.LatePercent:0.#}% of updates arrived more than one tick late. It includes how often the server sends, so it is not pure network jitter.");
+        GameFlowGradeText.Visibility = Visibility.Visible;
     }
 
     private void SetGameBusy(bool busy)
@@ -212,7 +224,7 @@ public partial class MainWindow
     {
         (_gameServer, _gameRegion, _serverMarker, _serverProcessId) = (null, null, null, null);
         GameStatusText.Text = Loc.T("Pick your game, start a match, then find the server.");
-        GameArrivalsText.Visibility = Visibility.Collapsed;
+        GameArrivalsText.Visibility = GameFlowGradeText.Visibility = GameFlowsPanel.Visibility = Visibility.Collapsed;
         GameVerdictRing.Verdict = VerdictLevel.Unknown;
         GameVerdictRing.Title = Loc.T("Not measured yet");
         GameVerdictRing.Text = Loc.T("Start a match, then find the server.");
