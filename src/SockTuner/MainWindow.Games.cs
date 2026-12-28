@@ -172,6 +172,7 @@ public partial class MainWindow
             // The table is worth showing even when none of the flows looked like a match.
             if (flows.Count > 0)
             {
+                GameFlowsTitle.Text = Loc.T("UDP traffic of the game during the search");
                 GameFlowsGrid.ItemsSource = GameFlowClassifier.Rows(flows, match);
                 GameFlowsPanel.Visibility = Visibility.Visible;
             }
@@ -215,9 +216,60 @@ public partial class MainWindow
         GameFlowGradeText.Visibility = Visibility.Visible;
     }
 
-    private void SaveGameFlow(GameTitle game, GameFlowCandidate flow, string? region, int lostEvents)
+    /// <summary>A capture made elsewhere (a console, another PC), judged like a live search. Reading it needs no rights.</summary>
+    private async void OpenGameCapture_Click(object sender, RoutedEventArgs e)
     {
-        if (GameFlowRecord.From(game, DateTimeOffset.Now, flow, region, lostEvents) is not { } record) return;
+        if (SelectedGame is not { } game || _gameBusy) return;
+        static bool Seconds(string text, out double? value)
+        {
+            value = double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out var parsed) && parsed >= 0 ? parsed : null;
+            return value is not null || string.IsNullOrWhiteSpace(text);
+        }
+        if (!Seconds(GameCaptureFromBox.Text, out var from) || !Seconds(GameCaptureToBox.Text, out var to) || to <= from)
+        {
+            GameStatusText.Text = Loc.T("Enter the range as seconds from the start of the capture, or leave both empty.");
+            return;
+        }
+
+        var dialog = new OpenFileDialog { Filter = Loc.T("Packet capture (*.pcap;*.pcapng)|*.pcap;*.pcapng") };
+        if (dialog.ShowDialog(this) != true) return;
+        SetGameBusy(true);
+        GameArrivalsText.Visibility = GameFlowGradeText.Visibility = GameFlowsPanel.Visibility = GameTimelinePanel.Visibility = Visibility.Collapsed;
+        GameStatusText.Text = Loc.T("Reading the capture file…");
+        try
+        {
+            var capture = await Task.Run(() =>
+            {
+                using var stream = File.OpenRead(dialog.FileName);
+                return PcapReader.Read(stream, from, to);
+            });
+            var match = GameFlowClassifier.Best(capture.Flows, game);
+            if (capture.Flows.Count > 0)
+            {
+                GameFlowsTitle.Text = Loc.T("UDP traffic in the capture file");
+                GameFlowsGrid.ItemsSource = GameFlowClassifier.Rows(capture.Flows, match);
+                GameFlowsPanel.Visibility = Visibility.Visible;
+            }
+            if (match is not { } best)
+            {
+                GameStatusText.Text = Loc.T("No steady two-way UDP flow found in this file.");
+                return;
+            }
+
+            GameStatusText.Text = Loc.F($"{best.Endpoint} is the steadiest two-way UDP flow in the file ({capture.Seconds:0} s read).");
+            ShowArrivals(best.Flow, game.Profile, lostEvents: 0);
+            SaveGameFlow(game, best, region: null, lostEvents: 0, capture.Started);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            GameStatusText.Text = Loc.F($"The capture file could not be read: {exception.Message}");
+        }
+        finally { SetGameBusy(false); }
+    }
+
+    private void SaveGameFlow(GameTitle game, GameFlowCandidate flow, string? region, int lostEvents, DateTimeOffset? measured = null)
+    {
+        if (GameFlowRecord.From(game, measured ?? DateTimeOffset.Now, flow, region, lostEvents) is not { } record) return;
         try
         {
             GameFlowStore.Add(record);
@@ -280,7 +332,7 @@ public partial class MainWindow
     {
         _gameBusy = busy;
         GamePicker.IsEnabled = !busy;
-        FindGameServerButton.IsEnabled = CaptureGameFlowsButton.IsEnabled = !busy;
+        FindGameServerButton.IsEnabled = CaptureGameFlowsButton.IsEnabled = OpenGameCaptureButton.IsEnabled = !busy;
         GameSessionButton.IsEnabled = !busy || _gameSession is not null;
         if (!busy && _serverProcessId is { } measured && RunningSelectedGame()?.ProcessId != measured)
             ClearGameServer();

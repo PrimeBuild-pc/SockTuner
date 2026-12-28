@@ -402,6 +402,14 @@
                                                 <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="How the server is found"
                                                                 ToolTip="SockTuner looks at the game's own connections. TCP needs no rights; most games use UDP, which needs administrator rights to see. Ping, jitter and loss come from ICMP probes, which some servers ignore."/>
                                             </WrapPanel>
+                                            <WrapPanel>
+                                                <Button x:Name="OpenGameCaptureButton" Content="Open a capture file…" Click="OpenGameCapture_Click" Margin="0,0,8,6"
+                                                        ToolTip="For consoles or another PC: judges a .pcap or .pcapng file you choose. Only packet headers are read."/>
+                                                <TextBlock Text="From second" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                                                <TextBox x:Name="GameCaptureFromBox" Width="70" Margin="0,0,8,6" AutomationProperties.Name="From second"/>
+                                                <TextBlock Text="To second" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                                                <TextBox x:Name="GameCaptureToBox" Width="70" Margin="0,0,8,6" AutomationProperties.Name="To second"/>
+                                            </WrapPanel>
                                             <TextBlock x:Name="GameStatusText" Text="Pick your game, start a match, then find the server." TextWrapping="Wrap" Margin="0,8,0,0"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
                                             <TextBlock x:Name="GameArrivalsText" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
@@ -412,7 +420,7 @@
                                             </StackPanel>
                                             <StackPanel x:Name="GameFlowsPanel" Visibility="Collapsed" Margin="0,12,0,0">
                                                 <WrapPanel Margin="0,0,0,6">
-                                                    <TextBlock Text="UDP traffic of the game during the search" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <TextBlock x:Name="GameFlowsTitle" Text="UDP traffic of the game during the search" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                                     <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="How to read the traffic table"
                                                                     ToolTip="Gap variation: how much the time between received packets changes; lower is steadier. Only packet headers are read."/>
                                                 </WrapPanel>

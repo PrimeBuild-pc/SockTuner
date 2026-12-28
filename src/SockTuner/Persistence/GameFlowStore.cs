@@ -68,7 +68,8 @@ public static class GameFlowStore
     public static IReadOnlyList<GameFlowRecord> Add(GameFlowRecord record, string? path = null)
     {
         path ??= DefaultPath;
-        var records = new[] { record }.Concat(Load(path)).Take(Capacity).ToArray();
+        // A capture file can be older than what is already saved.
+        var records = new[] { record }.Concat(Load(path)).OrderByDescending(item => item.Measured).Take(Capacity).ToArray();
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, JsonSerializer.Serialize(records));
         return records;
