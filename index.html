@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SockTuner: find where your lag starts</title>
+<meta name="description" content="Free, open-source network diagnostics and reversible NIC tuning for Windows 10 and 11. See what your network stack is really doing, then change it safely, or not at all.">
+<meta property="og:title" content="SockTuner: find where your lag starts">
+<meta property="og:description" content="Gaming diagnostics and reversible NIC tuning for Windows. Free and open source.">
+<meta property="og:image" content="https://primebuild-pc.github.io/SockTuner/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f17">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#"><img src="img/icon.png" alt="" width="28" height="28">SockTuner</a>
+  <nav aria-label="Sections">
+    <a href="#path">The check</a>
+    <a href="#tour">Tour</a>
+    <a href="#safety">Safety</a>
+    <a href="#hardware">Hardware</a>
+    <a href="https://github.com/PrimeBuild-pc/SockTuner">GitHub</a>
+  </nav>
+  <a class="btn small" href="#get">Download</a>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <canvas id="signal" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1><span>Find where</span> <span>your lag</span> <span class="hot">starts.</span></h1>
+    <p>SockTuner walks your connection from the network card to the game server, shows you the evidence, and only then offers changes you can undo.</p>
+    <div class="actions">
+      <a class="btn dl" href="https://github.com/PrimeBuild-pc/SockTuner/releases">Download for Windows</a>
+      <a class="btn ghost" href="#path">See how it hunts lag</a>
+    </div>
+    <p class="fine">Free, GPLv3, Windows 10 22H2 and 11, x64. <span id="version">Community beta.</span></p>
+  </div>
+  <figure class="stage3d">
+    <img id="heroShot" src="img/home.webp" width="1320" height="788" alt="SockTuner Home after a complete check: verdict, ping, stability, packet loss and each step done">
+  </figure>
+</section>
+
+<section class="path" id="path" aria-label="How one check walks your connection">
+  <div class="path-pin">
+    <div class="path-scenes">
+      <article class="scene on"><h2>Your PC and its network card</h2><p>Driver identity, every property the driver advertises, offloads, interrupts, and whether your own MTU is the limit.</p></article>
+      <article class="scene"><h2>Cable or Wi-Fi</h2><p>Signal, band and crowded channels, read from what Windows already knows. No scan that drops your link.</p></article>
+      <article class="scene"><h2>Your router</h2><p>Latency while the line is loaded tells you if the router’s queue is the problem. No PC setting fixes that one.</p></article>
+      <article class="scene"><h2>The access link and your ISP</h2><p>Loss and jitter percentiles, DNS and TCP timing, path MTU.</p></article>
+      <article class="scene"><h2>The route</h2><p>Compare your lines and VPN paths already on the PC, all aimed at the same server.</p></article>
+      <article class="scene"><h2>The game server</h2><p>Ping, jitter and loss judged against your game’s tick rate, not against a generic “good”.</p></article>
+    </div>
+    <div class="wire" aria-hidden="true">
+      <div class="track"><div class="fill" id="fill"></div><div class="packet" id="packet"></div></div>
+      <ol id="nodes">
+        <li class="on"><b>PC</b></li><li><b>LAN / Wi-Fi</b></li><li><b>Router</b></li><li><b>ISP</b></li><li><b>Route</b></li><li><b>Server</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="games block">
+  <h2 class="rise">Built around the match you’re actually playing.</h2>
+  <p class="lead rise">SockTuner finds the server from the game’s own connections, names its region on an offline map and records your sessions, so you can see which evenings are bad.</p>
+  <div class="marquee" aria-label="Supported games">
+    <div><span>Counter-Strike 2</span><span>Valorant</span><span>Fortnite</span><span>Call of Duty</span><span>Apex Legends</span><span>League of Legends</span><span>Rocket League</span></div>
+    <div aria-hidden="true"><span>Counter-Strike 2</span><span>Valorant</span><span>Fortnite</span><span>Call of Duty</span><span>Apex Legends</span><span>League of Legends</span><span>Rocket League</span></div>
+  </div>
+</section>
+
+<section class="tour block" id="tour">
+  <h2 class="rise">Look inside.</h2>
+  <div class="tabs" role="tablist" aria-label="Screens">
+    <button role="tab" aria-selected="true" data-img="games-map" data-cap="Where the match server is, and where you are.">Game map</button>
+    <button role="tab" aria-selected="false" data-img="games-sessions" data-cap="Recorded sessions and a weekday by hour ping heatmap.">Sessions</button>
+    <button role="tab" aria-selected="false" data-img="region-filter" data-cap="Block far or slow match servers with a firewall rule you can switch off.">Region filter</button>
+    <button role="tab" aria-selected="false" data-img="routes" data-cap="The direct line against the other paths on this PC.">Routes</button>
+    <button role="tab" aria-selected="false" data-img="bufferbloat" data-cap="A bufferbloat grade, with what works on this line.">Bufferbloat</button>
+    <button role="tab" aria-selected="false" data-img="dns-resolvers" data-cap="Benchmark resolvers, then apply the fastest or restore DHCP.">DNS</button>
+    <button role="tab" aria-selected="false" data-img="devices" data-cap="Who is on your network, and who is using it now.">Devices</button>
+  </div>
+  <figure role="tabpanel" class="screen rise">
+    <img id="shot" src="img/games-map.webp" width="1320" height="788" loading="lazy" alt="Game map screen">
+    <figcaption id="cap">Where the match server is, and where you are.</figcaption>
+  </figure>
+  <p class="fine">Screens from a Windows 11 test VM. Game sessions, servers and map position are invented sample data.</p>
+</section>
+
+<section class="safety block" id="safety">
+  <h2 class="rise">Nothing changes until you say so.</h2>
+  <p class="lead rise">Try the write path below. It is a simulation in your browser, with a sample setting.</p>
+  <div class="sim rise">
+    <div class="sim-panel">
+      <div class="prop">
+        <span>Interrupt Moderation <small>sample NIC property</small></span>
+        <strong id="value">Enabled</strong>
+      </div>
+      <div class="sim-actions">
+        <button class="btn" id="preview">Preview</button>
+        <button class="btn" id="apply" disabled>Apply</button>
+        <button class="btn ghost" id="undo" disabled>Undo</button>
+      </div>
+      <label class="drift"><input type="checkbox" id="drift"> Something else changes the driver after the preview</label>
+    </div>
+    <ol class="log" id="log" aria-live="polite"><li>Press Preview. It is a dry run and writes nothing.</li></ol>
+  </div>
+  <ul class="rules rise">
+    <li><b>The driver is the allowlist.</b> SockTuner never invents a value or a range.</li>
+    <li><b>Re-checked before writing.</b> The elevated worker reads the driver again and refuses anything that drifted.</li>
+    <li><b>Read back and audited.</b> Every change can be undone to the exact values it captured.</li>
+  </ul>
+</section>
+
+<section class="honest block">
+  <p class="big" id="honest">It is not a “make my ping lower” button. Turning off offloads or Nagle is not magic, and no PC setting replaces a router that manages its queue. SockTuner shows the evidence and the trade-off, and leaves the call to you.</p>
+</section>
+
+<section class="more block">
+  <h2 class="rise">And the rest of the toolbox.</h2>
+  <dl>
+    <div class="rise"><dt>Full inventory</dt><dd>Adapters, routes, DNS, bindings, TCP templates, QoS, offloads, interrupts, Winsock, every NDIS property. Read natively.</dd></div>
+    <div class="rise"><dt>While you play</dt><dd>Optional overlay without game hooks, tray ping, loss and Wi-Fi drop alerts, a Windows Update download cap.</dd></div>
+    <div class="rise"><dt>Before and after</dt><dd>Three baseline runs, one change, three more. Overlapping ranges are called inconclusive.</dd></div>
+    <div class="rise"><dt>NAT and UDP quality</dt><dd>UDP observations on your game port, and loss per direction against a responder you choose.</dd></div>
+    <div class="rise"><dt>Records</dt><dd>Local history, trends, drift checks, continuous monitoring and redacted exports.</dd></div>
+    <div class="rise"><dt>Twenty languages</dt><dd id="lang" lang="en">English</dd></div>
+  </dl>
+</section>
+
+<section class="hardware block" id="hardware">
+  <h2 class="rise">Your card might not be verified yet.</h2>
+  <p class="lead rise">Verified means the driver’s properties were captured on real hardware. Everything else stays read-only, apart from a few experimental choices you confirm yourself.</p>
+  <ul class="chips rise">
+    <li>Intel I219-V</li><li>Intel I225-V</li><li>Intel I226-V</li><li>Intel Wi-Fi AX201</li><li>Intel AX210</li><li>Intel BE201</li><li>Intel AC 3168</li><li>Intel AC 7265</li><li>Realtek RTL8168</li><li>Realtek RTL8125</li><li>Realtek Gaming 2.5GbE</li><li>Realtek 8822CE</li><li>Realtek 8852BE</li><li>Realtek 8852CE</li><li>Realtek 8922AE</li><li>MediaTek MT7922</li><li>MediaTek MT7925</li><li>MediaTek 5G Cat19</li><li>ASIX AX88179</li>
+  </ul>
+  <p class="rise"><a class="btn ghost" href="https://github.com/PrimeBuild-pc/SockTuner#help-improve-hardware-compatibility">Send a compatibility report</a></p>
+</section>
+
+<section class="get block" id="get">
+  <h2 class="rise">Get the beta.</h2>
+  <ol class="steps">
+    <li class="rise"><b>Download</b> the <code>win-x64.zip</code> from Releases and extract it. No .NET install needed.</li>
+    <li class="rise"><b>Check the file.</b> Builds are not code-signed yet, so SmartScreen will warn. Compare the hash with the <code>.sha256</code> published beside it:
+      <div class="cmd"><code>Get-FileHash .\SockTuner-*-win-x64.zip</code><button id="copy" type="button">Copy</button></div></li>
+    <li class="rise"><b>Run</b> <code>SockTuner.exe</code>, approve the UAC prompt, press <em>Check my connection</em>.</li>
+  </ol>
+  <p class="warn rise">Community beta, not production software. Applying a NIC property restarts that adapter and briefly drops its link: never change the connection you are using to reach the PC.</p>
+  <a class="btn dl huge rise" href="https://github.com/PrimeBuild-pc/SockTuner/releases">Download for Windows</a>
+</section>
+</main>
+
+<footer>
+  <div>
+    <a href="https://github.com/PrimeBuild-pc/SockTuner">Source</a>
+    <a href="https://github.com/PrimeBuild-pc/SockTuner/issues">Issues</a>
+    <a href="https://discord.gg/FCKQz3yXA4">Discord</a>
+    <a href="https://ko-fi.com/primebuild">Ko-fi</a>
+    <a href="https://paypal.me/PrimeBuildOfficial">PayPal</a>
+  </div>
+  <p>© 2026 PrimeBuild. GPL-3.0-only, no warranty. IP geolocation by <a href="https://db-ip.com">DB-IP.com</a> (CC BY 4.0), country outlines from Natural Earth.</p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
