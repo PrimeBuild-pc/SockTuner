@@ -92,6 +92,16 @@ public sealed class TopologyAnalyzerTests
     }
 
     [Fact]
+    public void BlackHoleAtTheAdapterMtu_ProposesNoWorkaround()
+    {
+        var result = TopologyAnalyzer.Analyze(new TopologyInput(
+            PathMtu: new PathMtuResult(PathMtuState.IcmpBlackHole, 1420, "measured", InterfaceMtu: 1420),
+            LocalInterfaceMtu: 1420));
+
+        Assert.DoesNotContain(result.Findings, finding => finding.Code == "path.mtu.blackhole");
+    }
+
+    [Fact]
     public void WorkingPathMtuDiscovery_ProducesNoFinding()
     {
         var result = TopologyAnalyzer.Analyze(new TopologyInput(

@@ -90,6 +90,18 @@ public sealed class DiagnosticReportExporterTests
         Assert.DoesNotContain("Playability", DiagnosticReportExporter.SerializeHtml(Report()), StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void ARedactedExportStillSaysTheMtuWasLimitedByTheAdapter()
+    {
+        var report = Report() with { PathMtu = new PathMtuResult(PathMtuState.Discovered, 1400, "PRIVATE-ERROR mtu", 1400) };
+
+        var json = DiagnosticReportExporter.SerializeJson(report, redact: true);
+
+        Assert.Contains("\"limitedByInterfaceMtu\": true", json, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("the path may carry more", DiagnosticReportExporter.SerializeHtml(report, redact: true), StringComparison.Ordinal);
+        Assert.DoesNotContain("PRIVATE-ERROR", json, StringComparison.Ordinal);
+    }
+
     private static GamingDiagnosticReport Report()
     {
         var sample = new ProbeSample(DateTimeOffset.UnixEpoch, 10);

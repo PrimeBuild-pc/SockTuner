@@ -290,9 +290,22 @@ public enum PathMtuState
     IcmpBlackHole
 }
 
-public sealed record PathMtuResult(PathMtuState State, int? Mtu, string Detail)
+/// <param name="InterfaceMtu">IPv4 MTU of the outgoing adapter, or null when it could not be identified.</param>
+public sealed record PathMtuResult(PathMtuState State, int? Mtu, string Detail, int? InterfaceMtu = null)
 {
     public bool HasMtu => Mtu is > 0 && State is PathMtuState.Discovered or PathMtuState.IcmpBlackHole;
+
+    /// <summary>
+    /// A don't-fragment ping cannot exceed the outgoing adapter's MTU, so a result that reaches a
+    /// lowered one says nothing about what the path beyond it would carry.
+    /// </summary>
+    public bool LimitedByInterfaceMtu => HasMtu && InterfaceMtu is > 0 and < 1500 && Mtu >= InterfaceMtu;
+
+    public string? InterfaceLimitNote => LimitedByInterfaceMtu
+        ? $"The measured MTU is limited by the network adapter, which is set to {InterfaceMtu} bytes; the path may carry more."
+        : null;
+
+    public string Description => InterfaceLimitNote is { } note ? $"{Detail} {note}" : Detail;
 }
 
 public sealed record DnsMeasurement(

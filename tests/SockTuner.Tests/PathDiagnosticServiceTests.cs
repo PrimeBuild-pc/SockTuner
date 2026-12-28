@@ -68,6 +68,20 @@ public sealed class PathDiagnosticServiceTests
         Assert.Null(result.Mtu);
     }
 
+    [Theory]
+    [InlineData(1400, 1400, true)]   // reaches a lowered adapter MTU
+    [InlineData(1400, 1450, false)]  // stops below the adapter: a real path limit
+    [InlineData(1500, 1500, false)]  // a standard adapter is not a lowered one
+    [InlineData(1400, null, false)]  // adapter unknown: no claim
+    [InlineData(1400, 0, false)]     // Windows reported no MTU
+    public void PathMtu_IsLimitedByTheAdapterOnlyWhenItReachesALoweredInterfaceMtu(int measured, int? adapter, bool limited)
+    {
+        var result = new PathMtuResult(PathMtuState.Discovered, measured, "measured", adapter);
+
+        Assert.Equal(limited, result.LimitedByInterfaceMtu);
+        Assert.Equal(limited, result.Description.Contains("the path may carry more", StringComparison.Ordinal));
+    }
+
     [Fact]
     public async Task TraceAsync_NoRespondingHops_IsClassifiedAsRouteFailure()
     {
