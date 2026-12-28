@@ -242,7 +242,8 @@ public sealed record ProbeStatistics(
     }
 }
 
-public sealed record AdapterCounterSample(string AdapterId, string AdapterName, AdapterCounters Counters);
+/// <param name="LinkSpeed">Negotiated bits per second, 0 while the link is down, null when not read.</param>
+public sealed record AdapterCounterSample(string AdapterId, string AdapterName, AdapterCounters Counters, long? LinkSpeed = null);
 
 public sealed record AdapterCounterDelta(
     string AdapterId,

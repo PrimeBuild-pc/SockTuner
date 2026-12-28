@@ -62,14 +62,14 @@ public sealed class WindowsRegistrySettingStore : ISettingStore
             return Task.FromResult(StoredSettingValue.Missing);
         }
 
-        if (key!.GetValueKind(address.ValueName) != address.ValueKind || raw is not int signed)
+        if (key!.GetValueKind(address.ValueName) != address.ValueKind)
         {
             throw new InvalidDataException($"Unexpected registry type for {address.SettingId}.");
         }
 
         return Task.FromResult(new StoredSettingValue(
             true,
-            unchecked((uint)signed).ToString(CultureInfo.InvariantCulture)));
+            raw is int signed ? unchecked((uint)signed).ToString(CultureInfo.InvariantCulture) : (string)raw));
     }
 
     public Task WriteAsync(SettingAddress address, StoredSettingValue value, CancellationToken cancellationToken)
@@ -84,13 +84,15 @@ public sealed class WindowsRegistrySettingStore : ISettingStore
         EnsureWritable(address);
         // Windows only provisions this policy key once a policy is configured. It is shared
         // with other Delivery Optimization settings, so restoration removes just our value.
-        var deliveryOptimization = address.SettingId == SettingCatalog.DeliveryOptimizationBackgroundBandwidth;
-        using var key = deliveryOptimization && value.Exists
+        // Tcpip\QoS is likewise absent on a clean install until the NLA override is first set.
+        var createsKey = address.SettingId is SettingCatalog.DeliveryOptimizationBackgroundBandwidth
+            or SettingCatalog.QosNlaOverride;
+        using var key = createsKey && value.Exists
             ? _root.CreateSubKey(address.RegistryPath, writable: true)
             : _root.OpenSubKey(address.RegistryPath, writable: true);
         if (key is null)
         {
-            if (deliveryOptimization && !value.Exists)
+            if (createsKey && !value.Exists)
                 return Task.CompletedTask;
 
             throw new InvalidOperationException($"Registry key does not exist: HKLM\\{address.RegistryPath}");
@@ -103,7 +105,8 @@ public sealed class WindowsRegistrySettingStore : ISettingStore
                 throw new InvalidDataException($"{address.SettingId} requires a canonical DWORD value.");
             }
 
-            key.SetValue(address.ValueName, unchecked((int)number), address.ValueKind);
+            object data = address.ValueKind == RegistryValueKind.String ? value.Value : unchecked((int)number);
+            key.SetValue(address.ValueName, data, address.ValueKind);
         }
         else
         {
@@ -124,7 +127,8 @@ public sealed class WindowsRegistrySettingStore : ISettingStore
 
     private static void EnsureAllowed(SettingAddress address, StoredSettingValue? proposedValue)
     {
-        if (address.ValueKind != RegistryValueKind.DWord)
+        // The one REG_SZ entry is the NLA override; ValidateAddress below pins its exact path.
+        if (address.ValueKind != RegistryValueKind.DWord && address.SettingId != SettingCatalog.QosNlaOverride)
         {
             throw new InvalidOperationException("Only allowlisted DWORD settings are supported in this phase.");
         }
