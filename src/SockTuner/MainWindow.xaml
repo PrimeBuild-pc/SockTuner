@@ -819,7 +819,7 @@
                                 <TextBlock x:Name="MonitorStatusText" Grid.Column="6" Text="Not running" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="16,0,0,0" AutomationProperties.LiveSetting="Polite"/>
                             </Grid>
                             <CheckBox x:Name="MonitorEvidenceCheck" Margin="0,12,0,0"
-                                      Content="Record what was using the network when an alarm fires (asks for administrator rights once)"
+                                      Content="Record what was using the network when an alarm fires"
                                       ToolTip="Keeps app names and totals in memory while the monitor runs, never addresses or contents. Each alarm then shows the busiest apps, new adapter errors and link speed changes."/>
                             <ItemsControl x:Name="MonitorAlarmsList">
                                 <ItemsControl.ItemTemplate>
