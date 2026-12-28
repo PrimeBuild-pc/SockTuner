@@ -34,7 +34,13 @@ public partial class MainWindow
         _monitorCancellation = new CancellationTokenSource();
         MonitorStartButton.IsEnabled = false;
         MonitorStopButton.IsEnabled = true;
+        MonitorEvidenceCheck.IsEnabled = false;
         _monitorSamples.Clear();
+        var alarms = new ObservableCollection<string>();
+        MonitorAlarmsList.ItemsSource = alarms;
+        // Null unless asked for: without the checkbox the monitor only pings, as before.
+        var recorder = MonitorEvidenceCheck.IsChecked == true ? new AlarmRecorder() : null;
+        using var recording = CancellationTokenSource.CreateLinkedTokenSource(_monitorCancellation.Token);
         SetMonitorStatus("Monitoring…");
         try
         {
@@ -56,6 +62,13 @@ public partial class MainWindow
             // Judged on a rolling window, not on single samples: one lost probe is not an outage,
             // and a user alerted on every one of them stops reading the alerts.
             var watchdog = new Watchdog(new WatchdogThresholds());
+            if (recorder is not null)
+            {
+                var unavailable = await StartRecordingAsync(recorder, durationSeconds, recording.Token);
+                if (unavailable is not null) alarms.Add(unavailable);
+                SetMonitorStatus("Monitoring…");
+            }
+
             var progress = new Progress<MonitorSample>(sample =>
             {
                 if (_monitorSamples.Count == MonitorMaximumSamples) _monitorSamples.RemoveAt(0);
@@ -64,6 +77,7 @@ public partial class MainWindow
                 {
                     SetMonitorStatus(alert.Summary);
                     WriteLog(alert.Open ? "watchdog.opened" : "watchdog.closed", alert.Summary);
+                    if (alert.Open && recorder is not null) _ = AddEvidenceAsync(recorder, alert, alarms);
                 }
             });
             var report = await _monitor.RunAsync(
@@ -104,9 +118,84 @@ public partial class MainWindow
         }
         finally
         {
+            recording.Cancel();
+            MonitorEvidenceCheck.IsEnabled = true;
             MonitorStartButton.IsEnabled = true;
             MonitorStopButton.IsEnabled = false;
         }
+    }
+
+    /// <summary>
+    /// Starts the adapter readings and the one elevated app-traffic capture that serves the whole run.
+    /// Returns why apps will be missing from the evidence, or null once their totals are arriving.
+    /// </summary>
+    private async Task<string?> StartRecordingAsync(AlarmRecorder recorder, int durationSeconds, CancellationToken cancellationToken)
+    {
+        _ = ReadAdaptersAsync(recorder, cancellationToken);
+        SetMonitorStatus(Loc.T("Waiting for administrator approval…"));
+
+        var ready = new TaskCompletionSource<string?>();
+        var traffic = (IProgress<HostActionResponse>)new Progress<HostActionResponse>(response =>
+        {
+            if (response.Success) recorder.AddTraffic(DateTimeOffset.Now, response.Apps ?? [], response.LostEvents);
+            else WriteLog("monitor.traffic", response.Error ?? "The network trace failed.");
+            ready.TrySetResult(response.Success ? null : Loc.F($"App traffic cannot be recorded: {response.Error}"));
+        });
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                // Longer than the monitor, which also waits out its last probe; Stop closes the pipe first.
+                await new HostActionClient().StreamAsync(
+                    new HostActionRequest(Guid.NewGuid(), HostActionKind.MonitorAppTraffic, durationSeconds + 60),
+                    traffic.Report, cancellationToken);
+                ready.TrySetResult(Loc.T("App traffic was not recorded."));
+            }
+            catch (ElevatedWorkerDeclinedException)
+            {
+                ready.TrySetResult(Loc.T("Administrator rights were declined; alarms will not list apps."));
+            }
+            catch (OperationCanceledException)
+            {
+                ready.TrySetResult(null);
+            }
+            catch (Exception exception) when (exception is TimeoutException or IOException
+                or InvalidDataException or InvalidOperationException or System.Text.Json.JsonException)
+            {
+                ready.TrySetResult(Loc.F($"App traffic cannot be recorded: {exception.Message}"));
+            }
+        }, CancellationToken.None);
+
+        return await ready.Task.WaitAsync(cancellationToken);
+    }
+
+    private async Task ReadAdaptersAsync(AlarmRecorder recorder, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+            do
+            {
+                recorder.AddReading(DateTimeOffset.Now, await Task.Run(_inventory.CaptureCounters, cancellationToken));
+            }
+            while (await timer.WaitForNextTickAsync(cancellationToken));
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (System.Net.NetworkInformation.NetworkInformationException exception)
+        {
+            WriteLog("monitor.counters", exception.Message);
+        }
+    }
+
+    private static async Task AddEvidenceAsync(AlarmRecorder recorder, WatchdogAlert alert, ObservableCollection<string> alarms)
+    {
+        // The trace delivers its events with a second or so of delay.
+        await Task.Delay(TimeSpan.FromSeconds(2));
+        var evidence = recorder.Around(alert.StartedAt.AddSeconds(-2), DateTimeOffset.Now);
+        // App names stay on screen only: they are never written to the log on disk.
+        alarms.Add(evidence.Describe(alert.Summary));
     }
 
     private void SetMonitorStatus(string value)
