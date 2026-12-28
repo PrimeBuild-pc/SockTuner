@@ -6,6 +6,7 @@
   <a href="https://github.com/PrimeBuild-pc/SockTuner/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/SockTuner?style=plastic&amp;logo=git&amp;logoColor=white"></a>
   <a href="https://github.com/PrimeBuild-pc/SockTuner/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/SockTuner?style=plastic&amp;logo=github"></a>
   <a href="https://github.com/PrimeBuild-pc/SockTuner/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/SockTuner?style=plastic&amp;logo=github"></a>
+  <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Discord server" src="https://img.shields.io/badge/Discord-join-5865F2?style=plastic&amp;logo=discord&amp;logoColor=white"></a>
 </p>
 
 <p align="center">
