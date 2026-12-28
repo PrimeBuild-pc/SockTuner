@@ -1,0 +1,220 @@
+{
+  "archiveKey": "MediaTek-HP-5G-Sub-6-Cat19-2.200.358.2",
+  "vendor": "MediaTek",
+  "model": "HP 5G Sub-6 Cat19",
+  "isVirtual": false,
+  "driver": {
+    "provider": "HP Inc.",
+    "version": "2.200.358.2",
+    "date": "5-11-2026",
+    "componentId": "PCI\\VEN_14C3&DEV_4D75",
+    "ndisVersion": "—",
+    "characteristics": 4
+  },
+  "capturedFrom": {
+    "schemaVersion": 1,
+    "operatingSystem": "Microsoft Windows 10.0.26200",
+    "osVersion": "10.0.26200.0",
+    "sourceReport": "SockTuner-compatibility-905cdad97a7f486bbaf990c07e5a3a0f-e5c3f774c788.json"
+  },
+  "adapter": {
+    "id": "00000000-0000-0000-0000-000000000002",
+    "name": "Adapter 2",
+    "description": "HP 5G Sub-6 Cat19",
+    "interfaceType": "Wwanpp",
+    "driver": {
+      "provider": "HP Inc.",
+      "version": "2.200.358.2",
+      "date": "5-11-2026",
+      "componentId": "PCI\\VEN_14C3&DEV_4D75",
+      "ndisVersion": "—",
+      "characteristics": 4
+    },
+    "capabilities": [
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "HP 5G Sub-6 Cat19",
+        "keyword": "*DeviceSleepOnDisconnect",
+        "displayName": "Device Sleep On Disconnect",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabled",
+            "display": "Disabled (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Enabled",
+            "display": "Enabled (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power",
+        "risk": "Medium",
+        "tradeOff": "Controls whether the device sleeps while the link is down.",
+        "rejected": false,
+        "settingId": "nic.*DeviceSleepOnDisconnect",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Enabled",
+        "areasDisplay": "Power",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disabled (0), Enabled (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000002",
+        "adapterName": "Adapter 2",
+        "interfaceDescription": "HP 5G Sub-6 Cat19",
+        "keyword": "*WakeOnMagicPacket",
+        "displayName": "Wake on Magic Packet",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disabled",
+            "display": "Disabled (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Enabled",
+            "display": "Enabled (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "settingId": "nic.*WakeOnMagicPacket",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Enabled",
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "constraintDisplay": "Disabled (0), Enabled (1)",
+        "isModifiedFromDefault": true
+      }
+    ]
+  },
+  "ndisProperties": [
+    {
+      "keyword": "*DeviceSleepOnDisconnect",
+      "displayName": "Device Sleep On Disconnect",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disabled, 1: Enabled"
+    },
+    {
+      "keyword": "*WakeOnMagicPacket",
+      "displayName": "Wake on Magic Packet",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disabled, 1: Enabled"
+    }
+  ],
+  "capabilities": [
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "HP 5G Sub-6 Cat19",
+      "keyword": "*DeviceSleepOnDisconnect",
+      "displayName": "Device Sleep On Disconnect",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabled",
+          "display": "Disabled (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Enabled",
+          "display": "Enabled (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power",
+      "risk": "Medium",
+      "tradeOff": "Controls whether the device sleeps while the link is down.",
+      "rejected": false,
+      "settingId": "nic.*DeviceSleepOnDisconnect",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Enabled",
+      "areasDisplay": "Power",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disabled (0), Enabled (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000002",
+      "adapterName": "Adapter 2",
+      "interfaceDescription": "HP 5G Sub-6 Cat19",
+      "keyword": "*WakeOnMagicPacket",
+      "displayName": "Wake on Magic Packet",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disabled",
+          "display": "Disabled (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Enabled",
+          "display": "Enabled (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "settingId": "nic.*WakeOnMagicPacket",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Enabled",
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "constraintDisplay": "Disabled (0), Enabled (1)",
+      "isModifiedFromDefault": true
+    }
+  ]
+}

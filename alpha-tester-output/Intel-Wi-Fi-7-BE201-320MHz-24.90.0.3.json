@@ -1,0 +1,2380 @@
+{
+  "archiveKey": "Intel-Wi-Fi-7-BE201-320MHz-24.90.0.3",
+  "vendor": "Intel",
+  "model": "Intel(R) Wi-Fi 7 BE201 320MHz",
+  "isVirtual": false,
+  "driver": {
+    "provider": "Intel",
+    "version": "24.90.0.3",
+    "date": "10-25-2026",
+    "componentId": "PCI\\VEN_8086&DEV_A840",
+    "ndisVersion": "—",
+    "characteristics": 132
+  },
+  "capturedFrom": {
+    "schemaVersion": 1,
+    "operatingSystem": "Microsoft Windows 10.0.26200",
+    "osVersion": "10.0.26200.0",
+    "sourceReport": "SockTuner-compatibility-905cdad97a7f486bbaf990c07e5a3a0f-e5c3f774c788.json"
+  },
+  "adapter": {
+    "id": "00000000-0000-0000-0000-000000000001",
+    "name": "Adapter 1",
+    "description": "Intel(R) Wi-Fi 7 BE201 320MHz",
+    "interfaceType": "Wireless80211",
+    "driver": {
+      "provider": "Intel",
+      "version": "24.90.0.3",
+      "date": "10-25-2026",
+      "componentId": "PCI\\VEN_8086&DEV_A840",
+      "ndisVersion": "—",
+      "characteristics": 132
+    },
+    "capabilities": [
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "RoamingPreferredBandType",
+        "displayName": "Banda preferita",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Nessuna preferenza",
+            "display": "1. Nessuna preferenza (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "2. Preferenza a banda a 2,4 GHz",
+            "display": "2. Preferenza a banda a 2,4 GHz (1)"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "3. Banda a 5 GHz",
+            "display": "3. Banda a 5 GHz (2)"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "4. Banda a 6 GHz",
+            "display": "4. Banda a 6 GHz (3)"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "5. Preferenza per la banda a 5 GHz e 6 GHz",
+            "display": "5. Preferenza per la banda a 5 GHz e 6 GHz (4)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+        "rejected": false,
+        "settingId": "nic.RoamingPreferredBandType",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "1. Nessuna preferenza",
+        "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "1. Nessuna preferenza (0), 2. Preferenza a banda a 2,4 GHz (1), 3. Banda a 5 GHz (2), 4. Banda a 6 GHz (3), 5. Preferenza per la banda a 5 GHz e 6 GHz (4)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "Is6GhzBandSupported",
+        "displayName": "Banda ultralarga (6GHz)",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+        "rejected": false,
+        "settingId": "nic.Is6GhzBandSupported",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*WakeOnPattern",
+        "displayName": "Corrispondenza motivo per riattivazione",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "settingId": "nic.*WakeOnPattern",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "RoamAggressiveness",
+        "displayName": "Efficacia roaming",
+        "currentValue": "[redacted]",
+        "defaultValue": "2",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Minimo",
+            "display": "1. Minimo (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "2. Medio-basso",
+            "display": "2. Medio-basso (1)"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "3. Medio",
+            "display": "3. Medio (2)"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "4. Medio-alto",
+            "display": "4. Medio-alto (3)"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "5. Massimo",
+            "display": "5. Massimo (4)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "More aggressive roaming switches access points sooner, which helps while moving and causes needless disconnects while stationary.",
+        "rejected": false,
+        "settingId": "nic.RoamAggressiveness",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "3. Medio",
+        "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "1. Minimo (0), 2. Medio-basso (1), 3. Medio (2), 4. Medio-alto (3), 5. Massimo (4)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "FatChannelIntolerant",
+        "displayName": "Fat Channel incompatibile",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+        "rejected": false,
+        "settingId": "nic.FatChannelIntolerant",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Disattivata",
+        "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "ThroughputBoosterEnabled",
+        "displayName": "Incremento del throughput",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Throughput, WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Frame aggregation raises throughput and adds a little latency and retransmission cost.",
+        "rejected": false,
+        "settingId": "nic.ThroughputBoosterEnabled",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Disattivata",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "ChannelWidth24",
+        "displayName": "Larghezza canale per 2,4 GHz",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "20 MHz",
+            "display": "20 MHz (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Auto",
+            "display": "Auto (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Throughput, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "rejected": false,
+        "settingId": "nic.ChannelWidth24",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Auto",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "riskBadge": "! High",
+        "constraintDisplay": "20 MHz (0), Auto (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "ChannelWidth52",
+        "displayName": "Larghezza canale per 5 GHz",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "20 MHz",
+            "display": "20 MHz (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Auto",
+            "display": "Auto (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Throughput, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "rejected": false,
+        "settingId": "nic.ChannelWidth52",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Auto",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "riskBadge": "! High",
+        "constraintDisplay": "20 MHz (0), Auto (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "ChannelWidth6",
+        "displayName": "Larghezza canale per 6 GHz",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "20 MHz",
+            "display": "20 MHz (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Auto",
+            "display": "Auto (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Throughput, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+        "rejected": false,
+        "settingId": "nic.ChannelWidth6",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Auto",
+        "areasDisplay": "Throughput, WiFiRadio",
+        "riskBadge": "! High",
+        "constraintDisplay": "20 MHz (0), Auto (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*WakeOnMagicPacket",
+        "displayName": "Magic Packet per riattivazione",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+        "rejected": false,
+        "settingId": "nic.*WakeOnMagicPacket",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "MIMOPowerSaveMode",
+        "displayName": "Modalità risparmio energia MIMO",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "SMPS automatico",
+            "display": "SMPS automatico (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "SMPS statico",
+            "display": "SMPS statico (1)"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "SMPS dinamico",
+            "display": "SMPS dinamico (2)"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "Senza SMPS",
+            "display": "Senza SMPS (3)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+        "rejected": false,
+        "settingId": "nic.MIMOPowerSaveMode",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "SMPS automatico",
+        "areasDisplay": "Power, WiFiRadio",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "SMPS automatico (0), SMPS statico (1), SMPS dinamico (2), Senza SMPS (3)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "WirelessMode",
+        "displayName": "Modalità wireless 802.11a/b/g",
+        "currentValue": "[redacted]",
+        "defaultValue": "34",
+        "choices": [
+          {
+            "registryValue": "17",
+            "displayValue": "1. 5 GHz 802.11a",
+            "display": "1. 5 GHz 802.11a (17)"
+          },
+          {
+            "registryValue": "0",
+            "displayValue": "2. 2,4 GHz 802311b",
+            "display": "2. 2,4 GHz 802311b (0)"
+          },
+          {
+            "registryValue": "16",
+            "displayValue": "3. 2,4 GHz 802.11g",
+            "display": "3. 2,4 GHz 802.11g (16)"
+          },
+          {
+            "registryValue": "32",
+            "displayValue": "4. 2,4 GHz 802.11b/g",
+            "display": "4. 2,4 GHz 802.11b/g (32)"
+          },
+          {
+            "registryValue": "18",
+            "displayValue": "5. Dual Band 802.11a/g",
+            "display": "5. Dual Band 802.11a/g (18)"
+          },
+          {
+            "registryValue": "34",
+            "displayValue": "6. Dual Band 802.11a/b/g",
+            "display": "6. Dual Band 802.11a/b/g (34)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+        "rejected": false,
+        "settingId": "nic.WirelessMode",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "6. Dual Band 802.11a/b/g",
+        "areasDisplay": "WiFiRadio",
+        "riskBadge": "! High",
+        "constraintDisplay": "1. 5 GHz 802.11a (17), 2. 2,4 GHz 802311b (0), 3. 2,4 GHz 802.11g (16), 4. 2,4 GHz 802.11b/g (32), 5. Dual Band 802.11a/g (18), 6. Dual Band 802.11a/b/g (34)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "IEEE11nMode",
+        "displayName": "Modalità wireless 802.11n/ac/ax/be",
+        "currentValue": "[redacted]",
+        "defaultValue": "4",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Disattivata",
+            "display": "1. Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "2. 802.11n",
+            "display": "2. 802.11n (1)"
+          },
+          {
+            "registryValue": "2",
+            "displayValue": "3. 802.11ac",
+            "display": "3. 802.11ac (2)"
+          },
+          {
+            "registryValue": "3",
+            "displayValue": "4. 802.11ax",
+            "display": "4. 802.11ax (3)"
+          },
+          {
+            "registryValue": "4",
+            "displayValue": "5. 802.11be",
+            "display": "5. 802.11be (4)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+        "rejected": false,
+        "settingId": "nic.IEEE11nMode",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "5. 802.11be",
+        "areasDisplay": "WiFiRadio",
+        "riskBadge": "! High",
+        "constraintDisplay": "1. Disattivata (0), 2. 802.11n (1), 3. 802.11ac (2), 4. 802.11ax (3), 5. 802.11be (4)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*PMARPOffload",
+        "displayName": "Offload ARP per WoWLAN",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "settingId": "nic.*PMARPOffload",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*PMNSOffload",
+        "displayName": "Offload NS per WoWLAN",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "settingId": "nic.*PMNSOffload",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "IbssTxPower",
+        "displayName": "Potenza di trasmissione",
+        "currentValue": "[redacted]",
+        "defaultValue": "100",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "1. Minimo",
+            "display": "1. Minimo (0)"
+          },
+          {
+            "registryValue": "25",
+            "displayValue": "2. Medio-basso",
+            "display": "2. Medio-basso (25)"
+          },
+          {
+            "registryValue": "50",
+            "displayValue": "3. Medio",
+            "display": "3. Medio (50)"
+          },
+          {
+            "registryValue": "75",
+            "displayValue": "4. Medio-alto",
+            "display": "4. Medio-alto (75)"
+          },
+          {
+            "registryValue": "100",
+            "displayValue": "5. Massimo",
+            "display": "5. Massimo (100)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, WiFiRadio",
+        "risk": "High",
+        "tradeOff": "Transmit power is regulatory-constrained; raising it may be unlawful and increases interference and heat.",
+        "rejected": false,
+        "settingId": "nic.IbssTxPower",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "5. Massimo",
+        "areasDisplay": "Power, WiFiRadio",
+        "riskBadge": "! High",
+        "constraintDisplay": "1. Minimo (0), 2. Medio-basso (25), 3. Medio (50), 4. Medio-alto (75), 5. Massimo (100)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "CtsToItself",
+        "displayName": "Protezione a modalità mista",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Attivato RTS/CTS",
+            "display": "Attivato RTS/CTS (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "CTS-to-self attivato",
+            "display": "CTS-to-self attivato (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+        "rejected": false,
+        "settingId": "nic.CtsToItself",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivato RTS/CTS",
+        "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Attivato RTS/CTS (0), CTS-to-self attivato (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*PMWiFiRekeyOffload",
+        "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power, Wake",
+        "risk": "Low",
+        "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+        "rejected": false,
+        "settingId": "nic.*PMWiFiRekeyOffload",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "Power, Wake",
+        "riskBadge": "+ Low",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "HumanProximityDetection",
+        "displayName": "Rilevamento della presenza umana",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Auto",
+            "display": "Auto (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Other",
+        "risk": "High",
+        "tradeOff": "Advertised by the driver but not yet characterised by SockTuner. Treat as experimental: change one value at a time, measure, and roll back if behaviour changes.",
+        "rejected": false,
+        "settingId": "nic.HumanProximityDetection",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Auto",
+        "areasDisplay": "Other",
+        "riskBadge": "! High",
+        "constraintDisplay": "Auto (0), Disattivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*RscIPv4",
+        "displayName": "RSCv4",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+        "rejected": false,
+        "settingId": "nic.*RscIPv4",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*RscIPv6",
+        "displayName": "RSCv6",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+        "rejected": false,
+        "settingId": "nic.*RscIPv6",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*DeviceSleepOnDisconnect",
+        "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+        "currentValue": "[redacted]",
+        "defaultValue": "0",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Power",
+        "risk": "Medium",
+        "tradeOff": "Controls whether the device sleeps while the link is down.",
+        "rejected": false,
+        "settingId": "nic.*DeviceSleepOnDisconnect",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Disattivata",
+        "areasDisplay": "Power",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "*PacketCoalescing",
+        "displayName": "Unione pacchetti",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "Latency, Throughput",
+        "risk": "Medium",
+        "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+        "rejected": false,
+        "settingId": "nic.*PacketCoalescing",
+        "isStandardKeyword": true,
+        "evidence": "DriverAdvertised",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "Latency, Throughput",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      },
+      {
+        "adapterId": "00000000-0000-0000-0000-000000000001",
+        "adapterName": "Adapter 1",
+        "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+        "keyword": "EnableChLoad4ApSelection",
+        "displayName": "Uso del carico del canale per la selezione del punto di accesso",
+        "currentValue": "[redacted]",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "registryValue": "0",
+            "displayValue": "Disattivata",
+            "display": "Disattivata (0)"
+          },
+          {
+            "registryValue": "1",
+            "displayValue": "Attivata",
+            "display": "Attivata (1)"
+          }
+        ],
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "registryDataType": 1,
+        "canRemove": false,
+        "areas": "WiFiRadio",
+        "risk": "Medium",
+        "tradeOff": "Uses channel load when selecting an access point and can change which access point the adapter joins.",
+        "rejected": false,
+        "settingId": "nic.EnableChLoad4ApSelection",
+        "isStandardKeyword": false,
+        "evidence": "Experimental",
+        "isEnumerated": true,
+        "isNumericRange": false,
+        "currentDisplay": "[redacted]",
+        "defaultDisplay": "Attivata",
+        "areasDisplay": "WiFiRadio",
+        "riskBadge": "~ Medium",
+        "constraintDisplay": "Disattivata (0), Attivata (1)",
+        "isModifiedFromDefault": true
+      }
+    ]
+  },
+  "ndisProperties": [
+    {
+      "keyword": "RoamingPreferredBandType",
+      "displayName": "Banda preferita",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "type": "enum",
+      "validValues": "0: 1. Nessuna preferenza, 1: 2. Preferenza a banda a 2,4 GHz, 2: 3. Banda a 5 GHz, 3: 4. Banda a 6 GHz, 4: 5. Preferenza per la banda a 5 GHz e 6 GHz"
+    },
+    {
+      "keyword": "Is6GhzBandSupported",
+      "displayName": "Banda ultralarga (6GHz)",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "*WakeOnPattern",
+      "displayName": "Corrispondenza motivo per riattivazione",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "RoamAggressiveness",
+      "displayName": "Efficacia roaming",
+      "currentValue": "[redacted]",
+      "defaultValue": "2",
+      "type": "enum",
+      "validValues": "0: 1. Minimo, 1: 2. Medio-basso, 2: 3. Medio, 3: 4. Medio-alto, 4: 5. Massimo"
+    },
+    {
+      "keyword": "FatChannelIntolerant",
+      "displayName": "Fat Channel incompatibile",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "ThroughputBoosterEnabled",
+      "displayName": "Incremento del throughput",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "ChannelWidth24",
+      "displayName": "Larghezza canale per 2,4 GHz",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: 20 MHz, 1: Auto"
+    },
+    {
+      "keyword": "ChannelWidth52",
+      "displayName": "Larghezza canale per 5 GHz",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: 20 MHz, 1: Auto"
+    },
+    {
+      "keyword": "ChannelWidth6",
+      "displayName": "Larghezza canale per 6 GHz",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: 20 MHz, 1: Auto"
+    },
+    {
+      "keyword": "*WakeOnMagicPacket",
+      "displayName": "Magic Packet per riattivazione",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "MIMOPowerSaveMode",
+      "displayName": "Modalità risparmio energia MIMO",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "type": "enum",
+      "validValues": "0: SMPS automatico, 1: SMPS statico, 2: SMPS dinamico, 3: Senza SMPS"
+    },
+    {
+      "keyword": "WirelessMode",
+      "displayName": "Modalità wireless 802.11a/b/g",
+      "currentValue": "[redacted]",
+      "defaultValue": "34",
+      "type": "enum",
+      "validValues": "0: 2. 2,4 GHz 802311b, 16: 3. 2,4 GHz 802.11g, 17: 1. 5 GHz 802.11a, 18: 5. Dual Band 802.11a/g, 32: 4. 2,4 GHz 802.11b/g, 34: 6. Dual Band 802.11a/b/g"
+    },
+    {
+      "keyword": "IEEE11nMode",
+      "displayName": "Modalità wireless 802.11n/ac/ax/be",
+      "currentValue": "[redacted]",
+      "defaultValue": "4",
+      "type": "enum",
+      "validValues": "0: 1. Disattivata, 1: 2. 802.11n, 2: 3. 802.11ac, 3: 4. 802.11ax, 4: 5. 802.11be"
+    },
+    {
+      "keyword": "*PMARPOffload",
+      "displayName": "Offload ARP per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "*PMNSOffload",
+      "displayName": "Offload NS per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "IbssTxPower",
+      "displayName": "Potenza di trasmissione",
+      "currentValue": "[redacted]",
+      "defaultValue": "100",
+      "type": "enum",
+      "validValues": "0: 1. Minimo, 100: 5. Massimo, 25: 2. Medio-basso, 50: 3. Medio, 75: 4. Medio-alto"
+    },
+    {
+      "keyword": "CtsToItself",
+      "displayName": "Protezione a modalità mista",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "type": "enum",
+      "validValues": "0: Attivato RTS/CTS, 1: CTS-to-self attivato"
+    },
+    {
+      "keyword": "*PMWiFiRekeyOffload",
+      "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "HumanProximityDetection",
+      "displayName": "Rilevamento della presenza umana",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "type": "enum",
+      "validValues": "0: Auto, 1: Disattivata"
+    },
+    {
+      "keyword": "*RscIPv4",
+      "displayName": "RSCv4",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "*RscIPv6",
+      "displayName": "RSCv6",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "*DeviceSleepOnDisconnect",
+      "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "*PacketCoalescing",
+      "displayName": "Unione pacchetti",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    },
+    {
+      "keyword": "EnableChLoad4ApSelection",
+      "displayName": "Uso del carico del canale per la selezione del punto di accesso",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "type": "enum",
+      "validValues": "0: Disattivata, 1: Attivata"
+    }
+  ],
+  "capabilities": [
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "RoamingPreferredBandType",
+      "displayName": "Banda preferita",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Nessuna preferenza",
+          "display": "1. Nessuna preferenza (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "2. Preferenza a banda a 2,4 GHz",
+          "display": "2. Preferenza a banda a 2,4 GHz (1)"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "3. Banda a 5 GHz",
+          "display": "3. Banda a 5 GHz (2)"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "4. Banda a 6 GHz",
+          "display": "4. Banda a 6 GHz (3)"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "5. Preferenza per la banda a 5 GHz e 6 GHz",
+          "display": "5. Preferenza per la banda a 5 GHz e 6 GHz (4)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+      "rejected": false,
+      "settingId": "nic.RoamingPreferredBandType",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "1. Nessuna preferenza",
+      "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "1. Nessuna preferenza (0), 2. Preferenza a banda a 2,4 GHz (1), 3. Banda a 5 GHz (2), 4. Banda a 6 GHz (3), 5. Preferenza per la banda a 5 GHz e 6 GHz (4)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "Is6GhzBandSupported",
+      "displayName": "Banda ultralarga (6GHz)",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Restricting the band can improve stability but removes faster channels and may disconnect if the preferred band is unavailable.",
+      "rejected": false,
+      "settingId": "nic.Is6GhzBandSupported",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*WakeOnPattern",
+      "displayName": "Corrispondenza motivo per riattivazione",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "settingId": "nic.*WakeOnPattern",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "RoamAggressiveness",
+      "displayName": "Efficacia roaming",
+      "currentValue": "[redacted]",
+      "defaultValue": "2",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Minimo",
+          "display": "1. Minimo (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "2. Medio-basso",
+          "display": "2. Medio-basso (1)"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "3. Medio",
+          "display": "3. Medio (2)"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "4. Medio-alto",
+          "display": "4. Medio-alto (3)"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "5. Massimo",
+          "display": "5. Massimo (4)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "More aggressive roaming switches access points sooner, which helps while moving and causes needless disconnects while stationary.",
+      "rejected": false,
+      "settingId": "nic.RoamAggressiveness",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "3. Medio",
+      "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "1. Minimo (0), 2. Medio-basso (1), 3. Medio (2), 4. Medio-alto (3), 5. Massimo (4)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "FatChannelIntolerant",
+      "displayName": "Fat Channel incompatibile",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+      "rejected": false,
+      "settingId": "nic.FatChannelIntolerant",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Disattivata",
+      "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "ThroughputBoosterEnabled",
+      "displayName": "Incremento del throughput",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Throughput, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Frame aggregation raises throughput and adds a little latency and retransmission cost.",
+      "rejected": false,
+      "settingId": "nic.ThroughputBoosterEnabled",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Disattivata",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "ChannelWidth24",
+      "displayName": "Larghezza canale per 2,4 GHz",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "20 MHz",
+          "display": "20 MHz (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Auto",
+          "display": "Auto (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Throughput, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "rejected": false,
+      "settingId": "nic.ChannelWidth24",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Auto",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "riskBadge": "! High",
+      "constraintDisplay": "20 MHz (0), Auto (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "ChannelWidth52",
+      "displayName": "Larghezza canale per 5 GHz",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "20 MHz",
+          "display": "20 MHz (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Auto",
+          "display": "Auto (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Throughput, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "rejected": false,
+      "settingId": "nic.ChannelWidth52",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Auto",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "riskBadge": "! High",
+      "constraintDisplay": "20 MHz (0), Auto (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "ChannelWidth6",
+      "displayName": "Larghezza canale per 6 GHz",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "20 MHz",
+          "display": "20 MHz (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Auto",
+          "display": "Auto (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Throughput, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Narrowing channel width reduces interference but caps throughput; widening it can make the link unusable in a crowded environment.",
+      "rejected": false,
+      "settingId": "nic.ChannelWidth6",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Auto",
+      "areasDisplay": "Throughput, WiFiRadio",
+      "riskBadge": "! High",
+      "constraintDisplay": "20 MHz (0), Auto (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*WakeOnMagicPacket",
+      "displayName": "Magic Packet per riattivazione",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Affects wake-on-LAN behaviour only; no effect on active latency or throughput.",
+      "rejected": false,
+      "settingId": "nic.*WakeOnMagicPacket",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "MIMOPowerSaveMode",
+      "displayName": "Modalità risparmio energia MIMO",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "SMPS automatico",
+          "display": "SMPS automatico (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "SMPS statico",
+          "display": "SMPS statico (1)"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "SMPS dinamico",
+          "display": "SMPS dinamico (2)"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "Senza SMPS",
+          "display": "Senza SMPS (3)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Radio power-save modes trade a little latency for battery life.",
+      "rejected": false,
+      "settingId": "nic.MIMOPowerSaveMode",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "SMPS automatico",
+      "areasDisplay": "Power, WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "SMPS automatico (0), SMPS statico (1), SMPS dinamico (2), Senza SMPS (3)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "WirelessMode",
+      "displayName": "Modalità wireless 802.11a/b/g",
+      "currentValue": "[redacted]",
+      "defaultValue": "34",
+      "choices": [
+        {
+          "registryValue": "17",
+          "displayValue": "1. 5 GHz 802.11a",
+          "display": "1. 5 GHz 802.11a (17)"
+        },
+        {
+          "registryValue": "0",
+          "displayValue": "2. 2,4 GHz 802311b",
+          "display": "2. 2,4 GHz 802311b (0)"
+        },
+        {
+          "registryValue": "16",
+          "displayValue": "3. 2,4 GHz 802.11g",
+          "display": "3. 2,4 GHz 802.11g (16)"
+        },
+        {
+          "registryValue": "32",
+          "displayValue": "4. 2,4 GHz 802.11b/g",
+          "display": "4. 2,4 GHz 802.11b/g (32)"
+        },
+        {
+          "registryValue": "18",
+          "displayValue": "5. Dual Band 802.11a/g",
+          "display": "5. Dual Band 802.11a/g (18)"
+        },
+        {
+          "registryValue": "34",
+          "displayValue": "6. Dual Band 802.11a/b/g",
+          "display": "6. Dual Band 802.11a/b/g (34)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+      "rejected": false,
+      "settingId": "nic.WirelessMode",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "6. Dual Band 802.11a/b/g",
+      "areasDisplay": "WiFiRadio",
+      "riskBadge": "! High",
+      "constraintDisplay": "1. 5 GHz 802.11a (17), 2. 2,4 GHz 802311b (0), 3. 2,4 GHz 802.11g (16), 4. 2,4 GHz 802.11b/g (32), 5. Dual Band 802.11a/g (18), 6. Dual Band 802.11a/b/g (34)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "IEEE11nMode",
+      "displayName": "Modalità wireless 802.11n/ac/ax/be",
+      "currentValue": "[redacted]",
+      "defaultValue": "4",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Disattivata",
+          "display": "1. Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "2. 802.11n",
+          "display": "2. 802.11n (1)"
+        },
+        {
+          "registryValue": "2",
+          "displayValue": "3. 802.11ac",
+          "display": "3. 802.11ac (2)"
+        },
+        {
+          "registryValue": "3",
+          "displayValue": "4. 802.11ax",
+          "display": "4. 802.11ax (3)"
+        },
+        {
+          "registryValue": "4",
+          "displayValue": "5. 802.11be",
+          "display": "5. 802.11be (4)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Restricting the PHY mode can disconnect the adapter if the access point does not offer the selected standard.",
+      "rejected": false,
+      "settingId": "nic.IEEE11nMode",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "5. 802.11be",
+      "areasDisplay": "WiFiRadio",
+      "riskBadge": "! High",
+      "constraintDisplay": "1. Disattivata (0), 2. 802.11n (1), 3. 802.11ac (2), 4. 802.11ax (3), 5. 802.11be (4)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*PMARPOffload",
+      "displayName": "Offload ARP per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "settingId": "nic.*PMARPOffload",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*PMNSOffload",
+      "displayName": "Offload NS per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "settingId": "nic.*PMNSOffload",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "IbssTxPower",
+      "displayName": "Potenza di trasmissione",
+      "currentValue": "[redacted]",
+      "defaultValue": "100",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "1. Minimo",
+          "display": "1. Minimo (0)"
+        },
+        {
+          "registryValue": "25",
+          "displayValue": "2. Medio-basso",
+          "display": "2. Medio-basso (25)"
+        },
+        {
+          "registryValue": "50",
+          "displayValue": "3. Medio",
+          "display": "3. Medio (50)"
+        },
+        {
+          "registryValue": "75",
+          "displayValue": "4. Medio-alto",
+          "display": "4. Medio-alto (75)"
+        },
+        {
+          "registryValue": "100",
+          "displayValue": "5. Massimo",
+          "display": "5. Massimo (100)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, WiFiRadio",
+      "risk": "High",
+      "tradeOff": "Transmit power is regulatory-constrained; raising it may be unlawful and increases interference and heat.",
+      "rejected": false,
+      "settingId": "nic.IbssTxPower",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "5. Massimo",
+      "areasDisplay": "Power, WiFiRadio",
+      "riskBadge": "! High",
+      "constraintDisplay": "1. Minimo (0), 2. Medio-basso (25), 3. Medio (50), 4. Medio-alto (75), 5. Massimo (100)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "CtsToItself",
+      "displayName": "Protezione a modalità mista",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Attivato RTS/CTS",
+          "display": "Attivato RTS/CTS (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "CTS-to-self attivato",
+          "display": "CTS-to-self attivato (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Affects medium access and beacon behaviour; changes interoperability with some access points.",
+      "rejected": false,
+      "settingId": "nic.CtsToItself",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivato RTS/CTS",
+      "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Attivato RTS/CTS (0), CTS-to-self attivato (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*PMWiFiRekeyOffload",
+      "displayName": "Rigenerazione delle chiavi GTK per WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, Wake",
+      "risk": "Low",
+      "tradeOff": "Lets the NIC answer ARP/NS and rekey while the system sleeps; disabling it wakes the CPU more often.",
+      "rejected": false,
+      "settingId": "nic.*PMWiFiRekeyOffload",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "Power, Wake",
+      "riskBadge": "+ Low",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "HumanProximityDetection",
+      "displayName": "Rilevamento della presenza umana",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Auto",
+          "display": "Auto (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power, WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Lets the Wi-Fi radio sense a person nearby for wake-on-approach and walk-away lock. Disabling it can stop those features; it is not a verified latency or throughput control.",
+      "rejected": false,
+      "settingId": "nic.HumanProximityDetection",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Auto",
+      "areasDisplay": "Power, WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Auto (0), Disattivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*RscIPv4",
+      "displayName": "RSCv4",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+      "rejected": false,
+      "settingId": "nic.*RscIPv4",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*RscIPv6",
+      "displayName": "RSCv6",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+      "rejected": false,
+      "settingId": "nic.*RscIPv6",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*DeviceSleepOnDisconnect",
+      "displayName": "Sospensione attiva alla disconnessione da WoWLAN",
+      "currentValue": "[redacted]",
+      "defaultValue": "0",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Power",
+      "risk": "Medium",
+      "tradeOff": "Controls whether the device sleeps while the link is down.",
+      "rejected": false,
+      "settingId": "nic.*DeviceSleepOnDisconnect",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Disattivata",
+      "areasDisplay": "Power",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "*PacketCoalescing",
+      "displayName": "Unione pacchetti",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "Latency, Throughput",
+      "risk": "Medium",
+      "tradeOff": "Coalescing raises throughput and lowers CPU use, but adds receive-side latency.",
+      "rejected": false,
+      "settingId": "nic.*PacketCoalescing",
+      "isStandardKeyword": true,
+      "evidence": "DriverAdvertised",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "Latency, Throughput",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    },
+    {
+      "adapterId": "00000000-0000-0000-0000-000000000001",
+      "adapterName": "Adapter 1",
+      "interfaceDescription": "Intel(R) Wi-Fi 7 BE201 320MHz",
+      "keyword": "EnableChLoad4ApSelection",
+      "displayName": "Uso del carico del canale per la selezione del punto di accesso",
+      "currentValue": "[redacted]",
+      "defaultValue": "1",
+      "choices": [
+        {
+          "registryValue": "0",
+          "displayValue": "Disattivata",
+          "display": "Disattivata (0)"
+        },
+        {
+          "registryValue": "1",
+          "displayValue": "Attivata",
+          "display": "Attivata (1)"
+        }
+      ],
+      "minimum": null,
+      "maximum": null,
+      "step": null,
+      "registryDataType": 1,
+      "canRemove": false,
+      "areas": "WiFiRadio",
+      "risk": "Medium",
+      "tradeOff": "Uses channel load when selecting an access point and can change which access point the adapter joins.",
+      "rejected": false,
+      "settingId": "nic.EnableChLoad4ApSelection",
+      "isStandardKeyword": false,
+      "evidence": "Experimental",
+      "isEnumerated": true,
+      "isNumericRange": false,
+      "currentDisplay": "[redacted]",
+      "defaultDisplay": "Attivata",
+      "areasDisplay": "WiFiRadio",
+      "riskBadge": "~ Medium",
+      "constraintDisplay": "Disattivata (0), Attivata (1)",
+      "isModifiedFromDefault": true
+    }
+  ]
+}
