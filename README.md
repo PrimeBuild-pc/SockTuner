@@ -15,6 +15,7 @@
   <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/badge/license-GPLv3-2ea44f?style=plastic"></a>
   <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
   <img alt=".NET 10 LTS" src="https://img.shields.io/badge/.NET-10%20LTS-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
+  <a href="#features"><img alt="Available in 20 languages" src="https://img.shields.io/badge/languages-20-F59E0B?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
 </p>
 
 <p align="center">
