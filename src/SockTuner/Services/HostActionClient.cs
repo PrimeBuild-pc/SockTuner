@@ -53,7 +53,14 @@ public enum HostActionKind
     /// Total bytes each process sent and received for <see cref="HostActionRequest.DurationSeconds"/>
     /// seconds, from the kernel network trace: per-app bandwidth. Changes nothing.
     /// </summary>
-    CaptureAppTraffic
+    CaptureAppTraffic,
+
+    /// <summary>
+    /// The same totals, sent once a second for as long as the latency monitor runs (at most
+    /// <see cref="HostActionRequest.DurationSeconds"/>), so one consent covers the whole run. The worker
+    /// ends when the caller closes the pipe. Changes nothing.
+    /// </summary>
+    MonitorAppTraffic
 }
 
 public sealed record HostActionRequest(Guid RequestId, HostActionKind Kind, int DurationSeconds = 0, string? Target = null);
@@ -78,16 +85,55 @@ public sealed class HostActionClient
         Converters = { new JsonStringEnumConverter(allowIntegerValues: false) }
     };
 
-    public async Task<HostActionResponse> ExecuteAsync(HostActionRequest request, CancellationToken cancellationToken)
+    /// <summary>
+    /// Runs a streaming action: <paramref name="onResponse"/> gets every line the worker sends, until the
+    /// worker ends or <paramref name="cancellationToken"/> is cancelled. Closing the pipe stops the worker.
+    /// </summary>
+    public async Task StreamAsync(HostActionRequest request, Action<HostActionResponse> onResponse, CancellationToken cancellationToken)
     {
         var pipeName = $"SockTuner-{Guid.NewGuid():N}";
         using var pipe = new NamedPipeServerStream(
             pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
-
         using var process = Launch(pipeName);
+        await ConnectAsync(pipe, cancellationToken);
+
+        var writer = new StreamWriter(pipe, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true };
+        using var reader = new StreamReader(pipe, new UTF8Encoding(false), leaveOpen: true);
+        await writer.WriteLineAsync(JsonSerializer.Serialize(request, Options).AsMemory(), cancellationToken);
+        await ReadStreamAsync(reader, request.RequestId, onResponse, TimeSpan.FromSeconds(30), cancellationToken);
+    }
+
+    internal static async Task ReadStreamAsync(TextReader reader, Guid requestId,
+        Action<HostActionResponse> onResponse, TimeSpan silence, CancellationToken cancellationToken)
+    {
+        while (true)
+        {
+            // The worker sends a line every second, even an empty one, so silence means it is stuck.
+            using var quiet = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            quiet.CancelAfter(silence);
+            string? payload;
+            try
+            {
+                payload = await reader.ReadLineAsync(quiet.Token);
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                throw new TimeoutException("The network trace did not respond in time.");
+            }
+
+            if (payload is null) return;
+            var response = JsonSerializer.Deserialize<HostActionResponse>(payload, Options)
+                ?? throw new InvalidDataException("The elevated host-action process returned an unreadable response.");
+            if (response.RequestId != requestId)
+                throw new InvalidDataException("The host-action response does not match the request.");
+            onResponse(response);
+        }
+    }
+
+    private static async Task ConnectAsync(NamedPipeServerStream pipe, CancellationToken cancellationToken)
+    {
         using var connectTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         connectTimeout.CancelAfter(ConnectTimeout);
-
         try
         {
             await pipe.WaitForConnectionAsync(connectTimeout.Token);
@@ -96,6 +142,16 @@ public sealed class HostActionClient
         {
             throw new TimeoutException("The elevated host-action process did not connect.");
         }
+    }
+
+    public async Task<HostActionResponse> ExecuteAsync(HostActionRequest request, CancellationToken cancellationToken)
+    {
+        var pipeName = $"SockTuner-{Guid.NewGuid():N}";
+        using var pipe = new NamedPipeServerStream(
+            pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+
+        using var process = Launch(pipeName);
+        await ConnectAsync(pipe, cancellationToken);
 
         // A capture runs for the requested duration on the worker side, plus headroom for process
         // start-up; a pnputil action is near-instant but gets the same generous ceiling.
@@ -158,7 +214,7 @@ internal static class HostActionHost
         // never run forever no matter which branch of the logic below did or did not run to
         // completion — observed necessary in practice when the pipe connect or a native call blocks
         // with no cooperative way to cancel it.
-        _ = Task.Delay(TimeSpan.FromMinutes(3)).ContinueWith(_ => Environment.Exit(4));
+        using var backstop = new Timer(_ => Environment.Exit(4), null, TimeSpan.FromMinutes(3), Timeout.InfiniteTimeSpan);
 
         HostActionRequest? request = null;
         try
@@ -173,6 +229,20 @@ internal static class HostActionHost
                 ?? throw new InvalidDataException("Host-action request is empty.");
             request = JsonSerializer.Deserialize<HostActionRequest>(line, Options)
                 ?? throw new InvalidDataException("Host-action request is empty.");
+
+            if (request.Kind == HostActionKind.MonitorAppTraffic)
+            {
+                if (request.DurationSeconds is <= 0 or > MaximumMonitorSeconds)
+                    throw new InvalidDataException("A monitored capture lasts between 1 second and just over an hour.");
+                // This one action outlives the three minutes: it lasts as long as the monitor does.
+                var limit = TimeSpan.FromSeconds(request.DurationSeconds);
+                backstop.Change(limit + TimeSpan.FromMinutes(1), Timeout.InfiniteTimeSpan);
+                var requestId = request.RequestId;
+                await StreamAsync(writer, requestId, limit,
+                    (emit, token) => EtwUdpFlowCapture.StreamByProcess(emit, token), cancellationToken);
+                Environment.Exit(0);
+                return 0;
+            }
 
             HostActionResponse response;
             if (request.Kind == HostActionKind.CaptureGameFlows)
@@ -209,6 +279,34 @@ internal static class HostActionHost
             Environment.Exit(2);
             return 2;
         }
+    }
+
+    internal const int MaximumMonitorSeconds = 3660;
+
+    /// <summary>
+    /// Sends one line per interval the capture emits, and a last failed one if it could not run. Ends
+    /// after <paramref name="limit"/> or at the first write the caller is no longer there to read.
+    /// </summary>
+    internal static async Task StreamAsync(TextWriter writer, Guid requestId, TimeSpan limit,
+        Func<Action<IReadOnlyList<AppTrafficSample>, int>, CancellationToken, string?> capture, CancellationToken cancellationToken)
+    {
+        using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        stop.CancelAfter(limit);
+        void Send(HostActionResponse response)
+        {
+            try
+            {
+                writer.WriteLine(JsonSerializer.Serialize(response, Options));
+            }
+            catch (Exception exception) when (exception is IOException or ObjectDisposedException)
+            {
+                stop.Cancel();
+            }
+        }
+
+        var error = await Task.Run(() => capture((apps, lost) => Send(new(requestId, true, null, [], null, null, apps, LostEvents: lost)), stop.Token),
+            CancellationToken.None);
+        if (error is not null && !stop.IsCancellationRequested) Send(new(requestId, false, error, []));
     }
 
     private static async Task<(bool Success, string? Error, DpcIsrCaptureResult? Capture)> ExecuteAsync(
