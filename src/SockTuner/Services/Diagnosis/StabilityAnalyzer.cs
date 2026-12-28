@@ -84,16 +84,16 @@ public static class StabilityAnalyzer
     private static string Verdict(MonitorReport report, IReadOnlyList<StabilityEpisode> episodes)
     {
         var truncation = report.SamplesTruncated
-            ? " Older samples were dropped from the in-memory window, so earlier episodes may be missing."
+            ? " " + Loc.T("Older samples were dropped from the in-memory window, so earlier episodes may be missing.")
             : string.Empty;
         if (episodes.Count == 0)
         {
-            return $"No loss burst or latency spike over {report.Duration.TotalMinutes:0.#} minute(s). "
-                + "A stable window does not rule out a fault outside it." + truncation;
+            return Loc.F($"No loss burst or latency spike over {report.Duration.TotalMinutes:0.#} minute(s).") + " "
+                + Loc.T("A stable window does not rule out a fault outside it.") + truncation;
         }
 
         var loss = episodes.Count(episode => episode.Kind == StabilityEventKind.LossBurst);
-        return $"{episodes.Count} episode(s) over {report.Duration.TotalMinutes:0.#} minute(s): "
-            + $"{loss} loss burst(s), {episodes.Count - loss} latency spike(s)." + truncation;
+        return Loc.F($"{episodes.Count} episode(s) over {report.Duration.TotalMinutes:0.#} minute(s): {loss} loss burst(s), {episodes.Count - loss} latency spike(s).")
+            + truncation;
     }
 }

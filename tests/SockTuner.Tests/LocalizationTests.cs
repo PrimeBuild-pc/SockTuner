@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using SockTuner.Models;
 using SockTuner.Services;
+using SockTuner.Services.Diagnosis;
 using SockTuner.Services.Remediation;
 
 namespace SockTuner.Tests;
@@ -89,6 +90,32 @@ public class LocalizationTests
         var strings = SockTuner.Models.GamePortPresets.All.Select(preset => preset.Scope)
             .Concat(SockTuner.Models.NatSafetyGuidance.All.SelectMany(row => new[] { row.Action, row.When, row.Risk }));
         Assert.All(strings, text => Assert.True(table.ContainsKey(text), text));
+    }
+
+    [Fact]
+    public void ContinuousMonitorTextIsTranslated()
+    {
+        var start = DateTimeOffset.Now;
+        var samples = Enumerable.Range(0, 4)
+            .Select(index => new MonitorSample(start.AddSeconds(index), "Game endpoint", "198.51.100.10", null, MonitorSampleKind.NoReply, "TimedOut"))
+            .ToArray();
+        var report = new MonitorReport(start, TimeSpan.FromMinutes(1), samples, samples.Length);
+        Loc.Use("it");
+        try
+        {
+            var stability = StabilityAnalyzer.Analyze(report);
+            var alert = new WatchdogAlert(WatchdogAlertKind.Loss, "Game endpoint", "198.51.100.10", start, null, 100, 5);
+
+            Assert.StartsWith("Server di gioco: 100% di sonde senza risposta", alert.Summary);
+            Assert.Contains("senza risposta", Assert.Single(report.Summaries).Summary);
+            Assert.Contains("raffica", stability.Verdict);
+            Assert.Contains("Disponibilità", PlayabilityAnalyzer.Availability(stability));
+            Assert.Contains("Server di gioco", Assert.Single(stability.Episodes).Summary);
+        }
+        finally
+        {
+            Loc.Use("en");
+        }
     }
 
     [Theory]

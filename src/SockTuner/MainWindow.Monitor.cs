@@ -26,7 +26,7 @@ public partial class MainWindow
             || !int.TryParse(MonitorDurationText.Text, out var durationSeconds) || durationSeconds is < 1 or > 3600
             || !int.TryParse(MonitorIntervalText.Text, out var intervalMilliseconds) || intervalMilliseconds is < 100 or > 60_000)
         {
-            SetMonitorStatus("Enter a target, duration 1–3600 seconds, and interval 100–60000 ms.");
+            SetMonitorStatus(Loc.T("Enter a target, duration 1–3600 seconds, and interval 100–60000 ms."));
             return;
         }
 
@@ -41,7 +41,7 @@ public partial class MainWindow
         // Null unless asked for: without the checkbox the monitor only pings, as before.
         var recorder = MonitorEvidenceCheck.IsChecked == true ? new AlarmRecorder() : null;
         using var recording = CancellationTokenSource.CreateLinkedTokenSource(_monitorCancellation.Token);
-        SetMonitorStatus("Monitoring…");
+        SetMonitorStatus(Loc.T("Monitoring…"));
         try
         {
             if (_snapshot is null)
@@ -66,7 +66,7 @@ public partial class MainWindow
             {
                 var unavailable = await StartRecordingAsync(recorder, durationSeconds, recording.Token);
                 if (unavailable is not null) alarms.Add(unavailable);
-                SetMonitorStatus("Monitoring…");
+                SetMonitorStatus(Loc.T("Monitoring…"));
             }
 
             var progress = new Progress<MonitorSample>(sample =>
@@ -76,7 +76,7 @@ public partial class MainWindow
                 if (watchdog.Observe(sample) is { } alert)
                 {
                     SetMonitorStatus(alert.Summary);
-                    WriteLog(alert.Open ? "watchdog.opened" : "watchdog.closed", alert.Summary);
+                    WriteLog(alert.Open ? "watchdog.opened" : "watchdog.closed", alert.ToString());
                     if (alert.Open && recorder is not null) _ = AddEvidenceAsync(recorder, alert, alarms);
                 }
             });
@@ -88,7 +88,7 @@ public partial class MainWindow
                 MonitorMaximumSamples,
                 progress,
                 _monitorCancellation.Token);
-            var window = report.SamplesTruncated ? $"Newest {report.Samples.Count}/{report.TotalSampleCount} samples: " : string.Empty;
+            var window = report.SamplesTruncated ? Loc.F($"Newest {report.Samples.Count}/{report.TotalSampleCount} samples:") + " " : string.Empty;
             // A run that averages well can still have dropped out entirely for two seconds, which is
             // what a player actually feels. The episode list is the part worth reading.
             var stability = StabilityAnalyzer.Analyze(report);
@@ -98,22 +98,22 @@ public partial class MainWindow
             }
             SetMonitorStatus(
                 window
-                + string.Join(" · ", report.Summaries.Select(summary => $"{summary.Label}: {summary.Summary}"))
+                + string.Join(" · ", report.Summaries.Select(summary => $"{Loc.T(summary.Label)}: {summary.Summary}"))
                 + Environment.NewLine + stability.Verdict
                 + Environment.NewLine + PlayabilityAnalyzer.Availability(stability)
                 + (stability.Episodes.Count == 0
                     ? string.Empty
                     : Environment.NewLine + string.Join(Environment.NewLine, stability.Episodes.Select(episode => "• " + episode.Summary))));
-            WriteLog("monitor.completed", $"Target={target}; Duration={report.Duration.TotalSeconds:0.0}s; Samples={report.Samples.Count}; {stability.Verdict}");
+            WriteLog("monitor.completed", $"Target={target}; Duration={report.Duration.TotalSeconds:0.0}s; Samples={report.Samples.Count}; Episodes={stability.Episodes.Count}.");
         }
         catch (OperationCanceledException)
         {
-            SetMonitorStatus($"Stopped; {_monitorSamples.Count} visible sample(s) retained.");
+            SetMonitorStatus(Loc.F($"Stopped; {_monitorSamples.Count} visible sample(s) retained."));
             WriteLog("monitor.canceled", $"Target={target}; Samples={_monitorSamples.Count}.");
         }
         catch (Exception exception)
         {
-            SetMonitorStatus($"Monitoring failed: {exception.Message}");
+            SetMonitorStatus(Loc.F($"Monitoring failed: {exception.Message}"));
             WriteLog("monitor.failed", exception.Message);
         }
         finally

@@ -1,3 +1,4 @@
+using SockTuner.Services;
 using SockTuner.Services.Diagnosis;
 
 namespace SockTuner.Models;
@@ -75,8 +76,8 @@ public sealed record MonitorTargetSummary(
     int LocalErrors,
     ProbeStatistics ReplyStatistics)
 {
-    public string Summary => $"{Replies}/{Samples} replies · {NoReplies} no reply · {Unreachable} unreachable · {Blocked} blocked · {LocalErrors} local errors" +
-        (Replies > 0 ? $" · {ReplyStatistics.AverageMs:0.0} ms avg" : string.Empty);
+    public string Summary => Loc.F($"{Replies}/{Samples} replies · {NoReplies} no reply · {Unreachable} unreachable · {Blocked} blocked · {LocalErrors} local errors") +
+        (Replies > 0 ? " · " + Loc.F($"{ReplyStatistics.AverageMs:0.0} ms avg") : string.Empty);
 }
 
 public sealed record MonitorReport(
