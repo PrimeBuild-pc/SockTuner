@@ -147,4 +147,12 @@ public class LocalNetworkTests
         Assert.Equal(0, apps[1].ProcessId);
         Assert.Equal(5_000_000, apps[1].ReceivedBytes);
     }
+
+    [Theory]
+    [InlineData("127.0.0.1", "127.0.0.1", true)]
+    [InlineData("::1", "::1", true)]
+    [InlineData("192.168.1.5", "192.168.1.5", true)]
+    [InlineData("192.168.1.5", "192.168.1.1", false)]
+    public void TrafficThatStaysOnThePcIsNotNetworkUse(string source, string destination, bool local) =>
+        Assert.Equal(local, EtwUdpFlowCapture.IsLocalTraffic(System.Net.IPAddress.Parse(source), System.Net.IPAddress.Parse(destination)));
 }
