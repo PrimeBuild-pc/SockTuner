@@ -24,6 +24,8 @@ default) that the tuning surface uses. Older probe reports may have only
 | Intel | Intel(R) Ethernet Controller I226-V | 2.1.5.7 | 21 | 21 | 10.0.26200.0 |
 | Intel | Intel(R) Wi-Fi 6 AX201 160MHz | 23.20.0.4 | 0 | 19 | 10.0.22631 |
 | Intel | Intel(R) Wi-Fi 6E AX210 160MHz | 24.90.0.3 | 0 | 22 | 10.0.26300 |
+| Intel | Intel(R) Wi-Fi 7 BE201 320MHz | 24.90.0.3 | 24 | 24 | 10.0.26200.0 |
+| MediaTek | HP 5G Sub-6 Cat19 | 2.200.358.2 | 2 | 2 | 10.0.26200.0 |
 | MediaTek | MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz Wireless LAN Card | 3.6.0.1425 | 17 | 17 | 10.0.26300.0 |
 | MediaTek | MediaTek Wi-Fi 6E MT7922 160MHz Wireless LAN Card | 3.6.0.1425 | 0 | 17 | 10.0.26300 |
 | MediaTek | MediaTek Wi-Fi 7 MT7925 Wireless LAN Card | 5.7.0.4669 | 20 | — (not reported) | 10.0.26200.0 |
@@ -53,8 +55,8 @@ Kept for completeness; these are not tuning targets.
 
 ## Coverage
 
-- 25 physical adapter/driver record(s) across 4 vendor(s): ASIX, Intel, MediaTek, Realtek.
-- 115 distinct NDIS keywords observed.
+- 27 physical adapter/driver record(s) across 4 vendor(s): ASIX, Intel, MediaTek, Realtek.
+- 116 distinct NDIS keywords observed.
 
 ### Gaps worth filling
 
@@ -64,7 +66,7 @@ Hardware with no report yet, roughly in order of how common it is among the targ
 - Realtek RTL8111 (RTL8168 and RTL8125 are covered)
 - Killer / Qualcomm Atheros E2500 and E3100, common on gaming boards
 - Broadcom, and Aquantia/Marvell 2.5–10GbE
-- Intel AX200 / BE200 Wi-Fi (AX210 is covered)
+- Intel AX200 / BE200 Wi-Fi (AX210 and BE201 are covered)
 
 ### Adding a report
 

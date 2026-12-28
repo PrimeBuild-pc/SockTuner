@@ -328,7 +328,7 @@ def render_index(entries):
         "- Realtek RTL8111 (RTL8168 and RTL8125 are covered)",
         "- Killer / Qualcomm Atheros E2500 and E3100, common on gaming boards",
         "- Broadcom, and Aquantia/Marvell 2.5–10GbE",
-        "- Intel AX200 / BE200 Wi-Fi (AX210 is covered)",
+        "- Intel AX200 / BE200 Wi-Fi (AX210 and BE201 are covered)",
         "",
         "### Adding a report",
         "",
