@@ -172,6 +172,7 @@ public partial class MainWindow
             }
 
             WriteLog("games.udp_flow", $"{game.Id}: {best.Endpoint}, {best.PacketsPerSecond:0} packets/s, regularity {best.Regularity:0.00}");
+            if (RunningSelectedGame()?.ProcessId == running.ProcessId) ShowArrivals(best.Flow, response.LostEvents);
             await UseGameServerAsync(game, running.ProcessId, new IPEndPoint(IPAddress.Parse(best.Flow.RemoteAddress), best.Flow.RemotePort));
             GameStatusText.Text += lostWarning;
         }
@@ -185,6 +186,16 @@ public partial class MainWindow
             WriteLog("games.udp_failed", exception.Message);
         }
         finally { SetGameBusy(false); }
+    }
+
+    private void ShowArrivals(UdpFlowSample flow, int lostEvents)
+    {
+        GameArrivalsText.Text = GameFlowClassifier.Irregularity(flow.ArrivalOffsetsMs, lostEvents) is { } arrivals
+            ? Loc.F($"Irregularity of packet arrivals over {arrivals.WindowSeconds:0} s: median gap {arrivals.MedianMs:0.#} ms, 99th percentile {arrivals.P99Ms:0.#} ms, longest {arrivals.LongestMs:0} ms, {arrivals.Stalls} gaps over 3× the median and 50 ms. It includes how often the server sends, so it is not pure network jitter.")
+            : lostEvents > 0
+                ? Loc.T("Packet arrival irregularity is not shown: Windows dropped trace events during the measurement.")
+                : Loc.T("Packet arrival irregularity is not shown: too few packets arrived to measure it.");
+        GameArrivalsText.Visibility = Visibility.Visible;
     }
 
     private void SetGameBusy(bool busy)
@@ -201,6 +212,7 @@ public partial class MainWindow
     {
         (_gameServer, _gameRegion, _serverMarker, _serverProcessId) = (null, null, null, null);
         GameStatusText.Text = Loc.T("Pick your game, start a match, then find the server.");
+        GameArrivalsText.Visibility = Visibility.Collapsed;
         GameVerdictRing.Verdict = VerdictLevel.Unknown;
         GameVerdictRing.Title = Loc.T("Not measured yet");
         GameVerdictRing.Text = Loc.T("Start a match, then find the server.");
