@@ -165,6 +165,31 @@
                 </StackPanel>
             </Border>
 
+            <Expander Header="Left by other tweaking tools" Margin="0,12,0,0" HorizontalContentAlignment="Stretch">
+                <StackPanel Margin="0,4,0,4">
+                    <WrapPanel>
+                        <Button Content="Find leftovers" ContentTemplate="{StaticResource IconContent}" Tag="&#xE721;"
+                                Click="FindLeftovers_Click" Margin="0,0,8,4"
+                                ToolTip="Reads network values that differ from the Windows default and that SockTuner did not write"/>
+                        <Button x:Name="RestoreLeftoversButton" Content="Add restore to plan" IsEnabled="False"
+                                Click="RestoreLeftovers_Click" Margin="0,0,0,4"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="LeftoverSummaryText" Style="{StaticResource LocalStatusText}" Margin="0,8,0,0"
+                               AutomationProperties.LiveSetting="Polite"/>
+                    <DataGrid x:Name="LeftoverGrid" AutoGenerateColumns="False" MaxHeight="260" Margin="0,10,0,0" IsReadOnly="True"
+                              SelectionMode="Extended" SelectionChanged="Leftover_SelectionChanged"
+                              RowHeight="NaN" MinRowHeight="36" Style="{StaticResource ResultGrid}"
+                              AutomationProperties.Name="Left by other tweaking tools">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="State" Binding="{Binding KindDisplay}" Width="120" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="Setting" Binding="{Binding Setting}" Width="*" MinWidth="150" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="Now holds" Binding="{Binding Value}" Width="110" ElementStyle="{StaticResource WrapCellText}"/>
+                            <DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="2*" MinWidth="200" ElementStyle="{StaticResource WrapCellText}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Expander>
+
             <Expander x:Name="RecoveryHistory" Header="History and recovery" Margin="0,12,0,0" HorizontalContentAlignment="Stretch">
                 <StackPanel Margin="0,4,0,4">
                     <TextBlock x:Name="AuditSummaryText" Style="{StaticResource LocalStatusText}"/>

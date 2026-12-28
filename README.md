@@ -128,7 +128,7 @@ to you.
 | **DNS resolvers** | Benchmark configured and extra resolvers, apply the fastest one, switch to a filtering resolver (AdGuard DNS, Quad9) or restore DHCP; check whether the resolver in use redirects missing names and validates DNSSEC |
 | **Presets** | Four use-case presets in Optimize (gaming, aggressive gaming, streaming, calls); each previews the exact changes before the same reversible write path applies them |
 | **Recommendations** | Ranked, evidence-based suggestions sent to the tuning plan, plus router guidance where the fix is not on the PC |
-| **Tuning** | Driver-advertised NIC properties, interface state and power, QoS policies and interrupt affinity, all through one allowlisted, reversible write path |
+| **Tuning** | Driver-advertised NIC properties, interface state and power, QoS policies and interrupt affinity, all through one allowlisted, reversible write path; finds network values left by other tweaking tools and offers to restore the Windows default |
 | **Records** | Versioned reports, local history, before/after comparison, trends, drift checks, continuous monitoring with a watchdog, and redacted exports |
 | **Languages** | English, Tiếng Việt, 繁體中文, 简体中文, Русский, Français, Deutsch, עברית, 한국어, Español, 日本語, Polski, Português (Brasil), Türkçe, العربية, Bahasa Indonesia, Italiano, فارسی, Magyar, Українська |
 

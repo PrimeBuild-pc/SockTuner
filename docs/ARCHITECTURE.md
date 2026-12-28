@@ -99,6 +99,21 @@ Rollback writes back exactly the values the audit captured, and only where the c
 one SockTuner wrote; anything changed externally since is reported, not overwritten. It never runs broad
 resets such as `netsh int ip reset` or guesses "Windows defaults". Reapplying a matching plan writes nothing.
 
+### Leftovers from other tools
+
+**Tuning plan → Left by other tweaking tools** reads a fixed list of registry values that tweaking scripts commonly
+set (`Services/NetworkLeftovers.cs`, one source link per entry) and shows those that differ from the Windows
+default. It never treats a difference as proof of harm.
+
+- For every listed value the default is its absence, so restoring means removing it. That goes through the
+  normal preview, consent, apply and Undo path, and the elevated worker refuses to write any other value
+  except when undoing an audited removal.
+- A value SockTuner set itself, according to the transaction audit, is not listed.
+- Group policy values need a typed `APPLY`, and are report-only on a domain-joined computer.
+- Disabled network services and drivers, and values with an unexpected registry type, are report-only.
+- Values without Microsoft documentation (`ThreadPriority`, `DefaultPnPCapabilities`,
+  `ProcessorAffinityMask`, per-interface `TCPNoDelay`) are not listed.
+
 ## 7. Safety and privacy
 
 - Read-only pages run without elevation; UAC is requested per change.
