@@ -4,9 +4,10 @@ namespace SockTuner.Models;
 /// One logical processor's place in the CPU's own topology: its efficiency class on a hybrid chip
 /// (Intel P-core/E-core — higher is more performant, per Microsoft's own definition), and which L3
 /// cache group it shares with other cores — the practical proxy for "which CCD/CCX" on a multi-chiplet
-/// AMD part, since L3 is not shared across chiplets.
+/// AMD part, since L3 is not shared across chiplets. Logical processors with the same
+/// <paramref name="PhysicalCoreId"/> are SMT siblings of one physical core.
 /// </summary>
-public sealed record CpuCoreTopology(int CoreIndex, int? EfficiencyClass, int? L3GroupId);
+public sealed record CpuCoreTopology(int CoreIndex, int? EfficiencyClass, int? L3GroupId, int? PhysicalCoreId = null);
 
 public sealed record CpuTopologyResult(IReadOnlyList<CpuCoreTopology> Cores, string? Error)
 {
