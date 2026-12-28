@@ -242,19 +242,27 @@ writes. The list is regenerated from the [capability archive](alpha-tester-outpu
 | Vendor | Adapter | Driver versions seen |
 | --- | --- | --- |
 | ASIX | AX88179 USB 3.0 Gigabit Ethernet | 1.18.19.1128 |
+| Intel | Ethernet Connection (17) I219-V | 12.19.2.45 |
+| Intel | Ethernet Controller (3) I225-V | 2.1.5.12 |
 | Intel | Ethernet Controller I226-V | 2.1.5.7 |
 | Intel | Dual Band Wireless-AC 3168 | 19.51.38.2 |
+| Intel | Dual Band Wireless-AC 7265 | 23.40.1.1 |
+| Intel | Wi-Fi 6 AX201 | 23.20.0.4 |
+| Intel | Wi-Fi 6E AX210 | 24.90.0.3 |
+| Intel | Wi-Fi 7 BE201 | 24.90.0.3 |
 | MediaTek | Wi-Fi 6E MT7922 (including RZ616) | 3.6.0.1425 |
 | MediaTek | Wi-Fi 7 MT7925 | 5.7.0.4669 |
-| Realtek | PCIe GbE Family Controller (RTL8168) | 1168.31.50.603 |
+| MediaTek | HP 5G Sub-6 Cat19 (mobile broadband) | 2.200.358.2 |
+| Realtek | PCIe GbE Family Controller (RTL8168) | 10.80.50.407, 1168.31.50.603 |
 | Realtek | PCIe 2.5GbE Family Controller (RTL8125) | 10.79.50.1003, 1125.20.729.2024, 1125.21.903.2024, 1125.27.50.919, 1125.31.50.603 |
-| Realtek | Gaming 2.5GbE Family Controller | 1125.20.729.2024, 1125.28.20.1224 |
+| Realtek | Gaming 2.5GbE Family Controller | 10.73.815.2024, 1125.20.729.2024, 1125.28.20.1224 |
+| Realtek | 8822CE Wi-Fi 5 | 2024.0.8.146 |
 | Realtek | 8852BE Wi-Fi 6 | 6001.15.157.0 |
 | Realtek | 8852CE Wi-Fi 6E | 6001.16.172.0 |
 | Realtek | 8922AE Wi-Fi 7 | 6102.24.146.0 |
 
-Still missing: Intel I219 and I225, Realtek RTL8111, Killer/Qualcomm, Broadcom, Marvell, other Intel Wi-Fi
-generations, and Windows 10. If your adapter says "not verified", use **Report this adapter…** in the Tuning plan.
+Still missing: earlier Intel I225 revisions, Realtek RTL8111, Killer/Qualcomm, Broadcom, Aquantia/Marvell, Intel Wi-Fi
+AX200 and BE200, and Windows 10. If your adapter says "not verified", use **Report this adapter…** in the Tuning plan.
 
 ## Building from source
 
