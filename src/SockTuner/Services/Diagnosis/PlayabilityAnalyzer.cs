@@ -136,15 +136,15 @@ public static class PlayabilityAnalyzer
         ArgumentNullException.ThrowIfNull(stability);
         if (stability.AvailabilityPercent is not { } availability)
         {
-            return "Availability needs a run with a measured duration.";
+            return Loc.T("Availability needs a run with a measured duration.");
         }
 
         var dropouts = stability.Episodes.Count(episode => episode.Kind == StabilityEventKind.LossBurst);
         return dropouts == 0
-            ? $"No dropouts over {stability.Window.TotalSeconds:0} s — the line answered the whole time. "
-                + "Leave it running: a hole that opens twice a day is invisible in a thirty-second test."
-            : $"{availability:0.00}% availability over {stability.Window.TotalSeconds:0} s across {dropouts} dropout(s). "
-                + "That figure is a share of time, not of packets, and its resolution is the probe interval.";
+            ? Loc.F($"No dropouts over {stability.Window.TotalSeconds:0} s — the line answered the whole time.") + " "
+                + Loc.T("Leave it running: a hole that opens twice a day is invisible in a thirty-second test.")
+            : Loc.F($"{availability:0.00}% availability over {stability.Window.TotalSeconds:0} s across {dropouts} dropout(s).") + " "
+                + Loc.T("That figure is a share of time, not of packets, and its resolution is the probe interval.");
     }
 
     /// <summary>

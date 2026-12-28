@@ -1,3 +1,5 @@
+using SockTuner.Services;
+
 namespace SockTuner.Models;
 
 /// <summary>Which way the measured bytes are moving. Bufferbloat is per direction: an upload can be awful while the download is clean.</summary>
@@ -158,8 +160,8 @@ public sealed record StabilityEpisode(
     public TimeSpan Duration => EndedAt - StartedAt;
 
     public string Summary => Kind == StabilityEventKind.LossBurst
-        ? $"{StartedAt:T} {Label}: {Samples} consecutive probe(s) with no reply over {Duration.TotalSeconds:0.#} s"
-        : $"{StartedAt:T} {Label}: {Samples} sample(s) up to {PeakMs:0.0} ms over {Duration.TotalSeconds:0.#} s";
+        ? Loc.F($"{StartedAt:T} {Loc.T(Label)}: {Samples} consecutive probe(s) with no reply over {Duration.TotalSeconds:0.#} s")
+        : Loc.F($"{StartedAt:T} {Loc.T(Label)}: {Samples} sample(s) up to {PeakMs:0.0} ms over {Duration.TotalSeconds:0.#} s");
 }
 
 public sealed record StabilityReport(

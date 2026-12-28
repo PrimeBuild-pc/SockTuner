@@ -26,11 +26,24 @@ public sealed record WatchdogAlert(
     public bool Open => EndedAt is null;
     public TimeSpan? Duration => EndedAt - StartedAt;
 
-    public string Summary => Kind == WatchdogAlertKind.Latency
-        ? $"{Label}: median latency {Measured:0.#} ms over a {Threshold:0.#} ms threshold, from {StartedAt:t}"
-            + (EndedAt is { } ended ? $" to {ended:t}" : " and still open")
-        : $"{Label}: {Measured:0.#}% of probes unanswered against a {Threshold:0.#}% threshold, from {StartedAt:t}"
-            + (EndedAt is { } lossEnded ? $" to {lossEnded:t}" : " and still open");
+    /// <summary>On-screen sentence, in the UI language. Logs use the record's own fields instead.</summary>
+    public string Summary
+    {
+        get
+        {
+            var name = Loc.T(Label);
+            if (Kind == WatchdogAlertKind.Latency)
+            {
+                return EndedAt is { } ended
+                    ? Loc.F($"{name}: median latency {Measured:0.#} ms over a {Threshold:0.#} ms threshold, from {StartedAt:t} to {ended:t}")
+                    : Loc.F($"{name}: median latency {Measured:0.#} ms over a {Threshold:0.#} ms threshold, from {StartedAt:t} and still open");
+            }
+
+            return EndedAt is { } lossEnded
+                ? Loc.F($"{name}: {Measured:0.#}% of probes unanswered against a {Threshold:0.#}% threshold, from {StartedAt:t} to {lossEnded:t}")
+                : Loc.F($"{name}: {Measured:0.#}% of probes unanswered against a {Threshold:0.#}% threshold, from {StartedAt:t} and still open");
+        }
+    }
 }
 
 public sealed record WatchdogThresholds(
