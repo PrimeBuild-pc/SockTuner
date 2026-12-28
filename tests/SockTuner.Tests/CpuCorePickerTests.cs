@@ -69,6 +69,70 @@ public sealed class CpuCorePickerTests
     }
 
     [Fact]
+    public void PickQuietest_WithSmtSkipsTheIdleSiblingOfABusyCore()
+    {
+        // Physical cores: {0,1} CPU 0's, {2,3} one busy thread + one idle, {4,5} both lightly loaded.
+        var choice = CpuCorePicker.PickQuietest(Usage(5, 5, 90, 0, 12, 10), Smt(0, 0, 0));
+
+        Assert.NotNull(choice);
+        Assert.Equal(5, choice.CoreIndex);
+        Assert.Equal(10, choice.PercentProcessorTime);
+        Assert.Contains("combined load", choice.Reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void PickQuietest_AvoidsCpu0AndItsSiblingWhenAnotherCoreExists()
+    {
+        var choice = CpuCorePicker.PickQuietest(Usage(0, 0, 40, 40), Smt(0, 0));
+
+        Assert.NotNull(choice);
+        Assert.Equal(2, choice.CoreIndex);
+        Assert.Contains("CPU 0", choice.Reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void PickQuietest_UsesCpu0WhenItIsTheOnlyPhysicalCore()
+    {
+        var choice = CpuCorePicker.PickQuietest(Usage(20, 5), Smt(0));
+
+        Assert.NotNull(choice);
+        Assert.Equal(1, choice.CoreIndex);
+        Assert.DoesNotContain("CPU 0", choice.Reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void PickQuietest_WithoutSmtDoesNotMentionThreads()
+    {
+        var topology = new CpuTopologyResult(
+            [new CpuCoreTopology(0, 0, 0, 0), new CpuCoreTopology(1, 0, 0, 1), new CpuCoreTopology(2, 0, 0, 2)], null);
+
+        var choice = CpuCorePicker.PickQuietest(Usage(0, 30, 10), topology);
+
+        Assert.NotNull(choice);
+        Assert.Equal(2, choice.CoreIndex);
+        Assert.DoesNotContain("combined load", choice.Reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void PickQuietest_OnMultiCcdWithSmtPicksAPhysicalCoreOfTheBusierCcd()
+    {
+        // CCD0 = physical cores {0,1} {2,3} {4,5}; CCD1 = {6,7}, idle.
+        var choice = CpuCorePicker.PickQuietest(Usage(1, 1, 70, 0, 20, 20, 0, 0), Smt(0, 0, 0, 1));
+
+        Assert.NotNull(choice);
+        Assert.Equal(4, choice.CoreIndex);
+    }
+
+    private static CpuCoreUsage[] Usage(params double[] percent) =>
+        percent.Select((value, index) => new CpuCoreUsage(index, value)).ToArray();
+
+    /// <summary>Two threads per physical core, numbered adjacently; one argument (the L3 group) per core.</summary>
+    private static CpuTopologyResult Smt(params int[] l3Groups) => new(
+        Enumerable.Range(0, l3Groups.Length * 2)
+            .Select(index => new CpuCoreTopology(index, 0, l3Groups[index / 2], index / 2))
+            .ToArray(), null);
+
+    [Fact]
     public void PickQuietest_ReturnsNullWithoutAnyUsageData()
     {
         Assert.Null(CpuCorePicker.PickQuietest([], FlatTopology));
