@@ -173,10 +173,17 @@ public sealed class QosPolicySpecification : ISettingSpecification
 }
 
 /// <summary>The four fields a SockTuner policy carries, as one canonical value.</summary>
-public sealed record QosPolicyValue(int Dscp, string Application, string Protocol, string RemotePorts)
+/// <param name="PrefixLengths">
+/// Whether the key holds the two "IP Prefix Length" values. Windows does not load a policy without
+/// them, and SockTuner up to 0.9.0-beta.8 did not write them. The older form stays representable so
+/// that reading, undoing and removing such a policy restore exactly what was there.
+/// </param>
+public sealed record QosPolicyValue(
+    int Dscp, string Application, string Protocol, string RemotePorts, bool PrefixLengths = true)
 {
     public string Canonical =>
-        $"dscp={Dscp};app={Application};protocol={Protocol};remote={RemotePorts}";
+        $"dscp={Dscp};app={Application};protocol={Protocol};remote={RemotePorts}"
+        + (PrefixLengths ? ";prefix=*" : string.Empty);
 
     public static QosPolicyValue Parse(string value)
     {
@@ -201,7 +208,8 @@ public sealed record QosPolicyValue(int Dscp, string Application, string Protoco
             mark,
             fields.GetValueOrDefault("app", string.Empty),
             fields.GetValueOrDefault("protocol", "*"),
-            fields.GetValueOrDefault("remote", "*"));
+            fields.GetValueOrDefault("remote", "*"),
+            fields.ContainsKey("prefix"));
     }
 }
 
@@ -210,17 +218,29 @@ public sealed record QosPolicyValue(int Dscp, string Application, string Protoco
 /// </summary>
 public sealed class QosPolicyStore : ISettingStore
 {
-    private readonly QosPolicySpecification _specification;
+    private const string LocalPrefixLength = "Local IP Prefix Length";
+    private const string RemotePrefixLength = "Remote IP Prefix Length";
 
-    public QosPolicyStore(QosPolicySpecification specification) =>
+    private readonly QosPolicySpecification _specification;
+    private readonly RegistryKey _hive;
+
+    public QosPolicyStore(QosPolicySpecification specification)
+        : this(specification, Registry.LocalMachine)
+    {
+    }
+
+    internal QosPolicyStore(QosPolicySpecification specification, RegistryKey hive)
+    {
         _specification = specification ?? throw new ArgumentNullException(nameof(specification));
+        _hive = hive;
+    }
 
     public Task<StoredSettingValue> ReadAsync(SettingAddress address, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         EnsureOwned(address);
 
-        using var key = Registry.LocalMachine.OpenSubKey(address.RegistryPath, writable: false);
+        using var key = _hive.OpenSubKey(address.RegistryPath, writable: false);
         if (key?.GetValue("DSCP Value") is not string dscp
             || !int.TryParse(dscp, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var mark))
         {
@@ -231,7 +251,8 @@ public sealed class QosPolicyStore : ISettingStore
             mark,
             key.GetValue("Application Name") as string ?? string.Empty,
             key.GetValue("Protocol") as string ?? "*",
-            PortsFrom(key)).Canonical));
+            PortsFrom(key),
+            HasPrefixLengths(key)).Canonical));
     }
 
     public Task WriteAsync(SettingAddress address, StoredSettingValue value, CancellationToken cancellationToken)
@@ -250,7 +271,7 @@ public sealed class QosPolicyStore : ISettingStore
         {
             // Removing the key, not blanking its values: a policy left behind with empty fields is
             // still a policy to everything that enumerates this hive.
-            using var root = Registry.LocalMachine.OpenSubKey(QosPolicySpecification.PolicyRoot, writable: true);
+            using var root = _hive.OpenSubKey(QosPolicySpecification.PolicyRoot, writable: true);
             root?.DeleteSubKeyTree(address.TargetId!, throwOnMissingSubKey: false);
 
             // The shared QoS container is deliberately left alone even when it ends up empty.
@@ -266,7 +287,7 @@ public sealed class QosPolicyStore : ISettingStore
         _specification.Validate(value.Value);
         var policy = QosPolicyValue.Parse(value.Value);
 
-        using var key = Registry.LocalMachine.CreateSubKey(address.RegistryPath, writable: true)
+        using var key = _hive.CreateSubKey(address.RegistryPath, writable: true)
             ?? throw new InvalidOperationException($"Could not open HKLM\\{address.RegistryPath}");
 
         // Every value is REG_SZ in this format, including the numeric ones.
@@ -277,6 +298,17 @@ public sealed class QosPolicyStore : ISettingStore
         key.SetValue("Remote Port", policy.RemotePorts, RegistryValueKind.String);
         key.SetValue("Local IP", "*", RegistryValueKind.String);
         key.SetValue("Remote IP", "*", RegistryValueKind.String);
+        if (policy.PrefixLengths)
+        {
+            key.SetValue(LocalPrefixLength, "*", RegistryValueKind.String);
+            key.SetValue(RemotePrefixLength, "*", RegistryValueKind.String);
+        }
+        else
+        {
+            key.DeleteValue(LocalPrefixLength, throwOnMissingValue: false);
+            key.DeleteValue(RemotePrefixLength, throwOnMissingValue: false);
+        }
+
         key.SetValue("DSCP Value", policy.Dscp.ToString(CultureInfo.InvariantCulture), RegistryValueKind.String);
 
         // -1 is the documented "do not throttle". A policy that marks traffic must not also start
@@ -284,6 +316,9 @@ public sealed class QosPolicyStore : ISettingStore
         key.SetValue("Throttle Rate", "-1", RegistryValueKind.String);
         return Task.CompletedTask;
     }
+
+    internal static bool HasPrefixLengths(RegistryKey key) =>
+        key.GetValue(LocalPrefixLength) is string && key.GetValue(RemotePrefixLength) is string;
 
     private static string PortsFrom(RegistryKey key) => key.GetValue("Remote Port") as string ?? "*";
 
@@ -293,5 +328,31 @@ public sealed class QosPolicyStore : ISettingStore
         {
             throw new InvalidOperationException($"{address.SettingId} is not a QoS policy setting.");
         }
+    }
+}
+
+/// <summary>
+/// The two reasons a policy in the registry can have no effect: Windows is not told to apply
+/// policy-based QoS outside a domain network, or the policy was written in the form it does not load.
+/// </summary>
+public sealed record QosPolicyHealth(bool NlaOverrideMissing, int Policies, int IncompletePolicies)
+{
+    public static QosPolicyHealth Read() => Read(Registry.LocalMachine);
+
+    internal static QosPolicyHealth Read(RegistryKey hive)
+    {
+        using var root = hive.OpenSubKey(QosPolicySpecification.PolicyRoot, writable: false);
+        var names = root?.GetSubKeyNames() ?? [];
+        var incomplete = names
+            .Where(name => name.StartsWith(QosPolicySpecification.NamePrefix, StringComparison.Ordinal))
+            .Count(name =>
+            {
+                using var policy = root!.OpenSubKey(name, writable: false);
+                return policy is not null && !QosPolicyStore.HasPrefixLengths(policy);
+            });
+
+        var address = SettingCatalog.Get(SettingCatalog.QosNlaOverride).ResolveAddress(null);
+        using var nla = hive.OpenSubKey(address.RegistryPath, writable: false);
+        return new(nla?.GetValue(address.ValueName) is not "1", names.Length, incomplete);
     }
 }

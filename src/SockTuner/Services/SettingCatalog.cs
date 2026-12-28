@@ -14,6 +14,7 @@ public static class SettingCatalog
     private const string PschedPolicy = @"SOFTWARE\Policies\Microsoft\Windows\Psched";
     private const string DeliveryOptimizationPolicy = @"SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization";
     internal const string DeliveryOptimizationBackgroundBandwidth = "delivery-optimization.background-bandwidth";
+    internal const string QosNlaOverride = "qos.nla-override";
 
     public static IReadOnlyList<SettingDefinition> All { get; } =
     [
@@ -296,6 +297,23 @@ public static class SettingCatalog
             0,
             100,
             EvidenceNote: "Documented in the Policy CSP as DeliveryOptimization/DOPercentageMaxBackgroundBandwidth (0-100, 0 meaning dynamically adjusted); the Delivery Optimization service (dosvc) reads it from this policy key."),
+        new(
+            QosNlaOverride,
+            "Do not use NLA (apply QoS policies on every network)",
+            "Quality of service",
+            SettingScope.System,
+            EvidenceLevel.Documented,
+            ChangeRisk.Medium,
+            "System reboot",
+            "Makes Windows apply QoS policies on networks that are not a domain network. Without it, a PC that is not domain joined loads a DSCP policy and marks nothing.",
+            "Machine wide: every QoS policy on this PC, not only SockTuner's, then applies on every network, public ones included. Takes effect after a reboot; a policy refresh is not enough.",
+            @"SYSTEM\CurrentControlSet\Services\Tcpip\QoS",
+            "Do not use NLA",
+            RegistryValueKind.String,
+            0,
+            1,
+            new HashSet<uint> { 0, 1 },
+            EvidenceNote: "Documented by Microsoft for Skype for Business clients (REG_SZ \"1\", then reboot). Confirmed by packet capture on a non-domain Windows 11 virtual machine: DSCP 0 without it or before the reboot, DSCP 46 with it after the reboot."),
     ];
 
     private static readonly IReadOnlyDictionary<string, SettingDefinition> ById =
