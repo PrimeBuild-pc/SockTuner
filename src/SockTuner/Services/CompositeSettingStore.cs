@@ -21,7 +21,8 @@ public sealed class CompositeSettingStore : ISettingStore
         ISettingStore? adapterState = null,
         ISettingStore? adapterPower = null,
         ISettingStore? qos = null,
-        ISettingStore? firewall = null)
+        ISettingStore? firewall = null,
+        ISettingStore? leftovers = null)
     {
         _registry = registry;
         Adapters = adapters;
@@ -34,6 +35,7 @@ public sealed class CompositeSettingStore : ISettingStore
                 AdapterPowerSavingSpecification.ReadAdapterKeys()));
         Qos = qos ?? new QosPolicyStore(new QosPolicySpecification());
         Firewall = firewall ?? new FirewallRuleStore();
+        Leftovers = leftovers ?? new NetworkLeftoverStore();
     }
 
     // Built from the devices actually present, so the specification can refuse an instance ID that
@@ -62,6 +64,8 @@ public sealed class CompositeSettingStore : ISettingStore
 
     public ISettingStore Firewall { get; }
 
+    public ISettingStore Leftovers { get; }
+
     public Task<StoredSettingValue> ReadAsync(SettingAddress address, CancellationToken cancellationToken) =>
         For(address).ReadAsync(address, cancellationToken);
 
@@ -72,6 +76,7 @@ public sealed class CompositeSettingStore : ISettingStore
     {
         _ when address.SettingId.StartsWith(SettingSpecifications.NicPrefix, StringComparison.Ordinal) => Adapters,
         _ when address.SettingId.StartsWith(SettingSpecifications.CimPrefix, StringComparison.Ordinal) => Globals,
+        _ when address.SettingId.StartsWith(NetworkLeftoverSpecification.Prefix, StringComparison.Ordinal) => Leftovers,
         DnsServerSpecification.SettingId => Dns,
         QosPolicySpecification.SettingId => Qos,
         FirewallRuleSpecification.SettingId => Firewall,
