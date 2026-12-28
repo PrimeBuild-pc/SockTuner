@@ -40,6 +40,9 @@ public sealed record NetworkLeftoverSpecification(
         "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc739819(v=ws.10)";
     private const string Server2003Afd =
         "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc781532(v=ws.10)";
+    private const string TcpRetransmissions =
+        "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc780586(v=ws.10)";
+    private const string Dnscache = Services + @"Dnscache\Parameters";
     private const string DnsPolicies =
         "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-dnsclient";
     private const string RssGlobals =
@@ -79,16 +82,28 @@ public sealed record NetworkLeftoverSpecification(
             "1 turns off every TCP/IP task offload, which moves that work to the processor. Windows default is 0.",
             "https://learn.microsoft.com/en-us/windows-hardware/drivers/network/using-registry-values-to-enable-and-disable-task-offloading",
             SameAsAbsent: 0),
+        new(Prefix + "tcp.max-data-retransmissions", "TcpMaxDataRetransmissions", Tcpip,
+            "Changes how many times TCP resends an unacknowledged segment before dropping the connection. Documented default is 5.",
+            TcpRetransmissions, SameAsAbsent: 5),
         new(Prefix + "afd.default-receive-window", "DefaultReceiveWindow", Afd,
             "Legacy Winsock receive buffer override, documented only for Windows Server 2003.", Server2003Afd),
         new(Prefix + "afd.default-send-window", "DefaultSendWindow", Afd,
             "Legacy Winsock send buffer override, documented only for Windows Server 2003.", Server2003Afd),
         new(Prefix + "afd.fast-send-datagram-threshold", "FastSendDatagramThreshold", Afd,
             "Legacy Winsock datagram threshold, documented only for Windows Server 2003.", Server2003Afd),
-        new(Prefix + "dns.max-negative-ttl", "MaxNegativeCacheTtl", Services + @"Dnscache\Parameters",
+        new(Prefix + "dns.max-negative-ttl", "MaxNegativeCacheTtl", Dnscache,
             "Changes how long failed name lookups are remembered.",
             "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc739819(v=ws.10)",
             CatalogId: "dns.cache.max-negative-ttl"),
+        new(Prefix + "dns.negative-cache-time", "NegativeCacheTime", Dnscache,
+            "Legacy time failed name lookups are remembered. Documented default is 300 seconds.",
+            Server2003Afd, SameAsAbsent: 300),
+        new(Prefix + "dns.negative-soa-cache-time", "NegativeSOACacheTime", Dnscache,
+            "Legacy cache time for negative SOA records. Documented default is 120 seconds.",
+            Server2003Afd, SameAsAbsent: 120),
+        new(Prefix + "dns.net-failure-cache-time", "NetFailureCacheTime", Dnscache,
+            "Legacy pause in name queries after every DNS server timed out. Documented default is 30 seconds.",
+            Server2003Afd, SameAsAbsent: 30),
         new(Prefix + "dns.multicast", "EnableMulticast", DnsPolicy,
             "Group policy for multicast name resolution (LLMNR). Turning LLMNR off is a common security measure: keep it if someone set it on purpose.",
             DnsPolicies, IsPolicy: true),
@@ -288,6 +303,18 @@ public static class NetworkLeftoverScanner
             {
                 found.Add(new(LeftoverKind.ReportOnly, null, null, service, "Disabled",
                     "This Windows network service or driver is disabled. Its default start type differs between Windows builds, so SockTuner does not change it."));
+            }
+        }
+
+        // Looked up in the task cache: the files under System32\Tasks are not readable without elevation.
+        const string realtekTask = "Disable Realtek CLKREQ at Boot";
+        using (var task = root.OpenSubKey(
+            $@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree\{realtekTask}", writable: false))
+        {
+            if (task is not null)
+            {
+                found.Add(new(LeftoverKind.ReportOnly, null, null, realtekTask, "Scheduled task",
+                    "A tuning tool left this startup task for a Realtek adapter. SockTuner does not delete tasks: review it in Task Scheduler."));
             }
         }
 
