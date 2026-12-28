@@ -84,7 +84,45 @@ public partial class MainWindow
             (QosProtocolComboBox.SelectedItem as string) ?? "*",
             QosPortsText.Text.Trim() is { Length: > 0 } ports ? ports : "*");
 
-        QueueQos(QosPolicySpecification.NameFor(application), value.Canonical, $"mark {application} with DSCP {dscp}");
+        if (!QueueQos(QosPolicySpecification.NameFor(application), value.Canonical, $"mark {application} with DSCP {dscp}"))
+        {
+            return;
+        }
+
+        // Without the override Windows ignores the policy outside a domain network, so it goes into
+        // the same plan, where it is previewed, confirmed and undone like any other change.
+        if (QosPolicyHealth.Read().NlaOverrideMissing
+            && TuningPlan.ProposeDeviceChanges(
+                [new ChangeRequest(SettingCatalog.QosNlaOverride, null, "1", ChangeSource.Manual)]) == 1)
+        {
+            QosActionStatusText.Text += " " + Loc.T(
+                "Also queued: \"Do not use NLA\", without which Windows applies QoS policies only on a domain network. "
+                + "It applies to every network adapter and needs a reboot.");
+        }
+        else
+        {
+            QosActionStatusText.Text += " " + Loc.T("Reboot after applying so that Windows loads the policy.");
+        }
+    }
+
+    /// <summary>Warns about policies already present that Windows is ignoring.</summary>
+    private void ShowQosHealth()
+    {
+        var health = QosPolicyHealth.Read();
+        var warnings = new List<string>();
+        if (health.IncompletePolicies > 0)
+        {
+            warnings.Add(Loc.F($"{health.IncompletePolicies} SockTuner policy(ies) were written by an earlier version in a form Windows does not load. Queue each one again with the same settings, apply, then reboot."));
+        }
+
+        // Counted in the registry: the inventory does not list a policy Windows has not loaded.
+        if (health.NlaOverrideMissing && health.Policies > 0)
+        {
+            warnings.Add(Loc.T("\"Do not use NLA\" is not set, so Windows applies these policies only on a domain network. Queue a SockTuner policy to add it, apply, then reboot."));
+        }
+
+        QosHealthText.Text = string.Join(Environment.NewLine, warnings);
+        QosHealthText.Visibility = warnings.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void QueueRemoveQosPolicy_Click(object sender, RoutedEventArgs e)
@@ -104,7 +142,7 @@ public partial class MainWindow
     /// A null value queues the removal: absent is how "no policy" is expressed, and it is what a
     /// rollback of a created policy restores.
     /// </summary>
-    private void QueueQos(string name, string? value, string description)
+    private bool QueueQos(string name, string? value, string description)
     {
         var accepted = TuningPlan.ProposeDeviceChanges(
             [new ChangeRequest(QosPolicySpecification.SettingId, name, value, ChangeSource.Manual)]);
@@ -114,5 +152,6 @@ public partial class MainWindow
               + $"A mark only does something once your router is configured to act on it.")
             : Loc.F($"Refused: \u201c{name}\u201d is not a policy SockTuner can manage, or the values are not valid.");
         WriteLog("qos.queued", $"Policy={name}; Remove={value is null}; Accepted={accepted}.");
+        return accepted == 1;
     }
 }
