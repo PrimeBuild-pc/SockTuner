@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-beta.10
+
+- Time the packets of a game's UDP flow with the trace's own clock. Real-time tracing delivers events in batches, which distorted the measured gaps.
+- Show how unevenly the game server's packets arrived after finding it on the Games page. Nothing is shown when Windows dropped events or too few packets arrived.
+- Say when the measured path MTU is limited by a network adapter set below 1500 bytes, and do not suggest lowering the MTU in that case.
+- List four more legacy TCP and DNS values among those left by other tweaking tools, and report the "Disable Realtek CLKREQ at Boot" scheduled task without deleting it.
+
 ## 0.9.0-beta.9
 
 - Find network values left by other tweaking tools in the Tuning Plan and restore the Windows default through the usual preview, apply and Undo (#146).
