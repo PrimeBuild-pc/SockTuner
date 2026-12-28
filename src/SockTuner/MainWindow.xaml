@@ -806,7 +806,7 @@
                         <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                             <StackPanel>
                             <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="110"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="110"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <TextBlock Text="Continuous monitor" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0"/>
                                 <TextBox x:Name="MonitorDurationText" Grid.Column="1" Text="30" AutomationProperties.Name="Monitor duration seconds"/>
                                 <TextBlock Grid.Column="2" Text="seconds" VerticalAlignment="Center" Margin="8,0,14,0"/>
@@ -816,8 +816,8 @@
                                     <Button x:Name="MonitorStartButton" Content="Start" ContentTemplate="{StaticResource IconContent}" Tag="&#xE768;" Click="StartMonitor_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
                                     <Button x:Name="MonitorStopButton" Content="Stop" ContentTemplate="{StaticResource IconContent}" Tag="&#xE71A;" Click="StopMonitor_Click" IsEnabled="False"/>
                                 </StackPanel>
-                                <TextBlock x:Name="MonitorStatusText" Grid.Column="6" Text="Not running" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="16,0,0,0" AutomationProperties.LiveSetting="Polite"/>
                             </Grid>
+                            <TextBlock x:Name="MonitorStatusText" Text="Not running" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite"/>
                             <CheckBox x:Name="MonitorEvidenceCheck" Margin="0,12,0,0"
                                       Content="Record what was using the network when an alarm fires"
                                       ToolTip="Keeps app names and totals in memory while the monitor runs, never addresses or contents. Each alarm then shows the busiest apps, new adapter errors and link speed changes."/>
