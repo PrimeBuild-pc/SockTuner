@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.9.0-beta.9
+
+- Find network values left by other tweaking tools in the Tuning Plan and restore the Windows default through the usual preview, apply and Undo (#146).
+- Show which apps were using the network, adapter errors and link changes when a continuous monitor alarm fires. Recording is opt-in (#145).
+- Run network captures in private trace sessions so they no longer stop other tracing tools, warn when Windows drops events, and leave loopback traffic out (#143).
+- Recommend the interrupt affinity core by physical core, so the idle thread of a busy core is no longer reported as the quietest (#144).
+- Translate the continuous monitor's alerts and run summary (#148).
+- Allow writes on archived adapters whose driver reports a SUBSYS the archive does not record. Vendor, device, revision, driver and value limits are still checked (#141).
+- Add Intel Wi-Fi 7 BE201 and HP 5G Sub-6 Cat19 to the adapter archive (#140).
 
 - Check the core Windows network services and the state of each network adapter. SockTuner reports services that are disabled or locked by Deny permissions and adapters stuck in code 56, and lists the manual repair steps in Host diagnostics and in the exported checklist.
 - Fix DSCP policies having no effect. Windows did not load them because two IP prefix length values were missing; queue each existing SockTuner policy again with the same settings.
