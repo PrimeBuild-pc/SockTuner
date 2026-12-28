@@ -84,6 +84,19 @@ public sealed class WindowsCpuTopologyInventoryTests
     }
 
     [Fact]
+    public void Parse_KeepsWhichLogicalProcessorsShareAPhysicalCore()
+    {
+        var data = Concat(
+            ProcessorCoreRecord(1, 0b0011), // SMT P-core
+            ProcessorCoreRecord(0, 0b0100)); // single-thread E-core
+
+        var cores = WindowsCpuTopologyInventory.Parse(data);
+
+        Assert.Equal(cores[0].PhysicalCoreId, cores[1].PhysicalCoreId);
+        Assert.NotEqual(cores[0].PhysicalCoreId, cores[2].PhysicalCoreId);
+    }
+
+    [Fact]
     public void Parse_L2CacheRecordsAreIgnored()
     {
         var data = Concat(ProcessorCoreRecord(0, 0b11), CacheRecord(2, 0b11));

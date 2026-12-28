@@ -175,6 +175,13 @@ internal static class ElevatedWorker
                 WindowsRegistrySettingStore.EnsureWritable(address);
             }
 
+            // A leftover can only be removed. Writing a value back is reserved for Undo, which is
+            // checked against the audit before anything is written.
+            if (definition is NetworkLeftoverSpecification && change.Desired.Exists && request.UndoOf is null)
+            {
+                throw new InvalidDataException($"{definition.Id} can only be restored to the Windows default.");
+            }
+
             if (!addresses.Add(address))
             {
                 throw new InvalidDataException($"Duplicate operation for {definition.Id}.");

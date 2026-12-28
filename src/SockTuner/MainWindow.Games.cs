@@ -162,14 +162,18 @@ public partial class MainWindow
                 return;
             }
 
+            var lostWarning = response.LostEvents > 0
+                ? " " + Loc.F($"Windows dropped {response.LostEvents} trace events during the measurement, so the real figures may be higher.")
+                : "";
             if (GameFlowClassifier.Best(response.Flows ?? [], game) is not { } best)
             {
-                GameStatusText.Text = Loc.T("No steady two-way UDP flow found. Are you in a match, not a menu?");
+                GameStatusText.Text = Loc.T("No steady two-way UDP flow found. Are you in a match, not a menu?") + lostWarning;
                 return;
             }
 
             WriteLog("games.udp_flow", $"{game.Id}: {best.Endpoint}, {best.PacketsPerSecond:0} packets/s, regularity {best.Regularity:0.00}");
             await UseGameServerAsync(game, running.ProcessId, new IPEndPoint(IPAddress.Parse(best.Flow.RemoteAddress), best.Flow.RemotePort));
+            GameStatusText.Text += lostWarning;
         }
         catch (ElevatedWorkerDeclinedException)
         {

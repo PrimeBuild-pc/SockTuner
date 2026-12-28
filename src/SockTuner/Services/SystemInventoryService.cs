@@ -164,7 +164,8 @@ public sealed class SystemInventoryService
                         counters.IncomingPacketsDiscarded,
                         counters.IncomingPacketsWithErrors,
                         counters.OutgoingPacketsDiscarded,
-                        counters.OutgoingPacketsWithErrors));
+                        counters.OutgoingPacketsWithErrors),
+                    networkInterface.OperationalStatus == OperationalStatus.Up ? Math.Max(0, networkInterface.Speed) : 0);
             }
             catch (NetworkInformationException)
             {
