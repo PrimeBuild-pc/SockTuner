@@ -59,7 +59,8 @@ public enum HostActionKind
 public sealed record HostActionRequest(Guid RequestId, HostActionKind Kind, int DurationSeconds = 0, string? Target = null);
 public sealed record HostActionResponse(Guid RequestId, bool Success, string? Error,
     IReadOnlyList<DpcIsrDriverSample> Drivers, DpcIsrCaptureResult? Capture = null,
-    IReadOnlyList<Diagnosis.UdpFlowSample>? Flows = null, IReadOnlyList<AppTrafficSample>? Apps = null);
+    IReadOnlyList<Diagnosis.UdpFlowSample>? Flows = null, IReadOnlyList<AppTrafficSample>? Apps = null,
+    int LostEvents = 0);
 
 /// <summary>
 /// Launches the same signed executable to run one <see cref="HostActionKind"/> and exchanges a
@@ -301,11 +302,10 @@ internal static class HostActionHost
         var captureTask = Task.Run(() => EtwUdpFlowCapture.Capture(processId, duration, cancellationToken), cancellationToken);
         var winner = await Task.WhenAny(captureTask, Task.Delay(duration + TimeSpan.FromSeconds(30), cancellationToken));
         if (!ReferenceEquals(winner, captureTask))
-            return new(request.RequestId, false, "The network trace did not respond in time — another tool may already be "
-                + "using the system's kernel trace session.", []);
+            return new(request.RequestId, false, "The network trace did not respond in time.", []);
 
-        var (flows, error) = await captureTask;
-        return new(request.RequestId, error is null, error, [], null, flows);
+        var (flows, error, lost) = await captureTask;
+        return new(request.RequestId, error is null, error, [], null, flows, LostEvents: lost);
     }
 
     private static async Task<HostActionResponse> CaptureAppTrafficAsync(HostActionRequest request, CancellationToken cancellationToken)
@@ -317,11 +317,10 @@ internal static class HostActionHost
         var captureTask = Task.Run(() => EtwUdpFlowCapture.CaptureByProcess(duration, cancellationToken), cancellationToken);
         var winner = await Task.WhenAny(captureTask, Task.Delay(duration + TimeSpan.FromSeconds(30), cancellationToken));
         if (!ReferenceEquals(winner, captureTask))
-            return new(request.RequestId, false, "The network trace did not respond in time — another tool may already be "
-                + "using the system's kernel trace session.", []);
+            return new(request.RequestId, false, "The network trace did not respond in time.", []);
 
-        var (apps, error) = await captureTask;
-        return new(request.RequestId, error is null, error, [], null, null, apps);
+        var (apps, error, lost) = await captureTask;
+        return new(request.RequestId, error is null, error, [], null, null, apps, lost);
     }
 
     private static async Task<(int ExitCode, string Output)> RunPnputilAsync(string[] arguments, CancellationToken cancellationToken)
