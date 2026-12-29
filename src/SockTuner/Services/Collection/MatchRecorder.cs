@@ -83,7 +83,8 @@ public sealed class MatchRecorder(MatchSources sources)
             {
                 traced = true;
                 packets += trace.Packets;
-                if (trace.Server is not null) server = trace.Server;
+                // A TCP game is pinged where its connection goes, not where its busiest UDP flow comes from.
+                if (trace.Server is not null && target.Game.Protocol == "UDP") server = trace.Server;
                 if (apps.Length > 0) Keep(traffic, new(at, apps), MaximumTicks);
                 foreach (var gap in trace.Gaps) Keep(gaps, gap, MaximumGaps);
             }
@@ -238,7 +239,7 @@ public sealed class MatchRecorder(MatchSources sources)
     /// </summary>
     public static Func<Action<MatchTrace>, CancellationToken, Task> ElevatedTrace(MatchTarget target) =>
         (receive, cancellationToken) => new HostActionClient().StreamAsync(
-            new(Guid.NewGuid(), HostActionKind.MonitorMatch, HostActionHost.MaximumMatchSeconds, $"{target.ProcessId}|{target.Server}|{string.Join(',', target.Game.Ports.Select(range => $"{range.From}-{range.To}"))}|{target.ServerPort}"),
+            new(Guid.NewGuid(), HostActionKind.MonitorMatch, HostActionHost.MaximumMatchSeconds, $"{target.ProcessId}|{target.Server}|{string.Join(',', target.Game.Ports.Select(range => $"{range.From}-{range.To}"))}"),
             response =>
             {
                 if (!response.Success) throw new InvalidOperationException(response.Error);

@@ -254,17 +254,16 @@ public class MatchTests
     public void GapsAreTheWaitsBetweenTheServersPacketsToTheGame()
     {
         var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
-        var server = IPAddress.Parse(Server);
         var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
 
-        watch.Received(4242, server, 9025, start);
-        watch.Received(4242, server, 9025, start.AddMilliseconds(16));
-        watch.Received(999, server, 9025, start.AddMilliseconds(200));
-        watch.Received(4242, server, 9025, start.AddMilliseconds(316));
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start);
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddMilliseconds(16));
+        watch.Received(999, IPAddress.Parse(Server), 9025, start.AddMilliseconds(200));
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddMilliseconds(316));
         Assert.Equal(300, Assert.Single(watch.Drain().Gaps).GapMs, 3);
 
         watch.Discard();
-        watch.Received(4242, server, 9025, start.AddSeconds(10));
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddSeconds(10));
         Assert.Empty(watch.Drain().Gaps);
 
         foreach (var target in new[] { null, "4242", "4242|1.1.1.1", "4|1.1.1.1|", "4242|host.example|", "a|1.1.1.1|", "4242|1.1.1.1|9000" })
@@ -328,12 +327,11 @@ public class MatchTests
     public void ASideChannelOfTheSameServerDoesNotHideAHoleInTheGamesPackets()
     {
         var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
-        var server = IPAddress.Parse(Server);
         var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
 
-        watch.Received(4242, server, 9025, start);
-        watch.Received(4242, server, 15025, start.AddMilliseconds(150));
-        watch.Received(4242, server, 9025, start.AddMilliseconds(300));
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start);
+        watch.Received(4242, IPAddress.Parse(Server), 15025, start.AddMilliseconds(150));
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddMilliseconds(300));
 
         var window = watch.Drain();
         Assert.Equal(300, Assert.Single(window.Gaps).GapMs, 3);
@@ -348,7 +346,7 @@ public class MatchTests
         var next = IPAddress.Parse("18.156.221.111");
         var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
 
-        watch.Received(4242, server, 9025, start);
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start);
         for (var packet = 0; packet < 40; packet++)
             watch.Received(4242, next, 9025, start.AddSeconds(10).AddMilliseconds(33 * packet));
 
@@ -358,26 +356,27 @@ public class MatchTests
     }
 
     [Fact]
-    public void TheFlowFoundForTheMatchIsFollowedOnAPortTheCatalogDoesNotList()
+    public void TheGamesFlowTakesOverTheSideChannelThatOpenedFirst()
     {
-        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100|15025");
-        var server = IPAddress.Parse(Server);
-        var next = IPAddress.Parse("18.156.221.111");
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
         var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
+        void Flow(int port, int everyMs, double from, double to)
+        {
+            for (var at = from * 1000; at < to * 1000; at += everyMs) watch.Received(4242, IPAddress.Parse(Server), port, start.AddMilliseconds(at));
+        }
 
-        watch.Received(4242, server, 22222, start);
-        watch.Received(4242, server, 15025, start);
-        watch.Received(4242, server, 15025, start.AddMilliseconds(300));
+        // As recorded in Fortnite: a 16 packet/s side channel, then the game's 32 packet/s flow.
+        var packets = Enumerable.Range(0, 20_000 / 31).Select(i => (Port: 9016, At: 4000 + i * 31))
+            .Concat(Enumerable.Range(0, 24_000 / 62).Select(i => (Port: 15016, At: i * 62)))
+            .OrderBy(packet => packet.At);
+        foreach (var (port, at) in packets) watch.Received(4242, IPAddress.Parse(Server), port, start.AddMilliseconds(at));
+        Assert.True(watch.Drain().Packets > 500);
+
+        // A three second hole in the game's flow is kept, though the side channel carries on.
+        Flow(15016, 62, 24, 27);
+        Flow(9016, 31, 27, 28);
         var window = watch.Drain();
-        Assert.Equal(2, window.Packets);
-        Assert.Equal(300, Assert.Single(window.Gaps).GapMs, 3);
-
-        // A sparse side channel never takes over; the next match's flow does.
-        for (var packet = 0; packet < 30; packet++)
-            watch.Received(4242, server, 22222, start.AddSeconds(10 + packet));
-        for (var packet = 0; packet < 40; packet++)
-            watch.Received(4242, next, 15001, start.AddSeconds(60).AddMilliseconds(33 * packet));
-        Assert.Equal(next.ToString(), watch.Drain().Server);
+        Assert.InRange(Assert.Single(window.Gaps).GapMs, 3000, 3100);
     }
 
     [Fact]

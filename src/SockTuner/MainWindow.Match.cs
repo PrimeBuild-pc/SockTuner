@@ -105,7 +105,6 @@ public partial class MainWindow
     {
         var (game, processId) = (running.Game, running.ProcessId);
         IPAddress? server = null;
-        int? serverPort = null;
         if (game.Protocol != "UDP")
         {
             var inventory = await Task.Run(WindowsProcessConnectionInventory.Read, cancellationToken);
@@ -123,13 +122,12 @@ public partial class MainWindow
             if (!response.Success) throw new InvalidOperationException(response.Error);
             if (GameFlowClassifier.Best(response.Flows ?? [], game) is not { } best) return null;
             server = IPAddress.Parse(best.Flow.RemoteAddress);
-            serverPort = best.Flow.RemotePort;
-            WriteLog("match.flow", $"{game.Id}: port {serverPort}, {best.PacketsPerSecond:0} packets/s.");
+            WriteLog("match.flow", $"{game.Id}: port {best.Flow.RemotePort}, {best.PacketsPerSecond:0} packets/s.");
         }
 
         if (_snapshot is not { } snapshot) return null;
         var route = await _routeGatewayResolver.SelectAsync(server.ToString(), snapshot, cancellationToken);
-        return new(game, processId, game.Name, server.ToString(), route.Gateway, WifiEventMonitor.RoutesOverWifi(server), serverPort);
+        return new(game, processId, game.Name, server.ToString(), route.Gateway, WifiEventMonitor.RoutesOverWifi(server));
     }
 
     private async Task<MatchEvidence> RecordMatchAsync(MatchTarget target, CancellationToken matchEnded)
