@@ -40,40 +40,86 @@ public sealed class ElevatedWorkerClient
         ElevatedWorkerRequest request,
         CancellationToken cancellationToken)
     {
-        var pipeName = $"SockTuner-{Guid.NewGuid():N}";
+        await using var session = new ElevatedWorkerSession();
+        return await session.ExecuteAsync(request, cancellationToken);
+    }
 
-        // The default pipe ACL grants the creating user and administrators access, which is
-        // exactly the trust boundary needed: the worker runs as the same user, elevated, and
-        // anyone already holding administrator rights does not need this pipe to change settings.
-        using var pipe = new NamedPipeServerStream(
-            pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+    /// <summary>
+    /// One elevation prompt for several requests: the worker starts with the first request and
+    /// serves each one, validated and audited on its own, until the session is disposed.
+    /// </summary>
+    public sealed class ElevatedWorkerSession : IAsyncDisposable
+    {
+        private NamedPipeServerStream? _pipe;
+        private Process? _process;
+        private StreamReader? _reader;
+        private StreamWriter? _writer;
 
-        using var process = Launch(pipeName);
-        using var connectTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        connectTimeout.CancelAfter(ConnectTimeout);
-
-        try
+        public async Task<ElevatedWorkerResponse> ExecuteAsync(
+            ElevatedWorkerRequest request,
+            CancellationToken cancellationToken)
         {
-            await pipe.WaitForConnectionAsync(connectTimeout.Token);
+            if (_pipe is null) await StartAsync(cancellationToken);
+
+            using var completionTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            completionTimeout.CancelAfter(CompletionTimeout);
+
+            await _writer!.WriteLineAsync(JsonSerializer.Serialize(request, Options).AsMemory(), completionTimeout.Token);
+            var payload = await _reader!.ReadLineAsync(completionTimeout.Token)
+                ?? throw new InvalidDataException("The elevated worker closed without responding.");
+
+            return JsonSerializer.Deserialize<ElevatedWorkerResponse>(payload, Options)
+                ?? throw new InvalidDataException("The elevated worker returned an unreadable response.");
         }
-        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+
+        private async Task StartAsync(CancellationToken cancellationToken)
         {
-            throw new TimeoutException("The elevated worker did not connect.");
+            var pipeName = $"SockTuner-{Guid.NewGuid():N}";
+
+            // The default pipe ACL grants the creating user and administrators access, which is
+            // exactly the trust boundary needed: the worker runs as the same user, elevated, and
+            // anyone already holding administrator rights does not need this pipe to change settings.
+            var pipe = new NamedPipeServerStream(
+                pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+            try
+            {
+                _process = Launch(pipeName);
+                using var connectTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                connectTimeout.CancelAfter(ConnectTimeout);
+                try
+                {
+                    await pipe.WaitForConnectionAsync(connectTimeout.Token);
+                }
+                catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+                {
+                    throw new TimeoutException("The elevated worker did not connect.");
+                }
+            }
+            catch
+            {
+                pipe.Dispose();
+                throw;
+            }
+
+            _pipe = pipe;
+            _writer = new StreamWriter(pipe, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true };
+            _reader = new StreamReader(pipe, new UTF8Encoding(false), leaveOpen: true);
         }
 
-        using var completionTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        completionTimeout.CancelAfter(CompletionTimeout);
-
-        var writer = new StreamWriter(pipe, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true };
-        var reader = new StreamReader(pipe, new UTF8Encoding(false), leaveOpen: true);
-        await writer.WriteLineAsync(JsonSerializer.Serialize(request, Options).AsMemory(), completionTimeout.Token);
-
-        var payload = await reader.ReadLineAsync(completionTimeout.Token)
-            ?? throw new InvalidDataException("The elevated worker closed without responding.");
-        await process.WaitForExitAsync(completionTimeout.Token);
-
-        return JsonSerializer.Deserialize<ElevatedWorkerResponse>(payload, Options)
-            ?? throw new InvalidDataException("The elevated worker returned an unreadable response.");
+        public async ValueTask DisposeAsync()
+        {
+            // Closing the pipe is what tells the worker to exit.
+            _pipe?.Dispose();
+            _pipe = null;
+            if (_process is { } process)
+            {
+                using var exitTimeout = new CancellationTokenSource(ConnectTimeout);
+                try { await process.WaitForExitAsync(exitTimeout.Token); }
+                catch (OperationCanceledException) { }
+                process.Dispose();
+                _process = null;
+            }
+        }
     }
 
     private static Process Launch(string pipeName)
@@ -99,7 +145,7 @@ public sealed class ElevatedWorkerClient
     }
 }
 
-/// <summary>Worker-side entry point: connects back to the launching process and serves one request.</summary>
+/// <summary>Worker-side entry point: connects back to the launching process and serves it until the pipe closes.</summary>
 internal static class ElevatedWorkerHost
 {
     private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(30);
@@ -114,9 +160,7 @@ internal static class ElevatedWorkerHost
 
             using var reader = new StreamReader(pipe, new UTF8Encoding(false), leaveOpen: true);
             var writer = new StreamWriter(pipe, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true };
-            var exitCode = await ElevatedWorker.RunAsync(reader, writer, cancellationToken, auditDirectory: auditDirectory);
-            pipe.WaitForPipeDrain();
-            return exitCode;
+            return await ElevatedWorker.ServeAsync(reader, writer, cancellationToken, auditDirectory: auditDirectory);
         }
         catch (Exception exception) when (exception is IOException or TimeoutException
                                           or UnauthorizedAccessException or OperationCanceledException)

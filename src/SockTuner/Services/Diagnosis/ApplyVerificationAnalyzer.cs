@@ -114,8 +114,19 @@ public static class ApplyVerificationAnalyzer
             return new(ApplyOutcome.NotComparable, "Insufficient comparable runs",
                 "Each side needs three completed runs with the same target, adapter, profile, load and confirmed conditions.", []);
 
-        var baseline = before.Select(report => report.GameTarget).ToArray();
-        var changed = after.Select(report => report.GameTarget).ToArray();
+        return CompareProbes(
+            before.Select(report => report.GameTarget).ToArray(), after.Select(report => report.GameTarget).ToArray());
+    }
+
+    /// <summary>The repeated-run rule on bare probes: ranges apart and a median difference above floor and spread.</summary>
+    internal static ApplyVerification CompareProbes(
+        IReadOnlyList<ProbeStatistics> baseline, IReadOnlyList<ProbeStatistics> changed)
+    {
+        if (baseline.Count < RequiredRuns || changed.Count < RequiredRuns
+            || baseline.Concat(changed).Any(probe => probe.Received < 10))
+            return new(ApplyOutcome.NotComparable, "Insufficient comparable runs",
+                "Each run needs at least ten replies.", []);
+
         var combined = baseline.Concat(changed).ToArray();
         var timingFloor = Math.Max(IcmpResolutionMs, combined.Max(probe => probe.WindowedJitterMs ?? probe.JitterMs ?? 0));
         var metrics = new VerifiedMetric[]
@@ -143,7 +154,7 @@ public static class ApplyVerificationAnalyzer
         {
             var left = baseline.Select(select).OfType<double>().Order().ToArray();
             var right = changed.Select(select).OfType<double>().Order().ToArray();
-            if (left.Length != baseline.Length || right.Length != changed.Length)
+            if (left.Length != baseline.Count || right.Length != changed.Count)
                 return new(name, null, null, floor, unit);
             return new(name, Median(left), Median(right), Math.Max(floor, Math.Max(left[^1] - left[0], right[^1] - right[0])), unit)
             {

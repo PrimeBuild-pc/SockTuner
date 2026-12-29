@@ -38,8 +38,13 @@ black-hole measurement and a characterised adapter.
 The embedded per-driver hardware archive is a write allowlist, not a performance guarantee.
 NIC writes require physical model, driver provider/version/component identity, characterised
 property, identical enum labels/values or numeric range/step, default, optionality and registry
-type. Live inventory is re-read inside the elevated worker. Unknown models, versions, changed
-constraints, unbounded strings and old keyword-only reports stay read-only. Adapter power and
+type. Live inventory is re-read inside the elevated worker. The one exception for unknown models,
+versions or changed constraints is an explicitly experimental template: an enumerated `REG_SZ`
+keyword that the live driver advertises together with the value to be written. Those templates are
+the standardised `*EEE`, `*InterruptModeration`, `*SelectiveSuspend`, `*IdleRestriction`,
+`*LsoV2IPv4`, `*LsoV2IPv6`, `*RscIPv4` and `*RscIPv6`, plus a few Intel and Realtek vendor keywords
+that the automatic on/off comparison never uses. Unbounded strings and old keyword-only reports stay
+read-only. Adapter power and
 interface-property writes are also guarded by the live resolver. Report compatibility from the
 dashboard or Preferences to supply missing evidence. Recovery can also be refused if hardware or
 driver compatibility changes after applying; it does not override the new driver's constraints.
@@ -66,11 +71,33 @@ regression only when the ranges are separate and the median difference exceeds b
 floor and the spread within each group. Mixed results keep both effects visible. Undo remains
 available in the dashboard and audit history.
 
+## On/off comparison
+
+**Test settings on and off** tries the standardised keywords listed above on the adapter that carries
+the route, one at a time, and only values the driver itself labels. It asks for one consent and one
+administrator prompt, then measures the current and the tested value three times each, alternating,
+against the gateway and a reference host. A change is applied again and kept only when the same
+sufficiency rule as the before/after comparison reports an improvement; mixed, unchanged,
+insufficient or worse results leave the original value. Every write goes through the transaction
+engine, with read-back and audit.
+
+The original value is journalled before the first write. After a crash, power loss or cancellation
+the next start offers to restore it, and no new test starts until it has been restored. Nothing is
+started or written while a listed game is running; a game opened during a test stops it and leaves
+the restore for later.
+
+The compatibility report includes, for each adapter, the latest result per keyword measured on the
+installed driver version: keyword, tested value and label, outcome, and the gateway and reference
+metrics. It carries no address, SSID, machine name or path. For an adapter outside the catalogue
+SockTuner opens the report preview after the test; the file can be saved and shared without a GitHub
+account, and nothing is uploaded automatically.
+
 ## Verification without changing the host
 
 Run `dotnet test SockTuner.sln -c Release`. Tests use archived hardware records and in-memory stores
 to exercise changed model/driver/constraints, unverified worker rejection, evidence-to-action gates,
-route selection, DNS/MTU separation, comparison sufficiency, mixed results and export redaction.
+route selection, DNS/MTU separation, comparison sufficiency, mixed results, export redaction, and
+the on/off comparison (keep, revert, interrupted-test recovery and refusal while a game runs).
 The separately gated live tests do not establish apply/restart/rollback behavior on real hardware.
 Do not run a tweak or driver cleanup on a development PC to test this path. Hardware qualification
 still needs an explicitly reserved lab session and its own recovery checks.

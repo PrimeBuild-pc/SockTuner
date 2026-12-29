@@ -27,7 +27,7 @@ public static class NicHardwareCompatibility
         if (driver is null || string.IsNullOrWhiteSpace(driver.ComponentId) || live.Rejected
             || live.RegistryDataType != AdapterSettingCapability.RegistrySz || !live.IsEnumerated) return false;
         var keyword = live.Keyword.ToLowerInvariant();
-        var standard = keyword is "*selectivesuspend" or "*idlerestriction" or "*interruptmoderation"
+        var standard = keyword is "*eee" or "*selectivesuspend" or "*idlerestriction" or "*interruptmoderation"
             or "*lsov2ipv4" or "*lsov2ipv6" or "*rscipv4" or "*rscipv6";
         var vendor = keyword is "autodisablegigabit" or "enablepme" or "ulpmode" or "sipsenabled";
         var family = live.InterfaceDescription.Contains("Intel", StringComparison.OrdinalIgnoreCase)

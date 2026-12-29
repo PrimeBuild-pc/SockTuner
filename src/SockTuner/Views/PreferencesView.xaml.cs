@@ -180,7 +180,7 @@ public partial class PreferencesView : UserControl
         }
 
         var owner = Window.GetWindow(this);
-        var report = CompatibilityReportExporter.Serialize(snapshot);
+        var report = CompatibilityReportExporter.Serialize(snapshot, new OnOffTestStore().LoadResults());
         var preview = new CompatibilityReportPreviewWindow(report) { Owner = owner };
         if (preview.ShowDialog() != true) return;
 

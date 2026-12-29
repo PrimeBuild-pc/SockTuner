@@ -147,6 +147,7 @@ public partial class MainWindow : Window
         Loaded += async (_, _) =>
         {
             await RefreshInventoryAsync();
+            await RestorePendingTestAsync();
             InterruptAffinity.Load();
             await Preferences.Updates.CheckIfDueAsync();
         };
@@ -676,6 +677,7 @@ public partial class MainWindow : Window
         MatchCandidates.IsEnabled = !measuring;
         OpenLagRecommendationsButton.IsEnabled = !measuring && _lastReport is not null;
         GuidedCompareButton.IsEnabled = !measuring;
+        OnOffTestButton.IsEnabled = !measuring || _onOffCancellation is not null;
     }
 
     private void ClearDiagnosticResults(string value)
