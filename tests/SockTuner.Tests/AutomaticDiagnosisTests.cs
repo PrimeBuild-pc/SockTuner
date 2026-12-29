@@ -36,11 +36,13 @@ public sealed class AutomaticDiagnosisTests
     {
         var (adapter, cap) = Hardware();
         Assert.Null(NicHardwareCompatibility.Restriction(cap, adapter.Driver));
-        Assert.NotNull(NicHardwareCompatibility.Restriction(cap with { InterfaceDescription = "Unknown Ethernet" }, adapter.Driver));
-        Assert.NotNull(NicHardwareCompatibility.Restriction(cap, adapter.Driver! with { Version = "99.0.0.0" }));
-        Assert.NotNull(NicHardwareCompatibility.Restriction(cap, adapter.Driver! with { ComponentId = "PCI\\VEN_1234&DEV_5678" }));
-        Assert.NotNull(NicHardwareCompatibility.Restriction(cap with { Step = 2 }, adapter.Driver));
-        Assert.NotNull(NicHardwareCompatibility.Restriction(cap with { Choices = [new("0", "Enabled"), new("1", "Disabled")] }, adapter.Driver));
+        // *EEE is standardised, so a mismatch leaves it writable only as an experiment, never as characterised.
+        Assert.True(NicHardwareCompatibility.IsUnverifiedTemplate(cap with { InterfaceDescription = "Unknown Ethernet" }, adapter.Driver));
+        Assert.True(NicHardwareCompatibility.IsUnverifiedTemplate(cap, adapter.Driver! with { Version = "99.0.0.0" }));
+        Assert.True(NicHardwareCompatibility.IsUnverifiedTemplate(cap, adapter.Driver! with { ComponentId = "PCI\\VEN_1234&DEV_5678" }));
+        Assert.True(NicHardwareCompatibility.IsUnverifiedTemplate(cap with { Step = 2 }, adapter.Driver));
+        Assert.True(NicHardwareCompatibility.IsUnverifiedTemplate(cap with { Choices = [new("0", "Enabled"), new("1", "Disabled")] }, adapter.Driver));
+        Assert.NotNull(NicHardwareCompatibility.Restriction(cap with { Choices = [new("1", "Enabled")] }, adapter.Driver));
         Assert.NotNull(NicHardwareCompatibility.Restriction(cap with { Keyword = "NeverCharacterised" }, adapter.Driver));
     }
 
