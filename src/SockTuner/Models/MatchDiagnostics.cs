@@ -21,7 +21,9 @@ public sealed record MatchHop(string Address, int TimeToLive);
 /// The three probes of one moment, sent together. A null round trip is a probe nothing answered, or
 /// one that had no address to go to.
 /// </summary>
-public sealed record MatchTick(DateTimeOffset At, double? GatewayMs, double? HopMs, double? ServerMs, int? SignalDbm = null);
+/// <param name="Packets">The game server's packets that arrived since the last tick; null when not watched.</param>
+public sealed record MatchTick(DateTimeOffset At, double? GatewayMs, double? HopMs, double? ServerMs, int? SignalDbm = null,
+    int? Packets = null);
 
 /// <summary>A wait between two packets from the game server, long enough to be felt, ending at <paramref name="At"/>.</summary>
 public sealed record FlowGap(DateTimeOffset At, double GapMs);

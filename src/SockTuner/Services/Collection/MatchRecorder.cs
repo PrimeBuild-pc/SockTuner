@@ -9,7 +9,10 @@ namespace SockTuner.Services.Collection;
 public sealed record MatchPing(bool Answered, string? Address = null, double? RoundTripTimeMs = null, bool Expired = false);
 
 /// <summary>One second of the elevated trace.</summary>
-public sealed record MatchTrace(IReadOnlyList<AppTrafficSample> Apps, IReadOnlyList<FlowGap> Gaps, int LostEvents = 0);
+/// <param name="Server">Where the game's packets come from now.</param>
+/// <param name="Packets">How many of them arrived in this second.</param>
+public sealed record MatchTrace(IReadOnlyList<AppTrafficSample> Apps, IReadOnlyList<FlowGap> Gaps, int LostEvents = 0,
+    string? Server = null, int Packets = 0);
 
 /// <summary>Where a recording gets its signals. A null source is a signal that is not watched.</summary>
 public sealed record MatchSources
@@ -63,6 +66,9 @@ public sealed class MatchRecorder(MatchSources sources)
         var wifiEvents = new List<WifiLinkEvent>();
         var gate = new Lock();
         var traced = false;
+        var server = target.Server;
+        var packets = 0;
+        var flowSeen = false;
         string? traceError = null;
         MatchHop? hop = null;
 
@@ -77,6 +83,9 @@ public sealed class MatchRecorder(MatchSources sources)
             lock (gate)
             {
                 traced = true;
+                packets += trace.Packets;
+                flowSeen |= trace.Packets > 0;
+                if (trace.Server is not null) server = trace.Server;
                 if (apps.Length > 0) Keep(traffic, new(at, apps), MaximumTicks);
                 foreach (var gap in trace.Gaps) Keep(gaps, gap, MaximumGaps);
             }
@@ -115,20 +124,32 @@ public sealed class MatchRecorder(MatchSources sources)
         var drivers = DriversAsync();
         try
         {
+            var probed = target.Server;
             hop = await FindHopAsync(target, stop.Token);
             var count = 0;
             int? signal = null;
             while (!stop.IsCancellationRequested)
             {
+                string current;
+                lock (gate) current = server;
+                if (current != probed)
+                {
+                    // A new match: the pings follow the game to its new server.
+                    probed = current;
+                    hop = await FindHopAsync(target with { Server = current }, stop.Token) ?? hop;
+                }
+
                 var at = sources.Now();
                 var watch = Stopwatch.StartNew();
                 var gateway = ProbeAsync(target.Gateway, DirectTtl, expiredCounts: false, stop.Token);
-                var beyond = ProbeAsync(hop is null ? null : target.Server, hop?.TimeToLive ?? DirectTtl, expiredCounts: true, stop.Token);
-                var server = ProbeAsync(target.Server, DirectTtl, expiredCounts: false, stop.Token);
-                await Task.WhenAll(gateway, beyond, server);
+                var beyond = ProbeAsync(hop is null ? null : probed, hop?.TimeToLive ?? DirectTtl, expiredCounts: true, stop.Token);
+                var reply = ProbeAsync(probed, DirectTtl, expiredCounts: false, stop.Token);
+                await Task.WhenAll(gateway, beyond, reply);
 
                 if (count++ % SignalEveryTicks == 0 && target.OverWifi) signal = sources.Signal?.Invoke();
-                var tick = new MatchTick(at, gateway.Result, beyond.Result, server.Result, signal);
+                int? arrived;
+                lock (gate) (arrived, packets) = (traced ? packets : null, 0);
+                var tick = new MatchTick(at, gateway.Result, beyond.Result, reply.Result, signal, arrived);
                 Keep(ticks, tick, MaximumTicks);
                 if (wifi is not null) wifiEvents.AddRange(wifi.Drain().Take(MaximumGaps - wifiEvents.Count));
                 progress?.Report(tick);
@@ -151,7 +172,8 @@ public sealed class MatchRecorder(MatchSources sources)
             // Once the oldest seconds have been dropped, the match starts at what is still there.
             if (ticks.Count == MaximumTicks) started = ticks.Peek().At;
             return new(target, started, ended, hop, [.. ticks],
-                traced ? [.. gaps] : null,
+                // A trace that never saw the game's packets watched nothing: no gaps would read as a clean line.
+                flowSeen ? [.. gaps] : null,
                 traced ? [.. traffic] : null,
                 wifi is null ? null : [.. wifiEvents],
                 windows,
@@ -217,11 +239,11 @@ public sealed class MatchRecorder(MatchSources sources)
     /// </summary>
     public static Func<Action<MatchTrace>, CancellationToken, Task> ElevatedTrace(MatchTarget target) =>
         (receive, cancellationToken) => new HostActionClient().StreamAsync(
-            new(Guid.NewGuid(), HostActionKind.MonitorMatch, HostActionHost.MaximumMatchSeconds, $"{target.ProcessId}|{target.Server}"),
+            new(Guid.NewGuid(), HostActionKind.MonitorMatch, HostActionHost.MaximumMatchSeconds, $"{target.ProcessId}|{target.Server}|{string.Join(',', target.Game.Ports.Select(range => $"{range.From}-{range.To}"))}"),
             response =>
             {
                 if (!response.Success) throw new InvalidOperationException(response.Error);
-                receive(new(response.Apps ?? [], response.Gaps ?? [], response.LostEvents));
+                receive(new(response.Apps ?? [], response.Gaps ?? [], response.LostEvents, response.Server, response.Packets));
             },
             cancellationToken);
 }

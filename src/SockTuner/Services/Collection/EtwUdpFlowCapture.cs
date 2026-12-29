@@ -81,8 +81,8 @@ internal static class EtwUdpFlowCapture
             {
                 // The packet's own trace time: real-time ETW delivers in batches.
                 var kernel = session.Source.Kernel;
-                kernel.UdpIpRecv += data => watch.Received(data.ProcessID, data.saddr, data.TimeStamp);
-                kernel.UdpIpRecvIPV6 += data => watch.Received(data.ProcessID, data.saddr, data.TimeStamp);
+                kernel.UdpIpRecv += data => watch.Received(data.ProcessID, data.saddr, data.sport, data.TimeStamp);
+                kernel.UdpIpRecvIPV6 += data => watch.Received(data.ProcessID, data.saddr, data.sport, data.TimeStamp);
             }
 
             var clock = Stopwatch.StartNew();

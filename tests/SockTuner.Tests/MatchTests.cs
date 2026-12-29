@@ -253,21 +253,21 @@ public class MatchTests
     [Fact]
     public void GapsAreTheWaitsBetweenTheServersPacketsToTheGame()
     {
-        var watch = FlowGapWatch.Parse($"4242|{Server}");
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
         var server = IPAddress.Parse(Server);
         var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
 
-        watch.Received(4242, server, start);
-        watch.Received(4242, server, start.AddMilliseconds(16));
-        watch.Received(999, server, start.AddMilliseconds(200));
-        watch.Received(4242, server, start.AddMilliseconds(316));
-        Assert.Equal(300, Assert.Single(watch.Drain()).GapMs, 3);
+        watch.Received(4242, server, 9025, start);
+        watch.Received(4242, server, 9025, start.AddMilliseconds(16));
+        watch.Received(999, server, 9025, start.AddMilliseconds(200));
+        watch.Received(4242, server, 9025, start.AddMilliseconds(316));
+        Assert.Equal(300, Assert.Single(watch.Drain().Gaps).GapMs, 3);
 
         watch.Discard();
-        watch.Received(4242, server, start.AddSeconds(10));
-        Assert.Empty(watch.Drain());
+        watch.Received(4242, server, 9025, start.AddSeconds(10));
+        Assert.Empty(watch.Drain().Gaps);
 
-        foreach (var target in new[] { null, "4242", "4|1.1.1.1", "4242|host.example", "a|1.1.1.1" })
+        foreach (var target in new[] { null, "4242", "4242|1.1.1.1", "4|1.1.1.1|", "4242|host.example|", "a|1.1.1.1|", "4242|1.1.1.1|9000" })
             Assert.Throws<InvalidDataException>(() => FlowGapWatch.Parse(target));
     }
 
@@ -277,7 +277,7 @@ public class MatchTests
         var writer = new StringWriter();
         await HostActionHost.StreamAsync(writer, Guid.NewGuid(), TimeSpan.FromSeconds(5),
             (emit, _) => { emit([], 0); return null; }, CancellationToken.None,
-            () => [new FlowGap(Start, 250)]);
+            () => new([new FlowGap(Start, 250)], Server, 30));
 
         Assert.Contains("250", writer.ToString());
     }
@@ -310,7 +310,7 @@ public class MatchTests
         using var end = new CancellationTokenSource();
         var recorder = new MatchRecorder(Sources(end, 5, (receive, _) =>
         {
-            receive(new([new(900, "updater", 0, 5_000_000, 1), new(901, "idle", 10, 10, 1)], [new(Start, 200)]));
+            receive(new([new(900, "updater", 0, 5_000_000, 1), new(901, "idle", 10, 10, 1)], [new(Start, 200)], Server: Server, Packets: 30));
             return Task.CompletedTask;
         }));
 
@@ -322,6 +322,54 @@ public class MatchTests
         Assert.Equal("updater", Assert.Single(Assert.Single(evidence.Traffic!).Apps).Name);
         Assert.Single(evidence.FlowGaps!);
         Assert.Null(evidence.WifiEvents);
+    }
+
+    [Fact]
+    public void ASideChannelOfTheSameServerDoesNotHideAHoleInTheGamesPackets()
+    {
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
+        var server = IPAddress.Parse(Server);
+        var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
+
+        watch.Received(4242, server, 9025, start);
+        watch.Received(4242, server, 15025, start.AddMilliseconds(150));
+        watch.Received(4242, server, 9025, start.AddMilliseconds(300));
+
+        var window = watch.Drain();
+        Assert.Equal(300, Assert.Single(window.Gaps).GapMs, 3);
+        Assert.Equal(2, window.Packets);
+    }
+
+    [Fact]
+    public void TheWatchFollowsTheGameToTheServerOfTheNextMatch()
+    {
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
+        var server = IPAddress.Parse(Server);
+        var next = IPAddress.Parse("18.156.221.111");
+        var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
+
+        watch.Received(4242, server, 9025, start);
+        for (var packet = 0; packet < 40; packet++)
+            watch.Received(4242, next, 9025, start.AddSeconds(10).AddMilliseconds(33 * packet));
+
+        var window = watch.Drain();
+        Assert.Equal(next.ToString(), window.Server);
+        Assert.Empty(window.Gaps);
+    }
+
+    [Fact]
+    public async Task ATraceThatNeverSawTheGamesPacketsIsNotACleanLine()
+    {
+        using var end = new CancellationTokenSource();
+        var recorder = new MatchRecorder(Sources(end, 3, (receive, _) =>
+        {
+            receive(new([], []));
+            return Task.CompletedTask;
+        }));
+
+        var evidence = await recorder.RecordAsync(new(Game, 4242, "game", Server, Gateway, false), end.Token);
+
+        Assert.Null(evidence.FlowGaps);
     }
 
     [Fact]
