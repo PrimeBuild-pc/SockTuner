@@ -36,7 +36,9 @@ public class MatchTests
                 gateway is null ? 2 : gateway(i),
                 !hasHop ? null : hop is null ? 12 : hop(i),
                 server is null ? 30 : server(i)))],
-            watched ? gaps ?? [] : null,
+            // Unless a test says what the packets did, they stall whenever the server ping does.
+            watched ? gaps ?? [.. Enumerable.Range(0, seconds).Where(i => server?.Invoke(i) > 100)
+                .Select(i => new FlowGap(At(i), 400))] : null,
             watched ? traffic ?? [] : null);
 
     private static Func<int, double?> Spiking(double normal, params int[] at) => i => at.Contains(i) ? normal + 150 : normal;
@@ -82,6 +84,24 @@ public class MatchTests
         var found = Only(Evidence(gaps: [.. Spikes.Select(second => new FlowGap(At(second), 400))]));
 
         Assert.Equal((MatchCause.RouteOrServer, MatchCertainty.Likely), (found.Cause, found.Certainty));
+    }
+
+    [Fact]
+    public void LostPingsWhileTheGamesPacketsFlowAreNotTrouble()
+    {
+        var found = Only(Evidence(server: second => Spikes.Contains(second) ? null : 30, gaps: []));
+
+        Assert.Equal(MatchCause.None, found.Cause);
+    }
+
+    [Fact]
+    public void AHopThatOftenAnswersLateDoesNotBlameTheLine()
+    {
+        // Slow one second in ten: three of the troubled seconds land next to such a reply by accident.
+        var found = Only(Evidence(hop: second => second % 10 == 0 ? 80 : 12,
+            gaps: [.. new[] { 100, 201, 320, 555, 655, 805, 815, 825 }.Select(second => new FlowGap(At(second), 400))]));
+
+        Assert.Equal((MatchCause.RouteOrServer, 8), (found.Cause, found.Figures.Events));
     }
 
     [Fact]
@@ -233,21 +253,20 @@ public class MatchTests
     [Fact]
     public void GapsAreTheWaitsBetweenTheServersPacketsToTheGame()
     {
-        var watch = FlowGapWatch.Parse($"4242|{Server}");
-        var server = IPAddress.Parse(Server);
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
         var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
 
-        watch.Received(4242, server, start);
-        watch.Received(4242, server, start.AddMilliseconds(16));
-        watch.Received(999, server, start.AddMilliseconds(200));
-        watch.Received(4242, server, start.AddMilliseconds(316));
-        Assert.Equal(300, Assert.Single(watch.Drain()).GapMs, 3);
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start);
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddMilliseconds(16));
+        watch.Received(999, IPAddress.Parse(Server), 9025, start.AddMilliseconds(200));
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddMilliseconds(316));
+        Assert.Equal(300, Assert.Single(watch.Drain().Gaps).GapMs, 3);
 
         watch.Discard();
-        watch.Received(4242, server, start.AddSeconds(10));
-        Assert.Empty(watch.Drain());
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddSeconds(10));
+        Assert.Empty(watch.Drain().Gaps);
 
-        foreach (var target in new[] { null, "4242", "4|1.1.1.1", "4242|host.example", "a|1.1.1.1" })
+        foreach (var target in new[] { null, "4242", "4242|1.1.1.1", "4|1.1.1.1|", "4242|host.example|", "a|1.1.1.1|", "4242|1.1.1.1|9000" })
             Assert.Throws<InvalidDataException>(() => FlowGapWatch.Parse(target));
     }
 
@@ -257,7 +276,7 @@ public class MatchTests
         var writer = new StringWriter();
         await HostActionHost.StreamAsync(writer, Guid.NewGuid(), TimeSpan.FromSeconds(5),
             (emit, _) => { emit([], 0); return null; }, CancellationToken.None,
-            () => [new FlowGap(Start, 250)]);
+            () => new([new FlowGap(Start, 250)], Server, 30));
 
         Assert.Contains("250", writer.ToString());
     }
@@ -290,7 +309,7 @@ public class MatchTests
         using var end = new CancellationTokenSource();
         var recorder = new MatchRecorder(Sources(end, 5, (receive, _) =>
         {
-            receive(new([new(900, "updater", 0, 5_000_000, 1), new(901, "idle", 10, 10, 1)], [new(Start, 200)]));
+            receive(new([new(900, "updater", 0, 5_000_000, 1), new(901, "idle", 10, 10, 1)], [new(Start, 200)], Server: Server, Packets: 30));
             return Task.CompletedTask;
         }));
 
@@ -302,6 +321,77 @@ public class MatchTests
         Assert.Equal("updater", Assert.Single(Assert.Single(evidence.Traffic!).Apps).Name);
         Assert.Single(evidence.FlowGaps!);
         Assert.Null(evidence.WifiEvents);
+    }
+
+    [Fact]
+    public void ASideChannelOfTheSameServerDoesNotHideAHoleInTheGamesPackets()
+    {
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
+        var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
+
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start);
+        watch.Received(4242, IPAddress.Parse(Server), 15025, start.AddMilliseconds(150));
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddMilliseconds(300));
+
+        var window = watch.Drain();
+        Assert.Equal(300, Assert.Single(window.Gaps).GapMs, 3);
+        Assert.Equal(2, window.Packets);
+    }
+
+    [Fact]
+    public void TheWatchFollowsTheGameToTheServerOfTheNextMatch()
+    {
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
+        var server = IPAddress.Parse(Server);
+        var next = IPAddress.Parse("18.156.221.111");
+        var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
+
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start);
+        for (var packet = 0; packet < 40; packet++)
+            watch.Received(4242, next, 9025, start.AddSeconds(10).AddMilliseconds(33 * packet));
+
+        var window = watch.Drain();
+        Assert.Equal(next.ToString(), window.Server);
+        Assert.Empty(window.Gaps);
+    }
+
+    [Fact]
+    public void TheGamesFlowTakesOverTheSideChannelThatOpenedFirst()
+    {
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
+        var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
+        void Flow(int port, int everyMs, double from, double to)
+        {
+            for (var at = from * 1000; at < to * 1000; at += everyMs) watch.Received(4242, IPAddress.Parse(Server), port, start.AddMilliseconds(at));
+        }
+
+        // As recorded in Fortnite: a 16 packet/s side channel, then the game's 32 packet/s flow.
+        var packets = Enumerable.Range(0, 20_000 / 31).Select(i => (Port: 9016, At: 4000 + i * 31))
+            .Concat(Enumerable.Range(0, 24_000 / 62).Select(i => (Port: 15016, At: i * 62)))
+            .OrderBy(packet => packet.At);
+        foreach (var (port, at) in packets) watch.Received(4242, IPAddress.Parse(Server), port, start.AddMilliseconds(at));
+        Assert.True(watch.Drain().Packets > 500);
+
+        // A three second hole in the game's flow is kept, though the side channel carries on.
+        Flow(15016, 62, 24, 27);
+        Flow(9016, 31, 27, 28);
+        var window = watch.Drain();
+        Assert.InRange(Assert.Single(window.Gaps).GapMs, 3000, 3100);
+    }
+
+    [Fact]
+    public async Task ATraceThatNeverSawTheGamesPacketsIsNotACleanLine()
+    {
+        using var end = new CancellationTokenSource();
+        var recorder = new MatchRecorder(Sources(end, 3, (receive, _) =>
+        {
+            receive(new([], []));
+            return Task.CompletedTask;
+        }));
+
+        var evidence = await recorder.RecordAsync(new(Game, 4242, "game", Server, Gateway, false), end.Token);
+
+        Assert.Null(evidence.FlowGaps);
     }
 
     [Fact]

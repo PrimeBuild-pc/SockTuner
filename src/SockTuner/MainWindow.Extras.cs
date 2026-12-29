@@ -67,6 +67,7 @@ public partial class MainWindow
         Show();
         if (WindowState == WindowState.Minimized) WindowState = _stateBeforeMinimize;
         Activate();
+        ShowPendingMatchResult();
     }
 
     protected override void OnStateChanged(EventArgs e)

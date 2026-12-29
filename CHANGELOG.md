@@ -7,6 +7,7 @@
 - Chart the longest gap between server packets in each second, on screen and in the HTML report (#154).
 - Open a .pcap or .pcapng capture made elsewhere (consoles, another PC), optionally only a time range, and judge its game flow; only packet headers are read and SockTuner still captures no packets itself (#154).
 - Optionally keep running in the notification area when closed, with a Quit command on its icon; only one copy of the window runs at a time (#160).
+- Games > Match: pick a game and start once. SockTuner waits in the notification area, records the match until the game closes, shows one result screen with measured figures, offers to test the settings on and off and apply what helps, and checks a kept change against later matches (#163).
 
 ## 0.9.0-beta.10
 

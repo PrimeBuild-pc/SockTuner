@@ -64,7 +64,7 @@ public enum HostActionKind
 
     /// <summary>
     /// <see cref="MonitorAppTraffic"/> for a match, plus the waits between the packets one server
-    /// (<see cref="HostActionRequest.Target"/>, <c>processId|address</c>) sends the game. Changes nothing.
+    /// (<see cref="HostActionRequest.Target"/>, <c>processId|address|ports</c>) sends the game. Changes nothing.
     /// </summary>
     MonitorMatch
 }
@@ -73,7 +73,7 @@ public sealed record HostActionRequest(Guid RequestId, HostActionKind Kind, int 
 public sealed record HostActionResponse(Guid RequestId, bool Success, string? Error,
     IReadOnlyList<DpcIsrDriverSample> Drivers, DpcIsrCaptureResult? Capture = null,
     IReadOnlyList<Diagnosis.UdpFlowSample>? Flows = null, IReadOnlyList<AppTrafficSample>? Apps = null,
-    int LostEvents = 0, IReadOnlyList<Models.FlowGap>? Gaps = null);
+    int LostEvents = 0, IReadOnlyList<Models.FlowGap>? Gaps = null, string? Server = null, int Packets = 0);
 
 /// <summary>
 /// Launches the same signed executable to run one <see cref="HostActionKind"/> and exchanges a
@@ -309,7 +309,7 @@ internal static class HostActionHost
     /// </summary>
     internal static async Task StreamAsync(TextWriter writer, Guid requestId, TimeSpan limit,
         Func<Action<IReadOnlyList<AppTrafficSample>, int>, CancellationToken, string?> capture, CancellationToken cancellationToken,
-        Func<IReadOnlyList<Models.FlowGap>>? drainGaps = null)
+        Func<FlowWindow>? drain = null)
     {
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         stop.CancelAfter(limit);
@@ -325,8 +325,11 @@ internal static class HostActionHost
             }
         }
 
-        var error = await Task.Run(() => capture((apps, lost) => Send(new(requestId, true, null, [], null, null, apps, LostEvents: lost, Gaps: drainGaps?.Invoke())), stop.Token),
-            CancellationToken.None);
+        var error = await Task.Run(() => capture((apps, lost) =>
+        {
+            var flow = drain?.Invoke();
+            Send(new(requestId, true, null, [], null, null, apps, lost, flow?.Gaps, flow?.Server, flow?.Packets ?? 0));
+        }, stop.Token), CancellationToken.None);
         if (error is not null && !stop.IsCancellationRequested) Send(new(requestId, false, error, []));
     }
 

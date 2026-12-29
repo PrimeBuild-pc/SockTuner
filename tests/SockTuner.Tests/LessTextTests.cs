@@ -9,7 +9,7 @@ namespace SockTuner.Tests;
 /// <summary>The surface of the basic pages stays short, and every explanation opens without a mouse.</summary>
 public sealed class LessTextTests
 {
-    private static readonly string[] BaseTabs = ["Home", "GamesPlay", "GamesRegionFilter", "GamesDiagnosis", "Presets"];
+    private static readonly string[] BaseTabs = ["Home", "GamesPlay", "GamesMatch", "GamesRegionFilter", "GamesDiagnosis", "Presets"];
     private static readonly string[] BaseViews = ["Devices", "WifiDiagnostics", "Throughput", "Interfaces", "DnsResolvers", "Recommendations", "Paths"];
     private static readonly string[] HoverOnly = ["TextBlock", "Border", "StackPanel", "Grid", "Image", "Viewbox", "MetricTile", "VerdictRing", "DockPanel", "WrapPanel"];
 

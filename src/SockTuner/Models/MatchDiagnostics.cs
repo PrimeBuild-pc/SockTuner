@@ -21,7 +21,9 @@ public sealed record MatchHop(string Address, int TimeToLive);
 /// The three probes of one moment, sent together. A null round trip is a probe nothing answered, or
 /// one that had no address to go to.
 /// </summary>
-public sealed record MatchTick(DateTimeOffset At, double? GatewayMs, double? HopMs, double? ServerMs, int? SignalDbm = null);
+/// <param name="Packets">The game server's packets that arrived since the last tick; null when not watched.</param>
+public sealed record MatchTick(DateTimeOffset At, double? GatewayMs, double? HopMs, double? ServerMs, int? SignalDbm = null,
+    int? Packets = null);
 
 /// <summary>A wait between two packets from the game server, long enough to be felt, ending at <paramref name="At"/>.</summary>
 public sealed record FlowGap(DateTimeOffset At, double GapMs);
@@ -165,12 +167,15 @@ public sealed record MatchConclusion(
         get
         {
             var figures = Figures;
-            if (Cause == MatchCause.NotEnoughData) return Loc.F($"{figures.Minutes:0} min recorded.");
+            if (Cause == MatchCause.NotEnoughData) return Loc.F($"{figures.Minutes:0} min recorded: {Math.Max(1, Math.Ceiling(MatchAnalyzer.MinimumDuration.TotalMinutes - figures.Minutes)):0} more needed.");
             if (Cause == MatchCause.None) return Loc.F($"{figures.Minutes:0} min recorded, no spike, loss or gap.");
 
             var parts = new List<string>
             {
-                Loc.F($"{figures.Events} second(s) with trouble in {figures.Minutes:0} min, {figures.Confirmed} also seen further along.")
+                // Further out there is nothing further along to confirm it with.
+                Cause is MatchCause.AccessLine or MatchCause.RouteOrServer or MatchCause.BeyondRouter
+                    ? Loc.F($"{figures.Events} second(s) with trouble in {figures.Minutes:0} min.")
+                    : Loc.F($"{figures.Events} second(s) with trouble in {figures.Minutes:0} min, {figures.Confirmed} also seen further along.")
             };
             if (figures.TypicalMs is { } typical && figures.WorstMs is { } worst)
                 parts.Add(Loc.F($"Ping typically {typical:0} ms, at worst {worst:0} ms."));
@@ -220,6 +225,9 @@ public sealed record MatchAnalysis(
     PlayabilityGrade Grade,
     RecoverableDelay Recoverable);
 
+/// <summary>A setting an on/off comparison left changed, with what is needed to put it back.</summary>
+public sealed record KeptChange(Guid AdapterId, string SettingId, string Original, string Tested, string Name);
+
 /// <summary>A match as it is kept: the figures and conclusions, not the raw timeline.</summary>
 public sealed record MatchRecord(
     Guid Id,
@@ -231,7 +239,9 @@ public sealed record MatchRecord(
     string? Gateway,
     string? Hop,
     bool OverWifi,
-    MatchAnalysis Analysis)
+    MatchAnalysis Analysis,
+    IReadOnlyList<KeptChange>? Kept = null,
+    Guid? AdapterId = null)
 {
     [JsonIgnore]
     public TimeSpan Duration => Ended - Started;
