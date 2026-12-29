@@ -66,7 +66,8 @@ internal static class EtwUdpFlowCapture
     /// who was using the network.
     /// </summary>
     /// <returns>Why the capture could not run, or null when it was cancelled.</returns>
-    internal static string? StreamByProcess(Action<IReadOnlyList<AppTrafficSample>, int> emit, CancellationToken cancellationToken)
+    internal static string? StreamByProcess(Action<IReadOnlyList<AppTrafficSample>, int> emit, CancellationToken cancellationToken,
+        FlowGapWatch? watch = null)
     {
         if (!OperatingSystem.IsWindows() || TraceEventSession.IsElevated() != true)
             return "Administrator rights are required to see each app's network use.";
@@ -74,8 +75,15 @@ internal static class EtwUdpFlowCapture
         var totals = new ProcessTotals();
         try
         {
-            using var session = OpenSession("SockTuner-Monitor");
+            using var session = OpenSession(watch is null ? "SockTuner-Monitor" : "SockTuner-Match");
             totals.Listen(session);
+            if (watch is not null)
+            {
+                // The packet's own trace time: real-time ETW delivers in batches.
+                var kernel = session.Source.Kernel;
+                kernel.UdpIpRecv += data => watch.Received(data.ProcessID, data.saddr, data.TimeStamp);
+                kernel.UdpIpRecvIPV6 += data => watch.Received(data.ProcessID, data.saddr, data.TimeStamp);
+            }
 
             var clock = Stopwatch.StartNew();
             var reported = 0;
@@ -88,6 +96,8 @@ internal static class EtwUdpFlowCapture
                     var seconds = clock.Elapsed.TotalSeconds;
                     clock.Restart();
                     var lost = session.EventsLost;
+                    // A dropped packet would read as a wait the game never had.
+                    if (lost > reported) watch?.Discard();
                     emit(totals.Drain(seconds), Math.Max(0, lost - reported));
                     reported = lost;
                 }
