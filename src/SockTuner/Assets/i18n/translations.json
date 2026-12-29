@@ -43174,5 +43174,26 @@
     "fa": "ابتدا {0} را ببندید: هنگام اجرای بازی چیزی تغییر نمی‌کند.",
     "hu": "Előbb zárja be: {0}. Futó játék mellett semmi sem módosul.",
     "uk": "Спершу закрийте {0}: під час роботи гри нічого не змінюється."
+  },
+  "{0} second(s) with trouble in {1:0} min.": {
+    "es": "{0} segundo(s) con problemas en {1:0} min.",
+    "ru": "Секунд с проблемами: {0} за {1:0} мин.",
+    "zh-Hans": "{1:0} 分钟内有 {0} 秒出现问题。",
+    "it": "{0} secondo/i con problemi in {1:0} min.",
+    "vi": "{0} giây có sự cố trong {1:0} phút.",
+    "zh-Hant": "{1:0} 分鐘內有 {0} 秒出現問題。",
+    "fr": "{0} seconde(s) avec problème en {1:0} min.",
+    "de": "{0} Sekunde(n) mit Problemen in {1:0} Min.",
+    "he": "{0} שניות עם בעיה ב-{1:0} דק'.",
+    "ko": "{1:0}분 중 문제가 {0}초 있었습니다.",
+    "ja": "{1:0} 分のうち問題があったのは {0} 秒です。",
+    "pl": "Sekundy z problemem: {0} w ciągu {1:0} min.",
+    "pt-BR": "{0} segundo(s) com problemas em {1:0} min.",
+    "tr": "{1:0} dk içinde {0} saniye sorun yaşandı.",
+    "id": "{0} detik bermasalah dalam {1:0} mnt.",
+    "hu": "{0} problémás másodperc {1:0} perc alatt.",
+    "ar": "{0} ثانية بها مشكلة خلال {1:0} دقيقة.",
+    "fa": "{0} ثانیه همراه با مشکل در {1:0} دقیقه.",
+    "uk": "Секунд із проблемами: {0} за {1:0} хв."
   }
 }

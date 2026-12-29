@@ -9,7 +9,9 @@ namespace SockTuner.Services.Diagnosis;
 /// </summary>
 /// <remarks>
 /// The unit is a second of trouble. Each one is placed where it first shows along the path: at the
-/// router, between the router and the next hop outward, or only towards the game.
+/// router, between the router and the next hop outward, or only towards the game. For a UDP game whose
+/// packets were watched, only their gaps say the game had trouble: many servers limit or drop pings
+/// without the match noticing.
 /// </remarks>
 public static class MatchAnalyzer
 {
@@ -26,6 +28,9 @@ public static class MatchAnalyzer
 
     // Signals carry their own timestamps; this is how far apart two may be and still be one event.
     private static readonly TimeSpan Alignment = TimeSpan.FromSeconds(1.5);
+
+    /// <summary>A hop slow at this many of the troubled seconds must be this unlikely to be chance.</summary>
+    private const double Chance = 0.01;
 
     private enum Place { Local, Access, Game, Beyond, Unlocated }
 
@@ -142,7 +147,10 @@ public static class MatchAnalyzer
             if (Nearest(ticks, gap.At) is { } index) gapped[index] = true;
         }
 
-        bool GameBad(int index) => gapped[index] || server?.Bad(ticks[index]) == true;
+        // A trace that failed part way saw only part of the match, so the pings still count then.
+        var packets = evidence.FlowGaps is not null && evidence.TraceError is null
+            && string.Equals(evidence.Target.Game.Protocol, "UDP", StringComparison.OrdinalIgnoreCase);
+        bool GameBad(int index) => gapped[index] || !packets && server?.Bad(ticks[index]) == true;
         bool Around(int index, Func<int, bool> test) =>
             test(index)
             || index > 0 && ticks[index].At - ticks[index - 1].At <= Alignment && test(index - 1)
@@ -173,7 +181,33 @@ public static class MatchAnalyzer
             }
         }
 
+        // A hop that often answers late is slow at some troubled seconds by accident. It takes more
+        // than that to blame the line.
+        var access = troubles.Count(trouble => trouble.Place == Place.Access);
+        if (access > 0)
+        {
+            var slow = Enumerable.Range(0, ticks.Count).Count(index => Around(index, at => hop!.Bad(ticks[at])));
+            var outward = troubles.Count(trouble => trouble.Place is Place.Access or Place.Game);
+            if (AtLeast(access, outward, (double)slow / ticks.Count) > Chance)
+                troubles = [.. troubles.Select(trouble => trouble.Place == Place.Access ? trouble with { Place = Place.Game } : trouble)];
+        }
+
         return troubles;
+    }
+
+    /// <summary>The probability of at least <paramref name="hits"/> of <paramref name="tries"/> falling on a slow second by chance.</summary>
+    private static double AtLeast(int hits, int tries, double share)
+    {
+        if (share >= 1) return 1;
+        var term = tries * Math.Log(1 - share);
+        var below = 0d;
+        for (var i = 0; i < hits; i++)
+        {
+            below += Math.Exp(term);
+            term += Math.Log((double)(tries - i) / (i + 1) * share / (1 - share));
+        }
+
+        return Math.Max(0, 1 - below);
     }
 
     private static int? Nearest(IReadOnlyList<MatchTick> ticks, DateTimeOffset at)
@@ -201,7 +235,12 @@ public static class MatchAnalyzer
             Place.Access => hop,
             _ => server
         };
-        var replies = path is null ? [] : troubles.Select(trouble => path.Read(evidence.Ticks[trouble.Index])).OfType<double>().ToArray();
+        // The hop is judged a second either side of the trouble, so its worst reply is read there too.
+        var reach = place == Place.Access ? 1 : 0;
+        var replies = path is null ? [] : troubles
+            .SelectMany(trouble => Enumerable.Range(trouble.Index - reach, 2 * reach + 1))
+            .Where(index => index >= 0 && index < evidence.Ticks.Count)
+            .Select(index => path.Read(evidence.Ticks[index])).OfType<double>().ToArray();
         var confirmed = troubles.Count(trouble => trouble.Confirmed);
         var figures = new MatchFigures(minutes, troubles.Count, confirmed,
             path?.Statistics.MedianMs, replies.Length == 0 ? null : replies.Max());

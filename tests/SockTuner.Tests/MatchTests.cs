@@ -36,7 +36,9 @@ public class MatchTests
                 gateway is null ? 2 : gateway(i),
                 !hasHop ? null : hop is null ? 12 : hop(i),
                 server is null ? 30 : server(i)))],
-            watched ? gaps ?? [] : null,
+            // Unless a test says what the packets did, they stall whenever the server ping does.
+            watched ? gaps ?? [.. Enumerable.Range(0, seconds).Where(i => server?.Invoke(i) > 100)
+                .Select(i => new FlowGap(At(i), 400))] : null,
             watched ? traffic ?? [] : null);
 
     private static Func<int, double?> Spiking(double normal, params int[] at) => i => at.Contains(i) ? normal + 150 : normal;
@@ -82,6 +84,24 @@ public class MatchTests
         var found = Only(Evidence(gaps: [.. Spikes.Select(second => new FlowGap(At(second), 400))]));
 
         Assert.Equal((MatchCause.RouteOrServer, MatchCertainty.Likely), (found.Cause, found.Certainty));
+    }
+
+    [Fact]
+    public void LostPingsWhileTheGamesPacketsFlowAreNotTrouble()
+    {
+        var found = Only(Evidence(server: second => Spikes.Contains(second) ? null : 30, gaps: []));
+
+        Assert.Equal(MatchCause.None, found.Cause);
+    }
+
+    [Fact]
+    public void AHopThatOftenAnswersLateDoesNotBlameTheLine()
+    {
+        // Slow one second in ten: three of the troubled seconds land next to such a reply by accident.
+        var found = Only(Evidence(hop: second => second % 10 == 0 ? 80 : 12,
+            gaps: [.. new[] { 100, 201, 320, 555, 655, 805, 815, 825 }.Select(second => new FlowGap(At(second), 400))]));
+
+        Assert.Equal((MatchCause.RouteOrServer, 8), (found.Cause, found.Figures.Events));
     }
 
     [Fact]

@@ -152,6 +152,7 @@ public partial class MainWindow
         try
         {
             _matchHistory = MatchStore.Add(record);
+            MatchStore.SaveSamples(record.Id, evidence);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {

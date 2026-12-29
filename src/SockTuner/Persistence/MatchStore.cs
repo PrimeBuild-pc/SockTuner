@@ -52,6 +52,19 @@ public static class MatchStore
         return records;
     }
 
+    public const int SampleFiles = 20;
+
+    /// <summary>The second-by-second figures behind a match, so its conclusions can be checked again. No addresses or program names.</summary>
+    public static void SaveSamples(Guid id, MatchEvidence evidence, string? path = null)
+    {
+        ArgumentNullException.ThrowIfNull(evidence);
+        var directory = Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(path ?? DefaultPath)!, "samples"));
+        File.WriteAllText(Path.Combine(directory.FullName, $"{id}.json"),
+            JsonSerializer.Serialize(new { evidence.Ticks, evidence.FlowGaps, evidence.TraceError }, Options));
+        foreach (var old in directory.GetFiles("*.json").OrderByDescending(file => file.LastWriteTimeUtc).Skip(SampleFiles))
+            old.Delete();
+    }
+
     public static string SerializeJson(IReadOnlyList<MatchRecord> records, bool redact) => JsonSerializer.Serialize(new
     {
         schemaVersion = 1,

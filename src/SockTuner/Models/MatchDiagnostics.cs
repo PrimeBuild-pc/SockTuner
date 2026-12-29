@@ -170,7 +170,10 @@ public sealed record MatchConclusion(
 
             var parts = new List<string>
             {
-                Loc.F($"{figures.Events} second(s) with trouble in {figures.Minutes:0} min, {figures.Confirmed} also seen further along.")
+                // Further out there is nothing further along to confirm it with.
+                Cause is MatchCause.AccessLine or MatchCause.RouteOrServer or MatchCause.BeyondRouter
+                    ? Loc.F($"{figures.Events} second(s) with trouble in {figures.Minutes:0} min.")
+                    : Loc.F($"{figures.Events} second(s) with trouble in {figures.Minutes:0} min, {figures.Confirmed} also seen further along.")
             };
             if (figures.TypicalMs is { } typical && figures.WorstMs is { } worst)
                 parts.Add(Loc.F($"Ping typically {typical:0} ms, at worst {worst:0} ms."));
