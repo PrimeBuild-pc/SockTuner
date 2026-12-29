@@ -49,6 +49,27 @@ internal static class ElevatedWorker
         Converters = { new JsonStringEnumConverter(allowIntegerValues: false) }
     };
 
+    /// <summary>Serves requests until the caller closes its end; returns the last exit code.</summary>
+    internal static async Task<int> ServeAsync(
+        TextReader input,
+        TextWriter output,
+        CancellationToken cancellationToken,
+        ISettingStore? store = null,
+        TransactionAuditStore? auditStore = null,
+        SettingSpecificationResolver? resolve = null,
+        string? auditDirectory = null)
+    {
+        int exitCode;
+        do
+        {
+            // Without an injected store or resolver, each request reads the live driver again.
+            exitCode = await RunAsync(input, output, cancellationToken, store, auditStore, resolve, auditDirectory);
+        }
+        while (input.Peek() >= 0);
+
+        return exitCode;
+    }
+
     internal static async Task<int> RunAsync(
         TextReader input,
         TextWriter output,

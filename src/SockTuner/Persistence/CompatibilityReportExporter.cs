@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using SockTuner.Models;
+using SockTuner.Services.Diagnosis;
 
 namespace SockTuner.Persistence;
 
@@ -30,7 +31,19 @@ public static class CompatibilityReportExporter
         string InterfaceType,
         CommunityDriver Driver,
         IReadOnlyList<NdisAdvancedProperty> NdisProperties,
-        IReadOnlyList<AdapterSettingCapability> Capabilities);
+        IReadOnlyList<AdapterSettingCapability> Capabilities,
+        IReadOnlyList<CommunityComparison> Comparisons);
+
+    private sealed record CommunityComparison(
+        string Keyword,
+        string TestedValue,
+        string TestedLabel,
+        ApplyOutcome Outcome,
+        bool Kept,
+        IReadOnlyList<CommunityMetric> Gateway,
+        IReadOnlyList<CommunityMetric> Reference);
+
+    private sealed record CommunityMetric(string Name, double? Original, double? Tested, string Unit);
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -39,14 +52,14 @@ public static class CompatibilityReportExporter
         Converters = { new JsonStringEnumConverter() }
     };
 
-    public static string Serialize(NetworkSnapshot snapshot)
+    public static string Serialize(NetworkSnapshot snapshot, IReadOnlyList<OnOffResult>? comparisons = null)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         var capabilities = snapshot.AdapterCapabilities ?? [];
         var adapters = snapshot.Adapters
             .Where(adapter => adapter.Driver is not null
                 && adapter.Kind is AdapterKind.Physical or AdapterKind.DriverBacked)
-            .Select((adapter, index) => BuildAdapter(adapter, capabilities, index + 1))
+            .Select((adapter, index) => BuildAdapter(adapter, capabilities, comparisons ?? [], index + 1))
             .Where(adapter => adapter.NdisProperties.Count > 0 || adapter.Capabilities.Count > 0)
             .ToArray();
 
@@ -76,6 +89,7 @@ public static class CompatibilityReportExporter
     private static CommunityAdapter BuildAdapter(
         AdapterInfo adapter,
         IReadOnlyList<AdapterSettingCapability> allCapabilities,
+        IReadOnlyList<OnOffResult> comparisons,
         int ordinal)
     {
         var syntheticId = new Guid($"00000000-0000-0000-0000-{ordinal:000000000000}");
@@ -105,8 +119,17 @@ public static class CompatibilityReportExporter
                 AdapterId = syntheticId,
                 AdapterName = $"Adapter {ordinal}",
                 CurrentValue = "[redacted]"
-            }).ToArray());
+            }).ToArray(),
+            // Results measured on another driver version say nothing about this one.
+            comparisons.Where(result => Guid.TryParse(adapter.Id, out var id) && result.AdapterId == id
+                    && result.DriverVersion == adapter.Driver.Version)
+                .Select(result => new CommunityComparison(result.Keyword, result.TestedValue, result.TestedLabel,
+                    result.Outcome, result.Kept, Metrics(result.Gateway), Metrics(result.Reference)))
+                .ToArray());
     }
+
+    private static CommunityMetric[] Metrics(IReadOnlyList<VerifiedMetric> metrics) =>
+        metrics.Select(metric => new CommunityMetric(metric.Name, metric.Before, metric.After, metric.Unit)).ToArray();
 
     internal static string SanitizeComponentId(string componentId)
     {
