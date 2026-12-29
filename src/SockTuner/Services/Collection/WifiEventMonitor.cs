@@ -41,7 +41,13 @@ public sealed record WifiSessionImpact(int Disconnects, int Roams, double? Worst
 /// Listens to the connect, disconnect and roam notifications Windows already raises for its WLAN
 /// interfaces. Registering for notifications never starts a scan.
 /// </summary>
-public sealed class WifiEventMonitor : IDisposable
+public interface IWifiEventSource : IDisposable
+{
+    /// <summary>Events seen since the last call, oldest first.</summary>
+    IReadOnlyList<WifiLinkEvent> Drain();
+}
+
+public sealed class WifiEventMonitor : IWifiEventSource
 {
     private const uint SourceNone = 0, SourceAcm = 0x08, SourceMsm = 0x10;
     private const uint AcmConnectionComplete = 10, AcmDisconnected = 21, MsmRoamingEnd = 6;
