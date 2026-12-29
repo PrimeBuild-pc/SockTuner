@@ -68,7 +68,6 @@ public sealed class MatchRecorder(MatchSources sources)
         var traced = false;
         var server = target.Server;
         var packets = 0;
-        var flowSeen = false;
         string? traceError = null;
         MatchHop? hop = null;
 
@@ -84,7 +83,6 @@ public sealed class MatchRecorder(MatchSources sources)
             {
                 traced = true;
                 packets += trace.Packets;
-                flowSeen |= trace.Packets > 0;
                 if (trace.Server is not null) server = trace.Server;
                 if (apps.Length > 0) Keep(traffic, new(at, apps), MaximumTicks);
                 foreach (var gap in trace.Gaps) Keep(gaps, gap, MaximumGaps);
@@ -172,8 +170,9 @@ public sealed class MatchRecorder(MatchSources sources)
             // Once the oldest seconds have been dropped, the match starts at what is still there.
             if (ticks.Count == MaximumTicks) started = ticks.Peek().At;
             return new(target, started, ended, hop, [.. ticks],
-                // A trace that never saw the game's packets watched nothing: no gaps would read as a clean line.
-                flowSeen ? [.. gaps] : null,
+                // No gaps reads as a clean line, which takes the game's packets in at least half the traced seconds.
+                gaps.Count > 0 || ticks.Any(tick => tick.Packets > 0)
+                    && ticks.Count(tick => tick.Packets > 0) * 2 >= ticks.Count(tick => tick.Packets is not null) ? [.. gaps] : null,
                 traced ? [.. traffic] : null,
                 wifi is null ? null : [.. wifiEvents],
                 windows,
@@ -239,7 +238,7 @@ public sealed class MatchRecorder(MatchSources sources)
     /// </summary>
     public static Func<Action<MatchTrace>, CancellationToken, Task> ElevatedTrace(MatchTarget target) =>
         (receive, cancellationToken) => new HostActionClient().StreamAsync(
-            new(Guid.NewGuid(), HostActionKind.MonitorMatch, HostActionHost.MaximumMatchSeconds, $"{target.ProcessId}|{target.Server}|{string.Join(',', target.Game.Ports.Select(range => $"{range.From}-{range.To}"))}"),
+            new(Guid.NewGuid(), HostActionKind.MonitorMatch, HostActionHost.MaximumMatchSeconds, $"{target.ProcessId}|{target.Server}|{string.Join(',', target.Game.Ports.Select(range => $"{range.From}-{range.To}"))}|{target.ServerPort}"),
             response =>
             {
                 if (!response.Success) throw new InvalidOperationException(response.Error);

@@ -81,7 +81,9 @@ public static class MatchAnalyzer
                 settle == MatchSettle.Nothing ? MatchCause.None : MatchCause.Unlocated,
                 NetworkSegment.Unknown,
                 settle != MatchSettle.Nothing ? MatchCertainty.NotKnown
-                    : limits.Contains(MatchLimit.ServerSilent) ? MatchCertainty.Likely : MatchCertainty.Proven,
+                    : limits.Contains(MatchLimit.ServerSilent) || limits.Contains(MatchLimit.GameFlowNotWatched)
+                        && string.Equals(evidence.Target.Game.Protocol, "UDP", StringComparison.OrdinalIgnoreCase)
+                        ? MatchCertainty.Likely : MatchCertainty.Proven,
                 new MatchFigures(minutes), settle));
         }
 

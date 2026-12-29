@@ -12,7 +12,8 @@ public sealed record MatchTarget(
     string ProcessName,
     string Server,
     string? Gateway,
-    bool OverWifi);
+    bool OverWifi,
+    int? ServerPort = null);
 
 /// <summary>The first answering hop beyond the gateway, probed by letting a packet expire there.</summary>
 public sealed record MatchHop(string Address, int TimeToLive);

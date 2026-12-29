@@ -358,6 +358,29 @@ public class MatchTests
     }
 
     [Fact]
+    public void TheFlowFoundForTheMatchIsFollowedOnAPortTheCatalogDoesNotList()
+    {
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100|15025");
+        var server = IPAddress.Parse(Server);
+        var next = IPAddress.Parse("18.156.221.111");
+        var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
+
+        watch.Received(4242, server, 22222, start);
+        watch.Received(4242, server, 15025, start);
+        watch.Received(4242, server, 15025, start.AddMilliseconds(300));
+        var window = watch.Drain();
+        Assert.Equal(2, window.Packets);
+        Assert.Equal(300, Assert.Single(window.Gaps).GapMs, 3);
+
+        // A sparse side channel never takes over; the next match's flow does.
+        for (var packet = 0; packet < 30; packet++)
+            watch.Received(4242, server, 22222, start.AddSeconds(10 + packet));
+        for (var packet = 0; packet < 40; packet++)
+            watch.Received(4242, next, 15001, start.AddSeconds(60).AddMilliseconds(33 * packet));
+        Assert.Equal(next.ToString(), watch.Drain().Server);
+    }
+
+    [Fact]
     public async Task ATraceThatNeverSawTheGamesPacketsIsNotACleanLine()
     {
         using var end = new CancellationTokenSource();
