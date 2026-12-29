@@ -581,6 +581,54 @@
                     <!-- Region filter: monitor the servers matchmaking gives you, and optionally block far or slow
                          ones with an outbound firewall rule on the game's executable, through the same plan,
                          consent, snapshot, verification and rollback as every other change. -->
+                    <TabItem Header="Match" AutomationProperties.AutomationId="GamesMatch">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
+                            <StackPanel>
+                                <Border Style="{StaticResource Card}" Padding="24">
+                                    <StackPanel>
+                                        <TextBlock Text="Measure a match" Style="{StaticResource CardTitleText}"/>
+                                        <TextBlock x:Name="MatchStatusText" Text="Pick your game on Play, then start. SockTuner waits in the notification area."
+                                                   TextWrapping="Wrap" Margin="0,8,0,12" AutomationProperties.LiveSetting="Polite"/>
+                                        <Button x:Name="MatchButton" Content="Start measurement" Click="StartMatch_Click"
+                                                Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="MatchResultCard" Style="{StaticResource Card}" Padding="24" Margin="0,16,0,0" Visibility="Collapsed">
+                                    <StackPanel>
+                                        <TextBlock x:Name="MatchSummaryText" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <ItemsControl x:Name="MatchSections">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="0,16,0,0">
+                                                        <TextBlock Text="{Binding Title}" Style="{StaticResource CardTitleText}"/>
+                                                        <ItemsControl ItemsSource="{Binding Lines}">
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <StackPanel Margin="0,8,0,0">
+                                                                        <TextBlock Text="{Binding Headline}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                                        <TextBlock Text="{Binding Certainty}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                                        <TextBlock Text="{Binding Evidence}" TextWrapping="Wrap"/>
+                                                                        <TextBlock Text="{Binding Next}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                                    </StackPanel>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock x:Name="MatchFollowUpText" TextWrapping="Wrap" Margin="0,16,0,0" Visibility="Collapsed"/>
+                                        <WrapPanel Margin="0,16,0,0">
+                                            <Button x:Name="MatchCompareButton" Content="Test the settings and apply" Click="MatchCompare_Click"
+                                                    Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Visibility="Collapsed"/>
+                                            <Button x:Name="MatchUndoButton" Content="Undo the change" Click="MatchUndo_Click" Visibility="Collapsed"/>
+                                        </WrapPanel>
+                                        <TextBlock x:Name="MatchCompareText" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
                     <TabItem Header="Region filter" AutomationProperties.AutomationId="GamesRegionFilter">
                         <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,20,0,0">
                             <StackPanel>

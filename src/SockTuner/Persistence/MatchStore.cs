@@ -65,6 +65,7 @@ public static class MatchStore
     {
         Server = "[redacted]",
         Gateway = record.Gateway is null ? null : "[redacted]",
-        Hop = record.Hop is null ? null : "[redacted]"
+        Hop = record.Hop is null ? null : "[redacted]",
+        AdapterId = null
     };
 }

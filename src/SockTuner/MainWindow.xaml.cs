@@ -73,6 +73,7 @@ public partial class MainWindow : Window
         ConnectOptimizeCards();
         ConnectGamesPage();
         ConnectExtras();
+        ConnectMatchPage();
         if (History.Latest?.Report is { } previousReport)
         {
             ShowDashboardLatency(previousReport.GameTarget, live: false);
@@ -817,6 +818,7 @@ public partial class MainWindow : Window
     {
         _diagnosticCancellation?.Cancel();
         _monitorCancellation?.Cancel();
+        _match?.Cancel();
         Throughput.CancelActiveWork();
         DnsResolvers.CancelActiveWork();
         NatDiagnostics.CancelActiveWork();

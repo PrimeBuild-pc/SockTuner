@@ -24,7 +24,13 @@ public partial class MainWindow
             return;
         }
 
-        if (!await RestorePendingTestAsync() || _snapshot is not { } snapshot) return;
+        await RunOnOffAsync();
+    }
+
+    /// <summary>The whole comparison, from consent to report. Null when nothing was measured.</summary>
+    private async Task<(IReadOnlyList<OnOffResult> Results, IReadOnlyList<OnOffCandidate> Candidates)?> RunOnOffAsync()
+    {
+        if (!await RestorePendingTestAsync() || _snapshot is not { } snapshot) return null;
         using var cancellation = new CancellationTokenSource();
         try
         {
@@ -36,17 +42,17 @@ public partial class MainWindow
             if (adapter is null || candidates.Count == 0)
             {
                 ShowOnOffStatus(Loc.T("No setting on the adapter in use can be tested."));
-                return;
+                return null;
             }
 
             if (AppMessageBox.Show(
                     Loc.T("SockTuner will switch one network setting at a time off and on and measure each side three times. The adapter drops for a few seconds at every switch, for several minutes in total, and Windows asks for administrator permission once. Only changes whose improvement repeats are kept. Continue?"),
                     Loc.T("Test settings on and off"), MessageBoxButton.YesNo, MessageBoxImage.Warning,
-                    MessageBoxResult.No) != MessageBoxResult.Yes) return;
+                    MessageBoxResult.No) != MessageBoxResult.Yes) return null;
             if (!WriteConsentDialog.Ensure(out var problem))
             {
                 if (problem is not null) ShowOnOffStatus(problem);
-                return;
+                return null;
             }
 
             SetOnOffRunning(cancellation);
@@ -68,6 +74,7 @@ public partial class MainWindow
             WriteLog("onoff.completed", $"Settings={results.Count}; Kept={results.Count(result => result.Kept)}.");
             await RefreshInventoryAsync();
             if (uncatalogued) Preferences.CreateCompatibilityReport();
+            return (results, candidates);
         }
         catch (OperationCanceledException)
         {
@@ -82,6 +89,8 @@ public partial class MainWindow
         {
             SetOnOffRunning(null);
         }
+
+        return null;
     }
 
     /// <summary>False when a setting is still waiting to be restored, so nothing new may start.</summary>
@@ -147,6 +156,7 @@ public partial class MainWindow
         _onOffCancellation = cancellation;
         _verificationRunning = cancellation is not null;
         OnOffTestButton.Content = Loc.T(cancellation is null ? "Test settings on and off" : "Stop test");
+        MatchCompareButton.Content = Loc.T(cancellation is null ? "Test the settings and apply" : "Stop test");
         UpdateMeasurementWriteGuards();
     }
 
@@ -154,5 +164,6 @@ public partial class MainWindow
     {
         VerificationHeadlineText.Text = headline;
         VerificationDetailText.Text = detail ?? string.Empty;
+        MatchCompareText.Text = detail is null ? headline : headline + Environment.NewLine + detail;
     }
 }

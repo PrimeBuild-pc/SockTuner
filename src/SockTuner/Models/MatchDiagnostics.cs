@@ -165,7 +165,7 @@ public sealed record MatchConclusion(
         get
         {
             var figures = Figures;
-            if (Cause == MatchCause.NotEnoughData) return Loc.F($"{figures.Minutes:0} min recorded.");
+            if (Cause == MatchCause.NotEnoughData) return Loc.F($"{figures.Minutes:0} min recorded: {Math.Max(1, Math.Ceiling(MatchAnalyzer.MinimumDuration.TotalMinutes - figures.Minutes)):0} more needed.");
             if (Cause == MatchCause.None) return Loc.F($"{figures.Minutes:0} min recorded, no spike, loss or gap.");
 
             var parts = new List<string>
@@ -220,6 +220,9 @@ public sealed record MatchAnalysis(
     PlayabilityGrade Grade,
     RecoverableDelay Recoverable);
 
+/// <summary>A setting an on/off comparison left changed, with what is needed to put it back.</summary>
+public sealed record KeptChange(Guid AdapterId, string SettingId, string Original, string Tested, string Name);
+
 /// <summary>A match as it is kept: the figures and conclusions, not the raw timeline.</summary>
 public sealed record MatchRecord(
     Guid Id,
@@ -231,7 +234,9 @@ public sealed record MatchRecord(
     string? Gateway,
     string? Hop,
     bool OverWifi,
-    MatchAnalysis Analysis)
+    MatchAnalysis Analysis,
+    IReadOnlyList<KeptChange>? Kept = null,
+    Guid? AdapterId = null)
 {
     [JsonIgnore]
     public TimeSpan Duration => Ended - Started;
