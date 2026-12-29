@@ -27,7 +27,10 @@ public static class PcapReader
         public readonly List<double> Arrivals = [];
     }
 
-    private readonly record struct Packet(double Ms, IPAddress Source, int SourcePort, IPAddress Destination, int DestinationPort, int Size);
+    private readonly record struct Packet(double Ms, IPAddress Source, int SourcePort, IPAddress Destination, int DestinationPort, int Size, int Fingerprint);
+
+    /// <summary>Packet Monitor and mirror ports record one packet more than once, microseconds apart.</summary>
+    private const double DuplicateMs = 1;
 
     /// <param name="fromSecond">Seconds after the file's first packet; null for the start.</param>
     /// <param name="toSecond">Seconds after the file's first packet; null for the end.</param>
@@ -35,12 +38,17 @@ public static class PcapReader
     {
         var packets = new List<Packet>();
         double? origin = null;
+        var recent = new Dictionary<(IPAddress, int, IPAddress, int, int, int), double>();
         foreach (var (ms, linkType, data, length) in Records(stream))
         {
             origin ??= ms;
             var second = (ms - origin.Value) / 1000;
             if (second < fromSecond || second > toSecond) continue;
-            if (Parse(ms, linkType, data.AsSpan(0, length)) is { } packet) packets.Add(packet);
+            if (Parse(ms, linkType, data.AsSpan(0, length)) is not { } packet) continue;
+            var key = (packet.Source, packet.SourcePort, packet.Destination, packet.DestinationPort, packet.Size, packet.Fingerprint);
+            var duplicate = recent.TryGetValue(key, out var before) && Math.Abs(ms - before) < DuplicateMs;
+            recent[key] = ms;
+            if (!duplicate) packets.Add(packet);
         }
 
         // Which end is the device under test: the private one, or, when both are public (IPv6, a
@@ -227,7 +235,15 @@ public static class PcapReader
         else return null;
 
         return udp.Length < 8 ? null
-            : new Packet(ms, source, U16(udp, true), destination, U16(udp[2..], true), Math.Max(0, U16(udp[4..], true) - 8));
+            : new Packet(ms, source, U16(udp, true), destination, U16(udp[2..], true), Math.Max(0, U16(udp[4..], true) - 8), Fingerprint(udp));
+    }
+
+    /// <summary>The captured bytes of the datagram, without the checksum (offloading rewrites it) and any frame padding.</summary>
+    private static int Fingerprint(ReadOnlySpan<byte> udp)
+    {
+        var hash = new HashCode();
+        if (udp.Length > 8) hash.AddBytes(udp[8..Math.Clamp(U16(udp[4..], true), 8, udp.Length)]);
+        return hash.ToHashCode();
     }
 
     private static ushort U16(ReadOnlySpan<byte> bytes, bool big) =>

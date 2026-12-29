@@ -32,14 +32,14 @@ public class PcapReaderTests
             (1_700_000_000_000_000L + index * 16_000 + 1_000, Udp(Server, 27015, Console, 50000)),
         });
 
-    private static MemoryStream Pcap()
+    private static MemoryStream Pcap(int copies = 1)
     {
         var stream = new MemoryStream();
         var writer = new BinaryWriter(stream);
         writer.Write(0xA1B2C3D4u);
         writer.Write(new byte[16]);
         writer.Write(1u);
-        foreach (var (at, frame) in Match())
+        foreach (var (at, frame) in Match().SelectMany(packet => Enumerable.Range(0, copies).Select(copy => (packet.Microseconds + copy * 6, packet.Frame))))
         {
             writer.Write((uint)(at / 1_000_000));
             writer.Write((uint)(at % 1_000_000));
@@ -98,6 +98,17 @@ public class PcapReaderTests
         Assert.Equal(16, GameFlowClassifier.Irregularity(flow.ArrivalOffsetsMs, 0)!.MedianMs, 2);
         Assert.Equal(DateTimeOffset.FromUnixTimeSeconds(1_700_000_000), capture.Started!.Value, TimeSpan.FromMilliseconds(1));
         Assert.Equal(1000, capture.UdpPackets);
+    }
+
+    [Fact]
+    public void CountsAPacketRecordedTwiceOnlyOnce()
+    {
+        using var stream = Pcap(copies: 2);
+
+        var capture = PcapReader.Read(stream);
+
+        Assert.Equal(1000, capture.UdpPackets);
+        Assert.Equal(16, GameFlowClassifier.Irregularity(Assert.Single(capture.Flows).ArrivalOffsetsMs, 0)!.MedianMs, 2);
     }
 
     [Fact]
