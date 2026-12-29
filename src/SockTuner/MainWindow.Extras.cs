@@ -23,6 +23,9 @@ public partial class MainWindow
     private TextBlock? _overlayText;
     private System.Windows.Forms.NotifyIcon? _tray;
     private DateTimeOffset _lastGameAlert = DateTimeOffset.MinValue;
+    private WindowState _stateBeforeMinimize = WindowState.Normal;
+    private bool _quitRequested;
+    private bool _trayHintShown;
 
     private TransactionAuditEntry? _updatesLimit;
     private int? _updatesLimitProcessId;
@@ -38,6 +41,7 @@ public partial class MainWindow
         menu.Items.Add(Loc.T("Find the game server"), null, (_, _) => { ShowFromTray(); FindGameServer_Click(this, new RoutedEventArgs()); });
         menu.Items.Add(Loc.T("Turn off the region filter"), null, async (_, _) => { ShowFromTray(); await TurnOffRegionFilterAsync(); });
         menu.Items.Add(Loc.T("Open SockTuner"), null, (_, _) => ShowFromTray());
+        menu.Items.Add(Loc.T("Quit SockTuner"), null, (_, _) => { _quitRequested = true; Close(); });
         _tray = new System.Windows.Forms.NotifyIcon
         {
             Icon = Environment.ProcessPath is { } path ? System.Drawing.Icon.ExtractAssociatedIcon(path) : null,
@@ -58,11 +62,17 @@ public partial class MainWindow
         };
     }
 
-    private void ShowFromTray()
+    internal void ShowFromTray()
     {
-        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
         Show();
+        if (WindowState == WindowState.Minimized) WindowState = _stateBeforeMinimize;
         Activate();
+    }
+
+    protected override void OnStateChanged(EventArgs e)
+    {
+        if (WindowState != WindowState.Minimized) _stateBeforeMinimize = WindowState;
+        base.OnStateChanged(e);
     }
 
     /// <summary>Feeds the overlay, the tray tooltip and, during a session, the alerts.</summary>
@@ -184,6 +194,15 @@ public partial class MainWindow
 
     private void CloseWithUpdatesLimit(object? sender, CancelEventArgs args)
     {
+        if (!_quitRequested && !App.IsQuitting && AppPreferences.Load().KeepInTray)
+        {
+            args.Cancel = true;
+            SaveWindowGeometry();
+            // WPF does not allow Hide while Closing is still running.
+            Dispatcher.BeginInvoke(HideToTray);
+            return;
+        }
+
         if (_updatesLimitBusy || (_updatesLimitProcessId is not null && _updatesLimit is not null))
         {
             args.Cancel = true;
@@ -199,6 +218,14 @@ public partial class MainWindow
 
         CancelActiveWork();
         SaveWindowGeometry();
+    }
+
+    private void HideToTray()
+    {
+        Hide();
+        if (_trayHintShown) return;
+        _trayHintShown = true;
+        _tray?.ShowBalloonTip(5000, "SockTuner", Loc.T("SockTuner is still running. Quit it from this icon."), System.Windows.Forms.ToolTipIcon.Info);
     }
 
     private void CompleteUpdatesLimitOperation()

@@ -8,6 +8,29 @@ namespace SockTuner;
 
 public partial class App : Application
 {
+    private SingleInstance? _instance;
+
+    /// <summary>True once the app is really going away, so closing the window must not keep it running.</summary>
+    internal static bool IsQuitting { get; private set; }
+
+    internal static void Quit()
+    {
+        IsQuitting = true;
+        Current.Shutdown();
+    }
+
+    protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+    {
+        IsQuitting = true;
+        base.OnSessionEnding(e);
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _instance?.Dispose();
+        base.OnExit(e);
+    }
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -68,6 +91,14 @@ public partial class App : Application
             return;
         }
 
+        // Only the window is single: the worker and console modes above run beside it.
+        _instance = SingleInstance.Claim(SingleInstance.AppName);
+        if (_instance is null)
+        {
+            Shutdown(0);
+            return;
+        }
+
         // Before the window is built: UiTranslator rewrites what XAML produced, so the language
         // has to be settled first. The console modes above stay English — they answer a terminal.
         Loc.Use(AppPreferences.Load().Language);
@@ -99,8 +130,10 @@ public partial class App : Application
             }
         };
 
-        MainWindow = new MainWindow();
-        MainWindow.Show();
+        var window = new MainWindow();
+        MainWindow = window;
+        window.Show();
+        _instance.OnShowRequested(() => Dispatcher.BeginInvoke(window.ShowFromTray));
     }
 
     internal const string VerifyTcpWritesArgument = "--verify-tcp-writes";

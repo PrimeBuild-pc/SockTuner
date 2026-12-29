@@ -28,6 +28,7 @@ public partial class PreferencesView : UserControl
         ThemeComboBox.ItemsSource = Themes.Select(Loc.T).ToArray();
         ThemeComboBox.SelectedIndex = Math.Max(0, Array.IndexOf(Themes, preferences.Theme));
         RememberSectionSwitch.IsChecked = preferences.RememberSection;
+        KeepInTraySwitch.IsChecked = preferences.KeepInTray;
     }
 
     /// <summary>A line for the window's status bar.</summary>
@@ -63,6 +64,9 @@ public partial class PreferencesView : UserControl
 
     private void RememberSection_Click(object sender, RoutedEventArgs e) =>
         Save(preferences => preferences with { RememberSection = RememberSectionSwitch.IsChecked == true });
+
+    private void KeepInTray_Click(object sender, RoutedEventArgs e) =>
+        Save(preferences => preferences with { KeepInTray = KeepInTraySwitch.IsChecked == true });
 
     /// <summary>The one save path: read-modify-write, then say what happened. <paramref name="message"/> may also apply the change.</summary>
     private void Save(Func<UserPreferences, UserPreferences> change, Func<string>? message = null)
@@ -156,7 +160,7 @@ public partial class PreferencesView : UserControl
             return;
         }
 
-        Application.Current.Shutdown();
+        App.Quit();
     }
 
     private void CreateCompatibilityReport_Click(object sender, RoutedEventArgs e) => CreateCompatibilityReport();

@@ -248,7 +248,7 @@ public partial class MainWindow : Window
             {
                 Window = new WindowGeometry(
                     bounds.Left, bounds.Top, bounds.Width, bounds.Height,
-                    WindowState == WindowState.Maximized),
+                    (WindowState == WindowState.Minimized ? _stateBeforeMinimize : WindowState) == WindowState.Maximized),
                 SelectedSection = selectedSection,
                 WifiInterfaceId = WifiDiagnostics.SelectedInterfaceId ?? WifiDiagnostics.PreferredInterfaceId
             });

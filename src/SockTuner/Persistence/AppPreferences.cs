@@ -24,7 +24,9 @@ public sealed record UserPreferences(
     double? MyLongitude = null,
     string? GameId = null,
     /// <summary>Set once the welcome tour was closed in any way; Preferences can still reopen it.</summary>
-    bool WelcomeTourSeen = false);
+    bool WelcomeTourSeen = false,
+    /// <summary>Closing the window leaves SockTuner in the notification area instead of quitting.</summary>
+    bool KeepInTray = false);
 
 /// <summary>
 /// Where the window was and how big, so a grid the user widened stays widened. Restored only when
