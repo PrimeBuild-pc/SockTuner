@@ -33,6 +33,16 @@ public sealed record GameFlowCandidate(UdpFlowSample Flow, double PacketsPerSeco
 /// <param name="WindowSeconds">From the first to the last arrival measured.</param>
 public sealed record ArrivalIrregularity(double MedianMs, double P99Ms, double LongestMs, int Stalls, double WindowSeconds);
 
+/// <summary>A flow's arrivals judged against the game's tick rate.</summary>
+/// <param name="ExcessMs">How far the 99th percentile gap between updates exceeds the median gap.</param>
+/// <param name="LatePercent">Updates that arrived more than one tick later than the median gap.</param>
+public sealed record FlowGrade(PlayabilityGrade Grade, double ExcessMs, double LatePercent);
+
+/// <summary>One row of the table of a game's UDP flows.</summary>
+public sealed record GameFlowRow(
+    string Endpoint, string Protocol, double PacketsPerSecond, int PacketsSent, int PacketsReceived,
+    double Kilobytes, double? Regularity, bool IsGameServer);
+
 /// <summary>
 /// Picks the game server out of a game process's UDP flows. A match server talks both ways, many
 /// times a second and at a steady cadence for the whole match; voice chat is bursty, telemetry and
@@ -84,6 +94,44 @@ public static class GameFlowClassifier
         return new ArrivalIrregularity(median, ProbeStatistics.Percentile(gaps, 0.99)!.Value, gaps[^1],
             gaps.Count(gap => gap > 3 * median && gap > 50), window);
     }
+
+    /// <summary>
+    /// Null under the same conditions as <see cref="Irregularity"/>. Packets within a quarter tick of
+    /// each other are one server update, so a server sending two packets a tick is not judged late.
+    /// The median gap is the server's own cadence; only what exceeds it is compared with the limits.
+    /// </summary>
+    public static FlowGrade? Grade(IReadOnlyList<double> arrivalOffsetsMs, GameProfile profile, int lostEvents)
+    {
+        if (Irregularity(arrivalOffsetsMs, lostEvents) is null) return null;
+        var updates = new List<double>();
+        foreach (var at in arrivalOffsetsMs.Order())
+            if (updates.Count == 0 || at - updates[^1] > profile.TickIntervalMs / 4) updates.Add(at);
+        if (updates.Count <= MinimumGaps) return null;
+
+        var gaps = updates.Zip(updates.Skip(1), (a, b) => b - a).Order().ToArray();
+        var median = ProbeStatistics.Percentile(gaps, 0.5)!.Value;
+        var excess = ProbeStatistics.Percentile(gaps, 0.99)!.Value - median;
+        var grade = excess <= profile.GoodJitterMs ? PlayabilityGrade.Good
+            : excess <= profile.PlayableJitterMs ? PlayabilityGrade.Playable
+            : PlayabilityGrade.Poor;
+        return new FlowGrade(grade, excess,
+            100d * gaps.Count(gap => gap > median + profile.TickIntervalMs) / gaps.Length);
+    }
+
+    /// <summary>
+    /// Every flow the game had, busiest first, including those <see cref="Rank"/> leaves out. A UDP
+    /// port is all there is to go on: 443 is usually QUIC, but headers cannot prove it.
+    /// </summary>
+    public static IReadOnlyList<GameFlowRow> Rows(IEnumerable<UdpFlowSample> flows, GameFlowCandidate? server) =>
+        [.. flows
+            .OrderByDescending(flow => flow.Packets)
+            .Select(flow => new GameFlowRow(
+                IPAddress.TryParse(flow.RemoteAddress, out var address) ? new IPEndPoint(address, flow.RemotePort).ToString() : flow.RemoteAddress,
+                flow.RemotePort == 443 ? Loc.T("UDP 443 (usually QUIC)") : "UDP",
+                flow.DurationSeconds > 0 ? flow.Packets / flow.DurationSeconds : 0,
+                flow.PacketsSent, flow.PacketsReceived, flow.BytesTotal / 1024d,
+                Regularity(flow.ArrivalOffsetsMs),
+                server is not null && ReferenceEquals(flow, server.Flow)))];
 
     /// <summary>Coefficient of variation of the inter-arrival gaps; null with fewer than three arrivals.</summary>
     public static double? Regularity(IReadOnlyList<double> arrivalOffsetsMs)

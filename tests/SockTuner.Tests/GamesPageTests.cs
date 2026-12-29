@@ -197,6 +197,72 @@ public class ArrivalIrregularityTests
         Assert.Null(GameFlowClassifier.Irregularity(Steady(501, 20), lostEvents: 1));
 }
 
+public class FlowGradeTests
+{
+    private static readonly GameProfile Cs2 = GameProfiles.Get("cs2"); // 15.6 ms tick: good to 7.8, playable to 15.6.
+
+    /// <summary>500 updates one tick apart, a hole before every <paramref name="lateEvery"/>th one.</summary>
+    private static double[] Arrivals(double lateByMs, int lateEvery = 25) =>
+        [.. Enumerable.Range(0, 500).Select(index => index * 15.625 + (index + 1) / lateEvery * lateByMs)];
+
+    [Theory]
+    [InlineData(5, PlayabilityGrade.Good)]
+    [InlineData(12, PlayabilityGrade.Playable)]
+    [InlineData(40, PlayabilityGrade.Poor)]
+    public void TheExcessOverTheMedianGapIsJudgedAgainstTheTick(double lateByMs, PlayabilityGrade expected)
+    {
+        var grade = GameFlowClassifier.Grade(Arrivals(lateByMs), Cs2, lostEvents: 0)!;
+
+        Assert.Equal(expected, grade.Grade);
+        Assert.Equal(lateByMs, grade.ExcessMs, 3);
+    }
+
+    [Fact]
+    public void LateUpdatesAreThoseMoreThanOneTickBehind()
+    {
+        Assert.Equal(0, GameFlowClassifier.Grade(Arrivals(12), Cs2, 0)!.LatePercent);
+        Assert.Equal(4, GameFlowClassifier.Grade(Arrivals(40), Cs2, 0)!.LatePercent, 0);
+    }
+
+    [Fact]
+    public void TwoPacketsPerTickAreOneUpdate()
+    {
+        double[] arrivals = [.. Arrivals(0).SelectMany(at => new[] { at, at + 0.3 })];
+
+        var grade = GameFlowClassifier.Grade(arrivals, Cs2, 0)!;
+
+        Assert.Equal((PlayabilityGrade.Good, 0d), (grade.Grade, Math.Round(grade.ExcessMs, 3)));
+    }
+
+    [Fact]
+    public void TheSameArrivalsAreJudgedByTheGameTick() =>
+        Assert.Equal(PlayabilityGrade.Good,
+            GameFlowClassifier.Grade([.. Enumerable.Range(0, 300).Select(index => index * 50d + (index % 25 == 24 ? 12 : 0))],
+                GameProfiles.Get("apex-legends"), 0)!.Grade);
+
+    [Fact]
+    public void LostEventsOrTooFewUpdatesGiveNoGrade()
+    {
+        Assert.Null(GameFlowClassifier.Grade(Arrivals(0), Cs2, lostEvents: 1));
+        // 200 packets, but only 100 updates.
+        Assert.Null(GameFlowClassifier.Grade([.. Enumerable.Range(0, 200).Select(index => index / 2 * 50d)], Cs2, 0));
+    }
+
+    [Fact]
+    public void TheTableListsEveryFlowAndNeverClaimsQuic()
+    {
+        var server = new UdpFlowSample("155.133.248.34", 27020, 600, 640, 2048, 10, []);
+        var web = new UdpFlowSample("2001:db8::1", 443, 10, 0, 1024, 10, []);
+
+        var rows = GameFlowClassifier.Rows([web, server], new GameFlowCandidate(server, 124, null, true, 1));
+
+        Assert.Equal(["155.133.248.34:27020", "[2001:db8::1]:443"], rows.Select(row => row.Endpoint));
+        Assert.Equal(["UDP", "UDP 443 (usually QUIC)"], rows.Select(row => row.Protocol));
+        Assert.Equal([true, false], rows.Select(row => row.IsGameServer));
+        Assert.Equal((124d, 2d), (rows[0].PacketsPerSecond, rows[0].Kilobytes));
+    }
+}
+
 public class SteamRelayDirectoryTests
 {
     private const string Sample = """

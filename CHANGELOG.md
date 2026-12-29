@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Judge the game server's update arrivals against the game's tick rate after the UDP search, list every UDP flow the game had, and mark UDP port 443 as usually QUIC (#154).
+
 ## 0.9.0-beta.10
 
 - Time the packets of a game's UDP flow with the trace's own clock. Real-time tracing delivers events in batches, which distorted the measured gaps.

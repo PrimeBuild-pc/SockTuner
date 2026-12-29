@@ -405,6 +405,26 @@
                                             <TextBlock x:Name="GameStatusText" Text="Pick your game, start a match, then find the server." TextWrapping="Wrap" Margin="0,8,0,0"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
                                             <TextBlock x:Name="GameArrivalsText" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
+                                            <TextBlock x:Name="GameFlowGradeText" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,6,0,0" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+                                            <StackPanel x:Name="GameFlowsPanel" Visibility="Collapsed" Margin="0,12,0,0">
+                                                <WrapPanel Margin="0,0,0,6">
+                                                    <TextBlock Text="UDP traffic of the game during the search" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="How to read the traffic table"
+                                                                    ToolTip="Gap variation: how much the time between received packets changes; lower is steadier. Only packet headers are read."/>
+                                                </WrapPanel>
+                                                <DataGrid x:Name="GameFlowsGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="240" HeadersVisibility="Column" AutomationProperties.Name="Game UDP flows">
+                                                    <DataGrid.Columns>
+                                                        <DataGridCheckBoxColumn Header="Game server" Binding="{Binding IsGameServer, Mode=OneWay}"/>
+                                                        <DataGridTextColumn Header="Address and port" Binding="{Binding Endpoint}" Width="2*"/>
+                                                        <DataGridTextColumn Header="Protocol" Binding="{Binding Protocol}" Width="*"/>
+                                                        <DataGridTextColumn Header="Packets/s" Binding="{Binding PacketsPerSecond, StringFormat=0.#}"/>
+                                                        <DataGridTextColumn Header="Sent" Binding="{Binding PacketsSent}"/>
+                                                        <DataGridTextColumn Header="Received" Binding="{Binding PacketsReceived}"/>
+                                                        <DataGridTextColumn Header="KB" Binding="{Binding Kilobytes, StringFormat=0.#}"/>
+                                                        <DataGridTextColumn Header="Gap variation" Binding="{Binding Regularity, StringFormat=0.00}"/>
+                                                    </DataGrid.Columns>
+                                                </DataGrid>
+                                            </StackPanel>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
