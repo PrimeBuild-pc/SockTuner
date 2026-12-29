@@ -394,7 +394,7 @@
                                                 <Button x:Name="FindGameServerButton" Content="Find the game server" ContentTemplate="{StaticResource IconContent}" Tag="&#xE721;"
                                                         Click="FindGameServer_Click" Style="{StaticResource PrimaryButton}" MinHeight="44" Padding="20,6" Margin="0,0,8,6"/>
                                                 <Button x:Name="CaptureGameFlowsButton" Content="Search UDP traffic (administrator)" Click="CaptureGameFlows_Click" MinHeight="44" Margin="0,0,8,6"
-                                                        ToolTip="Reads which addresses the game sends UDP packets to for 15 seconds. Headers only, nothing is saved. Needs administrator rights."/>
+                                                        ToolTip="Reads which addresses the game sends UDP packets to for 15 seconds. Headers only; the match server's figures stay on this PC. Needs administrator rights."/>
                                                 <Button x:Name="GameSessionButton" Content="Record session" Click="GameSession_Click" MinHeight="44" Margin="0,0,8,6"
                                                         ToolTip="Pings the server every few seconds while the game runs and saves ping, jitter and loss when it ends."/>
                                                 <Button x:Name="SteamRelayButton" Content="Name the Valve relay" Click="SteamRelay_Click" Visibility="Collapsed" MinHeight="44" Margin="0,0,8,6"
@@ -492,6 +492,37 @@
                                                 <DataGridTextColumn Header="Wi-Fi roams" Binding="{Binding WifiRoams}" Width="90"/>
                                             </DataGrid.Columns>
                                         </DataGrid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right" Content="Export…" Click="ExportGameFlows_Click"/>
+                                            <WrapPanel>
+                                                <TextBlock Text="Server flow measurements" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <ContentControl Style="{StaticResource ExplainTip}" AutomationProperties.Name="What these measurements mean"
+                                                                ToolTip="Gaps between the packets received from the game server. They include how often the server sends, so they are not pure network jitter. Compare measurements of the same game."/>
+                                            </WrapPanel>
+                                        </DockPanel>
+                                        <TextBlock Text="Saved after each UDP search. Select two or more to compare them." TextWrapping="Wrap" Margin="0,4,0,8"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <DataGrid x:Name="GameFlowHistoryGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="320" SelectionMode="Extended"
+                                                  SelectionChanged="GameFlowHistory_SelectionChanged" HeadersVisibility="Column" AutomationProperties.Name="Server flow measurements">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Measured" Binding="{Binding Measured.LocalDateTime, StringFormat=g}" Width="150"/>
+                                                <DataGridTextColumn Header="Server" Binding="{Binding Server}" Width="2*"/>
+                                                <DataGridTextColumn Header="Region" Binding="{Binding Region}" Width="2*"/>
+                                                <DataGridTextColumn Header="Verdict" Binding="{Binding Verdict}"/>
+                                                <DataGridTextColumn Header="Packets/s" Binding="{Binding PacketsPerSecond, StringFormat=0.#}"/>
+                                                <DataGridTextColumn Header="Median gap" Binding="{Binding MedianMs, StringFormat=0.#}"/>
+                                                <DataGridTextColumn Header="99th percentile" Binding="{Binding P99Ms, StringFormat=0.#}"/>
+                                                <DataGridTextColumn Header="Longest gap" Binding="{Binding LongestMs, StringFormat=0}"/>
+                                                <DataGridTextColumn Header="Late %" Binding="{Binding LatePercent, StringFormat=0.#}"/>
+                                                <DataGridTextColumn Header="Stalls" Binding="{Binding Stalls}"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                        <TextBlock x:Name="GameFlowComparisonText" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
                                     </StackPanel>
                                 </Border>
 

@@ -40,6 +40,7 @@ public partial class MainWindow
         if (_preferences is { MyLatitude: { } latitude, MyLongitude: { } longitude })
             _myLocation = (latitude, longitude, false);
         ShowGameSessions(GameSessionStore.Load());
+        ShowGameFlows();
         _gameWatch.Tick += (_, _) => WatchRunningGame();
         _gameWatch.Start();
         WatchRunningGame();
@@ -59,6 +60,7 @@ public partial class MainWindow
         });
         SteamRelayButton.Visibility = game.UsesSteamRelay ? Visibility.Visible : Visibility.Collapsed;
         if (_gameSession is null) ClearGameServer();
+        ShowGameFlows();
         WatchRunningGame();
         RefreshRegionFilter();
     }
@@ -183,6 +185,7 @@ public partial class MainWindow
             if (RunningSelectedGame()?.ProcessId == running.ProcessId) ShowArrivals(best.Flow, game.Profile, response.LostEvents);
             await UseGameServerAsync(game, running.ProcessId, new IPEndPoint(IPAddress.Parse(best.Flow.RemoteAddress), best.Flow.RemotePort));
             GameStatusText.Text += lostWarning;
+            SaveGameFlow(game, best, _serverProcessId == running.ProcessId ? _gameRegion : null, response.LostEvents);
         }
         catch (ElevatedWorkerDeclinedException)
         {
@@ -208,6 +211,54 @@ public partial class MainWindow
         if (GameFlowClassifier.Grade(flow.ArrivalOffsetsMs, profile, lostEvents) is not { } grade) return;
         GameFlowGradeText.Text = Loc.F($"Server updates at {profile.TickRateHz:0.#} Hz: {Loc.T(PlayabilityVerdict.Display(grade.Grade))}. The 99th percentile gap is {grade.ExcessMs:0.#} ms over the median (good up to {profile.GoodJitterMs:0.#} ms, playable up to {profile.PlayableJitterMs:0.#} ms); {grade.LatePercent:0.#}% of updates arrived more than one tick late. It includes how often the server sends, so it is not pure network jitter.");
         GameFlowGradeText.Visibility = Visibility.Visible;
+    }
+
+    private void SaveGameFlow(GameTitle game, GameFlowCandidate flow, string? region, int lostEvents)
+    {
+        if (GameFlowRecord.From(game, DateTimeOffset.Now, flow, region, lostEvents) is not { } record) return;
+        try
+        {
+            GameFlowStore.Add(record);
+            ShowGameFlows();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            WriteLog("games.flow_save_failed", exception.Message);
+        }
+    }
+
+    private void ShowGameFlows()
+    {
+        GameFlowHistoryGrid.ItemsSource = GameFlowStore.Load().Where(record => record.GameId == SelectedGame?.Id).ToArray();
+        GameFlowComparisonText.Text = "";
+    }
+
+    private void GameFlowHistory_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e) =>
+        GameFlowComparisonText.Text = string.Join(Environment.NewLine,
+            GameFlowStore.Compare(GameFlowHistoryGrid.SelectedItems.OfType<GameFlowRecord>()));
+
+    /// <summary>The selected measurements, or all of the picked game's when none is selected.</summary>
+    private void ExportGameFlows_Click(object sender, RoutedEventArgs e)
+    {
+        var records = GameFlowHistoryGrid.SelectedItems.OfType<GameFlowRecord>().ToArray();
+        if (records.Length == 0) records = GameFlowHistoryGrid.Items.OfType<GameFlowRecord>().ToArray();
+        var dialog = new SaveFileDialog
+        {
+            Filter = Loc.T("CSV file (*.csv)|*.csv") + "|" + Loc.T("HTML report (*.html)|*.html"),
+            DefaultExt = ".csv",
+            AddExtension = true,
+            FileName = $"SockTuner-game-flows-{DateTime.Now:yyyyMMdd}"
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            File.WriteAllText(dialog.FileName, dialog.FilterIndex == 2 ? GameFlowStore.ToHtml(records) : GameFlowStore.ToCsv(records));
+            StatusText.Text = Loc.F($"Flow measurements exported to {dialog.FileName}");
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            StatusText.Text = Loc.F($"Export failed: {exception.Message}");
+        }
     }
 
     private void SetGameBusy(bool busy)
