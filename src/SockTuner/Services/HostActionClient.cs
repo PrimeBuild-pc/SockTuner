@@ -60,14 +60,20 @@ public enum HostActionKind
     /// <see cref="HostActionRequest.DurationSeconds"/>), so one consent covers the whole run. The worker
     /// ends when the caller closes the pipe. Changes nothing.
     /// </summary>
-    MonitorAppTraffic
+    MonitorAppTraffic,
+
+    /// <summary>
+    /// <see cref="MonitorAppTraffic"/> for a match, plus the waits between the packets one server
+    /// (<see cref="HostActionRequest.Target"/>, <c>processId|address</c>) sends the game. Changes nothing.
+    /// </summary>
+    MonitorMatch
 }
 
 public sealed record HostActionRequest(Guid RequestId, HostActionKind Kind, int DurationSeconds = 0, string? Target = null);
 public sealed record HostActionResponse(Guid RequestId, bool Success, string? Error,
     IReadOnlyList<DpcIsrDriverSample> Drivers, DpcIsrCaptureResult? Capture = null,
     IReadOnlyList<Diagnosis.UdpFlowSample>? Flows = null, IReadOnlyList<AppTrafficSample>? Apps = null,
-    int LostEvents = 0);
+    int LostEvents = 0, IReadOnlyList<Models.FlowGap>? Gaps = null);
 
 /// <summary>
 /// Launches the same signed executable to run one <see cref="HostActionKind"/> and exchanges a
@@ -244,6 +250,19 @@ internal static class HostActionHost
                 return 0;
             }
 
+            if (request.Kind == HostActionKind.MonitorMatch)
+            {
+                if (request.DurationSeconds is <= 0 or > MaximumMatchSeconds)
+                    throw new InvalidDataException("A recorded match lasts between 1 second and just over four hours.");
+                var watch = FlowGapWatch.Parse(request.Target);
+                var limit = TimeSpan.FromSeconds(request.DurationSeconds);
+                backstop.Change(limit + TimeSpan.FromMinutes(1), Timeout.InfiniteTimeSpan);
+                await StreamAsync(writer, request.RequestId, limit,
+                    (emit, token) => EtwUdpFlowCapture.StreamByProcess(emit, token, watch), cancellationToken, watch.Drain);
+                Environment.Exit(0);
+                return 0;
+            }
+
             HostActionResponse response;
             if (request.Kind == HostActionKind.CaptureGameFlows)
             {
@@ -282,13 +301,15 @@ internal static class HostActionHost
     }
 
     internal const int MaximumMonitorSeconds = 3660;
+    internal const int MaximumMatchSeconds = 4 * 3600 + 60;
 
     /// <summary>
     /// Sends one line per interval the capture emits, and a last failed one if it could not run. Ends
     /// after <paramref name="limit"/> or at the first write the caller is no longer there to read.
     /// </summary>
     internal static async Task StreamAsync(TextWriter writer, Guid requestId, TimeSpan limit,
-        Func<Action<IReadOnlyList<AppTrafficSample>, int>, CancellationToken, string?> capture, CancellationToken cancellationToken)
+        Func<Action<IReadOnlyList<AppTrafficSample>, int>, CancellationToken, string?> capture, CancellationToken cancellationToken,
+        Func<IReadOnlyList<Models.FlowGap>>? drainGaps = null)
     {
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         stop.CancelAfter(limit);
@@ -304,7 +325,7 @@ internal static class HostActionHost
             }
         }
 
-        var error = await Task.Run(() => capture((apps, lost) => Send(new(requestId, true, null, [], null, null, apps, LostEvents: lost)), stop.Token),
+        var error = await Task.Run(() => capture((apps, lost) => Send(new(requestId, true, null, [], null, null, apps, LostEvents: lost, Gaps: drainGaps?.Invoke())), stop.Token),
             CancellationToken.None);
         if (error is not null && !stop.IsCancellationRequested) Send(new(requestId, false, error, []));
     }
