@@ -5,6 +5,7 @@
 - Judge the game server's update arrivals against the game's tick rate after the UDP search, list every UDP flow the game had, and mark UDP port 443 as usually QUIC (#154).
 - Keep the figures of each game server measurement on this PC, compare measurements of the same game and export them as CSV or HTML (#154).
 - Chart the longest gap between server packets in each second, on screen and in the HTML report (#154).
+- Open a .pcap or .pcapng capture made elsewhere (consoles, another PC), optionally only a time range, and judge its game flow; only packet headers are read and SockTuner still captures no packets itself (#154).
 
 ## 0.9.0-beta.10
 
