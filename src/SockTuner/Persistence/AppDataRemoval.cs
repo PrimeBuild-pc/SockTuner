@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
-using SockTuner.Services;
 
 namespace SockTuner.Persistence;
 
@@ -20,11 +19,11 @@ public static class AppDataRemoval
 
     /// <summary>
     /// The script that waits for <paramref name="processId"/> to exit, then deletes the data folder,
-    /// SockTuner's temporary files, the single-file extraction folders and, when given, the start-with-Windows task and the package files in <paramref name="programDirectory"/>.
+    /// SockTuner's temporary files, the single-file extraction folders and, when given, the package files in <paramref name="programDirectory"/>.
     /// The shared roots and the directory chosen for extraction are left in place.
     /// </summary>
     internal static string BuildScript(int processId, string publisherDirectory, string tempDirectory,
-        string? programDirectory, string? executableHash = null, bool showFailure = false, string? startupTaskName = null)
+        string? programDirectory, string? executableHash = null, bool showFailure = false)
     {
         var data = Path.Combine(publisherDirectory, "SockTuner");
         var script = new StringBuilder()
@@ -77,15 +76,6 @@ public static class AppDataRemoval
                         }
                 }
                 """);
-        if (startupTaskName is not null)
-        {
-            script.AppendLine($$"""
-                Invoke-Cleanup {
-                    Get-ScheduledTask -TaskPath '\' | Where-Object TaskName -eq {{Quote(startupTaskName)}} |
-                        ForEach-Object { Unregister-ScheduledTask -InputObject $_ -Confirm:$false }
-                }
-                """);
-        }
         var bundles = Path.Combine(tempDirectory, ".net");
         foreach (var app in new[] { "SockTuner", "SockTuner.UdpResponder" })
         {
@@ -177,7 +167,7 @@ public static class AppDataRemoval
             executableHash = Convert.ToHexString(SHA256.HashData(runningExecutable));
         }
         var script = BuildScript(Environment.ProcessId, PublisherDirectory, Path.GetTempPath(), programDirectory,
-            executableHash, showFailure: true, startupTaskName: StartupTask.Name);
+            executableHash, showFailure: true);
         var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
         var powerShell = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),
             "WindowsPowerShell", "v1.0", "powershell.exe");

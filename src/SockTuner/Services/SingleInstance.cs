@@ -20,23 +20,17 @@ internal sealed class SingleInstance : IDisposable
         _show = show;
     }
 
-    /// <summary>
-    /// Null when another copy already runs, after asking it to show its window unless
-    /// <paramref name="showRunning"/> is false.
-    /// </summary>
-    public static SingleInstance? Claim(string name, bool showRunning)
+    /// <summary>Null when another copy already runs, after asking it to show its window.</summary>
+    public static SingleInstance? Claim(string name)
     {
         // Existence is the claim, never ownership: a crashed copy leaves nothing behind.
         var mutex = new Mutex(false, name, out var first);
         var show = new EventWaitHandle(false, EventResetMode.AutoReset, name + ".show");
         if (first) return new SingleInstance(mutex, show);
 
-        if (showRunning)
-        {
-            // This process was just started by the user, so it may take the foreground; pass that on.
-            AllowSetForegroundWindow(-1);
-            show.Set();
-        }
+        // This process was just started by the user, so it may take the foreground; pass that on.
+        AllowSetForegroundWindow(-1);
+        show.Set();
 
         show.Dispose();
         mutex.Dispose();

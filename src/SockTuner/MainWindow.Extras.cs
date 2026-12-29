@@ -69,17 +69,6 @@ public partial class MainWindow
         Activate();
     }
 
-    /// <summary>The start-with-Windows path: no focus taken, and only the icon when the user keeps it there.</summary>
-    internal void ShowMinimized(bool trayOnly)
-    {
-        _stateBeforeMinimize = WindowState;
-        ShowActivated = false;
-        WindowState = WindowState.Minimized;
-        // Hidden only once loaded, because loading is what reads the inventory and starts the watchers.
-        if (trayOnly) Loaded += (_, _) => Hide();
-        Show();
-    }
-
     protected override void OnStateChanged(EventArgs e)
     {
         if (WindowState != WindowState.Minimized) _stateBeforeMinimize = WindowState;

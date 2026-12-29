@@ -16,12 +16,9 @@
         <TextBlock Text="Background" FontSize="22" FontWeight="SemiBold"/>
         <TextBlock Text="Quit from the SockTuner icon next to the clock." TextWrapping="Wrap" Margin="0,6,0,12"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-        <CheckBox x:Name="KeepInTraySwitch" Style="{StaticResource ToggleSwitch}" Margin="0,0,0,12"
+        <CheckBox x:Name="KeepInTraySwitch" Style="{StaticResource ToggleSwitch}" Margin="0,0,0,26"
                   Content="Keep running in the notification area when closed" Click="KeepInTray_Click"
                   AutomationProperties.Name="Keep running in the notification area when closed"/>
-        <CheckBox x:Name="StartWithWindowsSwitch" Style="{StaticResource ToggleSwitch}" Margin="0,0,0,26"
-                  Content="Start with Windows, minimised" Click="StartWithWindows_Click"
-                  AutomationProperties.Name="Start with Windows, minimised"/>
 
         <TextBlock Text="Language" FontSize="22" FontWeight="SemiBold"/>
         <TextBlock Text="Interface language. Measurements, findings and log entries stay in English."

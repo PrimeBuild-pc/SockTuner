@@ -8,9 +8,6 @@ namespace SockTuner;
 
 public partial class App : Application
 {
-    /// <summary>What the start-with-Windows task passes.</summary>
-    internal const string MinimizedArgument = "--minimized";
-
     private SingleInstance? _instance;
 
     /// <summary>True once the app is really going away, so closing the window must not keep it running.</summary>
@@ -38,8 +35,7 @@ public partial class App : Application
     {
         base.OnStartup(e);
         // Standalone commands own the exit code, even when their dialog is the last WPF window.
-        var minimized = e.Args is [MinimizedArgument];
-        if (e.Args.Length > 0 && !minimized)
+        if (e.Args.Length > 0)
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         if (e.Args.Length == 3
@@ -89,14 +85,14 @@ public partial class App : Application
             return;
         }
 
-        if (e.Args.Length != 0 && !minimized)
+        if (e.Args.Length != 0)
         {
             Shutdown(2);
             return;
         }
 
         // Only the window is single: the worker and console modes above run beside it.
-        _instance = SingleInstance.Claim(SingleInstance.AppName, showRunning: !minimized);
+        _instance = SingleInstance.Claim(SingleInstance.AppName);
         if (_instance is null)
         {
             Shutdown(0);
@@ -136,8 +132,7 @@ public partial class App : Application
 
         var window = new MainWindow();
         MainWindow = window;
-        if (minimized) window.ShowMinimized(AppPreferences.Load().KeepInTray);
-        else window.Show();
+        window.Show();
         _instance.OnShowRequested(() => Dispatcher.BeginInvoke(window.ShowFromTray));
     }
 

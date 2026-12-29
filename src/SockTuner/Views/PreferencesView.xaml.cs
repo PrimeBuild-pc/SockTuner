@@ -29,8 +29,6 @@ public partial class PreferencesView : UserControl
         ThemeComboBox.SelectedIndex = Math.Max(0, Array.IndexOf(Themes, preferences.Theme));
         RememberSectionSwitch.IsChecked = preferences.RememberSection;
         KeepInTraySwitch.IsChecked = preferences.KeepInTray;
-        StartWithWindowsSwitch.IsEnabled = StartupTask.ExecutablePath is not null;
-        StartWithWindowsSwitch.IsChecked = StartupTask.ExecutablePath is { } executable && StartupTask.IsEnabled(executable);
     }
 
     /// <summary>A line for the window's status bar.</summary>
@@ -69,23 +67,6 @@ public partial class PreferencesView : UserControl
 
     private void KeepInTray_Click(object sender, RoutedEventArgs e) =>
         Save(preferences => preferences with { KeepInTray = KeepInTraySwitch.IsChecked == true });
-
-    private void StartWithWindows_Click(object sender, RoutedEventArgs e)
-    {
-        if (StartupTask.ExecutablePath is not { } executable) return;
-        var enabled = StartWithWindowsSwitch.IsChecked == true;
-        try
-        {
-            StartupTask.Set(enabled, executable);
-            PreferenceStatusText.Text = Loc.T("Saved.");
-        }
-        catch (Exception exception) when (StartupTask.IsSchedulerError(exception))
-        {
-            StartWithWindowsSwitch.IsChecked = !enabled;
-            PreferenceStatusText.Text = Loc.F($"Could not change the Windows startup setting: {exception.Message}");
-            AppLog.Write("startup_task.failed", exception.Message);
-        }
-    }
 
     /// <summary>The one save path: read-modify-write, then say what happened. <paramref name="message"/> may also apply the change.</summary>
     private void Save(Func<UserPreferences, UserPreferences> change, Func<string>? message = null)
