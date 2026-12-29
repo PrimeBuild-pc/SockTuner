@@ -8,11 +8,38 @@ namespace SockTuner;
 
 public partial class App : Application
 {
+    /// <summary>What the start-with-Windows task passes.</summary>
+    internal const string MinimizedArgument = "--minimized";
+
+    private SingleInstance? _instance;
+
+    /// <summary>True once the app is really going away, so closing the window must not keep it running.</summary>
+    internal static bool IsQuitting { get; private set; }
+
+    internal static void Quit()
+    {
+        IsQuitting = true;
+        Current.Shutdown();
+    }
+
+    protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+    {
+        IsQuitting = true;
+        base.OnSessionEnding(e);
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _instance?.Dispose();
+        base.OnExit(e);
+    }
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
         // Standalone commands own the exit code, even when their dialog is the last WPF window.
-        if (e.Args.Length > 0)
+        var minimized = e.Args is [MinimizedArgument];
+        if (e.Args.Length > 0 && !minimized)
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         if (e.Args.Length == 3
@@ -62,9 +89,17 @@ public partial class App : Application
             return;
         }
 
-        if (e.Args.Length != 0)
+        if (e.Args.Length != 0 && !minimized)
         {
             Shutdown(2);
+            return;
+        }
+
+        // Only the window is single: the worker and console modes above run beside it.
+        _instance = SingleInstance.Claim(SingleInstance.AppName, showRunning: !minimized);
+        if (_instance is null)
+        {
+            Shutdown(0);
             return;
         }
 
@@ -99,8 +134,11 @@ public partial class App : Application
             }
         };
 
-        MainWindow = new MainWindow();
-        MainWindow.Show();
+        var window = new MainWindow();
+        MainWindow = window;
+        if (minimized) window.ShowMinimized(AppPreferences.Load().KeepInTray);
+        else window.Show();
+        _instance.OnShowRequested(() => Dispatcher.BeginInvoke(window.ShowFromTray));
     }
 
     internal const string VerifyTcpWritesArgument = "--verify-tcp-writes";

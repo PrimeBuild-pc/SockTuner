@@ -138,7 +138,7 @@ public partial class UpdatesCard : UserControl
             start.ArgumentList.Add(Environment.ProcessId.ToString());
             start.ArgumentList.Add(currentExecutable);
             Process.Start(start);
-            Application.Current.Shutdown();
+            App.Quit();
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {

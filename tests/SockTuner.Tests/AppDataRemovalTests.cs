@@ -99,6 +99,27 @@ public sealed class AppDataRemovalTests : IDisposable
         Assert.Contains(@"'C:\Users\a\AppData\Local\PrimeBuild\SockTuner'", script);
     }
 
+    [Fact]
+    public void ScriptRemovesOnlyTheStartupTaskItNames()
+    {
+        var temp = Directory.CreateDirectory(Path.Combine(_root, "Temp")).FullName;
+        var publisher = Path.Combine(_root, "Local", "PrimeBuild");
+        var removed = Path.Combine(_root, "removed.txt");
+        // Functions take precedence over cmdlets, so this never reaches the real Task Scheduler.
+        var stubs = $$"""
+            function Get-ScheduledTask { [pscustomobject]@{ TaskName = 'SockTuner startup S-1' }; [pscustomobject]@{ TaskName = 'Other' } }
+            function Unregister-ScheduledTask { param($InputObject, [switch] $Confirm) Add-Content -LiteralPath '{{removed}}' -Value $InputObject.TaskName }
+
+            """;
+
+        var result = Run(stubs + AppDataRemoval.BuildScript(int.MaxValue, publisher, temp, null,
+            startupTaskName: "SockTuner startup S-1"));
+
+        Assert.True(result.ExitCode == 0, result.Error);
+        Assert.Equal(["SockTuner startup S-1"], File.ReadAllLines(removed));
+        Assert.DoesNotContain("ScheduledTask", AppDataRemoval.BuildScript(1, publisher, temp, null));
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(_root)) Directory.Delete(_root, recursive: true);

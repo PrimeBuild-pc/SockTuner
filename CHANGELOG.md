@@ -6,6 +6,7 @@
 - Keep the figures of each game server measurement on this PC, compare measurements of the same game and export them as CSV or HTML (#154).
 - Chart the longest gap between server packets in each second, on screen and in the HTML report (#154).
 - Open a .pcap or .pcapng capture made elsewhere (consoles, another PC), optionally only a time range, and judge its game flow; only packet headers are read and SockTuner still captures no packets itself (#154).
+- Optionally keep running in the notification area when closed and start minimised with Windows, through a scheduled task that the data removal deletes; only one copy of the window runs at a time (#160).
 
 ## 0.9.0-beta.10
 
