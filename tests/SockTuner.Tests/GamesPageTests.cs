@@ -344,6 +344,21 @@ public class GameFlowStoreTests
     }
 
     [Fact]
+    public void TimelineKeepsTheLongestGapOfEverySecondIncludingSilentOnes()
+    {
+        // Steady 10 ms packets for 4 s with nothing between 1.0 s and 3.5 s.
+        double[] arrivals = [.. Enumerable.Range(0, 400).Select(index => index * 10d).Where(at => at is <= 1000 or >= 3500)];
+
+        var worst = GameFlowClassifier.WorstGapPerSecond(arrivals, 0)!;
+
+        Assert.Equal([10d, 2500, 2500, 2500], worst);
+        Assert.Null(GameFlowClassifier.WorstGapPerSecond(arrivals, 1));
+        var html = GameFlowStore.ToHtml([Record(0, 20) with { WorstGapMs = worst }]);
+        Assert.Contains("points=\"0,79.7 200,4 400,4 600,4\"", html);
+        Assert.DoesNotContain("<svg", GameFlowStore.ToHtml([Record(0, 20)]));
+    }
+
+    [Fact]
     public void KeepsNewestFirstAcrossLoads()
     {
         var path = Path.Combine(Path.GetTempPath(), $"socktuner-test-{Guid.NewGuid():N}.json");

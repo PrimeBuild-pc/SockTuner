@@ -406,6 +406,10 @@
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
                                             <TextBlock x:Name="GameArrivalsText" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
                                             <TextBlock x:Name="GameFlowGradeText" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,6,0,0" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+                                            <StackPanel x:Name="GameTimelinePanel" Visibility="Collapsed" Margin="0,8,0,0">
+                                                <TextBlock x:Name="GameTimelineText" TextWrapping="Wrap"/>
+                                                <controls:LiveSparkline x:Name="GameTimelineChart" Height="48" Margin="0,4,0,0" AutomationProperties.Name="Longest gap in each second"/>
+                                            </StackPanel>
                                             <StackPanel x:Name="GameFlowsPanel" Visibility="Collapsed" Margin="0,12,0,0">
                                                 <WrapPanel Margin="0,0,0,6">
                                                     <TextBlock Text="UDP traffic of the game during the search" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -523,6 +527,10 @@
                                             </DataGrid.Columns>
                                         </DataGrid>
                                         <TextBlock x:Name="GameFlowComparisonText" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+                                        <StackPanel x:Name="GameFlowHistoryTimelinePanel" Visibility="Collapsed" Margin="0,8,0,0">
+                                            <TextBlock x:Name="GameFlowHistoryTimelineText" TextWrapping="Wrap"/>
+                                            <controls:LiveSparkline x:Name="GameFlowHistoryTimelineChart" Height="48" Margin="0,4,0,0" AutomationProperties.Name="Longest gap in each second"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
 
