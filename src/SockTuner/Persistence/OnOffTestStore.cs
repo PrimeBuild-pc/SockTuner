@@ -19,7 +19,8 @@ public sealed class OnOffTestStore
     private readonly string _directory;
 
     public OnOffTestStore() : this(Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PrimeBuild", "SockTuner", "OnOffTest")) { }
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PrimeBuild", "SockTuner", "OnOffTest"))
+    { }
 
     internal OnOffTestStore(string directory) => _directory = directory;
 

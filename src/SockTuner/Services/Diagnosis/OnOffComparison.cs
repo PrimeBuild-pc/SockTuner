@@ -110,7 +110,8 @@ public sealed class OnOffComparison(
                 // Put it back now if that is possible; otherwise the journal does it at the next start.
                 try { await RecoverAsync(applied, CancellationToken.None); }
                 catch (Exception exception) when (exception is InvalidOperationException or IOException
-                    or ElevatedWorkerDeclinedException or TimeoutException or OperationCanceledException) { }
+                    or ElevatedWorkerDeclinedException or TimeoutException or OperationCanceledException)
+                { }
                 throw;
             }
         }
