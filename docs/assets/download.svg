@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60" viewBox="0 0 300 60" role="img" aria-label="Download the latest SockTuner beta for Windows">
+  <title>Download the latest SockTuner beta for Windows</title>
+  <rect width="300" height="60" rx="10" fill="#2dd4bf"/>
+  <path d="M36 19v17m-7-7 7 7 7-7M27 43h18" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#111111">
+    <text x="166" y="27" font-size="16" font-weight="600">Download for Windows</text>
+    <text x="166" y="45" font-size="11.5">Latest beta · free and open source</text>
+  </g>
+</svg>
