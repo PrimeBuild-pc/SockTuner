@@ -26,6 +26,9 @@ public static class MatchAnalyzer
     /// <summary>A process moving at least this much, both ways together, is transferring something.</summary>
     private const double HeavyMbps = 2;
 
+    // Waits of three updates went unnoticed in a real match at 30 Hz.
+    private const double GapTicks = 5;
+
     // Signals carry their own timestamps; this is how far apart two may be and still be one event.
     private static readonly TimeSpan Alignment = TimeSpan.FromSeconds(1.5);
 
@@ -145,7 +148,7 @@ public static class MatchAnalyzer
         var gapped = new bool[ticks.Count];
         foreach (var gap in evidence.FlowGaps ?? [])
         {
-            if (gap.GapMs < Math.Max(50, 3 * evidence.Target.Game.Profile.TickIntervalMs)) continue;
+            if (gap.GapMs < Math.Max(50, GapTicks * evidence.Target.Game.Profile.TickIntervalMs)) continue;
             if (Nearest(ticks, gap.At) is { } index) gapped[index] = true;
         }
 

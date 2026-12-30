@@ -94,6 +94,20 @@ public class MatchTests
         Assert.Equal(MatchCause.None, found.Cause);
     }
 
+    [Theory]
+    [InlineData(4.5, MatchCause.None)]
+    [InlineData(5.5, MatchCause.RouteOrServer)]
+    public void OnlyWaitsOfFiveServerUpdatesAreTrouble(double updates, MatchCause cause)
+    {
+        // Slow enough that the 50 ms floor does not decide.
+        var game = Game with { ProfileId = GameProfiles.All.First(profile => profile.TickRateHz == 30).Id };
+        var wait = updates * game.Profile.TickIntervalMs;
+        var evidence = Evidence(gaps: [.. Spikes.Select(second => new FlowGap(At(second), wait))]);
+        var found = Only(evidence with { Target = evidence.Target with { Game = game } });
+
+        Assert.Equal(cause, found.Cause);
+    }
+
     [Fact]
     public void AHopThatOftenAnswersLateDoesNotBlameTheLine()
     {
