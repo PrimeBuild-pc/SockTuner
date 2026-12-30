@@ -3,20 +3,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/SockTuner?style=plastic&amp;logo=git&amp;logoColor=white"></a>
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/SockTuner?style=plastic&amp;logo=github"></a>
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/SockTuner?style=plastic&amp;logo=github"></a>
-  <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Discord server" src="https://img.shields.io/badge/Discord-join-5865F2?style=plastic&amp;logo=discord&amp;logoColor=white"></a>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/SockTuner?logo=git&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf"></a>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/SockTuner?logo=github&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf"></a>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/SockTuner?logo=github&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf"></a>
+  <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Discord server" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/SockTuner/ci.yml?branch=main&amp;style=plastic&amp;logo=githubactions&amp;label=CI"></a>
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/SockTuner?include_prereleases&amp;style=plastic&amp;logo=github&amp;label=release"></a>
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads-pre/PrimeBuild-pc/SockTuner/total?style=plastic&amp;logo=github&amp;label=downloads"></a>
-  <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/badge/license-GPLv3-2ea44f?style=plastic"></a>
-  <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
-  <img alt=".NET 10 LTS" src="https://img.shields.io/badge/.NET-10%20LTS-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
-  <a href="#features"><img alt="Available in 20 languages" src="https://img.shields.io/badge/languages-20-F59E0B?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/SockTuner/ci.yml?branch=main&amp;logo=githubactions&amp;label=CI&amp;style=flat-square&amp;labelColor=0d1117&amp;logoColor=2dd4bf"></a>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/SockTuner?include_prereleases&amp;logo=github&amp;label=release&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf"></a>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads-pre/PrimeBuild-pc/SockTuner/total?logo=github&amp;label=downloads&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf"></a>
+  <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/badge/license-GPLv3-2ea44f?style=flat-square&labelColor=0d1117&color=2dd4bf"></a>
+  <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?logo=windows&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf">
+  <img alt=".NET 10 LTS" src="https://img.shields.io/badge/.NET-10%20LTS-512BD4?logo=dotnet&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf">
+  <a href="#features"><img alt="Available in 20 languages" src="https://img.shields.io/badge/languages-20-F59E0B?logo=googletranslate&amp;style=flat-square&amp;labelColor=0d1117&amp;color=2dd4bf&amp;logoColor=2dd4bf"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img alt="Download the latest beta" src="https://img.shields.io/badge/Download-latest%20beta%20for%20Windows-2ea44f?style=plastic" width="420"></a>
+  <a href="https://github.com/PrimeBuild-pc/SockTuner/releases"><img src="docs/assets/download.svg" alt="Download the latest SockTuner beta for Windows" width="300" height="60"></a>
 </p>
 
 <p align="center">
@@ -286,7 +286,7 @@ diagnostics and the write path fit together.
 
 SockTuner is free and open source. If it helps you, you can support its development:
 
-[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=plastic&logo=ko-fi&logoColor=white)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?style=plastic&logo=paypal&logoColor=white)](https://paypal.me/PrimeBuildOfficial)
+[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi&style=flat-square&labelColor=0d1117&color=2dd4bf&logoColor=2dd4bf)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?logo=paypal&style=flat-square&labelColor=0d1117&color=2dd4bf&logoColor=2dd4bf)](https://paypal.me/PrimeBuildOfficial)
 
 ## License
 
