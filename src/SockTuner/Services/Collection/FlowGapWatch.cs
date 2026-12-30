@@ -25,6 +25,10 @@ internal sealed class FlowGapWatch(int processId, IPAddress server, IReadOnlyLis
     private const double WindowSeconds = 10, Lead = 1.5, ListedWeight = 1.5;
     private const int TakeoverPackets = 20;
 
+    // A flow never followed before is a game still loading: its waits say nothing about the match.
+    // One followed again after a long stall is not, so it is judged at once.
+    private const double SettleSeconds = 10;
+
     private readonly Lock _gate = new();
     private List<FlowGap> _gaps = [];
     private (IPAddress Address, int Port)? _flow;
@@ -32,6 +36,8 @@ internal sealed class FlowGapWatch(int processId, IPAddress server, IReadOnlyLis
     private readonly Dictionary<(IPAddress Address, int Port), int> _counts = [];
     private int _packets;
     private DateTime? _last;
+    private DateTime _since;
+    private readonly HashSet<(IPAddress Address, int Port)> _followed = [];
 
     /// <param name="target"><c>processId|address|from-to,from-to</c>, as carried by the host action request.</param>
     public static FlowGapWatch Parse(string? target)
@@ -73,17 +79,18 @@ internal sealed class FlowGapWatch(int processId, IPAddress server, IReadOnlyLis
             if (_flow is null)
             {
                 if (!source.Equals(server)) return;
-                _flow = from;
+                (_flow, _since) = (from, at);
+                _followed.Add(from);
             }
             else if (!_flow.Value.Equals(from)) // != would compare the addresses by reference.
             {
                 if (_counts[from] < TakeoverPackets || Score(from) < Lead * Score(_flow.Value)) return;
-                (_flow, _last) = (from, null);
+                (_flow, _last, _since) = (from, null, _followed.Add(from) ? at : default);
             }
 
             _packets++;
             if (_last is { } last && (at - last).TotalMilliseconds is var wait and > MinimumMs and < MaximumMs
-                && _gaps.Count < Capacity)
+                && (last - _since).TotalSeconds >= SettleSeconds && _gaps.Count < Capacity)
                 _gaps.Add(new(new DateTimeOffset(at), wait));
             _last = at;
         }

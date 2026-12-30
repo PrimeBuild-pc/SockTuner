@@ -256,6 +256,7 @@ public class MatchTests
         var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
         var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
 
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddSeconds(-10)); // past the loading time
         watch.Received(4242, IPAddress.Parse(Server), 9025, start);
         watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddMilliseconds(16));
         watch.Received(999, IPAddress.Parse(Server), 9025, start.AddMilliseconds(200));
@@ -268,6 +269,19 @@ public class MatchTests
 
         foreach (var target in new[] { null, "4242", "4242|1.1.1.1", "4|1.1.1.1|", "4242|host.example|", "a|1.1.1.1|", "4242|1.1.1.1|9000" })
             Assert.Throws<InvalidDataException>(() => FlowGapWatch.Parse(target));
+    }
+
+    [Fact]
+    public void WaitsWhileTheFlowIsStillLoadingAreNotGaps()
+    {
+        var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
+        var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
+
+        foreach (var at in new[] { 0.0, 0.5, 9.9, 10.4, 10.9 }) watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddSeconds(at));
+
+        var window = watch.Drain();
+        Assert.Equal(500, Assert.Single(window.Gaps).GapMs, 3); // only the one that began after ten seconds
+        Assert.Equal(5, window.Packets);
     }
 
     [Fact]
@@ -329,13 +343,14 @@ public class MatchTests
         var watch = FlowGapWatch.Parse($"4242|{Server}|9000-9100");
         var start = new DateTime(2026, 12, 29, 20, 0, 0, DateTimeKind.Local);
 
+        watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddSeconds(-10)); // past the loading time
         watch.Received(4242, IPAddress.Parse(Server), 9025, start);
         watch.Received(4242, IPAddress.Parse(Server), 15025, start.AddMilliseconds(150));
         watch.Received(4242, IPAddress.Parse(Server), 9025, start.AddMilliseconds(300));
 
         var window = watch.Drain();
         Assert.Equal(300, Assert.Single(window.Gaps).GapMs, 3);
-        Assert.Equal(2, window.Packets);
+        Assert.Equal(3, window.Packets);
     }
 
     [Fact]
@@ -377,6 +392,13 @@ public class MatchTests
         Flow(9016, 31, 27, 28);
         var window = watch.Drain();
         Assert.InRange(Assert.Single(window.Gaps).GapMs, 3000, 3100);
+
+        // A stall long enough to hand the watch to the side channel: the game's flow is not new on return.
+        Flow(15016, 62, 28, 40);
+        Flow(9016, 31, 40, 50);
+        watch.Drain();
+        Flow(9016, 31, 50.2, 51);
+        Assert.InRange(Assert.Single(watch.Drain().Gaps).GapMs, 200, 260);
     }
 
     [Fact]
