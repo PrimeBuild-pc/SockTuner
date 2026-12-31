@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0-beta.11
 
 - Judge the game server's update arrivals against the game's tick rate after the UDP search, list every UDP flow the game had, and mark UDP port 443 as usually QUIC (#154).
 - Keep the figures of each game server measurement on this PC, compare measurements of the same game and export them as CSV or HTML (#154).
@@ -8,6 +8,7 @@
 - Open a .pcap or .pcapng capture made elsewhere (consoles, another PC), optionally only a time range, and judge its game flow; only packet headers are read and SockTuner still captures no packets itself (#154).
 - Optionally keep running in the notification area when closed, with a Quit command on its icon; only one copy of the window runs at a time (#160).
 - Games > Match: pick a game and start once. SockTuner waits in the notification area, records the match until the game closes, shows one result screen with measured figures, offers to test the settings on and off and apply what helps, and checks a kept change against later matches (#163).
+- In a match, count a pause in the server's updates only when it lasts five server updates (at least 50 ms), and ignore the waits of a connection that is still loading (#163).
 
 ## 0.9.0-beta.10
 
